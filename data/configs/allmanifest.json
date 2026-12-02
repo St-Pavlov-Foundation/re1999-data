@@ -191079,6 +191079,18 @@
     "directDependencies": []
   },
   {
+    "abName": "singlebg/v3a5_warmup_singlebg",
+    "assets": [
+      "singlebg/v3a5_warmup_singlebg/v3a5_warmup_panel.png",
+      "singlebg/v3a5_warmup_singlebg/v3a5_warmup_panel_left.png",
+      "singlebg/v3a5_warmup_singlebg/v3a5_warmup_panel_right.png",
+      "singlebg/v3a5_warmup_singlebg/v3a5_warmup_panel2.png",
+      "singlebg/v3a5_warmup_singlebg/v3a5_warmup_pic1.png",
+      "singlebg/v3a5_warmup_singlebg/v3a5_warmup_pic2.png"
+    ],
+    "directDependencies": []
+  },
+  {
     "abName": "singlebg/v3a6_doubledrop_singlebg",
     "assets": [
       "singlebg/v3a6_doubledrop_singlebg/v3a6_doubledrop_fullbg.png",

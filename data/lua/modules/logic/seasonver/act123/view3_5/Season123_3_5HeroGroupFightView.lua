@@ -140,6 +140,7 @@ function Season123_3_5HeroGroupFightView:onOpen()
 	Season123HeroGroupController.instance:onOpenView(actId, layer, episodeId, stage)
 	self:initSeason123FightGroupDrop()
 	self:_checkFirstPosHasEquip()
+	self:_checkEquipClothSkill()
 	self:_refreshUI()
 	self:_checkReplay()
 	self:_refreshReplay()
@@ -494,6 +495,29 @@ function Season123_3_5HeroGroupFightView:_refreshCloth()
 	end
 
 	gohelper.setActive(self._btncloth.gameObject, Season123_3_5HeroGroupFightView.showCloth())
+end
+
+function Season123_3_5HeroGroupFightView:_checkEquipClothSkill()
+	if not OpenModel.instance:isFunctionUnlock(OpenEnum.UnlockFunc.LeadRoleSkill) then
+		return
+	end
+
+	local curGroupMO = HeroGroupModel.instance:getCurGroupMO()
+
+	if PlayerClothModel.instance:getById(curGroupMO.clothId) then
+		return
+	end
+
+	local list = PlayerClothModel.instance:getList()
+
+	for _, clothMO in ipairs(list) do
+		if PlayerClothModel.instance:hasCloth(clothMO.id) then
+			curGroupMO:replaceClothId(clothMO.id)
+			Season123HeroGroupController.instance:saveCurrentHeroGroup()
+
+			break
+		end
+	end
 end
 
 function Season123_3_5HeroGroupFightView._getEpisodeConfigAndBattleConfig()
