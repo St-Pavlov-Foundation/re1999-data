@@ -435,20 +435,23 @@ function StoryDialogItem:_getFitGlicthText(glitchTxt)
 	end
 
 	local replaceTbs = {}
+	local characterInfo = textInfo.characterInfo
 
 	for index = 1, textInfo.lineCount do
 		local lineInfo = textInfo.lineInfo[index - 1]
-		local curLineText = LuaUtil.subString(txt, lineInfo.firstCharacterIndex + 1, lineInfo.firstCharacterIndex + lineInfo.characterCount)
-		local lineHasGlitchStart = string.find(curLineText, "<i><b>")
-		local lineHasGlicthEnd = string.find(curLineText, "</i></b>")
-		local endCharacterIndex = lineInfo.firstCharacterIndex + lineInfo.characterCount
+		local firstCi = characterInfo[lineInfo.firstCharacterIndex]
+		local lastCi = characterInfo[lineInfo.lastCharacterIndex]
 
-		endCharacterIndex = lineHasGlitchStart and endCharacterIndex + string.len("<i><b>") or endCharacterIndex
-		endCharacterIndex = lineHasGlicthEnd and endCharacterIndex + string.len("</i></b>") or endCharacterIndex
-		curLineText = LuaUtil.subString(txt, lineInfo.firstCharacterIndex + 1, endCharacterIndex)
+		if firstCi and lastCi then
+			local rawStart = firstCi.index + 1
+			local rawEnd = lastCi.index + lastCi.stringLength
+			local curLineText = LuaUtil.subString(txt, rawStart, rawEnd)
+			local lineHasGlitchStart = string.find(curLineText, "<i><b>")
+			local lineHasGlicthEnd = string.find(curLineText, "</i></b>")
 
-		if lineHasGlitchStart and not lineHasGlicthEnd then
-			table.insert(replaceTbs, curLineText)
+			if lineHasGlitchStart and not lineHasGlicthEnd then
+				table.insert(replaceTbs, curLineText)
+			end
 		end
 	end
 
@@ -521,12 +524,12 @@ function StoryDialogItem:_checkPlayGlitch(txt)
 				end
 
 				local endTxt = string.sub(subGlicthTxt, 1, glitchEndIndex - 1)
-				local curLineText = string.gsub(subGlicthTxt, "</i></b>", "")
+				local curLineTextNoTag = string.gsub(subGlicthTxt, "</i></b>", "")
 
 				data.hasGlitch = true
 				data.startIndex = utf8.len(startTxt)
 				data.endIndex = utf8.len(endTxt)
-				data.lineTxt = curLineText
+				data.lineTxt = curLineTextNoTag
 
 				table.insert(lineDatas, data)
 			end
@@ -542,20 +545,22 @@ function StoryDialogItem:_checkPlayGlitch(txt)
 				table.insert(lineDatas, data)
 			else
 				local lineInfo = textInfo.lineInfo[index - 1]
-				local curLineText = LuaUtil.subString(txt, lineInfo.firstCharacterIndex + 1, lineInfo.firstCharacterIndex + lineInfo.characterCount)
-				local lineHasGlitch = string.find(curLineText, "<i><b>")
+				local firstCi = characterInfo[lineInfo.firstCharacterIndex]
+				local lastCi = characterInfo[lineInfo.lastCharacterIndex]
+				local curLineText = ""
 
-				if lineHasGlitch then
-					curLineText = LuaUtil.subString(txt, lineInfo.firstCharacterIndex + 1, lineInfo.firstCharacterIndex + lineInfo.characterCount + string.len("<i><b>") + string.len("</i></b>"))
+				if firstCi and lastCi then
+					curLineText = LuaUtil.subString(txt, firstCi.index + 1, lastCi.index + lastCi.stringLength)
 				end
 
+				local lineHasGlitch = string.find(curLineText, "<i><b>")
 				local data = {}
 
 				if not lineHasGlitch then
 					data.hasGlitch = false
 					data.startIndex = 0
 					data.endIndex = 0
-					data.lineText = curLineText
+					data.lineTxt = curLineText
 
 					table.insert(lineDatas, data)
 				else
@@ -576,12 +581,12 @@ function StoryDialogItem:_checkPlayGlitch(txt)
 					end
 
 					local endTxt = string.sub(subGlicthTxt, 1, glitchEndIndex - 1)
-					local curLineText = string.gsub(subGlicthTxt, "</i></b>", "")
+					local curLineTextNoTag = string.gsub(subGlicthTxt, "</i></b>", "")
 
 					data.hasGlitch = true
 					data.startIndex = utf8.len(startTxt)
 					data.endIndex = utf8.len(endTxt)
-					data.lineTxt = curLineText
+					data.lineTxt = curLineTextNoTag
 
 					table.insert(lineDatas, data)
 				end
@@ -628,48 +633,77 @@ function StoryDialogItem:_checkPlayGlitch(txt)
 	}
 
 	for i = 1, #lineDatas do
-		local x, y, z = transformhelper.getLocalPos(particleSystems[i].transform)
+		if i > #particleSystems then
+			break
+		end
+
+		local ps = particleSystems[i]
+
+		if not ps then
+			break
+		end
+
+		local posRow = glitchLinePosYs[#lineDatas]
+
+		if not posRow or not posRow[i] then
+			break
+		end
+
+		local x, y, z = transformhelper.getLocalPos(ps.transform)
 
 		if not lineDatas[i].hasGlitch then
-			gohelper.setActive(particleSystems[i].gameObject, false)
+			gohelper.setActive(ps.gameObject, false)
 		else
-			gohelper.setActive(particleSystems[i].gameObject, true)
+			gohelper.setActive(ps.gameObject, true)
 
-			local posY = glitchLinePosYs[#lineDatas][i]
+			local posY = posRow[i]
 
 			if lineDatas[i].lineGlitch then
-				local x, y, z = transformhelper.getLocalPos(particleSystems[i].transform)
+				transformhelper.setLocalPos(ps.transform, 640, posY, z)
 
-				transformhelper.setLocalPos(particleSystems[i].transform, 640, posY, z)
+				ps.shape.scale = Vector3(12, 0.4, 0)
 
-				particleSystems[i].shape.scale = Vector3(12, 0.4, 0)
-
-				ZProj.ParticleSystemHelper.SetMaxParticles(particleSystems[i], 30)
+				ZProj.ParticleSystemHelper.SetMaxParticles(ps, 30)
 			else
-				local firstChar = characterInfo[0]
 				local lineInfo = textInfo.lineInfo[i - 1]
-				local startGlitchChar = characterInfo[lineInfo.firstCharacterIndex + lineDatas[i].startIndex]
-				local endGlitchChar = characterInfo[lineInfo.firstCharacterIndex + lineDatas[i].endIndex - 1]
-				local firstBL = uiCamera:WorldToScreenPoint(self._targetTxt.transform:TransformPoint(firstChar.bottomLeft))
-				local startBL = uiCamera:WorldToScreenPoint(self._targetTxt.transform:TransformPoint(startGlitchChar.bottomLeft))
-				local endBR = uiCamera:WorldToScreenPoint(self._targetTxt.transform:TransformPoint(endGlitchChar.bottomRight))
-				local w = UnityEngine.Screen.width
-				local h = UnityEngine.Screen.height
-				local percent = math.min(1, 0.9 * w / (1.6 * h))
-				local startTxtLength = 1080 * (startBL.x - firstBL.x) / (h * percent)
-				local glitchTxtLength = 1144.8 * (endBR.x - startBL.x) / (h * percent)
-				local scaleA = startTxtLength / lineLength
-				local scaleB = glitchTxtLength / lineLength
-				local posX = 647 * (2 * scaleA + scaleB)
 
-				transformhelper.setLocalPos(particleSystems[i].transform, posX, posY, 0)
+				if not lineInfo then
+					gohelper.setActive(ps.gameObject, false)
+				else
+					local startGlitchChar = characterInfo[lineInfo.firstCharacterIndex + lineDatas[i].startIndex]
+					local endGlitchChar = characterInfo[lineInfo.firstCharacterIndex + lineDatas[i].endIndex - 1]
 
-				local shapeX = 12 * scaleB * percent
-				local shapeY = 0.4 * percent
+					if not startGlitchChar or not endGlitchChar then
+						gohelper.setActive(ps.gameObject, false)
+					else
+						local firstChar = characterInfo[lineInfo.firstCharacterIndex]
 
-				particleSystems[i].shape.scale = Vector3(shapeX, shapeY, 0)
+						if not firstChar then
+							gohelper.setActive(ps.gameObject, false)
+						else
+							local firstBL = uiCamera:WorldToScreenPoint(self._targetTxt.transform:TransformPoint(firstChar.bottomLeft))
+							local startBL = uiCamera:WorldToScreenPoint(self._targetTxt.transform:TransformPoint(startGlitchChar.bottomLeft))
+							local endBR = uiCamera:WorldToScreenPoint(self._targetTxt.transform:TransformPoint(endGlitchChar.bottomRight))
+							local w = UnityEngine.Screen.width
+							local h = UnityEngine.Screen.height
+							local percent = math.min(1, 0.9 * w / (1.6 * h))
+							local startTxtLength = 1080 * (startBL.x - firstBL.x) / (h * percent)
+							local glitchTxtLength = 1144.8 * (endBR.x - startBL.x) / (h * percent)
+							local scaleA = startTxtLength / lineLength
+							local scaleB = glitchTxtLength / lineLength
+							local posX = 647 * (2 * scaleA + scaleB)
 
-				ZProj.ParticleSystemHelper.SetMaxParticles(particleSystems[i], math.floor(30 * scaleB))
+							transformhelper.setLocalPos(ps.transform, posX, posY, 0)
+
+							local shapeX = 12 * scaleB * percent
+							local shapeY = 0.4 * percent
+
+							ps.shape.scale = Vector3(shapeX, shapeY, 0)
+
+							ZProj.ParticleSystemHelper.SetMaxParticles(ps, math.floor(30 * scaleB))
+						end
+					end
+				end
 			end
 		end
 	end
@@ -952,16 +986,16 @@ function StoryDialogItem:_onTextFinished()
 end
 
 function StoryDialogItem:_onConAudioFinished(audioId)
+	if self._playingAudioId == audioId then
+		self._playingAudioId = 0
+	end
+
 	if self._textShowFinished then
 		if StoryModel.instance:isMagicType(self._stepCo) then
 			self:_magicConFinished()
 		else
 			self:conFinished()
 		end
-	end
-
-	if self._playingAudioId == audioId then
-		self._playingAudioId = 0
 	end
 end
 
@@ -1158,6 +1192,10 @@ end
 function StoryDialogItem:onAllFinished()
 	self._textShowFinished = true
 
+	if StoryModel.instance:isStoryAuto() and self:isAudioPlaying() then
+		return
+	end
+
 	if self._finishCallback then
 		self._finishCallback(self._finishCallbackObj)
 	end
@@ -1341,8 +1379,12 @@ function StoryDialogItem:_hideClue()
 	end
 end
 
+function StoryDialogItem:isCanAutoEnterNext()
+	return self._playingAudioId == 0 and self._textShowFinished
+end
+
 function StoryDialogItem:startAutoEnterNext()
-	if self._playingAudioId == 0 and self._textShowFinished then
+	if self:isCanAutoEnterNext() then
 		if StoryModel.instance:isMagicType(self._stepCo) then
 			self:_magicConFinished()
 
@@ -1372,7 +1414,7 @@ function StoryDialogItem:checkAutoEnterNext(callback, callbackobj)
 end
 
 function StoryDialogItem:_onSecond()
-	if self._playingAudioId == 0 and self._textShowFinished then
+	if self:isCanAutoEnterNext() then
 		TaskDispatcher.cancelTask(self._onSecond, self)
 		TaskDispatcher.cancelTask(self._waitSecondFinished, self)
 		TaskDispatcher.runDelay(self._waitSecondFinished, self, 2)

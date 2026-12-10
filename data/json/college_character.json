@@ -154,5 +154,77 @@
     "chaPicture": "headicon_small_1",
     "chaName": "“接引人”",
     "chaCamp": 4
+  },
+  {
+    "chaId": 27,
+    "chaPicture": "headicon_small_29",
+    "chaName": "无名者",
+    "chaCamp": 3
+  },
+  {
+    "chaId": 28,
+    "chaPicture": "headicon_small_30",
+    "chaName": "贝丽尔",
+    "chaCamp": 0
+  },
+  {
+    "chaId": 29,
+    "chaPicture": "headicon_small_31",
+    "chaName": "康斯坦丁",
+    "chaCamp": 1
+  },
+  {
+    "chaId": 30,
+    "chaPicture": "headicon_small_32",
+    "chaName": "槲寄生",
+    "chaCamp": 3
+  },
+  {
+    "chaId": 31,
+    "chaPicture": "headicon_small_39",
+    "chaName": "弗拉维娅",
+    "chaCamp": 8
+  },
+  {
+    "chaId": 32,
+    "chaPicture": "headicon_small_40",
+    "chaName": "颠倒梦",
+    "chaCamp": 4
+  },
+  {
+    "chaId": 33,
+    "chaPicture": "headicon_small_34",
+    "chaName": "阿尔卡纳",
+    "chaCamp": 7
+  },
+  {
+    "chaId": 34,
+    "chaPicture": "headicon_small_35",
+    "chaName": "苏菲亚",
+    "chaCamp": 7
+  },
+  {
+    "chaId": 35,
+    "chaPicture": "headicon_small_36",
+    "chaName": "布伦达",
+    "chaCamp": 9
+  },
+  {
+    "chaId": 36,
+    "chaPicture": "headicon_small_37",
+    "chaName": "亚历克西娜",
+    "chaCamp": 9
+  },
+  {
+    "chaId": 37,
+    "chaPicture": "headicon_small_38",
+    "chaName": "伊里内伊",
+    "chaCamp": 1
+  },
+  {
+    "chaId": 38,
+    "chaPicture": "headicon_small_33",
+    "chaName": "弗拉维娅",
+    "chaCamp": 8
   }
 ]

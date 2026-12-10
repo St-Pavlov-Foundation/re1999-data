@@ -22,8 +22,14 @@ function GuideTriggerOpenViewCondition:assertGuideSatisfy(param, configParam)
 	return GuideTriggerOpenViewCondition[conditionFunc](conditionParam)
 end
 
-function GuideTriggerOpenViewCondition:_onOpenView(viewName, viewParam)
+function GuideTriggerOpenViewCondition:_onOpenView(viewName)
 	self:checkStartGuide(viewName)
+end
+
+function GuideTriggerOpenViewCondition.isInView(viewName)
+	local openViewNames = ViewMgr.instance:getOpenViewNameList()
+
+	return not string.nilorempty(viewName) and ViewMgr.instance:isOpen(viewName) and openViewNames ~= nil and openViewNames[#openViewNames] == viewName
 end
 
 function GuideTriggerOpenViewCondition.checkInEliminateEpisode(id)
@@ -108,6 +114,41 @@ function GuideTriggerOpenViewCondition.checkTowerFirstPlaneUnlock()
 	local isFirstPlaneUnlock = curUnlockPlaneLayerId > 0 and curUnlockPlaneLayerId == planeLayerIdList[1]
 
 	return isFirstPlaneUnlock
+end
+
+function GuideTriggerOpenViewCondition.checkTacPvpUnlock()
+	local pvpInfo = TacOuterModel.instance:getCurPvpInfo()
+
+	return pvpInfo ~= nil and pvpInfo.isUnlock == true and GuideTriggerOpenViewCondition.isInView("TacOuterMainView")
+end
+
+function GuideTriggerOpenViewCondition.checkTacPveFirstBattle(guideId)
+	local preGuideId = tonumber(guideId) or 42201
+
+	return GuideModel.instance:isGuideFinish(preGuideId) and GuideTriggerOpenViewCondition.isInView("TacBattleView")
+end
+
+function GuideTriggerOpenViewCondition.checkTacTalentUnlock(diffId)
+	return GuideTriggerOpenViewCondition.checkTacDifficultyPassed(diffId) and GuideTriggerOpenViewCondition.isInView("TacOuterMainView")
+end
+
+function GuideTriggerOpenViewCondition.checkTacDifficultyPassed(diffId)
+	local difficultyId = tonumber(diffId)
+	local difficultyCoList = TacOuterConfig.instance:getDifficultyCoList()
+
+	if not difficultyId or not difficultyCoList then
+		return false
+	end
+
+	local unlockDiffList = TacOuterModel.instance:getUnlockDiffList()
+
+	for _, difficultyCo in ipairs(difficultyCoList) do
+		if difficultyCo.preDifficulty == difficultyId and tabletool.indexOf(unlockDiffList, difficultyCo.id) then
+			return true
+		end
+	end
+
+	return false
 end
 
 return GuideTriggerOpenViewCondition

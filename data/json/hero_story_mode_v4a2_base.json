@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "folderName": "返乡",
+    "preId": 0,
+    "avgId": 311801
+  },
+  {
+    "id": 2,
+    "folderName": "世上唯一的河流",
+    "preId": 1,
+    "avgId": 311802
+  },
+  {
+    "id": 3,
+    "folderName": "红",
+    "preId": 2,
+    "avgId": 311803
+  },
+  {
+    "id": 4,
+    "folderName": "明亮的预兆",
+    "preId": 3,
+    "avgId": 311804
+  },
+  {
+    "id": 5,
+    "folderName": "就此消融",
+    "preId": 4,
+    "avgId": 311805
+  },
+  {
+    "id": 6,
+    "folderName": "近似于真实",
+    "preId": 5,
+    "avgId": 311806
+  },
+  {
+    "id": 7,
+    "folderName": "故事之后的故事",
+    "preId": 6,
+    "avgId": 311807
+  }
+]

@@ -53,6 +53,10 @@ function GuideInvalidCondition.checkFinishElement4_6()
 	return DungeonMapModel.instance:elementIsFinished(1040601)
 end
 
+function GuideInvalidCondition.checkSonnetFinishAnyGuide()
+	return OrangeWhiteController.instance:checkSonnetFinishAnyGuide()
+end
+
 function GuideInvalidCondition.checkFinishGuide(guideId, params)
 	return GuideModel.instance:isGuideFinish(tonumber(params[3]))
 end

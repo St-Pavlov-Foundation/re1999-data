@@ -322,5 +322,17 @@
     "skinId": 315503,
     "motion": "juntuan",
     "onlyStopCut": 1
+  },
+  {
+    "heroId": 3156,
+    "skinId": 315603,
+    "motion": "baobi|baobi1|baobi2|baobi3|chayao|wanjia",
+    "onlyStopCut": 1
+  },
+  {
+    "heroId": 3167,
+    "skinId": 316702,
+    "motion": "biji|biji1|biji2|biji3",
+    "onlyStopCut": 1
   }
 ]

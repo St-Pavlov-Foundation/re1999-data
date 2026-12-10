@@ -133,6 +133,7 @@ function StoryGCController:_onStep(o)
 
 	if hasVideo then
 		self._videoStepCountDown = GCStepCount
+		self._stepCount = 0
 	elseif self._videoStepCountDown then
 		self._videoStepCountDown = self._videoStepCountDown - 1
 

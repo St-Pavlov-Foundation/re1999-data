@@ -14,6 +14,9 @@ end
 function AutoChessEffectMgr:loadRes(param, callback, callbackObj)
 	local effectName = param.effectName
 	local path = AutoChessHelper.getEffectUrl(effectName)
+
+	path = getAssetCanonicalPath(path)
+
 	local assetItem = self.path2AssetItemDic[path]
 
 	if assetItem then

@@ -15,7 +15,8 @@
     "endTime": "",
     "storeId": 0,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 150,
@@ -33,7 +34,8 @@
     "endTime": "",
     "storeId": 150,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 160,
@@ -51,7 +53,8 @@
     "endTime": "",
     "storeId": 160,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 110,
@@ -69,7 +72,8 @@
     "endTime": "",
     "storeId": 0,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 111,
@@ -87,7 +91,8 @@
     "endTime": "",
     "storeId": 111,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 114,
@@ -105,7 +110,8 @@
     "endTime": "",
     "storeId": 114,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 118,
@@ -123,7 +129,8 @@
     "endTime": "",
     "storeId": 118,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 170,
@@ -141,7 +148,8 @@
     "endTime": "",
     "storeId": 170,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 120,
@@ -159,7 +167,8 @@
     "endTime": "2021-01-01 05:00:00",
     "storeId": 0,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 121,
@@ -177,7 +186,8 @@
     "endTime": "",
     "storeId": 121,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 122,
@@ -195,7 +205,8 @@
     "endTime": "",
     "storeId": 122,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 410,
@@ -213,7 +224,8 @@
     "endTime": "",
     "storeId": 410,
     "openHideId": 56,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 500,
@@ -231,7 +243,8 @@
     "endTime": "",
     "storeId": 510,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 42000
   },
   {
     "id": 610,
@@ -249,7 +262,8 @@
     "endTime": "",
     "storeId": 610,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 700,
@@ -267,7 +281,8 @@
     "endTime": "2026-3-5 04:59:59",
     "storeId": 0,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 611,
@@ -285,7 +300,8 @@
     "endTime": "",
     "storeId": 611,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 612,
@@ -303,7 +319,8 @@
     "endTime": "",
     "storeId": 612,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 613,
@@ -321,7 +338,8 @@
     "endTime": "",
     "storeId": 613,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 614,
@@ -339,7 +357,8 @@
     "endTime": "",
     "storeId": 614,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 180,
@@ -357,7 +376,8 @@
     "endTime": "",
     "storeId": 180,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 130,
@@ -375,7 +395,8 @@
     "endTime": "2024-10-31 05:00:00",
     "storeId": 130,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 900,
@@ -393,7 +414,8 @@
     "endTime": "",
     "storeId": 0,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 901,
@@ -411,7 +433,8 @@
     "endTime": "",
     "storeId": 901,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 902,
@@ -429,7 +452,8 @@
     "endTime": "",
     "storeId": 902,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 171,
@@ -447,7 +471,8 @@
     "endTime": "",
     "storeId": 171,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 172,
@@ -465,7 +490,8 @@
     "endTime": "",
     "storeId": 172,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 173,
@@ -483,7 +509,8 @@
     "endTime": "",
     "storeId": 173,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 411,
@@ -501,7 +528,8 @@
     "endTime": "",
     "storeId": 411,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 412,
@@ -519,7 +547,8 @@
     "endTime": "",
     "storeId": 412,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 800,
@@ -537,7 +566,8 @@
     "endTime": "",
     "storeId": 800,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 801,
@@ -555,7 +585,8 @@
     "endTime": "",
     "storeId": 801,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 802,
@@ -573,7 +604,8 @@
     "endTime": "",
     "storeId": 802,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 112,
@@ -591,7 +623,8 @@
     "endTime": "2026-11-05 04:59:59",
     "storeId": 112,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 300,
@@ -609,7 +642,8 @@
     "endTime": "",
     "storeId": 0,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 301,
@@ -627,7 +661,8 @@
     "endTime": "",
     "storeId": 301,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 302,
@@ -645,7 +680,8 @@
     "endTime": "",
     "storeId": 302,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 616,
@@ -663,7 +699,8 @@
     "endTime": "2026-08-13 04:59:59",
     "storeId": 616,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 190,
@@ -681,7 +718,8 @@
     "endTime": "",
     "storeId": 190,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 711,
@@ -699,7 +737,8 @@
     "endTime": "",
     "storeId": 0,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 303,
@@ -717,7 +756,8 @@
     "endTime": "",
     "storeId": 303,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 1000,
@@ -735,7 +775,8 @@
     "endTime": "",
     "storeId": 0,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 140,
@@ -753,7 +794,8 @@
     "endTime": "",
     "storeId": 140,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 304,
@@ -771,7 +813,8 @@
     "endTime": "",
     "storeId": 304,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   },
   {
     "id": 803,
@@ -789,6 +832,7 @@
     "endTime": "",
     "storeId": 803,
     "openHideId": 0,
-    "toprecommend": false
+    "toprecommend": false,
+    "skindiscount": 0
   }
 ]

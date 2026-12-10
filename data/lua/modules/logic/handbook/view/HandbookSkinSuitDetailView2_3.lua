@@ -6,6 +6,7 @@ local HandbookSkinSuitDetailView2_3 = class("HandbookSkinSuitDetailView2_3", Han
 
 function HandbookSkinSuitDetailView2_3:onOpen()
 	HandbookSkinSuitDetailViewBase.onOpen(self)
+	self.scrollRect:AddOnValueChanged(self._onScrollValueChanged, self)
 
 	self._viewMatCtrl = self.viewGO:GetComponent(typeof(ZProj.MaterialPropsCtrl))
 
@@ -21,8 +22,6 @@ local locationValue = {
 	0.5,
 	1
 }
-local descNum = 3
-local handlerWidth = 231
 local handlerAdsorptionMax = 0.05
 local handlerAdsorptionMin = 0.01
 
@@ -43,31 +42,7 @@ function HandbookSkinSuitDetailView2_3:onInitView()
 		table.insert(self._locationItemList, btnClick)
 	end
 
-	self._txtDescList = self:getUserDataTb_()
-
-	for i = 1, descNum do
-		local txtDesc = gohelper.findChildText(self.viewGO, "#go_scroll/Viewport/#go_storyStages/#txt_Descr" .. HandbookSkinSuitDetailView2_3.getIndexNum(i))
-
-		table.insert(self._txtDescList, txtDesc)
-	end
-
-	require("tolua.reflection")
-	tolua.loadassembly("UnityEngine.UI")
-
-	local _scrollbarType = System.Type.GetType("UnityEngine.UI.Scrollbar, UnityEngine.UI")
-	local _sizeProp = tolua.getproperty(_scrollbarType, "size")
-
-	self._handleSizeProp = _sizeProp
-	self.scrollBar = gohelper.findChildComponent(self.viewGO, "#go_scroll/Scrollbar Horizontal", _scrollbarType)
-	self.scrollBarRect = gohelper.findChildComponent(self.viewGO, "#go_scroll/Scrollbar Horizontal/Sliding Area", gohelper.Type_RectTransform)
-	self.scrollBarHandlerRect = gohelper.findChildComponent(self.viewGO, "#go_scroll/Scrollbar Horizontal/Sliding Area/Handle", gohelper.Type_RectTransform)
-	self.lateUpdateHandle = LateUpdateBeat:CreateListener(self._onFrameLateUpdate, self)
-
-	LateUpdateBeat:AddListener(self.lateUpdateHandle)
-
 	self.scrollRect = gohelper.findChildScrollRect(self.viewGO, "#go_scroll")
-
-	self.scrollRect:AddOnValueChanged(self._onScrollValueChanged, self)
 
 	local handleGO = gohelper.findChild(self.viewGO, "#go_scroll/Scrollbar Horizontal")
 
@@ -131,35 +106,8 @@ function HandbookSkinSuitDetailView2_3.getIndexNum(num)
 	return tostring(num)
 end
 
-function HandbookSkinSuitDetailView2_3:_onFrameLateUpdate()
-	self:SetFixedHandleSize(self.scrollBar, handlerWidth)
-end
-
 function HandbookSkinSuitDetailView2_3:_onScrollValueChanged()
-	self:SetFixedHandleSize(self.scrollBar, handlerWidth)
-end
-
-function HandbookSkinSuitDetailView2_3:SetFixedHandleSize(scrollbar, handleSize)
-	local totalWidth = self.scrollBarRect.rect.width
-	local size = handleSize / totalWidth
-
-	if size > 0 then
-		self._handleSizeProp:Set(scrollbar, size, nil)
-	end
-end
-
-function HandbookSkinSuitDetailView2_3:_refreshDesc()
-	if not string.nilorempty(self._skinSuitCfg.des) then
-		local descList = string.split(self._skinSuitCfg.des, "|")
-
-		for index, desc in ipairs(descList) do
-			local txtDesc = self._txtDescList[index]
-
-			if txtDesc then
-				txtDesc.text = desc
-			end
-		end
-	end
+	HandbookSkinSuitDetailViewBase._onScrollValueChanged(self)
 end
 
 function HandbookSkinSuitDetailView2_3.onClickBtnLocation(param)
@@ -192,18 +140,6 @@ function HandbookSkinSuitDetailView2_3:onDestroyView()
 		tabletool.clear(self._locationItemList)
 
 		self._locationItemList = nil
-	end
-
-	if self._txtDescList and next(self._txtDescList) then
-		tabletool.clear(self._txtDescList)
-
-		self._txtDescList = nil
-	end
-
-	if self.lateUpdateHandle then
-		LateUpdateBeat:RemoveListener(self.lateUpdateHandle)
-
-		self.lateUpdateHandle = nil
 	end
 
 	self.scrollRect:RemoveOnValueChanged()

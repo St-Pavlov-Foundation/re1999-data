@@ -8,13 +8,14 @@ function PlayerController:enterSelectScene()
 	ViewMgr.instance:openView(ViewName.PlayerView)
 end
 
-function PlayerController:openPlayerView(playerInfo, playerSelf, heroCover, hideHomeBtn)
+function PlayerController:openPlayerView(playerInfo, playerSelf, heroCover, hideHomeBtn, parent)
 	local param = {}
 
 	param.playerInfo = playerInfo
 	param.playerSelf = playerSelf
 	param.heroCover = heroCover
 	param.hideHomeBtn = hideHomeBtn
+	param.parent = parent
 
 	ViewMgr.instance:openView(ViewName.PlayerView, param)
 end

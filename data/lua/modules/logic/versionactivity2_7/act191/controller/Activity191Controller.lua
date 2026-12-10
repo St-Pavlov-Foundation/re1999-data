@@ -6,7 +6,7 @@ local Activity191Controller = class("Activity191Controller", BaseController)
 
 function Activity191Controller:getActId()
 	if not self.actId then
-		self.actId = VersionActivity3_8Enum.ActivityId.DouQuQu4
+		self.actId = VersionActivity4_2Enum.ActivityId.DouQuQu5
 	end
 
 	return self.actId
@@ -14,7 +14,7 @@ end
 
 function Activity191Controller:getStoreId()
 	if not self.storeId then
-		self.storeId = VersionActivity3_8Enum.ActivityId.DouQuQu4Store
+		self.storeId = VersionActivity4_2Enum.ActivityId.DouQuQu5Store
 	end
 
 	return self.storeId
@@ -81,12 +81,10 @@ function Activity191Controller:_openStoreViewAfterRpc(_, resultCode)
 end
 
 function Activity191Controller:nextStep()
-	local actId = Activity191Model.instance:getCurActId()
+	local actId = Activity191Model.instance:getActId()
 	local gameInfo = Activity191Model.instance:getActInfo():getGameInfo()
 
-	if gameInfo.state == Activity191Enum.GameState.None then
-		logError("游戏数据异常,GameInfo的State为None")
-	elseif gameInfo.state == Activity191Enum.GameState.Normal then
+	if gameInfo.state == Activity191Enum.GameState.Normal then
 		if gameInfo.curStage == 0 and gameInfo.curNode == 0 then
 			ViewMgr.instance:openView(ViewName.Act191InitBuildView)
 		else
@@ -123,11 +121,15 @@ function Activity191Controller:nextStep()
 					self:enterFightScene(mo)
 				elseif mo.type == Activity191Enum.NodeType.ReplaceEvent or mo.type == Activity191Enum.NodeType.UpgradeEvent then
 					ViewMgr.instance:openView(ViewName.Act191CollectionChangeView)
+				elseif mo.type == Activity191Enum.NodeType.Roulette then
+					ViewMgr.instance:openView(ViewName.Act191WheelView)
 				end
 			end
 		end
 	elseif gameInfo.state == Activity191Enum.GameState.End then
 		Activity191Rpc.instance:sendEndAct191GameRequest(actId)
+	else
+		logError("游戏数据异常,GameInfo的State为None")
 	end
 end
 

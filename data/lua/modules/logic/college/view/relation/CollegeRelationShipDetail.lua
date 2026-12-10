@@ -9,7 +9,7 @@ function CollegeRelationShipDetail:onInitView()
 	self._simageicon = gohelper.findChildSingleImage(self.viewGO, "#go_teamstorypanel/head/#simage_icon")
 	self._txtname = gohelper.findChildText(self.viewGO, "#go_teamstorypanel/#txt_name")
 	self._txtteamname = gohelper.findChildText(self.viewGO, "#go_teamstorypanel/#txt_teamname")
-	self._txtDescr1 = gohelper.findChildText(self.viewGO, "#go_teamstorypanel/Scroll View/Viewport/content/#txt_Descr1")
+	self._txtDescr1 = gohelper.findChildText(self.viewGO, "#go_teamstorypanel/Scroll View/Viewport/content/#txt_Descr2")
 	self._txtDescr2 = gohelper.findChildText(self.viewGO, "#go_teamstorypanel/Scroll View/Viewport/content/#txt_Descr2")
 	self._gotopleft = gohelper.findChild(self.viewGO, "#go_topleft")
 
@@ -362,51 +362,21 @@ function CollegeRelationShipDetail:_initDesc(list)
 
 	tabletool.clear(self._txtGoList)
 
-	local lastStateId = CollegeConfig.instance:getCharacterLastShowState(self._stateId, self._characterId)
-	local showMoreDetailTip = lastStateId > self._stateId
 	local num = #list
 
-	if num == 1 then
-		if showMoreDetailTip then
-			local config = lua_college_event_text.configDict[list[1]]
-
-			self:_addDesc(self._txtDescr1.gameObject, config.text)
-			self:_addDesc(self._txtDescr2.gameObject, luaLang("college_moredetail"))
-		else
-			local config = lua_college_event_text.configDict[list[1]]
-
-			self:_addDesc(self._txtDescr2.gameObject, config.text)
-		end
-
-		return
-	end
-
 	for i, v in ipairs(list) do
-		local txtGo
-
-		if i == num then
-			if showMoreDetailTip then
-				txtGo = self._txtDescr1.gameObject
-			else
-				txtGo = self._txtDescr2.gameObject
-			end
-		else
-			txtGo = self._txtDescr1.gameObject
-		end
-
+		local hasNext = i < num
+		local template = hasNext and self._txtDescr1 or self._txtDescr2
 		local config = lua_college_event_text.configDict[v]
 
-		self:_addDesc(txtGo, config.text)
-	end
-
-	if showMoreDetailTip then
-		self:_addDesc(self._txtDescr2.gameObject, luaLang("college_moredetail"))
+		self:_addDesc(template.gameObject, config.text, hasNext)
 	end
 end
 
-function CollegeRelationShipDetail:_addDesc(txt, text)
+function CollegeRelationShipDetail:_addDesc(txt, text, showLine)
 	local go = gohelper.cloneInPlace(txt.gameObject)
 
+	gohelper.setActive(gohelper.findChild(go, "line"), showLine)
 	gohelper.setActive(go, true)
 	gohelper.setAsLastSibling(go)
 

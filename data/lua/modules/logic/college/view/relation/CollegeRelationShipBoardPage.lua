@@ -4,39 +4,17 @@ module("modules.logic.college.view.relation.CollegeRelationShipBoardPage", packa
 
 local CollegeRelationShipBoardPage = class("CollegeRelationShipBoardPage", BaseView)
 
-function CollegeRelationShipBoardPage:onInitView()
-	if self._editableInitView then
-		self:_editableInitView()
-	end
-end
-
-function CollegeRelationShipBoardPage:addEvents()
-	return
-end
-
-function CollegeRelationShipBoardPage:removeEvents()
-	return
-end
-
 function CollegeRelationShipBoardPage:ctor(pageIndex)
 	self._pageIndex = pageIndex
 end
 
-function CollegeRelationShipBoardPage:_getCampByLocation(location)
-	if self._pageIndex == CollegeEnum.RelationShipBoardPage.Default then
-		return location
-	end
-
-	return CollegeConfig.instance:getCampByLocation(location)
-end
-
-function CollegeRelationShipBoardPage:_editableInitView()
-	self._gridlayout = gohelper.findChild(self.viewGO, "gridlayout")
+function CollegeRelationShipBoardPage:onInitView()
+	self._gotabroot = gohelper.findChild(self.viewGO, "tabs")
+	self._gopages = gohelper.findChild(self.viewGO, "pages")
+	self._gopoint = gohelper.findChild(self.viewGO, "points/#go_item")
 	self._animator = self.viewGO:GetComponent("Animator")
-end
 
-function CollegeRelationShipBoardPage:onUpdateParam()
-	return
+	gohelper.setActive(self._gopoint, false)
 end
 
 function CollegeRelationShipBoardPage:onTabSwitchClose()
@@ -45,26 +23,145 @@ end
 
 function CollegeRelationShipBoardPage:onTabSwitchOpen()
 	self:addEventCb(CollegeController.instance, CollegeEvent.ClickRelationShipBoardCharacter, self._onClickRelationShipBoardCharacter, self)
-	self._animator:Play("open", 0, 0)
+	self._animator:Play("open", 0, 1)
 end
 
 function CollegeRelationShipBoardPage:onOpen()
-	self._campStatusMap = {}
 	self._firstOpenCharacter = self:getUserDataTb_()
 	self._firstOpenLine = self:getUserDataTb_()
-
-	self:_initFirstOpenTeam()
-
+	self._teamGoMap = self:getUserDataTb_()
 	self._characterGoMap = self:getUserDataTb_()
 	self._lineGoMap = self:getUserDataTb_()
 
-	self:_initGos()
+	self:initPages()
+end
 
+function CollegeRelationShipBoardPage:initPages()
+	self._pageTypes = CollegeEnum.RelationShipBoardPageType[self._pageIndex]
+
+	local milestoneBoxMo = CollegeModel.instance:getSceneMo().milestoneBox
+	local lastChainId = milestoneBoxMo.lastChainId
+
+	self._allShowPages = {}
+	self._allPageTypes = {}
+
+	local firstShowPage
+	local showPageCount = 0
+
+	for index, type in ipairs(self._pageTypes) do
+		local tabGo = gohelper.findChild(self._gotabroot, "tab" .. index)
+		local pageGo = gohelper.findChild(self._gopages, "page" .. index)
+		local isShow = lastChainId[type]
+
+		if isShow and pageGo and tabGo then
+			local pageData = self:getUserDataTb_()
+
+			pageData.tabGo = tabGo
+			pageData.pageGo = pageGo
+			self._allShowPages[type] = pageData
+			firstShowPage = type
+
+			self:initPage(type, pageData)
+
+			showPageCount = showPageCount + 1
+
+			table.insert(self._allPageTypes, type)
+		else
+			gohelper.setActive(tabGo, false)
+			gohelper.setActive(pageGo, false)
+		end
+	end
+
+	if not firstShowPage then
+		logError("No show page found")
+	else
+		self:setShowPage(firstShowPage)
+	end
+
+	if showPageCount == 1 then
+		gohelper.setActive(self._allShowPages[firstShowPage].tabGo, false)
+	end
+end
+
+function CollegeRelationShipBoardPage:setShowPage(type)
+	if self._switchPage then
+		type = self._switchPage
+		self._switchPage = nil
+	end
+
+	if self._curShowPageType == type then
+		return
+	end
+
+	self._curShowPageType = type
+
+	for key, pageData in pairs(self._allShowPages) do
+		gohelper.setActive(pageData.tabselect, key == self._curShowPageType)
+		gohelper.setActive(pageData.tabunselect, key ~= self._curShowPageType)
+		gohelper.setActive(pageData.pageGo, key == self._curShowPageType)
+	end
+
+	self._teamGoMap = self._allShowPages[type].teamGoMap
+	self._firstOpenCharacter = self._allShowPages[type].firstOpenCharacter
+	self._firstOpenLine = self._allShowPages[type].firstOpenLine
+	self._teamGoMap = self._allShowPages[type].teamGoMap
+	self._characterGoMap = self._allShowPages[type].characterGoMap
+	self._lineGoMap = self._allShowPages[type].lineGoMap
 	self._stateList = nil
 	self._stateConnectMap = {}
 
 	self:_initCharacterChain()
 	self:_initStates(self._stateList)
+	self:_playFirstOpenAnim()
+
+	if #self._allPageTypes > 1 then
+		gohelper.CreateObjList(self, self._createPoint, self._allPageTypes, nil, self._gopoint)
+	end
+end
+
+function CollegeRelationShipBoardPage:_createPoint(obj, data, index)
+	local on = gohelper.findChild(obj, "#go_on")
+	local off = gohelper.findChild(obj, "#go_off")
+
+	gohelper.setActive(on, data == self._curShowPageType)
+	gohelper.setActive(off, data ~= self._curShowPageType)
+end
+
+function CollegeRelationShipBoardPage:switchPage(type)
+	self._switchPage = type
+
+	TaskDispatcher.runDelay(self.setShowPage, self, 0.16)
+	CollegeController.instance:dispatchEvent(CollegeEvent.PlayPageSwitchAnim)
+	UIBlockHelper.instance:startBlock("CollegeRelationShipBoardPage_switchPage", 0.16)
+end
+
+function CollegeRelationShipBoardPage:initPage(type, data)
+	local tabclick = gohelper.findChildButtonWithAudio(data.tabGo, "#btn_click")
+
+	data.tabselect = gohelper.findChild(data.tabGo, "#go_select")
+	data.tabunselect = gohelper.findChild(data.tabGo, "#go_unselect")
+
+	local gridlayout = gohelper.findChild(data.pageGo, "gridlayout")
+
+	data.teamGoMap = self:getUserDataTb_()
+
+	self:_initFirstOpenTeam(data.pageGo, data.teamGoMap)
+
+	data.teamGoMap = self:getUserDataTb_()
+	data.firstOpenCharacter = self:getUserDataTb_()
+	data.firstOpenLine = self:getUserDataTb_()
+	data.teamGoMap = self:getUserDataTb_()
+	data.characterGoMap = self:getUserDataTb_()
+	data.lineGoMap = self:getUserDataTb_()
+	self._teamGoMap = data.teamGoMap
+	self._firstOpenCharacter = data.firstOpenCharacter
+	self._firstOpenLine = data.firstOpenLine
+	self._teamGoMap = data.teamGoMap
+	self._characterGoMap = data.characterGoMap
+	self._lineGoMap = data.lineGoMap
+
+	self:_initGos(gridlayout)
+	self:addClickCb(tabclick, self.switchPage, self, type)
 end
 
 function CollegeRelationShipBoardPage:onOpenFinish()
@@ -77,11 +174,22 @@ function CollegeRelationShipBoardPage:_playFirstOpenAnim()
 	self:_playFirstOpenLineAnim()
 end
 
-function CollegeRelationShipBoardPage:_initFirstOpenTeam()
-	if not CollegeController.hasOnceActionKey(CollegeEnum.PrefsKey.RelationShipBoardFirstOpenTeam) or self._showAllFirstOpenAnim then
-		for i = 1, CollegeEnum.MaxCampLocationIndex do
-			local go = gohelper.findChild(self.viewGO, "Team" .. i)
+function CollegeRelationShipBoardPage:_initFirstOpenTeam(root, map)
+	root = root.transform
 
+	for i = 0, root.childCount - 1 do
+		local child = root:GetChild(i)
+		local index = child.name:match("^Team(%d+)$")
+
+		index = tonumber(index)
+
+		if index then
+			map[index] = child
+		end
+	end
+
+	if not CollegeController.hasOnceActionKey(CollegeEnum.PrefsKey.RelationShipBoardFirstOpenTeam) or self._showAllFirstOpenAnim then
+		for _, go in pairs(map) do
 			gohelper.setActive(go, false)
 		end
 	end
@@ -91,12 +199,10 @@ function CollegeRelationShipBoardPage:_playFirstOpenTeamAnim()
 	if not CollegeController.hasOnceActionKey(CollegeEnum.PrefsKey.RelationShipBoardFirstOpenTeam) or self._showAllFirstOpenAnim then
 		CollegeController.setOnceActionKey(CollegeEnum.PrefsKey.RelationShipBoardFirstOpenTeam)
 
-		for i = 1, CollegeEnum.MaxCampLocationIndex do
-			local go = gohelper.findChild(self.viewGO, "Team" .. i)
-
+		for _, go in pairs(self._teamGoMap) do
 			gohelper.setActive(go, true)
 
-			local animator = go and go:GetComponent("Animator")
+			local animator = gohelper.findComponentAnim(go)
 
 			if animator then
 				animator:Play("firstopen", 0, 0)
@@ -132,8 +238,8 @@ function CollegeRelationShipBoardPage:_playFirstOpenLineAnim()
 	end
 end
 
-function CollegeRelationShipBoardPage:_initGos()
-	local transform = self._gridlayout.transform
+function CollegeRelationShipBoardPage:_initGos(gridLayout)
+	local transform = gridLayout.transform
 	local itemCount = transform.childCount
 	local linePattern = "^line_(%d+)_(%d+)$"
 
@@ -219,7 +325,7 @@ function CollegeRelationShipBoardPage:_addCharacterGo(child, characterId, mainCh
 end
 
 function CollegeRelationShipBoardPage:_initCharacterChain()
-	local config = CollegeController.getCollegeRelationChain(self._pageIndex)
+	local config = CollegeController.getCollegeRelationChain(self._curShowPageType)
 
 	self._stateList = config and config.stateId or {}
 end
@@ -282,12 +388,6 @@ function CollegeRelationShipBoardPage:_initCharacterState(stateId, characterId, 
 			gohelper.setActive(itemGo, true)
 		end
 	end
-
-	local chaConfig = lua_college_character.configDict[characterId]
-
-	if chaConfig then
-		self._campStatusMap[chaConfig.chaCamp] = true
-	end
 end
 
 function CollegeRelationShipBoardPage:_initChaConnect(characterId1, characterId2, relationshipId, configState)
@@ -337,17 +437,13 @@ function CollegeRelationShipBoardPage:_initChaConnect(characterId1, characterId2
 end
 
 function CollegeRelationShipBoardPage:_onClickRelationShipBoardCharacter(params)
-	params.pageIndex = self._pageIndex
+	params.pageIndex = self._curShowPageType
 
 	CollegeController.instance:openCollegeRelationShipDetail(params)
 end
 
 function CollegeRelationShipBoardPage:onClose()
-	return
-end
-
-function CollegeRelationShipBoardPage:onDestroyView()
-	return
+	TaskDispatcher.cancelTask(self.setShowPage, self)
 end
 
 return CollegeRelationShipBoardPage

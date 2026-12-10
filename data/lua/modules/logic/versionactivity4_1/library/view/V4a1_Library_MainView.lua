@@ -154,6 +154,7 @@ function V4a1_Library_MainView:_onRefreshActivityState(actId)
 		elseif eV4a1_LibraryEnum_Entry == E.GuessGame then
 			Self:_closeGuessGame(actId)
 		elseif eV4a1_LibraryEnum_Entry == E.DeepDive then
+			item:_refreshLockStatus()
 			Self:_closeDeepDive(actId)
 		elseif eV4a1_LibraryEnum_Entry == E.GoldenMilletPresent then
 			Self:_closeGoldenMilletPresent(actId)
@@ -292,7 +293,7 @@ function V4a1_Library_MainView:_openGuessGame(actId)
 end
 
 function V4a1_Library_MainView:_openDeepDive(actId)
-	return
+	V4a2_LibraryController.instance:openSeaLevelView(actId)
 end
 
 function V4a1_Library_MainView:_openGoldenMilletPresent(actId)
@@ -316,7 +317,7 @@ function V4a1_Library_MainView:_closeGuessGame(actId)
 end
 
 function V4a1_Library_MainView:_closeDeepDive(actId)
-	return
+	ViewMgr.instance:closeView(ViewName.V4a2_Library_SeaLevelView)
 end
 
 function V4a1_Library_MainView:_closeGoldenMilletPresent(actId)

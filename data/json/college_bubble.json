@@ -46,5 +46,29 @@
     "text": "嘘，花圃里可能会藏着仙境渡渡的蛋，小心别踩到了。",
     "weight": 100,
     "dailyPlayOnce": 0
+  },
+  {
+    "id": 4070007,
+    "buildingId": 4210001,
+    "actorId": 0,
+    "text": "船上连摆渡人都没有，要怎么开啊……算了，能把我送到书库就行。",
+    "weight": 100,
+    "dailyPlayOnce": 0
+  },
+  {
+    "id": 4070008,
+    "buildingId": 4210001,
+    "actorId": 0,
+    "text": "蜡中船、蜡池女人……辉光庭院的传闻怎么全是蜡？太没想象力了，谁来编个新的……",
+    "weight": 100,
+    "dailyPlayOnce": 0
+  },
+  {
+    "id": 4070009,
+    "buildingId": 4210001,
+    "actorId": 0,
+    "text": "你看到那艘船了吗？哦，还看不到呀？看来你还得再多修几门交流学课程。",
+    "weight": 100,
+    "dailyPlayOnce": 0
   }
 ]

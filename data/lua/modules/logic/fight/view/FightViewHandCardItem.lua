@@ -504,7 +504,7 @@ function FightViewHandCardItem:_checkConditionSpEffect(condition, conditionTarge
 	end
 end
 
-function FightViewHandCardItem:_checkSingleCondition(sin_condition, conditionTarget)
+function FightViewHandCardItem:_getSingleConditionResult(sin_condition, conditionTarget)
 	local sp = FightStrUtil.instance:getSplitCache(sin_condition, "#")
 	local typeId = tonumber(sp[1])
 	local conditionCO = lua_skill_behavior_condition.configDict[typeId]
@@ -749,6 +749,25 @@ function FightViewHandCardItem:_checkSingleCondition(sin_condition, conditionTar
 		local enemyCount = tonumber(sp[2])
 
 		return enemyCount >= #FightHelper.getSideEntitys(FightEnum.EntitySide.EnemySide)
+	end
+end
+
+function FightViewHandCardItem:_checkSingleCondition(sin_condition, conditionTarget)
+	local negation = false
+	local len = #sin_condition
+	local lastStr = string.sub(sin_condition, len, len)
+
+	if lastStr == "!" or lastStr == "！" then
+		negation = true
+		sin_condition = string.sub(sin_condition, 1, len - 1)
+	end
+
+	local result = self:_getSingleConditionResult(sin_condition, conditionTarget)
+
+	if negation then
+		return not result
+	else
+		return result
 	end
 end
 

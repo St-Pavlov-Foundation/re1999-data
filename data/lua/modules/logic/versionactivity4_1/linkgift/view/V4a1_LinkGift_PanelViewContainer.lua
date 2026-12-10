@@ -18,4 +18,8 @@ function V4a1_LinkGift_PanelViewContainer:view()
 	return self._view
 end
 
+function V4a1_LinkGift_PanelViewContainer:isOnPatfaceState()
+	return false
+end
+
 return V4a1_LinkGift_PanelViewContainer

@@ -28,6 +28,7 @@ SummonModule_pb.LUCKYBAGINFO_MSG = protobuf.Descriptor()
 SummonModule_pb.LUCKYBAGINFOCOUNTFIELD = protobuf.FieldDescriptor()
 SummonModule_pb.LUCKYBAGINFOSINGLEBAGINFOSFIELD = protobuf.FieldDescriptor()
 SummonModule_pb.LUCKYBAGINFONOTSSRCOUNTFIELD = protobuf.FieldDescriptor()
+SummonModule_pb.LUCKYBAGINFOCHOOSELUCKYBAGIDSFIELD = protobuf.FieldDescriptor()
 SummonModule_pb.LUCKYBAGRESULT_MSG = protobuf.Descriptor()
 SummonModule_pb.LUCKYBAGRESULTHEROIDFIELD = protobuf.FieldDescriptor()
 SummonModule_pb.LUCKYBAGRESULTISNEWFIELD = protobuf.FieldDescriptor()
@@ -87,6 +88,9 @@ SummonModule_pb.SUMMONPOOLINFOHAVEFREE10COUNTFIELD = protobuf.FieldDescriptor()
 SummonModule_pb.SUMMONPOOLINFONOTSSRCOUNTFIELD = protobuf.FieldDescriptor()
 SummonModule_pb.SUMMONPOOLINFOTOTALFREE10USECOUNTFIELD = protobuf.FieldDescriptor()
 SummonModule_pb.SUMMONPOOLINFOPOPUPINFOSFIELD = protobuf.FieldDescriptor()
+SummonModule_pb.CHOOSELUCKYBAGREPLY_MSG = protobuf.Descriptor()
+SummonModule_pb.CHOOSELUCKYBAGREPLYPOOLIDFIELD = protobuf.FieldDescriptor()
+SummonModule_pb.CHOOSELUCKYBAGREPLYLUCKYBAGIDSFIELD = protobuf.FieldDescriptor()
 SummonModule_pb.SUMMONRESULT_MSG = protobuf.Descriptor()
 SummonModule_pb.SUMMONRESULTHEROIDFIELD = protobuf.FieldDescriptor()
 SummonModule_pb.SUMMONRESULTISNEWFIELD = protobuf.FieldDescriptor()
@@ -117,6 +121,9 @@ SummonModule_pb.POPUPRECOMMENDWINDOWREPLYPOPUPCOUNTFIELD = protobuf.FieldDescrip
 SummonModule_pb.OPENLUCKYBAGREQUEST_MSG = protobuf.Descriptor()
 SummonModule_pb.OPENLUCKYBAGREQUESTLUCKYBAGIDFIELD = protobuf.FieldDescriptor()
 SummonModule_pb.OPENLUCKYBAGREQUESTHEROIDFIELD = protobuf.FieldDescriptor()
+SummonModule_pb.CHOOSELUCKYBAGREQUEST_MSG = protobuf.Descriptor()
+SummonModule_pb.CHOOSELUCKYBAGREQUESTPOOLIDFIELD = protobuf.FieldDescriptor()
+SummonModule_pb.CHOOSELUCKYBAGREQUESTLUCKYBAGIDSFIELD = protobuf.FieldDescriptor()
 SummonModule_pb.SINGLEBAGINFOBAGIDFIELD.name = "bagId"
 SummonModule_pb.SINGLEBAGINFOBAGIDFIELD.full_name = ".SingleBagInfo.bagId"
 SummonModule_pb.SINGLEBAGINFOBAGIDFIELD.number = 1
@@ -295,6 +302,15 @@ SummonModule_pb.LUCKYBAGINFONOTSSRCOUNTFIELD.has_default_value = false
 SummonModule_pb.LUCKYBAGINFONOTSSRCOUNTFIELD.default_value = 0
 SummonModule_pb.LUCKYBAGINFONOTSSRCOUNTFIELD.type = 5
 SummonModule_pb.LUCKYBAGINFONOTSSRCOUNTFIELD.cpp_type = 1
+SummonModule_pb.LUCKYBAGINFOCHOOSELUCKYBAGIDSFIELD.name = "chooseLuckyBagIds"
+SummonModule_pb.LUCKYBAGINFOCHOOSELUCKYBAGIDSFIELD.full_name = ".LuckyBagInfo.chooseLuckyBagIds"
+SummonModule_pb.LUCKYBAGINFOCHOOSELUCKYBAGIDSFIELD.number = 4
+SummonModule_pb.LUCKYBAGINFOCHOOSELUCKYBAGIDSFIELD.index = 3
+SummonModule_pb.LUCKYBAGINFOCHOOSELUCKYBAGIDSFIELD.label = 3
+SummonModule_pb.LUCKYBAGINFOCHOOSELUCKYBAGIDSFIELD.has_default_value = false
+SummonModule_pb.LUCKYBAGINFOCHOOSELUCKYBAGIDSFIELD.default_value = {}
+SummonModule_pb.LUCKYBAGINFOCHOOSELUCKYBAGIDSFIELD.type = 5
+SummonModule_pb.LUCKYBAGINFOCHOOSELUCKYBAGIDSFIELD.cpp_type = 1
 SummonModule_pb.LUCKYBAGINFO_MSG.name = "LuckyBagInfo"
 SummonModule_pb.LUCKYBAGINFO_MSG.full_name = ".LuckyBagInfo"
 SummonModule_pb.LUCKYBAGINFO_MSG.nested_types = {}
@@ -302,7 +318,8 @@ SummonModule_pb.LUCKYBAGINFO_MSG.enum_types = {}
 SummonModule_pb.LUCKYBAGINFO_MSG.fields = {
 	SummonModule_pb.LUCKYBAGINFOCOUNTFIELD,
 	SummonModule_pb.LUCKYBAGINFOSINGLEBAGINFOSFIELD,
-	SummonModule_pb.LUCKYBAGINFONOTSSRCOUNTFIELD
+	SummonModule_pb.LUCKYBAGINFONOTSSRCOUNTFIELD,
+	SummonModule_pb.LUCKYBAGINFOCHOOSELUCKYBAGIDSFIELD
 }
 SummonModule_pb.LUCKYBAGINFO_MSG.is_extendable = false
 SummonModule_pb.LUCKYBAGINFO_MSG.extensions = {}
@@ -870,6 +887,34 @@ SummonModule_pb.SUMMONPOOLINFO_MSG.fields = {
 }
 SummonModule_pb.SUMMONPOOLINFO_MSG.is_extendable = false
 SummonModule_pb.SUMMONPOOLINFO_MSG.extensions = {}
+SummonModule_pb.CHOOSELUCKYBAGREPLYPOOLIDFIELD.name = "poolId"
+SummonModule_pb.CHOOSELUCKYBAGREPLYPOOLIDFIELD.full_name = ".ChooseLuckyBagReply.poolId"
+SummonModule_pb.CHOOSELUCKYBAGREPLYPOOLIDFIELD.number = 1
+SummonModule_pb.CHOOSELUCKYBAGREPLYPOOLIDFIELD.index = 0
+SummonModule_pb.CHOOSELUCKYBAGREPLYPOOLIDFIELD.label = 1
+SummonModule_pb.CHOOSELUCKYBAGREPLYPOOLIDFIELD.has_default_value = false
+SummonModule_pb.CHOOSELUCKYBAGREPLYPOOLIDFIELD.default_value = 0
+SummonModule_pb.CHOOSELUCKYBAGREPLYPOOLIDFIELD.type = 5
+SummonModule_pb.CHOOSELUCKYBAGREPLYPOOLIDFIELD.cpp_type = 1
+SummonModule_pb.CHOOSELUCKYBAGREPLYLUCKYBAGIDSFIELD.name = "luckyBagIds"
+SummonModule_pb.CHOOSELUCKYBAGREPLYLUCKYBAGIDSFIELD.full_name = ".ChooseLuckyBagReply.luckyBagIds"
+SummonModule_pb.CHOOSELUCKYBAGREPLYLUCKYBAGIDSFIELD.number = 2
+SummonModule_pb.CHOOSELUCKYBAGREPLYLUCKYBAGIDSFIELD.index = 1
+SummonModule_pb.CHOOSELUCKYBAGREPLYLUCKYBAGIDSFIELD.label = 3
+SummonModule_pb.CHOOSELUCKYBAGREPLYLUCKYBAGIDSFIELD.has_default_value = false
+SummonModule_pb.CHOOSELUCKYBAGREPLYLUCKYBAGIDSFIELD.default_value = {}
+SummonModule_pb.CHOOSELUCKYBAGREPLYLUCKYBAGIDSFIELD.type = 5
+SummonModule_pb.CHOOSELUCKYBAGREPLYLUCKYBAGIDSFIELD.cpp_type = 1
+SummonModule_pb.CHOOSELUCKYBAGREPLY_MSG.name = "ChooseLuckyBagReply"
+SummonModule_pb.CHOOSELUCKYBAGREPLY_MSG.full_name = ".ChooseLuckyBagReply"
+SummonModule_pb.CHOOSELUCKYBAGREPLY_MSG.nested_types = {}
+SummonModule_pb.CHOOSELUCKYBAGREPLY_MSG.enum_types = {}
+SummonModule_pb.CHOOSELUCKYBAGREPLY_MSG.fields = {
+	SummonModule_pb.CHOOSELUCKYBAGREPLYPOOLIDFIELD,
+	SummonModule_pb.CHOOSELUCKYBAGREPLYLUCKYBAGIDSFIELD
+}
+SummonModule_pb.CHOOSELUCKYBAGREPLY_MSG.is_extendable = false
+SummonModule_pb.CHOOSELUCKYBAGREPLY_MSG.extensions = {}
 SummonModule_pb.SUMMONRESULTHEROIDFIELD.name = "heroId"
 SummonModule_pb.SUMMONRESULTHEROIDFIELD.full_name = ".SummonResult.heroId"
 SummonModule_pb.SUMMONRESULTHEROIDFIELD.number = 1
@@ -1160,8 +1205,38 @@ SummonModule_pb.OPENLUCKYBAGREQUEST_MSG.fields = {
 }
 SummonModule_pb.OPENLUCKYBAGREQUEST_MSG.is_extendable = false
 SummonModule_pb.OPENLUCKYBAGREQUEST_MSG.extensions = {}
+SummonModule_pb.CHOOSELUCKYBAGREQUESTPOOLIDFIELD.name = "poolId"
+SummonModule_pb.CHOOSELUCKYBAGREQUESTPOOLIDFIELD.full_name = ".ChooseLuckyBagRequest.poolId"
+SummonModule_pb.CHOOSELUCKYBAGREQUESTPOOLIDFIELD.number = 1
+SummonModule_pb.CHOOSELUCKYBAGREQUESTPOOLIDFIELD.index = 0
+SummonModule_pb.CHOOSELUCKYBAGREQUESTPOOLIDFIELD.label = 1
+SummonModule_pb.CHOOSELUCKYBAGREQUESTPOOLIDFIELD.has_default_value = false
+SummonModule_pb.CHOOSELUCKYBAGREQUESTPOOLIDFIELD.default_value = 0
+SummonModule_pb.CHOOSELUCKYBAGREQUESTPOOLIDFIELD.type = 5
+SummonModule_pb.CHOOSELUCKYBAGREQUESTPOOLIDFIELD.cpp_type = 1
+SummonModule_pb.CHOOSELUCKYBAGREQUESTLUCKYBAGIDSFIELD.name = "luckyBagIds"
+SummonModule_pb.CHOOSELUCKYBAGREQUESTLUCKYBAGIDSFIELD.full_name = ".ChooseLuckyBagRequest.luckyBagIds"
+SummonModule_pb.CHOOSELUCKYBAGREQUESTLUCKYBAGIDSFIELD.number = 2
+SummonModule_pb.CHOOSELUCKYBAGREQUESTLUCKYBAGIDSFIELD.index = 1
+SummonModule_pb.CHOOSELUCKYBAGREQUESTLUCKYBAGIDSFIELD.label = 3
+SummonModule_pb.CHOOSELUCKYBAGREQUESTLUCKYBAGIDSFIELD.has_default_value = false
+SummonModule_pb.CHOOSELUCKYBAGREQUESTLUCKYBAGIDSFIELD.default_value = {}
+SummonModule_pb.CHOOSELUCKYBAGREQUESTLUCKYBAGIDSFIELD.type = 5
+SummonModule_pb.CHOOSELUCKYBAGREQUESTLUCKYBAGIDSFIELD.cpp_type = 1
+SummonModule_pb.CHOOSELUCKYBAGREQUEST_MSG.name = "ChooseLuckyBagRequest"
+SummonModule_pb.CHOOSELUCKYBAGREQUEST_MSG.full_name = ".ChooseLuckyBagRequest"
+SummonModule_pb.CHOOSELUCKYBAGREQUEST_MSG.nested_types = {}
+SummonModule_pb.CHOOSELUCKYBAGREQUEST_MSG.enum_types = {}
+SummonModule_pb.CHOOSELUCKYBAGREQUEST_MSG.fields = {
+	SummonModule_pb.CHOOSELUCKYBAGREQUESTPOOLIDFIELD,
+	SummonModule_pb.CHOOSELUCKYBAGREQUESTLUCKYBAGIDSFIELD
+}
+SummonModule_pb.CHOOSELUCKYBAGREQUEST_MSG.is_extendable = false
+SummonModule_pb.CHOOSELUCKYBAGREQUEST_MSG.extensions = {}
 SummonModule_pb.ChooseEnhancedPoolHeroReply = protobuf.Message(SummonModule_pb.CHOOSEENHANCEDPOOLHEROREPLY_MSG)
 SummonModule_pb.ChooseEnhancedPoolHeroRequest = protobuf.Message(SummonModule_pb.CHOOSEENHANCEDPOOLHEROREQUEST_MSG)
+SummonModule_pb.ChooseLuckyBagReply = protobuf.Message(SummonModule_pb.CHOOSELUCKYBAGREPLY_MSG)
+SummonModule_pb.ChooseLuckyBagRequest = protobuf.Message(SummonModule_pb.CHOOSELUCKYBAGREQUEST_MSG)
 SummonModule_pb.ChooseMultiUpHeroReply = protobuf.Message(SummonModule_pb.CHOOSEMULTIUPHEROREPLY_MSG)
 SummonModule_pb.ChooseMultiUpHeroRequest = protobuf.Message(SummonModule_pb.CHOOSEMULTIUPHEROREQUEST_MSG)
 SummonModule_pb.GetSummonInfoReply = protobuf.Message(SummonModule_pb.GETSUMMONINFOREPLY_MSG)

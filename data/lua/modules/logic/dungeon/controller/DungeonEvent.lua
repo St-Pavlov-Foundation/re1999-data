@@ -51,6 +51,7 @@ DungeonEvent.OnBeginDragMap = 117
 DungeonEvent.OnCreateMapRootGoDone = 118
 DungeonEvent.OnMapPosChanged = 119
 DungeonEvent.OnJumpEpisodeItemAndElement = 120
+DungeonEvent.FocusMoveEpisodeItemPos = 121
 DungeonEvent.OnOpenNormalMapView = 201
 DungeonEvent.GuideShowElementAnim = 202
 DungeonEvent.GuideStartShowElementAnim = 203

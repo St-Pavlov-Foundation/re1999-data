@@ -16,22 +16,35 @@ function CharacterSwitchListModel:reInit()
 	self._mainHeroList = nil
 end
 
+function CharacterSwitchListModel:_isLegalSkin(skinId)
+	if not skinId or not self._mainHeroList then
+		return
+	end
+
+	for _, mo in ipairs(self._mainHeroList) do
+		if mo.skinId == skinId then
+			return
+		end
+	end
+
+	return true
+end
+
 function CharacterSwitchListModel:initHeroList()
 	self._mainHeroList = {}
 	self.curHeroId = nil
 
-	local randomMo = CharacterMainHeroMO.New()
-
-	randomMo:init(nil, 0, true)
-	table.insert(self._mainHeroList, randomMo)
-
 	local heroList = HeroModel.instance:getList()
 
 	for i, heroMO in ipairs(heroList) do
-		local defaultMainHeroMO = CharacterMainHeroMO.New()
+		local skinId = heroMO.config.skinId
 
-		defaultMainHeroMO:init(heroMO, heroMO.config.skinId, false)
-		table.insert(self._mainHeroList, defaultMainHeroMO)
+		if self:_isLegalSkin(skinId) then
+			local defaultMainHeroMO = CharacterMainHeroMO.New()
+
+			defaultMainHeroMO:init(heroMO, skinId, false)
+			table.insert(self._mainHeroList, defaultMainHeroMO)
+		end
 	end
 
 	local hadPastSkins = CharacterPastModel.instance:hadPastSkins()
@@ -41,18 +54,22 @@ function CharacterSwitchListModel:initHeroList()
 			local heroMo = HeroModel.instance:getByHeroId(heroId)
 
 			if not heroMo then
-				local defaultMainHeroMO = CharacterMainHeroMO.New()
+				local skinId = list[1]
 
-				heroMo = HeroMo.New()
+				if self:_isLegalSkin(skinId) then
+					local defaultMainHeroMO = CharacterMainHeroMO.New()
 
-				local config = HeroConfig.instance:getHeroCO(heroId)
+					heroMo = HeroMo.New()
 
-				heroMo:initFromConfig(config)
+					local config = HeroConfig.instance:getHeroCO(heroId)
 
-				heroMo.skin = list[1]
+					heroMo:initFromConfig(config)
 
-				defaultMainHeroMO:init(heroMo, list[1], false)
-				table.insert(self._mainHeroList, defaultMainHeroMO)
+					heroMo.skin = skinId
+
+					defaultMainHeroMO:init(heroMo, skinId, false)
+					table.insert(self._mainHeroList, defaultMainHeroMO)
+				end
 			end
 		end
 	end
@@ -188,38 +205,57 @@ function CharacterSwitchListModel:getHeroList()
 	return heroList
 end
 
-function CharacterSwitchListModel:getMainHero(random)
+function CharacterSwitchListModel:getMainHero(random, randomGroupId)
 	local mainHeroParam = PlayerModel.instance:getSimpleProperty(PlayerEnum.SimpleProperty.MainHero)
 	local mainHeros = string.splitToNumber(mainHeroParam, "#")
 	local heroId = mainHeros[1]
 	local skinId = mainHeros[2]
 	local isRandom = heroId == -1
 
+	randomGroupId = randomGroupId or mainHeros[3]
+
+	if randomGroupId and randomGroupId > 0 then
+		isRandom = true
+	end
+
 	if isRandom then
 		if random or not self._tempHeroId or not self._tempSkinId then
-			local heroList = self:getHeroList()
-			local heroMO = heroList[math.random(#heroList)]
+			local planHeroSkinList = self:_getUseRandomGroupHeroSkinList(randomGroupId)
 
-			if heroMO then
-				local skinList = {}
+			if planHeroSkinList then
+				local randomHeroSkin = planHeroSkinList[math.random(#planHeroSkinList)]
 
-				if HeroModel.instance:getByHeroId(heroMO.heroId) then
-					table.insert(skinList, heroMO.config.skinId)
-
-					for _, skinInfo in ipairs(heroMO.skinInfoList) do
-						table.insert(skinList, skinInfo.skin)
-					end
-				else
-					table.insert(skinList, heroMO.skin)
-				end
-
-				self._tempHeroId = heroMO.heroId
-				self._tempSkinId = skinList[math.random(#skinList)]
+				self._tempHeroId = randomHeroSkin.heroId
+				self._tempSkinId = randomHeroSkin.skin
 
 				CharacterController.instance:dispatchEvent(CharacterEvent.RandomMainHero, self._tempHeroId, self._tempSkinId)
+
+				return self._tempHeroId, self._tempSkinId, true, randomGroupId
+			else
+				local heroList = self:getHeroList()
+				local heroMO = heroList[math.random(#heroList)]
+
+				if heroMO then
+					local skinList = {}
+
+					if HeroModel.instance:getByHeroId(heroMO.heroId) then
+						table.insert(skinList, heroMO.config.skinId)
+
+						for _, skinInfo in ipairs(heroMO.skinInfoList) do
+							table.insert(skinList, skinInfo.skin)
+						end
+					else
+						table.insert(skinList, heroMO.skin)
+					end
+
+					self._tempHeroId = heroMO.heroId
+					self._tempSkinId = skinList[math.random(#skinList)]
+				end
 			end
+
+			CharacterController.instance:dispatchEvent(CharacterEvent.RandomMainHero, self._tempHeroId, self._tempSkinId)
 		else
-			return self._tempHeroId, self._tempSkinId, true
+			return self._tempHeroId, self._tempSkinId, true, randomGroupId
 		end
 	else
 		if not heroId or heroId == 0 or not HeroConfig.instance:getHeroCO(heroId) then
@@ -247,12 +283,36 @@ function CharacterSwitchListModel:getMainHero(random)
 		end
 	end
 
+	if isRandom and randomGroupId and randomGroupId > 0 then
+		newMainHeroParam = newMainHeroParam .. "#" .. randomGroupId
+	end
+
 	if not string.nilorempty(newMainHeroParam) and newMainHeroParam ~= mainHeroParam then
 		PlayerModel.instance:forceSetSimpleProperty(PlayerEnum.SimpleProperty.MainHero, newMainHeroParam)
 		PlayerRpc.instance:sendSetSimplePropertyRequest(PlayerEnum.SimpleProperty.MainHero, newMainHeroParam)
 	end
 
-	return heroId, skinId, isRandom
+	return heroId, skinId, isRandom, randomGroupId
+end
+
+function CharacterSwitchListModel:_getUseRandomGroupHeroSkinList(randomGroupId)
+	if not randomGroupId or randomGroupId <= 0 then
+		return
+	end
+
+	local planMo = CharacterModel.instance:getShowHeroPlanMo(randomGroupId)
+
+	if not planMo then
+		return
+	end
+
+	local heroSkinList = planMo:getHeroSkinList()
+
+	if not heroSkinList or #heroSkinList == 0 then
+		return
+	end
+
+	return heroSkinList
 end
 
 function CharacterSwitchListModel:setJumpShowHeroSkin(heroId, skinId)
@@ -284,7 +344,7 @@ function CharacterSwitchListModel:getDefaultHeroId()
 	return minHeroId
 end
 
-function CharacterSwitchListModel:changeMainHero(heroId, skinId, isRandom)
+function CharacterSwitchListModel:changeMainHero(heroId, skinId, isRandom, randomGroupId, callback, callbackObj)
 	heroId = heroId and tonumber(heroId)
 	skinId = skinId and tonumber(skinId)
 
@@ -307,9 +367,13 @@ function CharacterSwitchListModel:changeMainHero(heroId, skinId, isRandom)
 		end
 	end
 
+	if randomGroupId and randomGroupId > 0 then
+		mainHeroParam = mainHeroParam .. "#" .. randomGroupId
+	end
+
 	if not string.nilorempty(mainHeroParam) then
 		PlayerModel.instance:forceSetSimpleProperty(PlayerEnum.SimpleProperty.MainHero, mainHeroParam)
-		PlayerRpc.instance:sendSetSimplePropertyRequest(PlayerEnum.SimpleProperty.MainHero, tostring(mainHeroParam))
+		PlayerRpc.instance:sendSetSimplePropertyRequest(PlayerEnum.SimpleProperty.MainHero, tostring(mainHeroParam), callback, callbackObj)
 		CharacterController.instance:dispatchEvent(CharacterEvent.ChangeMainHero)
 	end
 end

@@ -95,7 +95,7 @@ function FightWorkStepBuff:defaultLogic()
 	local workList
 
 	if effectType == FightEnum.EffectType.BUFFADD then
-		workList = FightMsgMgr.sendMsg(FightMsgId.GetAddBuffShowWork, self._entityId, self._buffUid)
+		workList = FightMsgMgr.sendMsg(FightMsgId.GetAddBuffShowWork, self._entityId, self._buffUid, self._buffId)
 	elseif effectType == FightEnum.EffectType.BUFFDEL or effectType == FightEnum.EffectType.BUFFDELNOEFFECT then
 		workList = FightMsgMgr.sendMsg(FightMsgId.GetRemoveBuffShowWork, self._entityId, self._buffUid)
 	elseif effectType == FightEnum.EffectType.BUFFUPDATE then

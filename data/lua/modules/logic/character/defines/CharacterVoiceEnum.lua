@@ -179,7 +179,8 @@ CharacterVoiceEnum.WaitVoiceParamsCls = {
 CharacterVoiceEnum.EffectsType = {
 	DelayPlayAudio = 2,
 	RestrictedInteraction = 3,
-	HideMainView = 1
+	HideMainView = 1,
+	SpecialMouth = 4
 }
 CharacterVoiceEnum.SkinInteraction = {
 	[313402] = "BleSkinInteraction",

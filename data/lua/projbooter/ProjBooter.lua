@@ -301,6 +301,8 @@ function ProjBooter:onResCheckFinish(allPass, diffList)
 	if allPass then
 		self:loadHotupdateAssembly()
 	elseif BootVoiceNewView.instance:isNeverOpen() then
+		self._resCheckdiffList = nil
+
 		BootVoiceNewView.instance:show(self.loadUnmatchRes, self)
 	else
 		self:loadUnmatchRes(true)
@@ -334,6 +336,8 @@ end
 
 function ProjBooter:OnLogicLuaLoaded()
 	UpdateBeat:Remove(self._onFrame, self)
+	UnityEngine.PlayerPrefs.SetString("ProjModuleStart_Check_Clear_booter", "1")
+	UnityEngine.PlayerPrefs.Save()
 	logNormal("ProjBooter:OnLogicLuaLoaded, start game logic!")
 	addGlobalModule("modules.ProjModuleStart", "ProjModuleStart")
 end

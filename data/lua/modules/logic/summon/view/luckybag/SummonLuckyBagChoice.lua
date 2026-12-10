@@ -59,10 +59,13 @@ end
 
 function SummonLuckyBagChoice:onOpen()
 	logNormal("SummonLuckyBagChoice onOpen")
+
+	local poolId = self.viewParam and self.viewParam.poolId
+	local luckyBagId = self.viewParam and self.viewParam.luckyBagId
+
 	self:addEventCb(SummonController.instance, SummonEvent.onLuckyBagOpened, self.handleLuckyBagOpened, self)
 	self:addEventCb(SummonLuckyBagChoiceController.instance, SummonEvent.onLuckyListChanged, self.refreshUI, self)
-	self:addEventCb(ViewMgr.instance, ViewEvent.OnCloseView, self._onCloseView, self)
-	SummonLuckyBagChoiceController.instance:onOpenView(self.viewParam.luckyBagId, self.viewParam.poolId)
+	SummonLuckyBagChoiceController.instance:onOpenView(luckyBagId, poolId)
 	self:refreshUI()
 end
 
@@ -86,6 +89,7 @@ function SummonLuckyBagChoice:handleLuckyBagOpened()
 	local selectId = SummonLuckyBagChoiceListModel.instance:getSelectId()
 
 	ZProj.UGUIHelper.SetGrayscale(self._btnconfirm.gameObject, isOpened or selectId == nil)
+	self:closeThis()
 end
 
 function SummonLuckyBagChoice:refreshList()
@@ -107,12 +111,6 @@ function SummonLuckyBagChoice:refreshItems(datas, items, goRoot, goTitle)
 	else
 		gohelper.setActive(goRoot, false)
 		gohelper.setActive(goTitle, false)
-	end
-end
-
-function SummonLuckyBagChoice:_onCloseView(viewName)
-	if viewName == ViewName.CharacterGetView then
-		self:closeThis()
 	end
 end
 

@@ -38,6 +38,7 @@ function PlayerCardMO:updateInfo(cardInfo, playerInfo)
 	self.weekwalkVer2PlatinumCup = cardInfo.weekwalkVer2PlatinumCup
 	self.towerLayerMetre = cardInfo.towerLayerMetre
 	self.act128Level = cardInfo.act128Level
+	self.act128LevelSeason2 = cardInfo.act128LevelSeason2 or 0
 
 	self:updateEquipBadge(cardInfo.badgeIds)
 	self:setHeroCount(cardInfo.heroCount)
@@ -382,6 +383,12 @@ function PlayerCardMO:getProgressByIndex(index)
 	elseif index == PlayerCardEnum.LeftContent.Act128Level then
 		if self.act128Level >= 0 then
 			return luaLang("playercard_Act128Level") .. self.act128Level
+		else
+			return -1
+		end
+	elseif index == PlayerCardEnum.LeftContent.Act128Level2 then
+		if self.act128LevelSeason2 >= 0 then
+			return GameUtil.getSubPlaceholderLuaLangOneParam(luaLang("playercard_Act128Level2"), self.act128LevelSeason2)
 		else
 			return -1
 		end

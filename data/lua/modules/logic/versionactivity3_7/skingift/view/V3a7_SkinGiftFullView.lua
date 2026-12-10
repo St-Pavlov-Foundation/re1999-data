@@ -69,18 +69,19 @@ function V3a7_SkinGiftFullView:_btnrewardOnClick()
 end
 
 function V3a7_SkinGiftFullView:_btntitle01OnClick()
-	self:showRareInfo()
+	self:showRareInfo(CharacterEnum.SkinRare.Advanced)
 end
 
 function V3a7_SkinGiftFullView:_btntitle02OnClick()
-	self:showRareInfo()
+	self:showRareInfo(CharacterEnum.SkinRare.Unique)
 end
 
-function V3a7_SkinGiftFullView:showRareInfo()
+function V3a7_SkinGiftFullView:showRareInfo(moveToSkinRare)
 	local param = {}
 
 	param.itemId = self.itemId
 	param.type = MaterialEnum.MaterialType.Item
+	param.moveToSkinRare = moveToSkinRare
 
 	ViewMgr.instance:openView(ViewName.V3a7_SkinGiftCheckView, param)
 end

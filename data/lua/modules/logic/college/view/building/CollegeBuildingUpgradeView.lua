@@ -52,6 +52,9 @@ end
 
 function CollegeBuildingUpgradeView:_playUpgradeAnim()
 	CollegeController.instance:dispatchEvent(CollegeEvent.PlayBuildingUpgradeAnim, self._buildingId)
+
+	CollegeModel.instance.isPlayingUpgradeAnim = true
+
 	CollegeModel.instance:setMsgLock(false)
 	TaskDispatcher.runDelay(self._animEnd, self, 1.5)
 end
@@ -62,10 +65,13 @@ function CollegeBuildingUpgradeView:_animEnd()
 end
 
 function CollegeBuildingUpgradeView:_showViews()
+	CollegeModel.instance.isPlayingUpgradeAnim = false
+
 	CollegeStoryHelper.instance:setLockPlayStory(false)
 	CollegeHelper.instance:setViewVisible("BuildingUpgradeAnim", false)
 	CollegeController.instance:showToast(GameUtil.getSubPlaceholderLuaLangOneParam(luaLang("college_toast_building_lvup"), self._buildingName))
 	CollegeController.instance:dispatchEvent(CollegeEvent.OnBuildingLvChange, CollegeHelper.checkBuildingLv)
+	CollegeController.instance:dispatchEvent(CollegeEvent.OnPlayBuildingUpgradeAnimEnd)
 end
 
 function CollegeBuildingUpgradeView:onOpen()
@@ -118,6 +124,8 @@ function CollegeBuildingUpgradeView:refreshUI()
 end
 
 function CollegeBuildingUpgradeView:onClose()
+	CollegeModel.instance.isPlayingUpgradeAnim = false
+
 	CollegeHelper.instance:setViewVisible("BuildingUpgradeAnim", false)
 	TaskDispatcher.cancelTask(self._animEnd, self)
 end

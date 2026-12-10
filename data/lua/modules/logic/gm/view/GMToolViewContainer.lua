@@ -47,6 +47,7 @@ function GMToolViewContainer:buildViews()
 		LuaListScrollView.New(GMCommandModel.instance, gmPresetListParam),
 		GMSubViewOldView.New(),
 		GMSubViewCommon.New(),
+		GMSubViewDLC.New(),
 		GMSubViewNewFightView.New(),
 		GMSubViewBattle.New(),
 		GMSubViewFightPlayback.New(),
@@ -73,7 +74,8 @@ function GMToolViewContainer:buildViews()
 		GMSubViewArcadeSurvivor.New(),
 		GMSubViewDungeon.New(),
 		GMSubViewBossRush.New(),
-		GMSubViewPeriphery.New()
+		GMSubViewPeriphery.New(),
+		GMSubViewTac.New()
 	}
 end
 

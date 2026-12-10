@@ -56,7 +56,7 @@ function Act191CollectionTipView:_buyReply(_, resultCode)
 end
 
 function Act191CollectionTipView:_editableInitView()
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 
 	SkillHelper.addHyperLinkClick(self._txtDesc, self._onHyperLinkClick, self)
 end

@@ -10,6 +10,7 @@ SP02_LinkGiftEnum.DelayTime = {
 	HasGetDelay = 0.15,
 	UnlockAnimDelay = 0.03
 }
+SP02_LinkGiftEnum.MaxRewardIndex = 4
 SP02_LinkGiftEnum.LineProgress = {
 	{
 		0.88,

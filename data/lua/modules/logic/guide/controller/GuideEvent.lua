@@ -97,5 +97,7 @@ GuideEvent.SeasonShowUTTU = 1201
 GuideEvent.OnClickSpace = 1202
 GuideEvent.WaitExchangeTickDone = 1203
 GuideEvent.DoMainViewGuide = 1204
+GuideEvent.OnTacPveBattlePause = 1205
+GuideEvent.OnTacPveBattleContinue = 1206
 
 return GuideEvent

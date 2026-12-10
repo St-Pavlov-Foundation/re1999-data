@@ -12,6 +12,10 @@ function FightWorkEffectDamage:onStart()
 		return
 	end
 
+	if self.actEffectData:checkSkipWork() then
+		return self:onDone(true)
+	end
+
 	local hurtInfo = self.actEffectData.hurtInfo
 
 	if not hurtInfo then
@@ -66,6 +70,10 @@ function FightWorkEffectDamage:onStart()
 
 		if reduceTeamShareShield ~= 0 then
 			FightMsgMgr.sendMsg(FightMsgId.RefreshYaMiShieldAfterDamage)
+		end
+
+		if self.actEffectData.configEffect == 60414 then
+			self:newClass(FightAiSiLinDotEffect, entity):play()
 		end
 	end
 

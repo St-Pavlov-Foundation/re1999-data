@@ -19,7 +19,7 @@ end
 function Act191EnhancePickView:_editableInitView()
 	gohelper.setActive(self._goSelectItem, false)
 
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 	self.maxFreshNum = tonumber(lua_activity191_const.configDict[Activity191Enum.ConstKey.MaxFreshNum].value)
 end
 

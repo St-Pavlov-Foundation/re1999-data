@@ -114,10 +114,32 @@ function BaseCommonRoleEffect:_delayChangeState()
 		local animator = v.animator
 		local stateName = v[self._stateBodyName] or v.defaultStateName
 
-		if v.curStateName ~= stateName then
+		if v.curStateName == stateName or not animator.gameObject.activeInHierarchy then
+			-- block empty
+		else
 			v.curStateName = stateName
 
 			animator:Play(stateName)
+		end
+	end
+end
+
+function BaseCommonRoleEffect:replayBodyEffect()
+	if not self._animatorInfoList then
+		return
+	end
+
+	for i, v in ipairs(self._animatorInfoList) do
+		local animator = v.animator
+
+		if animator and animator.gameObject.activeInHierarchy then
+			local stateName = v[self._stateBodyName] or v.defaultStateName
+
+			if v.curStateName ~= stateName then
+				v.curStateName = stateName
+
+				animator:Play(stateName)
+			end
 		end
 	end
 end

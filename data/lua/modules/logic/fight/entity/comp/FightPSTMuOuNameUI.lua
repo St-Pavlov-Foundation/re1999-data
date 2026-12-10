@@ -19,6 +19,8 @@ function FightPSTMuOuNameUI:init(entityMo)
 	self.loader:startLoad(self.onLoadDone, self)
 end
 
+local Scale = 0.8
+
 function FightPSTMuOuNameUI:onLoadDone()
 	local assetItem = self.loader:getFirstAssetItem()
 	local prefab = assetItem and assetItem:GetResource()
@@ -29,6 +31,9 @@ function FightPSTMuOuNameUI:onLoadDone()
 
 	self.containerGo = gohelper.create2d(FightNameMgr.instance:getNameParent(), "muou")
 	self.go = gohelper.clone(prefab, self.containerGo)
+
+	transformhelper.setLocalScale(self.go.transform, Scale, Scale, Scale)
+
 	self.goNormal = gohelper.findChild(self.go, "normal")
 	self.normalProgress = gohelper.findChildImage(self.goNormal, "#image_progress")
 	self.goLock = gohelper.findChild(self.go, "lock")

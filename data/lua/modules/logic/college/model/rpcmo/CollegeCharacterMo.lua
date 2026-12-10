@@ -33,6 +33,10 @@ function CollegeCharacterMo:setInLocationStatus(status)
 	self.inLocationStatus = status
 end
 
+function CollegeCharacterMo:setInOrder(isInOrder)
+	self.inOrder = isInOrder
+end
+
 function CollegeCharacterMo:compareWith(otherMo)
 	if type(otherMo) ~= "table" or otherMo.__cname ~= "CollegeCharacterMo" then
 		return false

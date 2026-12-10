@@ -14,7 +14,7 @@ function Act191InitBuildView:onInitView()
 end
 
 function Act191InitBuildView:_editableInitView()
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 end
 
 function Act191InitBuildView:onOpen()
@@ -48,11 +48,8 @@ function Act191InitBuildView:refreshUI()
 
 	self._scrollbuild.horizontalNormalizedPosition = 0
 
-	if self.extraBuildIndex and not GuideModel.instance:isGuideFinish(31504) then
-		local path = "UIRoot/POPUP_TOP/Act191InitBuildView/#scroll_build/Viewport/Content/" .. self.extraBuildIndex
-
-		GuideModel.instance:setNextStepGOPath(31504, 1, path)
-		Activity191Controller.instance:dispatchEvent(Activity191Event.ZTrigger31504)
+	if self.extraBuildIndex then
+		-- block empty
 	end
 end
 

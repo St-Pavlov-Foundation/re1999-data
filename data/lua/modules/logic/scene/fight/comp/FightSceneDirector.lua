@@ -41,7 +41,14 @@ function FightSceneDirector:onSceneStart(sceneId, levelId)
 
 	self._sceneStartTime = Time.time
 
-	FightGameMgr.sceneLevelMgr:loadScene(sceneId, levelId)
+	local sceneLevelId = FightGameMgr.sceneLevelMgr:getLevelId(levelId)
+	local sceneResPath = ResUrl.getSceneLevelUrl(sceneLevelId)
+
+	DLCController.instance:checkRes({
+		sceneResPath
+	}, function()
+		FightGameMgr.sceneLevelMgr:loadScene(sceneId, levelId)
+	end)
 end
 
 function FightSceneDirector:registRespBeginFight()

@@ -137,6 +137,8 @@ function IconMgr:getCommonIconTag(parentGO)
 end
 
 function IconMgr:_getIconInstance(prefabUrl, parentGO)
+	prefabUrl = getAssetCanonicalPath(prefabUrl)
+
 	local prefabAssetItem = self._resDict[prefabUrl]
 
 	if prefabAssetItem then
@@ -172,6 +174,8 @@ function IconMgr:CreateCellList(class, callback, data, parent_obj, prefabUrl, co
 end
 
 function IconMgr:getModelPrefab(prefabUrl)
+	prefabUrl = getAssetCanonicalPath(prefabUrl)
+
 	return self._resDict[prefabUrl]:GetResource(prefabUrl)
 end
 

@@ -383,6 +383,162 @@ function Activity191Rpc:onReceiveSelect191UseHeroFacetsIdReply(resultCode, msg)
 	gameInfo:updateStoneId(msg.roleId, msg.facetsId)
 end
 
+function Activity191Rpc:sendSet191RoulettePartsRequest(activityId, type, sets)
+	local req = Activity191Module_pb.Set191RoulettePartsRequest()
+
+	req.activityId = activityId
+	req.type = type
+
+	for _, v in ipairs(sets) do
+		table.insert(req.sets, v)
+	end
+
+	self.settingtype = type
+
+	self:sendMsg(req, callback, callbackObj)
+end
+
+function Activity191Rpc:onReceiveSet191RoulettePartsReply(resultCode, msg)
+	local settingtype = self.settingtype
+
+	self.settingtype = nil
+
+	if resultCode ~= 0 then
+		return
+	end
+
+	local actInfo = Activity191Model.instance:getActInfo(msg.activityId)
+
+	actInfo:updateGameInfo(msg.gameInfo)
+	Activity191Controller.instance:dispatchEvent(Activity191Event.RefreshRouletteShop)
+	Activity191Controller.instance:dispatchEvent(Activity191Event.RefreshRouletteWarehouse)
+	Activity191Controller.instance:dispatchEvent(Activity191Event.RefreshRouletteWheel)
+
+	if not GuideModel.instance:isGuideFinish(42603) and settingtype == Activity191Enum.WheelPartType.Ball then
+		local rouletteInfo = actInfo:getGameInfo().rouletteInfo
+		local ballCntMax = tonumber(Activity191Config.instance:getRouletteConstValue(Activity191Enum.RouletteConst.BallCntMax))
+
+		if rouletteInfo and #rouletteInfo.roulette.balls == ballCntMax then
+			Activity191Controller.instance:dispatchEvent(Activity191Event.ZTrigger42603)
+		end
+	end
+end
+
+function Activity191Rpc:sendFresh191RouletteShopRequest(activityId, callback, callbackObj)
+	local req = Activity191Module_pb.Fresh191RouletteShopRequest()
+
+	req.activityId = activityId
+
+	self:sendMsg(req, callback, callbackObj)
+end
+
+function Activity191Rpc:onReceiveFresh191RouletteShopReply(resultCode, msg)
+	if resultCode ~= 0 then
+		return
+	end
+
+	local actInfo = Activity191Model.instance:getActInfo(msg.activityId)
+
+	actInfo:updateGameInfo(msg.gameInfo)
+end
+
+function Activity191Rpc:sendBuy191RoulettePartsRequest(activityId, partUid)
+	local req = Activity191Module_pb.Buy191RoulettePartsRequest()
+
+	req.activityId = activityId
+	req.partsUid = partUid
+
+	self:sendMsg(req)
+end
+
+function Activity191Rpc:onReceiveBuy191RoulettePartsReply(resultCode, msg)
+	if resultCode ~= 0 then
+		return
+	end
+
+	local actInfo = Activity191Model.instance:getActInfo(msg.activityId)
+
+	actInfo:updateGameInfo(msg.gameInfo)
+	Activity191Controller.instance:dispatchEvent(Activity191Event.RefreshRouletteShop)
+	Activity191Controller.instance:dispatchEvent(Activity191Event.RefreshRouletteWarehouse)
+end
+
+function Activity191Rpc:sendSell191RoulettePartsRequest(activityId, partUid)
+	local req = Activity191Module_pb.Sell191RoulettePartsRequest()
+
+	req.activityId = activityId
+	req.partsUid = partUid
+
+	self:sendMsg(req)
+end
+
+function Activity191Rpc:onReceiveSell191RoulettePartsReply(resultCode, msg)
+	if resultCode ~= 0 then
+		return
+	end
+
+	local actInfo = Activity191Model.instance:getActInfo(msg.activityId)
+
+	actInfo:updateGameInfo(msg.gameInfo)
+	Activity191Controller.instance:dispatchEvent(Activity191Event.RefreshRouletteWarehouse)
+end
+
+function Activity191Rpc:sendSet191RouletteRegionRequest(activityId, begionPos, endPos, callback, callbackObj)
+	local req = Activity191Module_pb.Set191RouletteRegionRequest()
+
+	req.activityId = activityId
+	req.region.beginPos = begionPos
+	req.region.endPos = endPos
+
+	self:sendMsg(req, callback, callbackObj)
+end
+
+function Activity191Rpc:onReceiveSet191RouletteRegionReply(resultCode, msg)
+	if resultCode ~= 0 then
+		return
+	end
+
+	local actInfo = Activity191Model.instance:getActInfo(msg.activityId)
+
+	actInfo:updateGameInfo(msg.gameInfo)
+end
+
+function Activity191Rpc:sendStart191RouletteRequest(activityId, callback, callbackObj)
+	local req = Activity191Module_pb.Start191RouletteRequest()
+
+	req.activityId = activityId
+
+	self:sendMsg(req, callback, callbackObj)
+end
+
+function Activity191Rpc:onReceiveStart191RouletteReply(resultCode, msg)
+	if resultCode ~= 0 then
+		return
+	end
+
+	local actInfo = Activity191Model.instance:getActInfo(msg.activityId)
+
+	actInfo:updateGameInfo(msg.gameInfo)
+end
+
+function Activity191Rpc:sendLeave191RouletteRequest(activityId, callback, callbackObj)
+	local req = Activity191Module_pb.Leave191RouletteRequest()
+
+	req.activityId = activityId
+
+	self:sendMsg(req, callback, callbackObj)
+end
+
+function Activity191Rpc:onReceiveLeave191RouletteReply(resultCode, msg)
+	if resultCode ~= 0 then
+		return
+	end
+
+	local actInfo = Activity191Model.instance:getActInfo(msg.activityId)
+
+	actInfo:updateGameInfo(msg.gameInfo)
+end
+
 Activity191Rpc.instance = Activity191Rpc.New()
 
 return Activity191Rpc

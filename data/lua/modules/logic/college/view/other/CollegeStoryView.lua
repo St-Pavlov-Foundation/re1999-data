@@ -11,6 +11,9 @@ local vintageDegrees = {
 }
 
 function CollegeStoryView:onInitView()
+	self._gobg = gohelper.findChild(self.viewGO, "bg_uicanvas")
+	self._imagebg = gohelper.findChildImage(self.viewGO, "bg_uicanvas/#simage_bg")
+	self._simagebg = gohelper.findChildSingleImage(self.viewGO, "bg_uicanvas/#simage_bg")
 	self._btnFull = gohelper.findChildButtonWithAudio(self.viewGO, "#btn_fullscreen")
 	self._goHeadBg = gohelper.findChild(self.viewGO, "dialog/headbg_uicanvas")
 	self._simageHead = gohelper.findChildSingleImage(self.viewGO, "dialog/#simage_Head_uicanvas")
@@ -69,6 +72,8 @@ function CollegeStoryView:onOpen()
 	gohelper.setActive(self._simageRoleLeft, false)
 	gohelper.setActive(self._simageRoleRight, false)
 	gohelper.setActive(self._simageItem, false)
+	gohelper.setActive(self._gobg, false)
+	gohelper.setActive(self._godialog, false)
 	self:_playNextStep()
 end
 
@@ -85,6 +90,10 @@ function CollegeStoryView:_skipStory()
 end
 
 function CollegeStoryView:_playNextStep()
+	if self._loadingBg then
+		return
+	end
+
 	if self._isClosing then
 		return
 	end
@@ -118,13 +127,15 @@ function CollegeStoryView:_playNextStep()
 end
 
 function CollegeStoryView:_playStep_type1(step)
+	gohelper.setActive(self._godialog, true)
+
 	local preImage = self._curImage
 
 	self._curAnim = nil
 
 	if string.nilorempty(step.picture) then
 		self._curImage = nil
-	elseif self.viewParam.type == CollegeEnum.StoryType.ImageText2 then
+	elseif self.viewParam.type == CollegeEnum.StoryType.ImageText2 or step.position == "head" then
 		self._curImage = self._simageHead
 	elseif step.position == "left" then
 		self._curImage = self._simageRoleLeft
@@ -152,7 +163,7 @@ function CollegeStoryView:_playStep_type1(step)
 	if self._curImage then
 		local pngPath = step.picture
 
-		if self.viewParam.type == CollegeEnum.StoryType.ImageText2 then
+		if self._curImage == self._simageHead then
 			pngPath = ResUrl.getCollegeSingleBg(pngPath, "headicon_small")
 		else
 			pngPath = ResUrl.getCollegeSingleBg(pngPath, "headicon_middle")
@@ -167,7 +178,7 @@ function CollegeStoryView:_playStep_type1(step)
 end
 
 function CollegeStoryView:_onImageLoaded()
-	if self.viewParam.type == CollegeEnum.StoryType.ImageText1 then
+	if self.viewParam.type == CollegeEnum.StoryType.ImageText1 and self._curImage ~= self._simageHead then
 		self:reSizeImage(self._curImage)
 	end
 end
@@ -203,6 +214,34 @@ function CollegeStoryView:_playStep_type3(step)
 	if self._curAnim then
 		self._curAnim:Play("talk")
 	end
+end
+
+function CollegeStoryView:_playStep_type4(step)
+	self._simagebg:UnLoadImage()
+
+	self._loadingBg = true
+
+	gohelper.setActive(self._gobg, true)
+	ZProj.UGUIHelper.SetColorAlpha(self._imagebg, 0)
+	self._simagebg:LoadImage(ResUrl.getCollegeSingleBg(step.picture, "storybg/story_bg", ".jpg"), self._onBgImageLoaded, self)
+end
+
+function CollegeStoryView:_onBgImageLoaded(width, height)
+	if not width or not height then
+		return
+	end
+
+	recthelper.setWidth(self._simagebg.transform, width)
+	recthelper.setHeight(self._simagebg.transform, height)
+
+	self._tweenId = ZProj.TweenHelper.DoFade(self._imagebg, 0, 1, 0.5, self._onFadeEnd, self, nil, EaseType.Linear)
+end
+
+function CollegeStoryView:_onFadeEnd()
+	self._loadingBg = nil
+	self._tweenId = nil
+
+	self:_playNextStep()
 end
 
 function CollegeStoryView:_onTalkEnd()
@@ -455,6 +494,12 @@ function CollegeStoryView:onClose()
 end
 
 function CollegeStoryView:onDestroyView()
+	if self._tweenId then
+		ZProj.TweenHelper.KillById(self._tweenId)
+
+		self._tweenId = nil
+	end
+
 	UnityEngine.Object.Destroy(self._vintageMaterial)
 end
 

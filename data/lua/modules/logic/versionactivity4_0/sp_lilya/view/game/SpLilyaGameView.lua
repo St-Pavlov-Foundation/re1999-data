@@ -169,10 +169,46 @@ function SpLilyaGameView:_resetPowerInputState()
 	self._powerInputActive = false
 end
 
+function SpLilyaGameView:_isKeyboardInputBlocked()
+	if GuideController.instance:isForbidGuides() then
+		return false
+	end
+
+	local beforeGuideId = SpLilyaEnum.BeforeDisableKeyboardGuide
+	local beforeStepId = SpLilyaEnum.BeforeDisableKeyboardGuideStep
+
+	if not GuideModel.instance:isStepFinish(beforeGuideId, beforeStepId) then
+		return false
+	end
+
+	local guideId = SpLilyaEnum.DisableKeyboardGuide
+	local stepId = SpLilyaEnum.DisableKeyboardGuideStep
+
+	return GuideModel.instance:isGuideRunning(guideId) and not GuideModel.instance:isStepFinish(guideId, stepId)
+end
+
+function SpLilyaGameView:_releaseKeyboardInput()
+	if self._spacePressed then
+		self._spacePressed = false
+
+		self:_refreshPowerInput()
+	end
+
+	if self._keyboardJoystickActive then
+		self:_resetKeyboardJoystick()
+	end
+end
+
 function SpLilyaGameView:_onKeyboardUpdate()
 	self:_updateAirBackground(UnityEngine.Time.deltaTime)
 
 	if not self._keyboardInputEnabled then
+		return
+	end
+
+	if self:_isKeyboardInputBlocked() then
+		self:_releaseKeyboardInput()
+
 		return
 	end
 

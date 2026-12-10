@@ -44,6 +44,7 @@ function StoreView:_editableInitView()
 		tabTable.reddot = gohelper.findChild(tabTable.go, "go_tabreddot")
 		tabTable.reddotNormalType = gohelper.findChild(tabTable.go, "go_tabreddot/type1")
 		tabTable.reddotActType = gohelper.findChild(tabTable.go, "go_tabreddot/type9")
+		tabTable.reddotSkinType = gohelper.findChild(tabTable.go, "go_tabreddot/type15")
 		tabTable.goselected = gohelper.findChild(tabTable.go, "go_selected")
 		tabTable.iconselected = gohelper.findChildImage(tabTable.goselected, "itemicon2")
 		tabTable.gounselected = gohelper.findChild(tabTable.go, "go_unselected")
@@ -267,6 +268,7 @@ function StoreView:onOpen()
 	end
 
 	self:_refreshTabs(jumpTab, self.viewParam.jumpGoodsId)
+	ClothesStoreController.instance:checkSkinDiscountInfo()
 	self:_onRefreshRedDot()
 	TimeDispatcher.instance:registerCallback(TimeDispatcher.OnDailyRefresh, self._OnDailyRefresh, self)
 	self:addEventCb(RedDotController.instance, RedDotEvent.RefreshClientCharacterDot, self._onRefreshRedDot, self)
@@ -275,6 +277,7 @@ function StoreView:onOpen()
 	self:addEventCb(SignInController.instance, SignInEvent.OnReceiveSupplementMonthCardReply, self.refreshMainTabRedDot, self)
 	self:addEventCb(StoreController.instance, StoreEvent.PlayShowStoreAnim, self._onPlayStoreInAnim, self)
 	self:addEventCb(StoreController.instance, StoreEvent.PlayHideStoreAnim, self._onPlayStoreOutAnim, self)
+	self:addEventCb(ActivityController.instance, ActivityEvent.RefreshNorSignActivity, self._onRefreshRedDot, self)
 	StoreController.instance:onSwitchTab(jumpTab)
 	self:addEventCb(self.viewContainer, StoreEvent.SkinGoodsItemChanged, self._onSkinGoodsItemSibling, self)
 end
@@ -308,15 +311,35 @@ function StoreView:_onRefreshRedDot()
 
 	for _, v in pairs(self._tabsContainer) do
 		local isShow, isActRedDot = StoreModel.instance:isTabMainRedDotShow(v.tabId)
+		local showSkinReddot = self:_isSkinDiscountRedDotShow(v.tabId)
 
-		gohelper.setActive(v.reddot, isShow)
-		gohelper.setActive(v.reddotNormalType, not isActRedDot)
-		gohelper.setActive(v.reddotActType, isActRedDot)
+		gohelper.setActive(v.reddot, isShow or showSkinReddot)
+		gohelper.setActive(v.reddotNormalType, not isActRedDot and not showSkinReddot)
+		gohelper.setActive(v.reddotActType, isActRedDot and not showSkinReddot)
+		gohelper.setActive(v.reddotSkinType, showSkinReddot)
 		self:refreshTimeDeadline(StoreConfig.instance:getTabConfig(v.tabId), v)
 	end
 
 	self:checkCountdownStatus()
 	self:refreshMainTabRedDot()
+end
+
+function StoreView:_isSkinDiscountRedDotShow(tabId)
+	if tabId ~= StoreEnum.StoreTabId.Skin then
+		return false
+	end
+
+	local actId = ClothesStoreModel.instance:getSkinDiscountActId()
+
+	if actId == 0 or not ActivityType101Model.instance:isOpen(actId) then
+		return false
+	end
+
+	if not ActivityType101Model.instance:isInit(actId) then
+		return false
+	end
+
+	return not ClothesStoreModel.instance:isSkinDiscountActHasGet(actId)
 end
 
 function StoreView:refreshMainTabRedDot()
@@ -380,6 +403,7 @@ function StoreView:onClose()
 	self:removeEventCb(SignInController.instance, SignInEvent.OnReceiveSupplementMonthCardReply, self.refreshMainTabRedDot, self)
 	self:removeEventCb(StoreController.instance, StoreEvent.PlayShowStoreAnim, self._onPlayStoreInAnim, self)
 	self:removeEventCb(StoreController.instance, StoreEvent.PlayHideStoreAnim, self._onPlayStoreOutAnim, self)
+	self:removeEventCb(ActivityController.instance, ActivityEvent.RefreshNorSignActivity, self._onRefreshRedDot, self)
 	StoreController.instance:statExitStore()
 
 	self._needCountdown = false

@@ -237,31 +237,35 @@ function AudioItem:_onAudioStop()
 end
 
 function AudioItem:_onStop()
-	if not self._audioId then
-		return
-	end
+	local audioId = self._audioId
 
-	if self._callback then
-		self._callback(self._callbackTarget, self._audioId)
+	self._audioId = nil
+
+	if not audioId then
+		return
 	end
 
 	if self._playingId then
 		AudioMgr.instance:stopPlayingID(self._playingId)
-	end
 
-	if self._playNum == 0 then
-		AudioMgr.instance:addAudioLog(self._audioId, "red", "播放音效停止")
-	elseif self._playNum == 1 then
-		AudioMgr.instance:addAudioLog(self._audioId, "green", "播放音效结束")
+		self._playingId = nil
 	end
 
 	TaskDispatcher.cancelTask(self._fadeOut, self)
 	TaskDispatcher.cancelTask(self._onStop, self)
 	TaskDispatcher.cancelTask(self._play, self)
-	AudioEffectMgr.instance:_onStopAudio(self._audioId)
 
-	self._audioId = nil
-	self._playingId = nil
+	if self._callback then
+		self._callback(self._callbackTarget, audioId)
+	end
+
+	AudioEffectMgr.instance:_onStopAudio(audioId)
+
+	if self._playNum == 0 then
+		AudioMgr.instance:addAudioLog(audioId, "red", "播放音效停止")
+	elseif self._playNum == 1 then
+		AudioMgr.instance:addAudioLog(audioId, "green", "播放音效结束")
+	end
 end
 
 function AudioItem:isPlaying()

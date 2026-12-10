@@ -46,7 +46,8 @@ local fields = {
 	photoFrameBg = 28,
 	school = 24,
 	rank = 11,
-	statShare = 40
+	statShare = 40,
+	version = 44
 }
 local primaryKey = {
 	"id"

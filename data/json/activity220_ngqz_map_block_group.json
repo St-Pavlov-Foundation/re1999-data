@@ -1,0 +1,490 @@
+[
+  {
+    "mapId": 1,
+    "blockId": 1,
+    "pos": "1#1",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 3
+  },
+  {
+    "mapId": 1,
+    "blockId": 2,
+    "pos": "3#1",
+    "lock": "0",
+    "res": "gezi_5",
+    "forward": 2
+  },
+  {
+    "mapId": 1,
+    "blockId": 3,
+    "pos": "3#2",
+    "lock": "0",
+    "res": "gezi_10",
+    "forward": 1
+  },
+  {
+    "mapId": 1,
+    "blockId": 4,
+    "pos": "2#2",
+    "lock": "0",
+    "res": "gezi_5",
+    "forward": 1
+  },
+  {
+    "mapId": 1,
+    "blockId": 5,
+    "pos": "3#3",
+    "lock": "0",
+    "res": "gezi_10",
+    "forward": 4
+  },
+  {
+    "mapId": 1,
+    "blockId": 6,
+    "pos": "2#3",
+    "lock": "0",
+    "res": "gezi_5",
+    "forward": 2
+  },
+  {
+    "mapId": 1,
+    "blockId": 7,
+    "pos": "1#3",
+    "lock": "0",
+    "res": "gezi_10",
+    "forward": 3
+  },
+  {
+    "mapId": 1,
+    "blockId": 8,
+    "pos": "1#2",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 2
+  },
+  {
+    "mapId": 2,
+    "blockId": 1,
+    "pos": "2#1",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 3
+  },
+  {
+    "mapId": 2,
+    "blockId": 2,
+    "pos": "3#1",
+    "lock": "0",
+    "res": "gezi_5",
+    "forward": 2
+  },
+  {
+    "mapId": 2,
+    "blockId": 3,
+    "pos": "1#2",
+    "lock": "0",
+    "res": "gezi_10",
+    "forward": 1
+  },
+  {
+    "mapId": 2,
+    "blockId": 4,
+    "pos": "3#2",
+    "lock": "0",
+    "res": "gezi_10",
+    "forward": 4
+  },
+  {
+    "mapId": 2,
+    "blockId": 5,
+    "pos": "1#1",
+    "lock": "0",
+    "res": "gezi_5",
+    "forward": 2
+  },
+  {
+    "mapId": 2,
+    "blockId": 6,
+    "pos": "1#3",
+    "lock": "0",
+    "res": "gezi_10",
+    "forward": 2
+  },
+  {
+    "mapId": 2,
+    "blockId": 7,
+    "pos": "2#3",
+    "lock": "0",
+    "res": "gezi_10",
+    "forward": 3
+  },
+  {
+    "mapId": 2,
+    "blockId": 8,
+    "pos": "3#3",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 1
+  },
+  {
+    "mapId": 3,
+    "blockId": 1,
+    "pos": "1#1",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 3
+  },
+  {
+    "mapId": 3,
+    "blockId": 2,
+    "pos": "2#1",
+    "lock": "1",
+    "res": "p002_3",
+    "forward": 1
+  },
+  {
+    "mapId": 3,
+    "blockId": 3,
+    "pos": "4#1",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 1
+  },
+  {
+    "mapId": 3,
+    "blockId": 4,
+    "pos": "1#4",
+    "lock": "2",
+    "res": "p005_4",
+    "forward": 4
+  },
+  {
+    "mapId": 3,
+    "blockId": 5,
+    "pos": "3#1",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 3,
+    "blockId": 6,
+    "pos": "1#2",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 3,
+    "blockId": 7,
+    "pos": "3#2",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 3,
+    "blockId": 8,
+    "pos": "4#2",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 4
+  },
+  {
+    "mapId": 3,
+    "blockId": 9,
+    "pos": "1#3",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 3,
+    "blockId": 10,
+    "pos": "2#3",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 3,
+    "blockId": 11,
+    "pos": "3#3",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 3,
+    "blockId": 12,
+    "pos": "4#3",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 3,
+    "blockId": 13,
+    "pos": "2#4",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 3,
+    "blockId": 14,
+    "pos": "3#4",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 3,
+    "blockId": 15,
+    "pos": "4#4",
+    "lock": "3",
+    "res": "gezi_3",
+    "forward": 4
+  },
+  {
+    "mapId": 4,
+    "blockId": 1,
+    "pos": "1#1",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 3
+  },
+  {
+    "mapId": 4,
+    "blockId": 2,
+    "pos": "2#2",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 4,
+    "blockId": 3,
+    "pos": "2#1",
+    "lock": "0",
+    "res": "p005_4",
+    "forward": 4
+  },
+  {
+    "mapId": 4,
+    "blockId": 4,
+    "pos": "4#1",
+    "lock": "0",
+    "res": "p001_h",
+    "forward": 3
+  },
+  {
+    "mapId": 4,
+    "blockId": 5,
+    "pos": "3#1",
+    "lock": "0",
+    "res": "p002_3",
+    "forward": 4
+  },
+  {
+    "mapId": 4,
+    "blockId": 6,
+    "pos": "3#2",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 4,
+    "blockId": 7,
+    "pos": "4#2",
+    "lock": "0",
+    "res": "p005_4",
+    "forward": 2
+  },
+  {
+    "mapId": 4,
+    "blockId": 8,
+    "pos": "4#3",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 1
+  },
+  {
+    "mapId": 4,
+    "blockId": 9,
+    "pos": "1#2",
+    "lock": "0",
+    "res": "p005_4",
+    "forward": 1
+  },
+  {
+    "mapId": 4,
+    "blockId": 10,
+    "pos": "1#3",
+    "lock": "0",
+    "res": "p005_4",
+    "forward": 4
+  },
+  {
+    "mapId": 4,
+    "blockId": 11,
+    "pos": "3#3",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 4,
+    "blockId": 12,
+    "pos": "2#3",
+    "lock": "0",
+    "res": "p002_3",
+    "forward": 3
+  },
+  {
+    "mapId": 4,
+    "blockId": 13,
+    "pos": "1#4",
+    "lock": "0",
+    "res": "p001_h",
+    "forward": 2
+  },
+  {
+    "mapId": 4,
+    "blockId": 14,
+    "pos": "2#4",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 4
+  },
+  {
+    "mapId": 4,
+    "blockId": 15,
+    "pos": "4#4",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 4
+  },
+  {
+    "mapId": 5,
+    "blockId": 1,
+    "pos": "4#3",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 3
+  },
+  {
+    "mapId": 5,
+    "blockId": 2,
+    "pos": "1#2",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 5,
+    "blockId": 3,
+    "pos": "1#3",
+    "lock": "0",
+    "res": "p005_4",
+    "forward": 4
+  },
+  {
+    "mapId": 5,
+    "blockId": 4,
+    "pos": "3#3",
+    "lock": "0",
+    "res": "p001_h",
+    "forward": 3
+  },
+  {
+    "mapId": 5,
+    "blockId": 5,
+    "pos": "2#3",
+    "lock": "0",
+    "res": "p002_3",
+    "forward": 4
+  },
+  {
+    "mapId": 5,
+    "blockId": 6,
+    "pos": "1#4",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 5,
+    "blockId": 7,
+    "pos": "2#4",
+    "lock": "0",
+    "res": "p005_4",
+    "forward": 2
+  },
+  {
+    "mapId": 5,
+    "blockId": 8,
+    "pos": "4#4",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 1
+  },
+  {
+    "mapId": 5,
+    "blockId": 9,
+    "pos": "1#1",
+    "lock": "0",
+    "res": "p005_4",
+    "forward": 1
+  },
+  {
+    "mapId": 5,
+    "blockId": 10,
+    "pos": "2#2",
+    "lock": "0",
+    "res": "p005_4",
+    "forward": 4
+  },
+  {
+    "mapId": 5,
+    "blockId": 11,
+    "pos": "2#1",
+    "lock": "0",
+    "res": "p004_3",
+    "forward": 1
+  },
+  {
+    "mapId": 5,
+    "blockId": 12,
+    "pos": "4#1",
+    "lock": "0",
+    "res": "p002_3",
+    "forward": 3
+  },
+  {
+    "mapId": 5,
+    "blockId": 13,
+    "pos": "3#1",
+    "lock": "0",
+    "res": "p001_h",
+    "forward": 2
+  },
+  {
+    "mapId": 5,
+    "blockId": 14,
+    "pos": "3#2",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 4
+  },
+  {
+    "mapId": 5,
+    "blockId": 15,
+    "pos": "4#2",
+    "lock": "0",
+    "res": "gezi_3",
+    "forward": 4
+  }
+]

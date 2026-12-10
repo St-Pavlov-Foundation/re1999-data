@@ -71,7 +71,10 @@ function GuideModel:onInit()
 	self._fixNextStepGOPathDict = {}
 	self._lockGuideId = nil
 	self._guideParam = {
-		OnPushBoxWinPause = false
+		OnTacPveBattlePause = false,
+		OnPushBoxWinPause = false,
+		OnAislingPowerPause = false,
+		OnAislingExitPause = false
 	}
 end
 

@@ -476,6 +476,8 @@ function GMToolView:_sendGM(input)
 end
 
 function GMToolView:_onServerGM(input)
+	SummonLuckyBagModel.instance:tryClearAutoPopupByGMCommand(input)
+
 	if string.find(input, "delete%sexplore") then
 		PlayerPrefsHelper.deleteKey(PlayerPrefsKey.ExploreRedDotData .. PlayerModel.instance:getMyUserId())
 		ExploreSimpleModel.instance:reInit()
@@ -1451,7 +1453,7 @@ function GMToolView:_onClickOpenHuaRongViewBtn()
 end
 
 function GMToolView:_onClickOpenSeasonViewBtn()
-	MatchGameController.instance:openMatchGameFightView()
+	TacController.instance:openTacOuterMainView()
 end
 
 function GMToolView:_onEarToggleValueChange()

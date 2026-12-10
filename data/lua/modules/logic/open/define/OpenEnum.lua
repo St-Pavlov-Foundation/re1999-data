@@ -68,6 +68,7 @@ OpenEnum.UnlockFunc = {
 	CollegeShow = 400002,
 	Act130OpenTips = 66,
 	RoleStory = 64,
+	OrangeWhiteJumpBtn = 420001,
 	BanDiamond = 56,
 	CardDeck = 77,
 	Permanent = 75,

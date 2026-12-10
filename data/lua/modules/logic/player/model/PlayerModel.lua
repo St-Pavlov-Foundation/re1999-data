@@ -32,6 +32,7 @@ function PlayerModel:onInit()
 	self._showAchievement = nil
 	self._totalLoginDays = 0
 
+	self:_setVertinSkinId(0)
 	self:updateAssistRewardCountData(0, 0, true)
 end
 
@@ -66,6 +67,7 @@ function PlayerModel:setPlayerinfo(info)
 	self._bg = info.bg
 	self._totalLoginDays = info.totalLoginDays
 
+	self:_setVertinSkinId(info.vertinSkinId)
 	self:_checkHeroinfo(info.showHeros)
 	PlayerController.instance:dispatchEvent(PlayerEvent.ChangePlayerinfo, info)
 
@@ -138,6 +140,7 @@ function PlayerModel:getPlayinfo()
 	playerinfo.showAchievement = self._showAchievement
 	playerinfo.bg = self._bg
 	playerinfo.totalLoginDays = self._totalLoginDays
+	playerinfo.vertinSkinId = self._vertinSkinId
 
 	return self._playerInfo
 end
@@ -184,6 +187,48 @@ function PlayerModel:setPlayerBirthday(birthday)
 	self._birthday = birthday
 
 	self:_changePlayerbassinfo()
+end
+
+function PlayerModel:setVertinSkinId(id)
+	self:_setVertinSkinId(id)
+end
+
+function PlayerModel:_setVertinSkinId(id)
+	if id and id ~= 0 then
+		local styleCo = self:getVertinSkinStyleCoByItemId(id)
+
+		id = styleCo and styleCo.id or 0
+	end
+
+	if not id or id == 0 then
+		id = self:getDefaultVertinSkinId()
+	end
+
+	self._vertinSkinId = id
+end
+
+function PlayerModel:getVertinSkinId()
+	return self._vertinSkinId
+end
+
+function PlayerModel:getDefaultVertinSkinId()
+	for _, config in ipairs(lua_player_skin_style.configList or {}) do
+		if config.defaultUnlock == true then
+			return config.id
+		end
+	end
+
+	return 0
+end
+
+function PlayerModel:getVertinSkinStyleCoByItemId(itemId)
+	for _, config in ipairs(lua_player_skin_style.configList or {}) do
+		if config.itemId == itemId then
+			return config
+		end
+	end
+
+	return nil
 end
 
 function PlayerModel:setPlayerPortrait(portrait)

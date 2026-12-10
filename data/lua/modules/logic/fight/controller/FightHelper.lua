@@ -5048,4 +5048,23 @@ function FightHelper.hasLiveEnemyEntity()
 	return false
 end
 
+function FightHelper.getDamageFloatType(fromId, targetId, damageEffectType)
+	local isRestrain = FightHelper.isRestrain(fromId, targetId)
+	local isOppositeSide = FightHelper.isOppositeByEntityId(fromId, targetId)
+
+	if isRestrain and isOppositeSide then
+		if damageEffectType == FightEnum.EffectType.DAMAGE then
+			return FightEnum.FloatType.restrain
+		elseif damageEffectType == FightEnum.EffectType.CRIT then
+			return FightEnum.FloatType.crit_restrain
+		end
+	elseif damageEffectType == FightEnum.EffectType.DAMAGE then
+		return FightEnum.FloatType.damage
+	elseif damageEffectType == FightEnum.EffectType.CRIT then
+		return FightEnum.FloatType.crit_damage
+	end
+
+	return FightEnum.FloatType.damage
+end
+
 return FightHelper

@@ -82,5 +82,61 @@
     "slots": 3,
     "tags": "l_mat3",
     "description": ""
+  },
+  {
+    "id": 4211001,
+    "name": "东岸的绿人像",
+    "pos": "13.06#4.6",
+    "turnsPerStep": 2,
+    "progressPerStep": 40,
+    "requiredProgress": 100,
+    "locationType": "produceResource",
+    "param": "",
+    "skillIds": "422105#422005",
+    "slots": 3,
+    "tags": "l_mat4",
+    "description": "委托<#FFEA73>同伴</color>探索地点\n探索完成后，解锁地点功能"
+  },
+  {
+    "id": 4211002,
+    "name": "开尔文格罗夫公园",
+    "pos": "8.75#6.9",
+    "turnsPerStep": 2,
+    "progressPerStep": 40,
+    "requiredProgress": 100,
+    "locationType": "produceResource",
+    "param": "",
+    "skillIds": "422106#422006",
+    "slots": 3,
+    "tags": "l_mat1",
+    "description": "委托<#FFEA73>同伴</color>探索地点\n探索完成后，解锁地点功能"
+  },
+  {
+    "id": 4211003,
+    "name": "佩珀尔广场",
+    "pos": "11.94#9.2",
+    "turnsPerStep": 2,
+    "progressPerStep": 40,
+    "requiredProgress": 100,
+    "locationType": "produceResource",
+    "param": "",
+    "skillIds": "422108#422008",
+    "slots": 3,
+    "tags": "l_mat2",
+    "description": "委托<#FFEA73>同伴</color>探索地点\n探索完成后，解锁地点功能"
+  },
+  {
+    "id": 4211004,
+    "name": "格伦科村",
+    "pos": "8.11#10.97",
+    "turnsPerStep": 2,
+    "progressPerStep": 40,
+    "requiredProgress": 100,
+    "locationType": "produceResource",
+    "param": "",
+    "skillIds": "422110#422010",
+    "slots": 3,
+    "tags": "l_mat3",
+    "description": "委托<#FFEA73>同伴</color>探索地点\n探索完成后，解锁地点功能"
   }
 ]

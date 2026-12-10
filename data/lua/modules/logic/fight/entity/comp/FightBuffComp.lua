@@ -17,7 +17,8 @@ local BuffTypeHandlerCls = {
 	[FightEnum.BuffType_SubBuff] = FightBuffSubBuff,
 	[FightEnum.BuffType_AddCardRecordByRound] = FightBuffRecordByRound,
 	[FightEnum.BuffType_AddCardCastChannel] = FightBuffAddCardContinueChannel,
-	[FightEnum.BuffType_LockHpMax] = FightBuffLockHpComp
+	[FightEnum.BuffType_LockHpMax] = FightBuffLockHpComp,
+	[FightEnum.BuffFeature.DeathDance] = FightBuffDeathDanceComp
 }
 local BuffIdHandlerCls = {
 	[31080132] = FightBuffAddBKLESpBuff,
@@ -797,9 +798,7 @@ function FightBuffComp:onDestructor()
 	local entityMO = self._entity:getMO()
 
 	if entityMO then
-		for _, buffMO in pairs(entityMO:getBuffDic()) do
-			self:delBuff(buffMO.uid)
-		end
+		-- block empty
 	end
 
 	FightGameMgr.specialSceneEffectMgr:clearEffect(self._entity)
@@ -859,6 +858,10 @@ function FightBuffComp:registClasses()
 	end
 
 	self:newClass(FightNarcissusImmunityEffect, self._entity)
+
+	if lua_fight_ai_si_lin_wings_effect.configDict[skin] then
+		self:newClass(FightBuffAiSiLinWingsEffect, self._entity)
+	end
 end
 
 return FightBuffComp

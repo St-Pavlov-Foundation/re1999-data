@@ -107,7 +107,9 @@ function SummonLuckyBagChoiceItem:refreshBaseInfo(heroCo)
 end
 
 function SummonLuckyBagChoiceItem:refreshExSkill()
-	if not self._mo:hasHero() or self._mo:getSkillLevel() <= 0 then
+	local exSkillLevel = HeroModel.instance:getHeroSkillCount(self._mo.id, true) or 0
+
+	if not self._mo:hasHero() or exSkillLevel <= 0 then
 		gohelper.setActive(self._goexskill, false)
 
 		return
@@ -115,7 +117,7 @@ function SummonLuckyBagChoiceItem:refreshExSkill()
 
 	gohelper.setActive(self._goexskill, true)
 
-	self._imageexskill.fillAmount = SummonLuckyBagChoiceItem.exSkillFillAmount[self._mo:getSkillLevel()] or 1
+	self._imageexskill.fillAmount = SummonLuckyBagChoiceItem.exSkillFillAmount[exSkillLevel] or 1
 end
 
 function SummonLuckyBagChoiceItem:refreshSelect()

@@ -101,7 +101,21 @@ function StoryTextLightComp:showFadeIn(show)
 		conMark:SetMarksTop(markTopList)
 	end
 
-	ZProj.TweenHelper.DOFadeCanvasGroup(self._picGoRoot, 0, 1, self._picCo.inTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()], nil, nil, nil, EaseType.Linear)
+	self:fadeRoot(0, 1, self._picCo.inTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()])
+end
+
+function StoryTextLightComp:fadeRoot(startVal, endVal, time)
+	if self._fadeTweenId then
+		ZProj.TweenHelper.KillById(self._fadeTweenId)
+
+		self._fadeTweenId = nil
+	end
+
+	if time > 0 then
+		self._fadeTweenId = ZProj.TweenHelper.DOFadeCanvasGroup(self._picGoRoot, startVal, endVal, time, nil, nil, nil, EaseType.Linear)
+	else
+		self._picGoRoot:GetComponent(typeof(UnityEngine.CanvasGroup)).alpha = endVal
+	end
 end
 
 function StoryTextLightComp:showSoftLight(show)
@@ -125,6 +139,7 @@ function StoryTextLightComp:showSoftLight(show)
 		self._conMat:SetFloat("_UnderlaySoftness", 0.447)
 		PostProcessingMgr.instance:setUIPPValue("localBloomActive", true)
 		PostProcessingMgr.instance:setUIPPValue("bloomDiffusion", 5)
+		self:showFadeIn(true)
 	else
 		self._conMat:DisableKeyword("UNDERLAY_ON")
 		self._conMat:SetFloat("_BloomFactor", 0)
@@ -425,6 +440,12 @@ function StoryTextLightComp:_setTmpFontMaterial(material)
 end
 
 function StoryTextLightComp:clear()
+	if self._fadeTweenId then
+		ZProj.TweenHelper.KillById(self._fadeTweenId)
+
+		self._fadeTweenId = nil
+	end
+
 	if self._effLoader then
 		self._effLoader:dispose()
 

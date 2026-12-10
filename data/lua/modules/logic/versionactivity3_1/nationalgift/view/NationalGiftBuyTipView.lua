@@ -91,10 +91,43 @@ function NationalGiftBuyTipView:_onBonusPush()
 end
 
 function NationalGiftBuyTipView:_onCloseViewCall(viewName)
-	if viewName == ViewName.CommonPropView then
-		self:removeEventCb(ViewMgr.instance, ViewEvent.OnCloseView, self._onCloseViewCall, self)
-		GameFacade.showMessageBox(MessageBoxIdDefine.NationalGiftJumpTip, MsgBoxEnum.BoxType.Yes_No, self._onYesCallback, self._onNoCallback, nil, self, self)
+	if viewName ~= ViewName.CommonPropView then
+		return
 	end
+
+	self:removeEventCb(ViewMgr.instance, ViewEvent.OnCloseView, self._onCloseViewCall, self)
+
+	if self:_isItemConvertViewPending() then
+		self:addEventCb(ViewMgr.instance, ViewEvent.OnCloseViewFinish, self._onConvertViewCloseCall, self)
+
+		return
+	end
+
+	self:_showJumpTip()
+end
+
+function NationalGiftBuyTipView:_isItemConvertViewPending()
+	return PopupController.instance:havePopupView(ViewName.CommonPropConvertView) or ViewMgr.instance:isOpen(ViewName.CommonPropConvertView)
+end
+
+function NationalGiftBuyTipView:_onConvertViewCloseCall(viewName)
+	if viewName ~= ViewName.CommonPropConvertView then
+		return
+	end
+
+	self:removeEventCb(ViewMgr.instance, ViewEvent.OnCloseViewFinish, self._onConvertViewCloseCall, self)
+
+	if self:_isItemConvertViewPending() then
+		self:addEventCb(ViewMgr.instance, ViewEvent.OnCloseViewFinish, self._onConvertViewCloseCall, self)
+
+		return
+	end
+
+	self:_showJumpTip()
+end
+
+function NationalGiftBuyTipView:_showJumpTip()
+	GameFacade.showMessageBox(MessageBoxIdDefine.NationalGiftJumpTip, MsgBoxEnum.BoxType.Yes_No, self._onYesCallback, self._onNoCallback, nil, self, self)
 end
 
 function NationalGiftBuyTipView:_onYesCallback()
@@ -191,6 +224,8 @@ end
 
 function NationalGiftBuyTipView:onClose()
 	self:_removeSelfEvents()
+	self:removeEventCb(ViewMgr.instance, ViewEvent.OnCloseView, self._onCloseViewCall, self)
+	self:removeEventCb(ViewMgr.instance, ViewEvent.OnCloseViewFinish, self._onConvertViewCloseCall, self)
 
 	if self._bonusItems then
 		for _, item in ipairs(self._bonusItems) do

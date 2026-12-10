@@ -60,6 +60,8 @@ function DungeonNavigateButtonsView:refreshRecheckElement(isForceShow)
 
 	if self._chapterId and elements then
 		self._canRecheckElements = tabletool.copy(elements)
+	else
+		self._canRecheckElements = nil
 	end
 
 	local isShowBtn = isForceShow or self._canRecheckElements and #self._canRecheckElements > 0

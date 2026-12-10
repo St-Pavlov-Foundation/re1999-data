@@ -163,6 +163,7 @@ end
 
 function StoreSkinPreviewView:onOpenFinish()
 	self:_disableClipAlpha()
+	ClothesStoreController.instance:checkSkinDiscount()
 end
 
 function StoreSkinPreviewView:refreshView()

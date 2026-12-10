@@ -30,6 +30,9 @@ function LogoutCleanWork:onStart(context)
 				StoryController.instance:closeStoryView()
 			end,
 			function()
+				QGameplayController.instance:removeAllWorlds()
+			end,
+			function()
 				ViewMgr.instance:closeAllViews()
 			end,
 			function()

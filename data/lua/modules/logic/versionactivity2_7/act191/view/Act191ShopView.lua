@@ -92,7 +92,7 @@ end
 function Act191ShopView:_editableInitView()
 	gohelper.setActive(self._goShopItem, false)
 
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 	self.gameInfo = Activity191Model.instance:getActInfo():getGameInfo()
 	self.nodeDetailMo = self.gameInfo:getNodeDetailMo()
 

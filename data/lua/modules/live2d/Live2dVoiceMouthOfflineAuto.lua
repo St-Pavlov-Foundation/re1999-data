@@ -2,7 +2,7 @@
 
 module("modules.live2d.Live2dVoiceMouthOfflineAuto", package.seeall)
 
-local Live2dVoiceMouthOfflineAuto = class("Live2dVoiceMouthOfflineAuto", SpineVoiceMouth)
+local Live2dVoiceMouthOfflineAuto = class("Live2dVoiceMouthOfflineAuto", Live2dVoiceBaseMouth)
 
 Live2dVoiceMouthOfflineAuto.AutoActionName = "_auto"
 Live2dVoiceMouthOfflineAuto.AutoMouthThreshold = 0.1
@@ -269,15 +269,13 @@ function Live2dVoiceMouthOfflineAuto:onVoiceStop()
 	self._autoMouthRunning = false
 	self._manualMouthRunning = false
 	self._faceActionSpList = nil
+
+	Live2dVoiceMouthOfflineAuto.super.onVoiceStop(self)
 end
 
 function Live2dVoiceMouthOfflineAuto:removeTaskActions()
 	Live2dVoiceMouthOfflineAuto.super.removeTaskActions(self)
 	self:stopLipSync()
-end
-
-function Live2dVoiceMouthOfflineAuto:suspend()
-	self:removeTaskActions()
 end
 
 return Live2dVoiceMouthOfflineAuto

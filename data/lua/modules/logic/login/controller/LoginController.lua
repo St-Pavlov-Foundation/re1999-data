@@ -9,6 +9,10 @@ local bak_loginDomain, bak_session, bak_web, bak_slist, bak_start = GameUrlConfi
 LoginController.HeartBeatInterval = 10
 LoginController.MaxReconnectCount = 3
 
+local ServerKickedOut_Code2LangKey = {
+	[-7] = "v4a2_request_frequence_limit"
+}
+
 function LoginController:get_getSessionIdUrl(useBackupUrl)
 	return useBackupUrl and bak_session or session
 end
@@ -331,12 +335,19 @@ function LoginController:_onServerKickedOut(reason, resultCode)
 	self:_stopHeartBeat()
 
 	local reasonTranslate = reason
+
+	reason = ServerKickedOut_Code2LangKey[resultCode] or reason
+
 	local langIdCfg = lua_language_coder.configDict[reason]
 
 	langIdCfg = langIdCfg or lua_language_prefab.configDict[reason]
 
 	if langIdCfg then
-		reasonTranslate = luaLang(reason)
+		reasonTranslate = GameUtil.getSubPlaceholderLuaLangOneParam(luaLang(reason), resultCode)
+	end
+
+	if resultCode == -7 then
+		logError("协议超量服务器断开链接，code：" .. resultCode)
 	end
 
 	MessageBoxController.instance:showSystemMsgBox(MessageBoxIdDefine.LoginReturn, MsgBoxEnum.BoxType.Yes, function()

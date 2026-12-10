@@ -23,7 +23,7 @@
     "isChangeName": 1,
     "sort": 2,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 3,
@@ -49,7 +49,7 @@
     "isChangeName": 0,
     "sort": 4,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 5,
@@ -62,7 +62,7 @@
     "isChangeName": 1,
     "sort": 5,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 6,
@@ -75,7 +75,7 @@
     "isChangeName": 1,
     "sort": 6,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 7,
@@ -101,7 +101,7 @@
     "isChangeName": 1,
     "sort": 8,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 9,
@@ -127,7 +127,7 @@
     "isChangeName": 1,
     "sort": 10,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 11,
@@ -140,7 +140,7 @@
     "isChangeName": 1,
     "sort": 11,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 12,
@@ -153,7 +153,7 @@
     "isChangeName": 1,
     "sort": 12,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 13,
@@ -166,7 +166,7 @@
     "isChangeName": 1,
     "sort": 13,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 14,
@@ -205,7 +205,7 @@
     "isChangeName": 0,
     "sort": 16,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 17,
@@ -244,7 +244,7 @@
     "isChangeName": 1,
     "sort": 19,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 20,
@@ -257,7 +257,7 @@
     "isChangeName": 1,
     "sort": 20,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 21,
@@ -270,7 +270,7 @@
     "isChangeName": 1,
     "sort": 21,
     "minNum": 1,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 22,
@@ -283,7 +283,7 @@
     "isChangeName": 1,
     "sort": 20,
     "minNum": 4,
-    "maxNum": 10
+    "maxNum": 20
   },
   {
     "id": 23,

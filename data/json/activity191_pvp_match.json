@@ -1,44 +1,44 @@
 [
   {
     "type": "playerBattle1",
-    "rewardView": "1009#60",
-    "autoRewardView": "1009#90",
+    "rewardView": "1009#40",
+    "autoRewardView": "1009#60",
     "attribute": "101#450|102#-500"
   },
   {
     "type": "playerBattle2",
-    "rewardView": "1009#80",
-    "autoRewardView": "1009#120",
+    "rewardView": "1009#54",
+    "autoRewardView": "1009#81",
     "attribute": "101#600|102#-400"
   },
   {
     "type": "playerBattle3",
-    "rewardView": "1009#100",
-    "autoRewardView": "1009#150",
+    "rewardView": "1009#70",
+    "autoRewardView": "1009#105",
     "attribute": "101#1500|102#-300"
   },
   {
     "type": "playerBattle4",
-    "rewardView": "1009#150",
-    "autoRewardView": "1009#225",
+    "rewardView": "1009#100",
+    "autoRewardView": "1009#150",
     "attribute": "101#3000|102#-200"
   },
   {
     "type": "playerBattle5",
-    "rewardView": "1009#200",
-    "autoRewardView": "1009#300",
+    "rewardView": "1009#140",
+    "autoRewardView": "1009#210",
     "attribute": "101#6000|102#-100"
   },
   {
     "type": "playerBattle6",
-    "rewardView": "1009#250",
-    "autoRewardView": "1009#375",
+    "rewardView": "1009#180",
+    "autoRewardView": "1009#270",
     "attribute": "101#9000|102#0"
   },
   {
     "type": "playerBattle7",
-    "rewardView": "1009#300",
-    "autoRewardView": "1009#450",
+    "rewardView": "1009#210",
+    "autoRewardView": "1009#315",
     "attribute": "101#13500|102#100"
   }
 ]

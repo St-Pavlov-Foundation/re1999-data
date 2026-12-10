@@ -38,7 +38,7 @@ end
 
 function Act191AdventureView:_btnNextOnClick()
 	if self.nodeDetailMo.type == Activity191Enum.NodeType.RewardEvent then
-		local actId = Activity191Model.instance:getCurActId()
+		local actId = Activity191Model.instance:getActId()
 
 		Activity191Rpc.instance:sendGain191RewardEventRequest(actId, self.onGainRewardReply, self)
 	elseif self.nodeDetailMo.type == Activity191Enum.NodeType.BattleEvent then

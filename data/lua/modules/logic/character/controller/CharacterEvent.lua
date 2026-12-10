@@ -24,7 +24,7 @@ CharacterEvent.successDressUpSkin = 1005
 CharacterEvent.GainSkin = 1006
 CharacterEvent.PlayVoice = 1008
 CharacterEvent.StopVoice = 1009
-CharacterEvent.FinishVoice = 1010
+CharacterEvent.VoicePlayStateChanged = 1010
 CharacterEvent.ChangeVoiceLang = 1011
 CharacterEvent.successHeroLevelUp = 1012
 CharacterEvent.successHeroTalentUp = 1013
@@ -81,5 +81,12 @@ CharacterEvent.onChoiceHero3123WeaponReply = 40101
 CharacterEvent.onClickWeapon = 40111
 CharacterEvent.onRefreshCharacterSkill = 40112
 CharacterEvent.HeroUpdatePushData = 40201
+CharacterEvent.onEditCharacterPlane = 41001
+CharacterEvent.onSelectCharacterPlane = 41002
+CharacterEvent.onSwitchPlanHero = 41003
+CharacterEvent.onSwitchPlanHeroSkin = 41004
+CharacterEvent.onRefreshEditHeroSkin = 41005
+CharacterEvent.onReceiveSaveRandomShowboardGroupReply = 41006
+CharacterEvent.onDeletePlan = 41007
 
 return CharacterEvent

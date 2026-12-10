@@ -12,5 +12,9 @@ MailEnum.ReadStatus = {
 	Read = 1,
 	Unread = 0
 }
+MailEnum.JumpKey = {
+	JumpUrl = "jump",
+	ReserveSchedule = "reserveSchedule"
+}
 
 return MailEnum

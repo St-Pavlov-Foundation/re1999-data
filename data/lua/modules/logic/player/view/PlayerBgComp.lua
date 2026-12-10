@@ -13,6 +13,8 @@ function PlayerBgComp:init(go)
 	self._uiSpine = GuiSpine.Create(self._gospine, true)
 	self._uiSpine2 = GuiModelAgent.Create(self._gospine2, true)
 	self._bgLoader = PrefabInstantiate.Create(self._gobg)
+	self._bgLoadedCb = nil
+	self._bgLoadedTarget = nil
 end
 
 function PlayerBgComp:showBg(bgCo)
@@ -23,9 +25,20 @@ function PlayerBgComp:showBg(bgCo)
 	local prePath = self._bgLoader:getPath()
 	local nowPath = string.format("ui/viewres/player/bg/%s.prefab", bgCo.bgEffect)
 
+	if bgCo.item == 0 then
+		local skinId = self._previewSkinId or PlayerModel.instance:getVertinSkinId()
+		local skinCo = lua_playerinfo.configDict[skinId]
+
+		if skinCo and not string.nilorempty(skinCo.splashRes) then
+			nowPath = string.format("ui/viewres/player/bg/%s.prefab", skinCo.splashRes)
+		end
+	end
+
 	if prePath ~= nowPath then
 		self._bgLoader:dispose()
-		self._bgLoader:startLoad(nowPath)
+		self._bgLoader:startLoad(nowPath, self._onBgLoadFinish, self)
+	else
+		self:_notifyBgLoaded()
 	end
 
 	gohelper.setActive(self._black, bgCo.item ~= 0)
@@ -36,17 +49,61 @@ function PlayerBgComp:setPlayerInfo(otherPlayerInfo, heroCover)
 	self._otherPlayerHeroCover = heroCover
 end
 
+function PlayerBgComp:setPreviewVertinSkinId(skinId)
+	self._previewSkinId = skinId
+end
+
+function PlayerBgComp:setBgLoadedCallback(cb, target)
+	self._bgLoadedCb = cb
+	self._bgLoadedTarget = target
+end
+
+function PlayerBgComp:_onBgLoadFinish()
+	self:_notifyBgLoaded()
+end
+
+function PlayerBgComp:_notifyBgLoaded()
+	if not self._bgLoadedCb or not self._bgLoader then
+		return
+	end
+
+	local instGO = self._bgLoader:getInstGO()
+
+	if gohelper.isNil(instGO) then
+		return
+	end
+
+	self._bgLoadedCb(self._bgLoadedTarget, instGO, self)
+end
+
 function PlayerBgComp:_loadSpine()
 	gohelper.setActive(self._gospine, self._bgCo.item == 0)
 	gohelper.setActive(self._gospine2, self._bgCo.item ~= 0)
 
 	if self._bgCo.item == 0 then
-		local spineName = CommonConfig.instance:getConstStr(ConstEnum.PlayerViewSpine)
-		local resPath = ResUrl.getRolesCgStory(spineName)
+		local skinId = self._previewSkinId or PlayerModel.instance:getVertinSkinId()
+		local skinCo = lua_playerinfo.configDict[skinId]
+		local resPath
+
+		if skinCo and not string.nilorempty(skinCo.heroineRes) then
+			local arr = string.split(skinCo.heroineRes, "/")
+
+			if arr[1] and arr[2] then
+				resPath = ResUrl.getRolesCgStory(arr[2], arr[1])
+			end
+		end
+
+		if not resPath then
+			local spineName = CommonConfig.instance:getConstStr(ConstEnum.PlayerViewSpine)
+
+			resPath = ResUrl.getRolesCgStory(spineName)
+		end
 
 		if self._uiSpine:getResPath() ~= resPath then
 			self._uiSpine:setResPath(resPath, self._onSpineLoaded, self)
 		end
+
+		self:_applyVertinSkinOffset()
 	else
 		local skinCo
 
@@ -86,6 +143,7 @@ end
 
 function PlayerBgComp:_onSpineLoaded()
 	self._uiSpine:changeLookDir(SpineLookDir.Left)
+	self:_applyVertinSkinOffset()
 
 	local info = self._otherPlayerInfo or PlayerModel.instance:getPlayinfo()
 	local eyeEpisodeId = CommonConfig.instance:getConstNum(ConstEnum.PlayerViewEyeEpisodeId)
@@ -95,6 +153,31 @@ function PlayerBgComp:_onSpineLoaded()
 		self._uiSpine:SetAnimation(BaseSpine.FaceTrackIndex, "b_idle", true, 0)
 	else
 		self._uiSpine:SetAnimation(BaseSpine.FaceTrackIndex, "b_idle_1", true, 0)
+	end
+end
+
+function PlayerBgComp:_applyVertinSkinOffset()
+	local skinId = self._previewSkinId or PlayerModel.instance:getVertinSkinId()
+	local skinCo = lua_playerinfo.configDict[skinId]
+
+	if not skinCo then
+		return
+	end
+
+	local pos = string.splitToNumber(skinCo.pos or "", "#")
+	local size = string.splitToNumber(skinCo.size or "", "#")
+	local spineTrans = self._gospine.transform
+
+	for i = 0, spineTrans.childCount - 1 do
+		local child = spineTrans:GetChild(i)
+
+		if pos[1] and pos[2] and pos[3] then
+			transformhelper.setLocalPos(child, pos[1], pos[2], pos[3])
+		end
+
+		if size[1] and size[2] then
+			transformhelper.setLocalScale(child, size[1], size[2], child.localScale.z)
+		end
 	end
 end
 

@@ -3938,66 +3938,6 @@ return {
 		430790542
 	},
 	{
-		31250151,
-		2,
-		312503,
-		"mountroot",
-		"v3a4_ysm/ysm_innate1",
-		"",
-		"v3a4_ysm/ysm_innate1_02",
-		0,
-		0,
-		431250341
-	},
-	{
-		31250241,
-		2,
-		312503,
-		"mountroot",
-		"v3a4_ysm/ysm_innate1",
-		"",
-		"v3a4_ysm/ysm_innate1_02",
-		0,
-		0,
-		431250341
-	},
-	{
-		31250261,
-		2,
-		312503,
-		"mountroot",
-		"v3a4_ysm/ysm_innate1",
-		"",
-		"v3a4_ysm/ysm_innate1_02",
-		0,
-		0,
-		431250341
-	},
-	{
-		31250291,
-		2,
-		312503,
-		"mountroot",
-		"v3a4_ysm/ysm_innate1",
-		"",
-		"v3a4_ysm/ysm_innate1_02",
-		0,
-		0,
-		431250341
-	},
-	{
-		31250181,
-		2,
-		312503,
-		"mountroot",
-		"v3a4_ysm/ysm_innate2",
-		"",
-		"",
-		0,
-		0,
-		431250342
-	},
-	{
 		31050111,
 		2,
 		310504,

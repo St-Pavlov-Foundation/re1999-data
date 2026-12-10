@@ -42,6 +42,7 @@ function StoryStepEffectMo:ctor()
 	self.pos = {}
 	self.layer = 9
 	self.stateName = nil
+	self.scale = 1
 end
 
 function StoryStepEffectMo:init(info)
@@ -58,6 +59,7 @@ function StoryStepEffectMo:init(info)
 	}
 	self.layer = info[10]
 	self.stateName = info[11]
+	self.scale = info[12] or 1
 end
 
 return StoryStepEffectMo

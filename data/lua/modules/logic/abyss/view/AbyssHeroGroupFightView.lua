@@ -282,16 +282,7 @@ function AbyssHeroGroupFightView:isShowDropHeroGroup()
 end
 
 function AbyssHeroGroupFightView:onDailyRefreshCheck()
-	local param = TowerModel.instance:getRecordFightParam()
-	local towerType = param.towerType
-
-	if towerType == TowerEnum.TowerType.Limited then
-		local curOpenMo = TowerTimeLimitLevelModel.instance:getCurOpenTimeLimitTower()
-
-		if not curOpenMo then
-			MessageBoxController.instance:showSystemMsgBox(MessageBoxIdDefine.EndActivity, MsgBoxEnum.BoxType.Yes, TowerHeroGroupFightView.yesCallback)
-		end
-	end
+	return
 end
 
 function AbyssHeroGroupFightView.yesCallback()

@@ -20,7 +20,7 @@ end
 
 function OpenController:_onCheckFuncUnlock()
 	TaskDispatcher.cancelTask(self._delayCheckFuncUnlock, self)
-	TaskDispatcher.runDelay(self._delayCheckFuncUnlock, self, 0.2)
+	TaskDispatcher.runDelay(self._delayCheckFuncUnlock, self, 1)
 end
 
 function OpenController:_delayCheckFuncUnlock()

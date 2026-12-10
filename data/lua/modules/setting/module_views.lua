@@ -290,6 +290,18 @@ module_views.SummonUISkinMaterialTipView = {
 	desampleRate = PostProcessingMgr.DesamplingRate.x8,
 	reduceRate = PostProcessingMgr.DesamplingRate.x8
 }
+module_views.VertinUISkinMaterialTipView = {
+	container = "VertinUISkinMaterialTipViewContainer",
+	bgBlur = 1,
+	mainRes = "ui/viewres/mainsceneswitch/mainsceneskinmaterialtipview.prefab",
+	destroy = 0,
+	blurIterations = 3,
+	blurFactor = 0.85,
+	layer = "POPUP_TOP",
+	viewType = ViewType.Modal,
+	desampleRate = PostProcessingMgr.DesamplingRate.x8,
+	reduceRate = PostProcessingMgr.DesamplingRate.x8
+}
 module_views.FightUISwitchSceneView = {
 	bgBlur = 1,
 	container = "FightUISwitchSceneViewContainer",
@@ -314,6 +326,18 @@ module_views.FightUISwitchEquipView = {
 	viewType = ViewType.Modal,
 	desampleRate = PostProcessingMgr.DesamplingRate.x8,
 	reduceRate = PostProcessingMgr.DesamplingRate.x8
+}
+module_views.VertinUISwitchInfoView = {
+	destroy = 0,
+	container = "VertinUISwitchInfoViewContainer",
+	bgBlur = 4,
+	mainRes = "ui/viewres/mainsceneswitch/summonuiswitchinfoview.prefab",
+	layer = "POPUP_TOP",
+	viewType = ViewType.Full,
+	otherRes = {
+		[6] = "ui/viewres/achievement/achievementmainicon.prefab",
+		[5] = "ui/viewres/player/playerview.prefab"
+	}
 }
 module_views.DecorateMaterialTipView = {
 	destroy = 0,
@@ -372,7 +396,9 @@ module_views.MainSwitchView = {
 		"ui/viewres/main/mainswitchcategoryitem.prefab",
 		CurrencyView.prefabPath,
 		"ui/viewres/mainsceneswitch/classifyitem.prefab",
-		"ui/viewres/mainsceneswitch/mainuiswitchblurmask.prefab"
+		"ui/viewres/mainsceneswitch/mainuiswitchblurmask.prefab",
+		"ui/viewres/player/playerview.prefab",
+		"ui/viewres/achievement/achievementmainicon.prefab"
 	},
 	tabRes = {
 		{
@@ -386,6 +412,10 @@ module_views.MainSwitchView = {
 			},
 			{
 				"ui/viewres/mainsceneswitch/fightuiswitchview.prefab",
+				"ui/viewres/mainsceneswitch/mainsceneswitchitem.prefab"
+			},
+			{
+				"ui/viewres/mainsceneswitch/virtinappearanceswitchview.prefab",
 				"ui/viewres/mainsceneswitch/mainsceneswitchitem.prefab"
 			}
 		},
@@ -1773,6 +1803,14 @@ module_views.SummonLuckyBagDetailView = {
 	customAnimBg = {
 		"bg"
 	}
+}
+module_views.SummonLuckyBagSelectView = {
+	destroy = 0,
+	container = "SummonLuckyBagSelectViewContainer",
+	mainRes = "ui/viewres/summon/version_4_2/v4a2_versionsummonfudaichoiceview.prefab",
+	layer = "POPUP_TOP",
+	viewType = ViewType.Modal,
+	anim = ViewAnim.Default
 }
 module_views.SummonCustomPickChoice = {
 	destroy = 0,
@@ -4526,12 +4564,33 @@ module_views.SettingsView = {
 			},
 			{
 				"ui/viewres/settings/settingsfightview.prefab"
+			},
+			{
+				"ui/viewres/settings/settingsdlcview.prefab"
 			}
 		}
 	},
 	customAnimBg = {
 		"bg"
 	}
+}
+module_views.SettingsDLCFloatingView = {
+	destroy = 0,
+	container = "SettingsDLCFloatingViewContainer",
+	bgBlur = 0,
+	mainRes = "ui/viewres/settings/settingsdlcfloatingview.prefab",
+	layer = "POPUP_TOP",
+	viewType = ViewType.Modal,
+	anim = ViewAnim.Default
+}
+module_views.SettingsDLCDownloadView = {
+	destroy = 0,
+	container = "SettingsDLCDownloadViewContainer",
+	bgBlur = 0,
+	mainRes = "ui/viewres/settings/settingsdlcdownloadview.prefab",
+	layer = "POPUP_TOP",
+	viewType = ViewType.Modal,
+	anim = ViewAnim.Default
 }
 module_views.SettingsVoicePackageView = {
 	bgBlur = 1,
@@ -6051,6 +6110,24 @@ module_views.HandbookSkinSuitDetailView4_1_1 = {
 	destroy = 0,
 	container = "HandbookSkinSuitDetailView4_1_1Container",
 	mainRes = "ui/viewres/skinhandbook/skinsuitdetailview_4_1_1.prefab",
+	layer = "POPUP_TOP",
+	viewType = ViewType.Full,
+	anim = ViewAnim.Default,
+	tabRes = {
+		{
+			{
+				NavigateButtonsView.prefabPath
+			}
+		}
+	},
+	otherRes = {
+		[1] = "ui/viewres/skinhandbook/skinsuitdetailviewbtns.prefab"
+	}
+}
+module_views.HandbookSkinSuitDetailView4_2 = {
+	destroy = 0,
+	container = "HandbookSkinSuitDetailView4_2Container",
+	mainRes = "ui/viewres/skinhandbook/skinsuitdetailview_4_2.prefab",
 	layer = "POPUP_TOP",
 	viewType = ViewType.Full,
 	anim = ViewAnim.Default,
@@ -12460,6 +12537,15 @@ module_views.V1a5_DoubleFestival_FullSignView = {
 		[1] = "ui/viewres/activity/v1a5_doublefestival_signitem.prefab"
 	}
 }
+module_views.V4a2_DoubleFestival_FullSignView = {
+	destroy = 0,
+	container = "V4a2_DoubleFestival_FullSignViewContainer",
+	bgBlur = 0,
+	mainRes = "ui/viewres/activity/v4a2_signinview.prefab",
+	layer = "POPUP_TOP",
+	viewType = ViewType.Normal,
+	anim = ViewAnim.Default
+}
 module_views.V1a5_DoubleFestival_WishPanel = {
 	destroy = 0,
 	container = "V1a5_DoubleFestival_WishPanelContainer",
@@ -16041,6 +16127,15 @@ module_views.OptionPackageDownloadView = {
 	bgBlur = 1,
 	mainRes = "ui/viewres/optionpackage/optionpackagedownloadview.prefab",
 	layer = "POPUP_TOP",
+	viewType = ViewType.Modal,
+	anim = ViewAnim.Default
+}
+module_views.OptionPackageDownloadView_TOP = {
+	destroy = 0,
+	container = "OptionPackageDownloadViewContainer",
+	bgBlur = 1,
+	mainRes = "ui/viewres/optionpackage/optionpackagedownloadview.prefab",
+	layer = "TOP",
 	viewType = ViewType.Modal,
 	anim = ViewAnim.Default
 }
@@ -21162,408 +21257,8 @@ module_views.V2a7_WarmUp = {
 }
 
 LengZhou6ViewDefine.init(module_views)
+Activity191ViewDefine.init(module_views)
 
-module_views.Act191MainView = {
-	destroy = 0,
-	container = "Act191MainViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191mainview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	}
-}
-module_views.Act191BadgeView = {
-	destroy = 0,
-	container = "Act191BadgeViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191badgeview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full
-}
-module_views.Act191InfoView = {
-	destroy = 0,
-	container = "Act191InfoViewContainer",
-	maskAlpha = 0,
-	bgBlur = 0,
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191infoview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Modal,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	}
-}
-module_views.Act191StoreView = {
-	destroy = 0,
-	container = "Act191StoreViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191storeview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	}
-}
-module_views.Act191InitBuildView = {
-	destroy = 0,
-	container = "Act191InitBuildViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191initbuildview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Normal,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	},
-	otherRes = {
-		Activity191Enum.PrefabPath.HeroHeadItem,
-		Activity191Enum.PrefabPath.FetterItem
-	}
-}
-module_views.Act191StageView = {
-	destroy = 0,
-	container = "Act191StageViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191stageview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	},
-	otherRes = {
-		Activity191Enum.PrefabPath.NodeListItem,
-		Activity191Enum.PrefabPath.TeamComp
-	}
-}
-module_views.Act191ShopView = {
-	destroy = 0,
-	container = "Act191ShopViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191shopview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	},
-	otherRes = {
-		Activity191Enum.PrefabPath.NodeListItem,
-		Activity191Enum.PrefabPath.TeamComp,
-		Activity191Enum.PrefabPath.HeroHeadItem
-	}
-}
-module_views.Act191EnhancePickView = {
-	destroy = 0,
-	container = "Act191EnhancePickViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191enhancepickview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full
-}
-module_views.Act191AdventureView = {
-	destroy = 0,
-	container = "Act191AdventureViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191adventureview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	},
-	otherRes = {
-		Activity191Enum.PrefabPath.RewardItem
-	}
-}
-module_views.Act191HeroGroupView = {
-	destroy = 0,
-	container = "Act191HeroGroupViewContainer",
-	bgBlur = 4,
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191herogroupview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Normal,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	},
-	otherRes = {
-		Activity191Enum.PrefabPath.FetterItem,
-		Activity191Enum.PrefabPath.RewardItem
-	}
-}
-module_views.Act191EnemyInfoView = {
-	destroy = 0,
-	container = "Act191EnemyInfoViewContainer",
-	bgBlur = 1,
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191enemyinfoview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Normal,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	},
-	otherRes = {
-		Activity191Enum.PrefabPath.HeroHeadItem,
-		Activity191Enum.PrefabPath.FetterItem
-	}
-}
-module_views.Act191HeroEditView = {
-	container = "Act191HeroEditViewContainer",
-	destroy = 5,
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191heroeditview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full,
-	anim = ViewAnim.Default,
-	customAnimBg = {
-		"bg"
-	},
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	},
-	otherRes = {
-		Activity191Enum.PrefabPath.HeroEditItem,
-		Activity191Enum.PrefabPath.FetterItem
-	}
-}
-module_views.Act191CharacterExSkillView = {
-	container = "Act191CharacterExSkillViewContainer",
-	destroy = 0,
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191characterexskillview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full,
-	anim = ViewAnim.Default,
-	otherRes = {
-		[1] = "ui/viewres/character/characterskilldescripte.prefab"
-	},
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	},
-	customAnimBg = {
-		"bg"
-	}
-}
-module_views.Act191HeroTipView = {
-	destroy = 0,
-	container = "Act191HeroTipViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191herotipview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Normal
-}
-module_views.Act191CollectionTipView = {
-	destroy = 0,
-	container = "Act191CollectionTipViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191collectiontipview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Normal
-}
-module_views.Act191EnhanceTipView = {
-	destroy = 0,
-	container = "Act191EnhanceTipViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191enhancetipview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Normal
-}
-module_views.Act191FetterTipView = {
-	destroy = 0,
-	container = "Act191FetterTipViewContainer",
-	bgBlur = 0,
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191fettertipview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Modal,
-	otherRes = {
-		Activity191Enum.PrefabPath.HeroHeadItem
-	}
-}
-module_views.Act191FightSuccView = {
-	destroy = 0,
-	container = "Act191FightSuccViewContainer",
-	bgBlur = 1,
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191fightsuccview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Modal,
-	otherRes = {
-		Activity191Enum.PrefabPath.BossHpItem,
-		Activity191Enum.PrefabPath.RewardItem
-	}
-}
-module_views.Act191SettlementView = {
-	destroy = 0,
-	container = "Act191SettlementViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191settlementview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full,
-	otherRes = {
-		Activity191Enum.PrefabPath.NodeListItem,
-		Activity191Enum.PrefabPath.FetterItem
-	}
-}
-module_views.Act191CharacterTipView = {
-	bgBlur = 2,
-	container = "Act191CharacterTipViewContainer",
-	maskAlpha = 0,
-	destroy = 0,
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191charactertipview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Modal,
-	anim = ViewAnim.Default,
-	customAnimBg = {
-		"#go_passiveskilltip/talentbg"
-	}
-}
-module_views.Act191CharacterDestinyView = {
-	destroy = 0,
-	container = "Act191CharacterDestinyViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191characterdestinyview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	}
-}
-module_views.Act191SwitchView = {
-	destroy = 0,
-	container = "Act191SwitchViewContainer",
-	bgBlur = 0.5,
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191switchview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Normal
-}
-module_views.Act191BuffTipView = {
-	destroy = 10,
-	container = "Act191BuffTipViewContainer",
-	bgBlur = 0,
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191bufftipview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Normal,
-	anim = ViewAnim.Default
-}
-module_views.Act191ItemView = {
-	destroy = 0,
-	container = "Act191ItemViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191itemview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Modal
-}
-module_views.Act191GetView = {
-	destroy = 0,
-	container = "Act191GetViewContainer",
-	bgBlur = 1,
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191getview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Modal,
-	otherRes = {
-		Activity191Enum.PrefabPath.HeroHeadItem
-	}
-}
-module_views.Act191CollectionView = {
-	destroy = 0,
-	container = "Act191CollectionViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191collectionview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	},
-	otherRes = {
-		Activity191Enum.PrefabPath.CollectionItem,
-		Activity191Enum.PrefabPath.HeroHeadItem
-	}
-}
-module_views.Act191AssistantView = {
-	destroy = 0,
-	container = "Act191AssistantViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191assistantview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		}
-	}
-}
-module_views.Act191CollectionChangeView = {
-	destroy = 0,
-	container = "Act191CollectionChangeViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191collectionchangeview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Full,
-	tabRes = {
-		{
-			{
-				NavigateButtonsView.prefabPath
-			}
-		},
-		{
-			{
-				"ui/viewres/versionactivity_2_7/act191/act191collectiontipview.prefab"
-			}
-		}
-	},
-	otherRes = {
-		Activity191Enum.PrefabPath.CollectionItem
-	}
-}
-module_views.Act191CollectionGetView = {
-	destroy = 0,
-	container = "Act191CollectionGetViewContainer",
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191collectiongetview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Modal,
-	otherRes = {
-		Activity191Enum.PrefabPath.CollectionItem
-	}
-}
-module_views.Act191EnhanceView = {
-	destroy = 0,
-	container = "Act191EnhanceViewContainer",
-	maskAlpha = 0,
-	bgBlur = 0,
-	mainRes = "ui/viewres/versionactivity_2_7/act191/act191enhanceview.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Modal
-}
 module_views.V2a7_SelfSelectSix_FullView = {
 	destroy = 0,
 	container = "V2a7_SelfSelectSix_FullViewContainer",
@@ -23248,6 +22943,24 @@ module_views.SonnetInterchapterTaskView = {
 		[1] = "ui/viewres/dungeon/v4a0_dungeontaskitem.prefab"
 	}
 }
+module_views.OrangeWhiteTaskView = {
+	destroy = 0,
+	container = "OrangeWhiteTaskViewContainer",
+	mainRes = "ui/viewres/dungeon/v4a2_dungeontaskview.prefab",
+	layer = "POPUP_TOP",
+	viewType = ViewType.Normal,
+	anim = ViewAnim.Internal,
+	tabRes = {
+		{
+			{
+				NavigateButtonsView.prefabPath
+			}
+		}
+	},
+	otherRes = {
+		[1] = "ui/viewres/dungeon/v4a2_dungeontaskitem.prefab"
+	}
+}
 module_views.SonnetInterchapterGetView = {
 	destroy = 0,
 	container = "SonnetInterchapterGetViewContainer",
@@ -23539,6 +23252,7 @@ VersionActivity3_8ViewDefine.init(module_views)
 VersionActivity3_9ViewDefine.init(module_views)
 VersionActivity4_0ViewDefine.init(module_views)
 VersionActivity4_1ViewDefine.init(module_views)
+VersionActivity4_2ViewDefine.init(module_views)
 
 module_views.GMYeShuMeiView = {
 	destroy = 0,
@@ -26243,15 +25957,9 @@ module_views.V3a4_Chg_ResultView = {
 		}
 	}
 }
-module_views.WarmUp = {
-	destroy = 0,
-	container = "WarmUpContainer",
-	bgBlur = 0,
-	mainRes = "ui/viewres/warmup/warmup.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Normal,
-	anim = ViewAnim.Default
-}
+
+WarmUpViewDefine.init(module_views)
+
 module_views.LamonaLevelView = {
 	destroy = 0,
 	container = "LamonaLevelViewContainer",
@@ -26838,15 +26546,6 @@ module_views.V3a8_DragonBoatActivity_PanelView = {
 	viewType = ViewType.Modal,
 	anim = ViewAnim.Default
 }
-module_views.V3a8_WarmUp = {
-	destroy = 0,
-	container = "V3a8_WarmUpContainer",
-	bgBlur = 0,
-	mainRes = "ui/viewres/warmup/v3a8_warmup.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Normal,
-	anim = ViewAnim.Default
-}
 
 AtomicDungeonMapViewDefine.init(module_views)
 AtomicViewDefine.init(module_views)
@@ -27140,16 +26839,6 @@ module_views.V3a9_BDuckLinkagePatFaceView = {
 	viewType = ViewType.Modal,
 	anim = ViewAnim.Internal
 }
-module_views.V3a9_WarmUp = {
-	destroy = 0,
-	container = "V3a9_WarmUpContainer",
-	bgBlur = 0,
-	mainRes = "ui/viewres/warmup/warmup1.prefab",
-	layer = "POPUP_TOP",
-	viewType = ViewType.Normal,
-	anim = ViewAnim.Default
-}
-module_views.WarmUp1 = module_views.V3a9_WarmUp
 module_views.DungeonRecheckElementsView = {
 	destroy = 0,
 	container = "DungeonRecheckElementsViewContainer",
@@ -27241,6 +26930,9 @@ module_views.SettingsCurrencyView = {
 	viewType = ViewType.Modal,
 	anim = ViewAnim.Default
 }
+
+TacViewDefine.init(module_views)
+
 module_views.CharacterNormalSkinView = {
 	destroy = 0,
 	container = "CharacterNormalSkinViewContainer",
@@ -27360,6 +27052,66 @@ module_views.V4a1_Library_Loading = {
 	mainRes = "ui/viewres/versionactivity_4_1/v4a1_library/v4a1_library_loading.prefab",
 	layer = "TOP",
 	viewType = ViewType.Normal
+}
+
+V4a2_LibraryViewDefine.init(module_views)
+
+module_views.V4a2_VertinSkinPanelView = {
+	destroy = 0,
+	container = "V4a2_VertinSkinPanelViewContainer",
+	bgBlur = 1,
+	mainRes = "ui/viewres/versionactivity_4_2/v4a2_vertinskin/v4a2_vertinskinpanel.prefab",
+	layer = "POPUP_TOP",
+	viewType = ViewType.Normal,
+	anim = ViewAnim.Default
+}
+module_views.V4a2_VertinSkinFullView = {
+	destroy = 0,
+	container = "V4a2_VertinSkinFullViewContainer",
+	mainRes = "ui/viewres/versionactivity_4_2/v4a2_vertinskin/v4a2_vertinskinfull2.prefab",
+	layer = "POPUP_TOP",
+	viewType = ViewType.Normal,
+	anim = ViewAnim.Internal,
+	tabRes = {
+		{
+			{
+				NavigateButtonsView.prefabPath
+			}
+		}
+	}
+}
+module_views.V4a2_VertinSkinFull2View = {
+	destroy = 0,
+	container = "V4a2_VertinSkinFull2ViewContainer",
+	mainRes = "ui/viewres/versionactivity_4_2/v4a2_vertinskin/v4a2_vertinskinfull.prefab",
+	layer = "POPUP_TOP",
+	viewType = ViewType.Full,
+	anim = ViewAnim.Internal,
+	tabRes = {
+		{
+			{
+				NavigateButtonsView.prefabPath
+			}
+		}
+	}
+}
+module_views.V4a2_NationalGiftFullView = {
+	destroy = 0,
+	container = "V4a2_NationalGiftFullViewContainer",
+	bgBlur = 0,
+	mainRes = "ui/viewres/activity/v4a2_activitynationalgiftview.prefab",
+	layer = "POPUP_TOP",
+	viewType = ViewType.Normal,
+	anim = ViewAnim.Default
+}
+module_views.V4a2_NationalGiftBuyTipView = {
+	destroy = 0,
+	container = "V4a2_NationalGiftBuyTipViewContainer",
+	bgBlur = 1,
+	mainRes = "ui/viewres/activity/v4a2_activitynationalgifttipsview.prefab",
+	layer = "POPUP_TOP",
+	viewType = ViewType.Normal,
+	anim = ViewAnim.Default
 }
 
 local ViewName = {}

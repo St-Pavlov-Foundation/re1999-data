@@ -28,12 +28,10 @@ function Activity191Config:reqConfigNames()
 		"activity191_ex_level",
 		"activity191_eff_desc",
 		"activity191_relation_select",
-		"activity191_summon"
+		"activity191_summon",
+		"activity191_roulette_const",
+		"activity191_roulette_parts"
 	}
-end
-
-function Activity191Config:onInit()
-	return
 end
 
 function Activity191Config:onConfigLoaded(configName, configTable)
@@ -95,7 +93,7 @@ function Activity191Config:onConfigLoaded(configName, configTable)
 end
 
 function Activity191Config:getRoleCoByNativeId(roleId, star, try)
-	local actId = Activity191Model.instance:getCurActId()
+	local actId = Activity191Model.instance:getActId()
 	local actCfgs = self._roleId2CfgMap[actId]
 
 	if actCfgs and actCfgs[roleId] and actCfgs[roleId][star] then
@@ -154,7 +152,7 @@ function Activity191Config:getEnhanceCo(actId, enhanceId)
 end
 
 function Activity191Config:getRelationCoList(tag)
-	local actId = Activity191Model.instance:getCurActId()
+	local actId = Activity191Model.instance:getActId()
 	local actCfgs = self._relationCfgMap[actId]
 
 	if actCfgs and actCfgs[tag] then
@@ -167,7 +165,7 @@ end
 function Activity191Config:getRelationCo(tag, level)
 	level = level or 0
 
-	local actId = Activity191Model.instance:getCurActId()
+	local actId = Activity191Model.instance:getActId()
 	local cfgMap = self._relationCfgMap[actId]
 
 	if cfgMap and cfgMap[tag] and cfgMap[tag][level] then
@@ -384,7 +382,7 @@ Activity191Config.AttrIdToFieldName = {
 }
 
 function Activity191Config:getBossCfgMap()
-	local actId = Activity191Model.instance:getCurActId()
+	local actId = Activity191Model.instance:getActId()
 
 	if self._bossCfgMap[actId] then
 		return self._bossCfgMap[actId]
@@ -420,6 +418,26 @@ function Activity191Config:getRankCfg(rank)
 		return rankCfg
 	else
 		logError(string.format("斗蛐蛐事件表_战力等级表不存在配置 战力等级: %s", rank))
+	end
+end
+
+function Activity191Config:getRouletteConstValue(id)
+	local value = lua_activity191_roulette_const.configDict[id].value
+
+	if value then
+		return value
+	else
+		logError(string.format("斗蛐蛐转盘表_常量表不存在配置 ID: %s", id))
+	end
+end
+
+function Activity191Config:getRoulettePartsCfg(id)
+	local partCfg = lua_activity191_roulette_parts.configDict[id]
+
+	if partCfg then
+		return partCfg
+	else
+		logError(string.format("斗蛐蛐转盘表_装饰效果表不存在配置 ID: %s", id))
 	end
 end
 

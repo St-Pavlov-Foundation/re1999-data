@@ -12,6 +12,8 @@ function NecrologistStoryTextAnimWord:ctor(comp)
 end
 
 function NecrologistStoryTextAnimWord:_onPlay()
+	self.metaText = TextTagParser.strip(self.metaText)
+
 	self:setText(self.metaText)
 	ZProj.UGUIHelper.RebuildLayout(self.transform.parent)
 

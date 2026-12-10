@@ -217,7 +217,8 @@ function Act191HeroEditView:_btnquickeditOnClick()
 end
 
 function Act191HeroEditView:_editableInitView()
-	self.actId = Activity191Model.instance:getCurActId()
+	self.simageDestiny = gohelper.findChildSingleImage(self._goDestinyUnLock, "stone")
+	self.actId = Activity191Model.instance:getActId()
 	self._detailPassiveTables = {}
 	self._goScrollContent = gohelper.findChild(self.viewGO, "#go_rolecontainer/#scroll_card/scrollcontent")
 	self._imgBg = gohelper.findChildSingleImage(self.viewGO, "bg/bgimg")
@@ -312,6 +313,13 @@ function Act191HeroEditView:refreshDestiny()
 	if string.nilorempty(self.config.facetsId) then
 		gohelper.setActive(self._goDestiny, false)
 	else
+		local stoneId = self.gameInfo:getStoneId(self.config)
+		local co = CharacterDestinyConfig.instance:getDestinyFacetConsumeCo(stoneId)
+
+		if co then
+			self.simageDestiny:LoadImage(ResUrl.getDestinyIcon(co.icon))
+		end
+
 		gohelper.setActive(self._goDestiny, true)
 	end
 end

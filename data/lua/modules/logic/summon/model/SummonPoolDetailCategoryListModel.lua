@@ -91,7 +91,7 @@ end
 
 function SummonPoolDetailCategoryListModel.buildLuckyBagDict(poolId)
 	local poolCo = SummonConfig.instance:getSummonPool(poolId)
-	local luckyBagIds = SummonConfig.instance:getSummonLuckyBag(poolId)
+	local luckyBagIds = SummonConfig.instance:sortLuckyBagIdsByOrder(poolId, SummonConfig.instance:getSummonLuckyBag(poolId))
 	local resultIds = {}
 	local resultArrs = {}
 

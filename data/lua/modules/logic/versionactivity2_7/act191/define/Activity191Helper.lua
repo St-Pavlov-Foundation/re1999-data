@@ -351,4 +351,49 @@ function Activity191Helper.getFetterActiveLvl(tag, count)
 	return activeLevel
 end
 
+function Activity191Helper.buildRingPosSet(startPos, endPos)
+	local posSet = {}
+
+	if endPos < startPos then
+		endPos = endPos + Activity191Enum.GridCount
+	end
+
+	for i = startPos, endPos do
+		posSet[(i - 1) % Activity191Enum.GridCount + 1] = true
+	end
+
+	return posSet
+end
+
+function Activity191Helper.buildCenterSpreadPosList(centerPos, cnt)
+	local half = math.floor((cnt - 1) / 2)
+	local list = {}
+
+	for i = 0, cnt - 1 do
+		list[#list + 1] = (centerPos - half + i - 1) % Activity191Enum.GridCount + 1
+	end
+
+	return list
+end
+
+function Activity191Helper.setWheelPartRes(image, config)
+	local pathType = config.path
+
+	if pathType == 1 then
+		UISpriteSetMgr.instance:setAct174Sprite(image, config.res)
+	elseif pathType == 2 then
+		UISpriteSetMgr.instance:setCommonSprite(image, config.res)
+	elseif pathType == 3 then
+		UISpriteSetMgr.instance:setAct1742Sprite(image, config.res)
+	end
+end
+
+function Activity191Helper.getFreeBuyCount()
+	local gameInfo = Activity191Model.instance:getActInfo():getGameInfo()
+	local nodeDetailMO = gameInfo and gameInfo:getNodeDetailMo()
+	local shopInfo = nodeDetailMO and nodeDetailMO.rouletteShop
+
+	return shopInfo and shopInfo.freeBuyNum or 0
+end
+
 return Activity191Helper

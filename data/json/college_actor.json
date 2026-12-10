@@ -206,5 +206,13 @@
     "rarity": 1,
     "avatar": "headicon_small_14",
     "pieceAsset": "v4a0_m_s08_hddt_qz_xt_woman"
+  },
+  {
+    "id": 4020009,
+    "name": "老骨头",
+    "type": "unique",
+    "rarity": 3,
+    "avatar": "headicon_small_7",
+    "pieceAsset": "v4a2_m_s08_college_gutou"
   }
 ]

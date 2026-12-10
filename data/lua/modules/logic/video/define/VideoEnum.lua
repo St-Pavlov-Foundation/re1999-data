@@ -33,6 +33,11 @@ VideoEnum.ErrorCode = {
 	LoadFailed = 100,
 	None = 0
 }
+VideoEnum.FinishReason = {
+	OverTime = 3,
+	Skipped = 2,
+	Normal = 1
+}
 
 function VideoEnum.getPlayerStatusEnumName(status)
 	if status == VideoEnum.PlayerStatus.MetaDataReady then

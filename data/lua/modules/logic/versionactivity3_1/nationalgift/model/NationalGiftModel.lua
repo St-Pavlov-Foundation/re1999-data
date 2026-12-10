@@ -146,6 +146,47 @@ function NationalGiftModel:getCurVersionActId()
 	return ActivityConfig.instance:getConstAsNum(9, VersionActivity3_3Enum.ActivityId.NationalGift)
 end
 
+local sOldPrefabBonusCount = 5
+local ActId2ViewName = {
+	[ActivityEnum.Activity.V4a2_NationalGift] = {
+		full = "V4a2_NationalGiftFullView",
+		buyTip = "V4a2_NationalGiftBuyTipView"
+	}
+}
+local ViewKey2BranchKey = {
+	full = "NationalGiftFullView",
+	buyTip = "NationalGiftBuyTipView"
+}
+
+function NationalGiftModel:getViewNameByActId(viewKey, defaultViewName)
+	local actId = self:getCurVersionActId()
+	local viewCfg = ActId2ViewName[actId]
+
+	if viewCfg and viewCfg[viewKey] then
+		local viewName = ViewName[viewCfg[viewKey]]
+
+		if viewName then
+			return viewName
+		end
+
+		logError(string.format("NationalGiftModel:getViewNameByActId ActId2ViewName 声明的 %s 未在 module_views 注册，回落到分支版本路由", viewCfg[viewKey]))
+	else
+		local bonusCos = NationalGiftConfig.instance:getBonusCos(actId)
+
+		if bonusCos and #bonusCos > sOldPrefabBonusCount then
+			logError(string.format("NationalGiftModel:getViewNameByActId actId=%s 奖励已超过 %s 档，但 ActId2ViewName 未声明 %s 视图，回落到分支版本路由", tostring(actId), sOldPrefabBonusCount, viewKey))
+		end
+	end
+
+	local branchKey = ViewKey2BranchKey[viewKey]
+
+	if not branchKey then
+		return defaultViewName
+	end
+
+	return GameBranchMgr.instance:Vxax_ViewName(branchKey, defaultViewName)
+end
+
 NationalGiftModel.instance = NationalGiftModel.New()
 
 return NationalGiftModel

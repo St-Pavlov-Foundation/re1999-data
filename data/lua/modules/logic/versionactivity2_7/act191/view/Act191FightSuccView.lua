@@ -50,7 +50,7 @@ function Act191FightSuccView:_btnDataOnClick()
 end
 
 function Act191FightSuccView:_editableInitView()
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 	self._uiSpine = GuiModelAgent.Create(self._goSpine, true)
 
 	self._uiSpine:useRT()
@@ -280,7 +280,7 @@ function Act191FightSuccView:refreshReward()
 		if self.isWin then
 			local isAuto = FightDataHelper.fieldMgr.customData[FightCustomData.CustomDataType.Act191].auto
 			local rewardKey = isAuto and "autoRewardView" or "rewardView"
-			local typeKey = Activity191Enum.NodeType2Key[self.nodeDetailMo.type]
+			local typeKey = Activity191Enum.NodeType2Name[self.nodeDetailMo.type]
 			local matchCo = lua_activity191_pvp_match.configDict[typeKey]
 			local rewardList = GameUtil.splitString2(matchCo[rewardKey], true)
 

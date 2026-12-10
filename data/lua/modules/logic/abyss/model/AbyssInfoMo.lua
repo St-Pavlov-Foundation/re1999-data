@@ -53,19 +53,17 @@ function AbyssInfoMo:updateHeroUseInfo()
 			local snapshotType = ModuleEnum.HeroGroupSnapshotType.Abyss
 			local heroGroupMO = HeroGroupSnapshotModel.instance:getHeroGroupInfo(snapshotType, stageInfo.heroGroupSubId, true)
 
-			if not heroGroupMO or not heroGroupMO.heroList then
-				return
-			end
+			if heroGroupMO and heroGroupMO.heroList then
+				for _, heroUid in ipairs(heroGroupMO.heroList) do
+					if heroUid and tonumber(heroUid) > 0 then
+						local heroMo = HeroModel.instance:getById(heroUid)
+						local heroId = heroMo and heroMo.heroId or 0
 
-			for _, heroUid in ipairs(heroGroupMO.heroList) do
-				if heroUid and tonumber(heroUid) > 0 then
-					local heroMo = HeroModel.instance:getById(heroUid)
-					local heroId = heroMo and heroMo.heroId or 0
-
-					if not self.useHeroTimeDic[heroId] then
-						self.useHeroTimeDic[heroId] = stageInfo.lastUpdateTime
-					else
-						self.useHeroTimeDic[heroId] = math.max(self.useHeroTimeDic[heroId], stageInfo.lastUpdateTime)
+						if not self.useHeroTimeDic[heroId] then
+							self.useHeroTimeDic[heroId] = stageInfo.lastUpdateTime
+						else
+							self.useHeroTimeDic[heroId] = math.max(self.useHeroTimeDic[heroId], stageInfo.lastUpdateTime)
+						end
 					end
 				end
 			end
@@ -98,7 +96,7 @@ function AbyssInfoMo:updateSingleInfo(stageInfo, sort)
 		local stageMo
 
 		if self.stageInfoDic[stageInfo.stageId] then
-			stageMo = self.stageInfoDic[stageInfo]
+			stageMo = self.stageInfoDic[stageInfo.stageId]
 
 			if stageMo:isChallenged() then
 				for _, heroId in ipairs(stageMo.heroList) do

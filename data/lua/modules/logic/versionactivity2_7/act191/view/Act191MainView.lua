@@ -66,7 +66,7 @@ end
 function Act191MainView:_btnEnterGameOnClick()
 	Act191StatController.instance:statButtonClick(self.viewName, "_btnEnterGameOnClick")
 
-	local actId = Activity191Model.instance:getCurActId()
+	local actId = Activity191Model.instance:getActId()
 	local gameInfo = Activity191Model.instance:getActInfo():getGameInfo()
 
 	if gameInfo.state == Activity191Enum.GameState.None then
@@ -93,7 +93,7 @@ end
 function Act191MainView:_editableInitView()
 	self.badgeGoParent = gohelper.findChild(self.viewGO, "go_achieve/scroll_achieve/viewport/content")
 	self.badgeGo = gohelper.findChild(self.viewGO, "go_achieve/scroll_achieve/viewport/content/go_achievementicon")
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 end
 
 function Act191MainView:onOpen()
@@ -152,7 +152,7 @@ function Act191MainView:initRule()
 end
 
 function Act191MainView:refreshCurrency()
-	local currencyMo = CurrencyModel.instance:getCurrency(CurrencyEnum.CurrencyType.V3a8DouQuQu)
+	local currencyMo = CurrencyModel.instance:getCurrency(CurrencyEnum.CurrencyType.V4a2DouQuQu)
 
 	self._txtnum.text = currencyMo.quantity
 end

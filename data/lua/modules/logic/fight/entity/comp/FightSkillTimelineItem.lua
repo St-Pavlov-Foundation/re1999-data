@@ -253,17 +253,27 @@ function FightSkillTimelineItem:onLogicExit()
 end
 
 function FightSkillTimelineItem:dealDamageFromLostHp()
+	local flowParallel = self:com_registFlowParallel()
+
 	for i, v in ipairs(self.fightStepData.actEffect) do
-		if v.effectType == FightEnum.EffectType.DAMAGEFROMLOSTHP then
+		local effectType = v.effectType
+
+		if effectType == FightEnum.EffectType.DAMAGEFROMLOSTHP then
 			self.flowForDamageFromLostHp = self.flowForDamageFromLostHp or self:com_registFlowSequence()
 
 			self.flowForDamageFromLostHp:registWork(FightWorkDamageFromLostHp, self.fightStepData, v)
+		end
+
+		if effectType == FightEnum.EffectType.DEVICEPOWERCHANGE and v.effectNum1 == 1 then
+			flowParallel:registWork(FightWorkDevicePowerChange374, self.fightStepData, v)
 		end
 	end
 
 	if self.flowForDamageFromLostHp then
 		self.flowForDamageFromLostHp:start()
 	end
+
+	flowParallel:start()
 end
 
 return FightSkillTimelineItem

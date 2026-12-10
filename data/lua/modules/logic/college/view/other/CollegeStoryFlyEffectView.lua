@@ -3,12 +3,20 @@
 module("modules.logic.college.view.other.CollegeStoryFlyEffectView", package.seeall)
 
 local CollegeStoryFlyEffectView = class("CollegeStoryFlyEffectView", BaseView)
-
-CollegeStoryFlyEffectView.StartPosition = Vector2.New(0, 0)
+local StartPosition = Vector2.New(0, 0)
+local flyType = {
+	Buff = 2,
+	Story = 1
+}
 
 function CollegeStoryFlyEffectView:onInitView()
 	self._goMilestoneEntry = gohelper.findChild(self.viewGO, "Left/Btns/#btn_progress/bg")
+	self._tranBuffEntry = gohelper.findChild(self.viewGO, "Left/Btns/#btn_buff/clickarea").transform
 	self._tranMilestoneEntry = self._goMilestoneEntry.transform
+	self._trans = self:getUserDataTb_()
+	self._trans[flyType.Story] = self._tranMilestoneEntry
+	self._trans[flyType.Buff] = self._tranBuffEntry
+	self._goFlyEffects = self:getUserDataTb_()
 	self._ignoreViewList = {
 		ViewName.CollegeToastView,
 		ViewName.CollegeCurrencyTipsView,
@@ -25,47 +33,52 @@ end
 
 function CollegeStoryFlyEffectView:addEvents()
 	self:addEventCb(CollegeController.instance, CollegeEvent.OnFlyStoryEffect, self._onFlyStoryEffect, self)
+	self:addEventCb(CollegeController.instance, CollegeEvent.OnFlyBuffEffect, self._onFlyBuffEffect, self)
 end
 
 function CollegeStoryFlyEffectView:removeEvents()
 	return
 end
 
-function CollegeStoryFlyEffectView:_onFlyStoryEffect(storyId)
-	self._storyId = storyId
+function CollegeStoryFlyEffectView:_onFlyBuffEffect()
+	self:flyEffectTo(flyType.Buff)
+end
 
+function CollegeStoryFlyEffectView:_onFlyStoryEffect()
 	TaskDispatcher.cancelTask(self._tryFlyStoryEffect, self)
 	TaskDispatcher.runDelay(self._tryFlyStoryEffect, self, 0.3)
 end
 
 function CollegeStoryFlyEffectView:_tryFlyStoryEffect()
-	if not self._storyId then
-		return
-	end
-
 	local isTop = ViewHelper.instance:checkViewOnTheTop(self.viewName, self._ignoreViewList)
 
 	if not isTop or not CollegeModel.instance:isViewVisible(self.viewName) then
 		return
 	end
 
-	self:checkStoryFlyEffectInit()
-	gohelper.setActive(self._goFlyEffect, true)
-
-	local endPosition = recthelper.rectToRelativeAnchorPos(self._tranMilestoneEntry.position, self._tranFlyEffect)
-
-	self._flyEffectComp.startPosition = CollegeStoryFlyEffectView.StartPosition
-	self._flyEffectComp.endPosition = endPosition
-
-	self._flyEffectComp:StartFlying()
+	self:flyEffectTo(flyType.Story)
 end
 
-function CollegeStoryFlyEffectView:checkStoryFlyEffectInit()
-	if not self._flyEffectComp then
-		self._goFlyEffect = self:getResInst(CollegeEnum.PrefabPath.FlyEffect, self.viewGO, "#go_FlyEffect")
-		self._tranFlyEffect = self._goFlyEffect.transform
-		self._flyEffectComp = gohelper.findChildComponent(self._goFlyEffect, "fly", typeof(UnityEngine.UI.UIFlying))
+function CollegeStoryFlyEffectView:flyEffectTo(type)
+	local flyEffect = self:getFlyEffect(type)
+	local endPosition = recthelper.rectToRelativeAnchorPos(self._trans[type].position, flyEffect.transform)
+
+	flyEffect.startPosition = StartPosition
+	flyEffect.endPosition = endPosition
+
+	flyEffect:StartFlying()
+end
+
+function CollegeStoryFlyEffectView:getFlyEffect(type)
+	if not self._goFlyEffects[type] then
+		local goFlyEffect = self:getResInst(CollegeEnum.PrefabPath.FlyEffect, self.viewGO, "#go_FlyEffect")
+
+		gohelper.setActive(goFlyEffect, true)
+
+		self._goFlyEffects[type] = gohelper.findChildComponent(goFlyEffect, "fly", typeof(UnityEngine.UI.UIFlying))
 	end
+
+	return self._goFlyEffects[type]
 end
 
 function CollegeStoryFlyEffectView:onClose()

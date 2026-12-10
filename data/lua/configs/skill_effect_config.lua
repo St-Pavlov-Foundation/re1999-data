@@ -2,8 +2,8 @@
 
 local __result = {}
 
-__result[24534] = true
-__result[24534] = nil
+__result[24956] = true
+__result[24956] = nil
 
 local __idx = 0
 local __src = require("configs.skill_effect_config_1")

@@ -3,13 +3,13 @@
 module("modules.logic.college.model.CollegeRoleDispatchListModel", package.seeall)
 
 local CollegeRoleDispatchListModel = class("CollegeRoleDispatchListModel", CollegeRoleListModel)
-local LocationMo, SelectMo
+local TempSelf
 
 function CollegeRoleDispatchListModel:initList(selectMo, slotIndex, locationMo)
-	LocationMo = locationMo or LocationMo
-	SelectMo = selectMo or SelectMo
+	self._locationMo = locationMo
+	self._selectMo = selectMo
 	self._isBatch = false
-	self._maxDispatchNum = LocationMo and LocationMo.slotNum
+	self._maxDispatchNum = locationMo and locationMo.slotNum
 	self._maxDispatchNum = self._maxDispatchNum or 0
 	self._slotIndex = slotIndex or self._slotIndex
 
@@ -17,10 +17,16 @@ function CollegeRoleDispatchListModel:initList(selectMo, slotIndex, locationMo)
 	local characters = {}
 
 	tabletool.addValues(characters, characterBox and characterBox.characters)
+
+	TempSelf = self
+
 	table.sort(characters, self._characterSortFunc)
+
+	TempSelf = nil
+
 	self:setList(characters)
 
-	local selectIndex = self:getIndex(SelectMo) or 1
+	local selectIndex = self:getIndex(selectMo) or 1
 
 	self:selectCell(selectIndex, true)
 end
@@ -30,25 +36,31 @@ function CollegeRoleDispatchListModel:refreshList()
 end
 
 function CollegeRoleDispatchListModel._characterSortFunc(aRoleMo, bRoleMo)
-	if aRoleMo.inLocationStatus ~= bRoleMo.inLocationStatus then
-		if aRoleMo.inLocationStatus == LocationMo or bRoleMo.inLocationStatus == LocationMo then
-			return aRoleMo.inLocationStatus == LocationMo
-		elseif not aRoleMo.inLocationStatus or not bRoleMo.inLocationStatus then
-			return bRoleMo.inLocationStatus and bRoleMo.inLocationStatus ~= LocationMo
-		end
-	elseif aRoleMo.inLocationStatus == LocationMo and bRoleMo.inLocationStatus == LocationMo then
-		local aIndex = LocationMo.characterUidIndex[aRoleMo.uid]
-		local bIndex = LocationMo.characterUidIndex[bRoleMo.uid]
+	local self = TempSelf
 
-		if aRoleMo == SelectMo or bRoleMo == SelectMo then
-			return aRoleMo == SelectMo
+	if aRoleMo.inOrder ~= bRoleMo.inOrder then
+		return bRoleMo.inOrder
+	end
+
+	if aRoleMo.inLocationStatus ~= bRoleMo.inLocationStatus then
+		if aRoleMo.inLocationStatus == self._locationMo or bRoleMo.inLocationStatus == self._locationMo then
+			return aRoleMo.inLocationStatus == self._locationMo
+		elseif not aRoleMo.inLocationStatus or not bRoleMo.inLocationStatus then
+			return bRoleMo.inLocationStatus and bRoleMo.inLocationStatus ~= self._locationMo
+		end
+	elseif aRoleMo.inLocationStatus == self._locationMo and bRoleMo.inLocationStatus == self._locationMo then
+		local aIndex = self._locationMo.characterUidIndex[aRoleMo.uid]
+		local bIndex = self._locationMo.characterUidIndex[bRoleMo.uid]
+
+		if aRoleMo == self._selectMo or bRoleMo == self._selectMo then
+			return aRoleMo == self._selectMo
 		end
 
 		return aIndex < bIndex
 	end
 
-	local isARecommend = CollegeConfig.instance:isAnyEntryTendencyBuilding(aRoleMo.entries, LocationMo.id)
-	local isBRecommend = CollegeConfig.instance:isAnyEntryTendencyBuilding(bRoleMo.entries, LocationMo.id)
+	local isARecommend = CollegeConfig.instance:isAnyEntryTendencyBuilding(aRoleMo.entries, self._locationMo.id)
+	local isBRecommend = CollegeConfig.instance:isAnyEntryTendencyBuilding(bRoleMo.entries, self._locationMo.id)
 
 	if isARecommend ~= isBRecommend then
 		return isARecommend
@@ -99,7 +111,7 @@ function CollegeRoleDispatchListModel:switchBatch(isBatch)
 end
 
 function CollegeRoleDispatchListModel:_onSwitchToBatch()
-	local characterUidList = LocationMo.slotCharacterUid
+	local characterUidList = self._locationMo.slotCharacterUid
 
 	if not characterUidList then
 		return
@@ -156,9 +168,9 @@ function CollegeRoleDispatchListModel:getDispatchUidList()
 	else
 		local curSelectMo = self._scrollViews[1]:getFirstSelect()
 		local curSelectUid = curSelectMo and curSelectMo.uid
-		local slotActorUidList = LocationMo.slotCharacterUid
+		local slotActorUidList = self._locationMo.slotCharacterUid
 
-		for i = 1, LocationMo.slotNum do
+		for i = 1, self._locationMo.slotNum do
 			if i == self._slotIndex then
 				table.insert(uidList, curSelectUid)
 			elseif slotActorUidList[i] and slotActorUidList[i] ~= curSelectUid then
@@ -171,6 +183,14 @@ function CollegeRoleDispatchListModel:getDispatchUidList()
 end
 
 function CollegeRoleDispatchListModel:selectCell(index, isSelect)
+	local mo = self:getByIndex(index)
+
+	if isSelect and mo and mo.inOrder then
+		GameFacade.showToast(ToastEnum.CollegeCharacterInOrder_Dispatch)
+
+		return
+	end
+
 	local scrollView = self._scrollViews[1]
 
 	if isSelect and scrollView._param.multiSelect then
@@ -190,12 +210,10 @@ function CollegeRoleDispatchListModel:selectCell(index, isSelect)
 end
 
 function CollegeRoleDispatchListModel:clear()
-	LocationMo = nil
-	SelectMo = nil
+	self._locationMo = nil
+	self._selectMo = nil
 
 	CollegeRoleDispatchListModel.super.clear(self)
 end
-
-CollegeRoleDispatchListModel.instance = CollegeRoleDispatchListModel.New()
 
 return CollegeRoleDispatchListModel

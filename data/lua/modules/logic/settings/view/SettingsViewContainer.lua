@@ -14,7 +14,7 @@ function SettingsViewContainer:buildViews()
 	scrollParam.scrollDir = ScrollEnum.ScrollDirV
 	scrollParam.lineCount = 1
 	scrollParam.cellWidth = 300
-	scrollParam.cellHeight = 120
+	scrollParam.cellHeight = 110
 	scrollParam.cellSpaceH = 0
 	scrollParam.cellSpaceV = 0
 
@@ -47,7 +47,8 @@ function SettingsViewContainer:buildTabViews(tabContainerId)
 				SettingsGameView.New(),
 				SettingsLoginPageView.New()
 			}),
-			SettingsFightView.New()
+			SettingsFightView.New(),
+			SettingsDLCView.New()
 		}
 	end
 end

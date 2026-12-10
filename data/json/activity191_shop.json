@@ -388,5 +388,145 @@
     "position": 3,
     "name": "余辉商店",
     "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 3,
+    "type": "tagShop",
+    "level": 2,
+    "stage": 102,
+    "position": 3,
+    "name": "赛后补给间II",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 5,
+    "type": "tagShop",
+    "level": 3,
+    "stage": 103,
+    "position": 3,
+    "name": "赛后补给间III",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 6,
+    "type": "afterGlowShop",
+    "level": 3,
+    "stage": 0,
+    "position": 3,
+    "name": "余辉商店",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 7,
+    "type": "afterGlowShop",
+    "level": 3,
+    "stage": 0,
+    "position": 3,
+    "name": "余辉商店",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 8,
+    "type": "afterGlowShop",
+    "level": 3,
+    "stage": 0,
+    "position": 3,
+    "name": "余辉商店",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 9,
+    "type": "afterGlowShop",
+    "level": 3,
+    "stage": 0,
+    "position": 3,
+    "name": "余辉商店",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 10,
+    "type": "afterGlowShop",
+    "level": 3,
+    "stage": 0,
+    "position": 3,
+    "name": "余辉商店",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 11,
+    "type": "afterGlowShop",
+    "level": 3,
+    "stage": 0,
+    "position": 3,
+    "name": "余辉商店",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 12,
+    "type": "afterGlowShop",
+    "level": 3,
+    "stage": 0,
+    "position": 3,
+    "name": "余辉商店",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 13,
+    "type": "afterGlowShop",
+    "level": 3,
+    "stage": 0,
+    "position": 3,
+    "name": "余辉商店",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 14,
+    "type": "afterGlowShop",
+    "level": 3,
+    "stage": 0,
+    "position": 3,
+    "name": "余辉商店",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 15,
+    "type": "afterGlowShop",
+    "level": 3,
+    "stage": 0,
+    "position": 3,
+    "name": "余辉商店",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 16,
+    "type": "afterGlowShop",
+    "level": 3,
+    "stage": 0,
+    "position": 3,
+    "name": "余辉商店",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
+  },
+  {
+    "activityId": 14216,
+    "id": 17,
+    "type": "afterGlowShop",
+    "level": 3,
+    "stage": 0,
+    "position": 3,
+    "name": "余辉商店",
+    "desc": "它能察觉到偶人间的芯灵感应，从而精挑细选一些特定的偶人"
   }
 ]

@@ -21,7 +21,7 @@ function FullScreenVideoView:removeEvents()
 end
 
 function FullScreenVideoView:_btnskipOnClick()
-	self:onPlayVideoDone()
+	self:onPlayVideoDone(VideoEnum.FinishReason.Skipped)
 end
 
 function FullScreenVideoView:onOpen()
@@ -84,7 +84,7 @@ function FullScreenVideoView:videoStatusUpdate(path, status, errorCode)
 	end
 end
 
-function FullScreenVideoView:onPlayVideoDone()
+function FullScreenVideoView:onPlayVideoDone(reason)
 	if self.videoDone then
 		return
 	end
@@ -103,11 +103,11 @@ function FullScreenVideoView:onPlayVideoDone()
 		self.doneCb(self.doneCbObj)
 	end
 
-	VideoController.instance:dispatchEvent(VideoEvent.OnVideoPlayFinished)
+	VideoController.instance:dispatchEvent(VideoEvent.OnVideoPlayFinished, reason or VideoEnum.FinishReason.Normal)
 end
 
 function FullScreenVideoView:onVideoOverTime()
-	self:onPlayVideoDone()
+	self:onPlayVideoDone(VideoEnum.FinishReason.OverTime)
 end
 
 function FullScreenVideoView:_onViewOpen(viewName)

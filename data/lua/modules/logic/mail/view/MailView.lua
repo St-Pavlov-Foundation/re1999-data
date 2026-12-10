@@ -297,6 +297,10 @@ function MailView:_updateSelectMail(mo)
 
 	self._selectMO = mo
 
+	if self.viewContainer then
+		self.viewContainer:dispatchEvent(MailEvent.UpdateSelectMail, mo)
+	end
+
 	gohelper.setActive(self._goright, self._selectMO)
 
 	local count = MailModel.instance:getCount()

@@ -1,0 +1,632 @@
+[
+  {
+    "id": 60001,
+    "name": "独家甄选",
+    "type": 1,
+    "group": 1,
+    "quality": 1,
+    "desc": "立即获取1名1级随机团员，此后每次大篷车升级时再次获取该团员",
+    "icon": "tac_event_icon_8"
+  },
+  {
+    "id": 60002,
+    "name": "独家甄选",
+    "type": 1,
+    "group": 1,
+    "quality": 2,
+    "desc": "立即获取1名2级随机团员，此后每次大篷车升级时再次获取该团员",
+    "icon": "tac_event_icon_9"
+  },
+  {
+    "id": 60003,
+    "name": "",
+    "type": 1,
+    "group": 1,
+    "quality": 3,
+    "desc": "",
+    "icon": "tac_event_icon_10"
+  },
+  {
+    "id": 60004,
+    "name": "开场补给",
+    "type": 1,
+    "group": 2,
+    "quality": 1,
+    "desc": "开战时，所有我方团员获取15%最大生命护盾",
+    "icon": "tac_event_icon_8"
+  },
+  {
+    "id": 60005,
+    "name": "开场补给",
+    "type": 1,
+    "group": 2,
+    "quality": 2,
+    "desc": "开战时，所有我方团员获取25%最大生命护盾",
+    "icon": "tac_event_icon_9"
+  },
+  {
+    "id": 60006,
+    "name": "开场补给",
+    "type": 1,
+    "group": 2,
+    "quality": 3,
+    "desc": "开战时，所有我方团员获取40%最大生命护盾",
+    "icon": "tac_event_icon_10"
+  },
+  {
+    "id": 60007,
+    "name": "",
+    "type": 1,
+    "group": 3,
+    "quality": 1,
+    "desc": "",
+    "icon": "tac_event_icon_8"
+  },
+  {
+    "id": 60008,
+    "name": "新型号引擎",
+    "type": 1,
+    "group": 3,
+    "quality": 2,
+    "desc": "我方团员减少10%体型，提升25%攻速/移速",
+    "icon": "tac_event_icon_9"
+  },
+  {
+    "id": 60009,
+    "name": "新型号引擎",
+    "type": 1,
+    "group": 3,
+    "quality": 3,
+    "desc": "我方团员减少10%体型，提升40%攻速/移速",
+    "icon": "tac_event_icon_10"
+  },
+  {
+    "id": 60010,
+    "name": "",
+    "type": 1,
+    "group": 4,
+    "quality": 1,
+    "desc": "",
+    "icon": "tac_event_icon_8"
+  },
+  {
+    "id": 60011,
+    "name": "平稳驾驶指南",
+    "type": 1,
+    "group": 4,
+    "quality": 2,
+    "desc": "我方团员增加10%体型，提升15%基础生命/基础防御",
+    "icon": "tac_event_icon_9"
+  },
+  {
+    "id": 60012,
+    "name": "平稳驾驶指南",
+    "type": 1,
+    "group": 4,
+    "quality": 3,
+    "desc": "我方团员增加10%体型，提升30%基础生命/基础防御",
+    "icon": "tac_event_icon_10"
+  },
+  {
+    "id": 60013,
+    "name": "",
+    "type": 1,
+    "group": 5,
+    "quality": 1,
+    "desc": "",
+    "icon": "tac_event_icon_8"
+  },
+  {
+    "id": 60014,
+    "name": "专属赠品",
+    "type": 1,
+    "group": 5,
+    "quality": 2,
+    "desc": "每当1名我方团员升至5级，立即获取1名1级该团员，每回合首次触发时额外获取7「小小星辉」",
+    "icon": "tac_event_icon_9"
+  },
+  {
+    "id": 60015,
+    "name": "专属赠品",
+    "type": 1,
+    "group": 5,
+    "quality": 3,
+    "desc": "每当1名我方团员升至5级，立即获取1名2级该团员，每回合首次触发时额外获取7「小小星辉」",
+    "icon": "tac_event_icon_10"
+  },
+  {
+    "id": 60016,
+    "name": "",
+    "type": 1,
+    "group": 6,
+    "quality": 1,
+    "desc": "",
+    "icon": "tac_event_icon_8"
+  },
+  {
+    "id": 60017,
+    "name": "前排互动指引",
+    "type": 1,
+    "group": 6,
+    "quality": 2,
+    "desc": "开战时，我方最前一列每存在1名团员，该列所有团员提升1.5%生命/防御",
+    "icon": "tac_event_icon_9"
+  },
+  {
+    "id": 60018,
+    "name": "前排互动指引",
+    "type": 1,
+    "group": 6,
+    "quality": 3,
+    "desc": "开战时，我方最前一列每存在1名团员，该列所有团员提升2.5%生命/防御",
+    "icon": "tac_event_icon_10"
+  },
+  {
+    "id": 60019,
+    "name": "",
+    "type": 1,
+    "group": 7,
+    "quality": 1,
+    "desc": "",
+    "icon": "tac_event_icon_8"
+  },
+  {
+    "id": 60020,
+    "name": "后排绝佳视野",
+    "type": 1,
+    "group": 7,
+    "quality": 2,
+    "desc": "开战时，我方最后一列团员生命降为80%，获取25%伤害增幅",
+    "icon": "tac_event_icon_9"
+  },
+  {
+    "id": 60021,
+    "name": "后排绝佳视野",
+    "type": 1,
+    "group": 7,
+    "quality": 3,
+    "desc": "开战时，我方最后一列团员生命降为80%，获取40%伤害增幅",
+    "icon": "tac_event_icon_10"
+  },
+  {
+    "id": 60022,
+    "name": "",
+    "type": 1,
+    "group": 8,
+    "quality": 1,
+    "desc": "",
+    "icon": "tac_event_icon_8"
+  },
+  {
+    "id": 60023,
+    "name": "为狂欢加码",
+    "type": 1,
+    "group": 8,
+    "quality": 2,
+    "desc": "战斗进行20秒后，所有我方团员获取30%伤害增幅",
+    "icon": "tac_event_icon_9"
+  },
+  {
+    "id": 60024,
+    "name": "为狂欢加码",
+    "type": 1,
+    "group": 8,
+    "quality": 3,
+    "desc": "战斗进行20秒后，所有我方团员获取50%伤害增幅",
+    "icon": "tac_event_icon_10"
+  },
+  {
+    "id": 60025,
+    "name": "最后英雄",
+    "type": 1,
+    "group": 9,
+    "quality": 1,
+    "desc": "我方仅剩1个团员时，该团员提升45%攻击/防御/生命",
+    "icon": "tac_event_icon_8"
+  },
+  {
+    "id": 60026,
+    "name": "最后英雄",
+    "type": 1,
+    "group": 9,
+    "quality": 2,
+    "desc": "我方仅剩1个团员时，该团员提升65%攻击/防御/生命",
+    "icon": "tac_event_icon_9"
+  },
+  {
+    "id": 60027,
+    "name": "最后英雄",
+    "type": 1,
+    "group": 9,
+    "quality": 3,
+    "desc": "我方仅剩1个团员时，该团员提升100%攻击/防御/生命",
+    "icon": "tac_event_icon_10"
+  },
+  {
+    "id": 60028,
+    "name": "",
+    "type": 1,
+    "group": 10,
+    "quality": 1,
+    "desc": "",
+    "icon": "tac_event_icon_8"
+  },
+  {
+    "id": 60029,
+    "name": "魔精大变样!",
+    "type": 1,
+    "group": 10,
+    "quality": 2,
+    "desc": "我方所有团员转换为随机团员，并使至多4名随机团员升1级",
+    "icon": "tac_event_icon_9"
+  },
+  {
+    "id": 60030,
+    "name": "魔精大变样!",
+    "type": 1,
+    "group": 10,
+    "quality": 3,
+    "desc": "我方所有团员转换为随机团员，并使至多6名随机团员升1级",
+    "icon": "tac_event_icon_10"
+  },
+  {
+    "id": 60033,
+    "name": "清仓甩卖",
+    "type": 1,
+    "group": 11,
+    "quality": 3,
+    "desc": "失去当前所有星辉，然后使我方场上所有团员全部升1级（最高提升至5级）",
+    "icon": "tac_event_icon_10"
+  },
+  {
+    "id": 60035,
+    "name": "训练场地维护",
+    "type": 1,
+    "group": 12,
+    "quality": 2,
+    "desc": "突击训练达到3/5/7/9级时，提升1级大篷车等级",
+    "icon": "tac_event_icon_9"
+  },
+  {
+    "id": 60038,
+    "name": "为特训加餐",
+    "type": 1,
+    "group": 13,
+    "quality": 2,
+    "desc": "我方团员每合成10次，获取1次基础远征团员训练",
+    "icon": "tac_event_icon_9"
+  },
+  {
+    "id": 60101,
+    "name": "选择困难专属",
+    "type": 1,
+    "group": 31,
+    "quality": 1,
+    "desc": "获取突击训练时，可以额外进行1次刷新",
+    "icon": "tac_event_icon_11"
+  },
+  {
+    "id": 60102,
+    "name": "选择困难专属",
+    "type": 1,
+    "group": 31,
+    "quality": 2,
+    "desc": "获取突击训练时，可以额外进行2次刷新",
+    "icon": "tac_event_icon_12"
+  },
+  {
+    "id": 60103,
+    "name": "",
+    "type": 1,
+    "group": 31,
+    "quality": 3,
+    "desc": "",
+    "icon": "tac_event_icon_13"
+  },
+  {
+    "id": 60104,
+    "name": "畅销榜首",
+    "type": 1,
+    "group": 32,
+    "quality": 1,
+    "desc": "每累计获取10「小小星辉」，额外获取1「小小星辉」",
+    "icon": "tac_event_icon_14"
+  },
+  {
+    "id": 60105,
+    "name": "畅销榜首",
+    "type": 1,
+    "group": 32,
+    "quality": 2,
+    "desc": "每累计获取10「小小星辉」，额外获取1「小小星辉」",
+    "icon": "tac_event_icon_15"
+  },
+  {
+    "id": 60106,
+    "name": "",
+    "type": 1,
+    "group": 32,
+    "quality": 3,
+    "desc": "",
+    "icon": "tac_event_icon_16"
+  },
+  {
+    "id": 60107,
+    "name": "定时补给",
+    "type": 1,
+    "group": 33,
+    "quality": 1,
+    "desc": "每个回合开始时，获取1次免费招募",
+    "icon": "tac_event_icon_14"
+  },
+  {
+    "id": 60108,
+    "name": "定时补给",
+    "type": 1,
+    "group": 33,
+    "quality": 2,
+    "desc": "每个回合开始时，获取2次免费招募",
+    "icon": "tac_event_icon_15"
+  },
+  {
+    "id": 60109,
+    "name": "",
+    "type": 1,
+    "group": 33,
+    "quality": 3,
+    "desc": "",
+    "icon": "tac_event_icon_16"
+  },
+  {
+    "id": 60110,
+    "name": "商店折扣",
+    "type": 1,
+    "group": 34,
+    "quality": 1,
+    "desc": "招募时，有14%概率获取1次免费招募",
+    "icon": "tac_event_icon_14"
+  },
+  {
+    "id": 60111,
+    "name": "商店折扣",
+    "type": 1,
+    "group": 34,
+    "quality": 2,
+    "desc": "招募时，有18%概率获取1次免费招募",
+    "icon": "tac_event_icon_15"
+  },
+  {
+    "id": 60112,
+    "name": "",
+    "type": 1,
+    "group": 34,
+    "quality": 3,
+    "desc": "",
+    "icon": "tac_event_icon_16"
+  },
+  {
+    "id": 60113,
+    "name": "成功学读物",
+    "type": 1,
+    "group": 35,
+    "quality": 1,
+    "desc": "招募时，额外获取2点突击训练经验",
+    "icon": "tac_event_icon_14"
+  },
+  {
+    "id": 60114,
+    "name": "成功学读物",
+    "type": 1,
+    "group": 35,
+    "quality": 2,
+    "desc": "招募时，额外获取3点突击训练经验",
+    "icon": "tac_event_icon_15"
+  },
+  {
+    "id": 60115,
+    "name": "",
+    "type": 1,
+    "group": 35,
+    "quality": 3,
+    "desc": "",
+    "icon": "tac_event_icon_16"
+  },
+  {
+    "id": 60116,
+    "name": "",
+    "type": 1,
+    "group": 36,
+    "quality": 1,
+    "desc": "",
+    "icon": "tac_event_icon_11"
+  },
+  {
+    "id": 60117,
+    "name": "隐藏菜单",
+    "type": 1,
+    "group": 36,
+    "quality": 2,
+    "desc": "立刻获取1名5级团员，同时团员名额上限+1，你的大篷车等级上限为6",
+    "icon": "tac_event_icon_12"
+  },
+  {
+    "id": 60118,
+    "name": "",
+    "type": 1,
+    "group": 36,
+    "quality": 3,
+    "desc": "",
+    "icon": "tac_event_icon_13"
+  },
+  {
+    "id": 60119,
+    "name": "谢幕拾花",
+    "type": 1,
+    "group": 37,
+    "quality": 1,
+    "desc": "战斗结束时，每个存活的我方团员有50%概率提供1「小小星辉」",
+    "icon": "tac_event_icon_14"
+  },
+  {
+    "id": 60120,
+    "name": "谢幕拾花",
+    "type": 1,
+    "group": 37,
+    "quality": 2,
+    "desc": "战斗结束时，每个存活的我方团员有80%概率提供1「小小星辉」",
+    "icon": "tac_event_icon_15"
+  },
+  {
+    "id": 60121,
+    "name": "谢幕拾花",
+    "type": 1,
+    "group": 37,
+    "quality": 3,
+    "desc": "战斗结束时，每个存活的我方团员有80%概率提供2「小小星辉」",
+    "icon": "tac_event_icon_16"
+  },
+  {
+    "id": 60122,
+    "name": "额外营收秘诀",
+    "type": 1,
+    "group": 38,
+    "quality": 1,
+    "desc": "每个回合开始时，每拥有9「小小星辉」则额外获取1「小小星辉」",
+    "icon": "tac_event_icon_14"
+  },
+  {
+    "id": 60123,
+    "name": "额外营收秘诀",
+    "type": 1,
+    "group": 38,
+    "quality": 2,
+    "desc": "每个回合开始时，每拥有8「小小星辉」则额外获取1「小小星辉」",
+    "icon": "tac_event_icon_15"
+  },
+  {
+    "id": 60124,
+    "name": "",
+    "type": 1,
+    "group": 38,
+    "quality": 3,
+    "desc": "",
+    "icon": "tac_event_icon_16"
+  },
+  {
+    "id": 60125,
+    "name": "",
+    "type": 1,
+    "group": 39,
+    "quality": 1,
+    "desc": "",
+    "icon": "tac_event_icon_14"
+  },
+  {
+    "id": 60126,
+    "name": "大篷车特供",
+    "type": 1,
+    "group": 39,
+    "quality": 2,
+    "desc": "大篷车达到12级时，获取110「小小星辉」",
+    "icon": "tac_event_icon_15"
+  },
+  {
+    "id": 60127,
+    "name": "大篷车特供",
+    "type": 1,
+    "group": 39,
+    "quality": 3,
+    "desc": "大篷车达到12级时，获取155「小小星辉」",
+    "icon": "tac_event_icon_16"
+  },
+  {
+    "id": 60128,
+    "name": "高风险高回报",
+    "type": 1,
+    "group": 40,
+    "quality": 1,
+    "desc": "升级大篷车不再消耗「小小星辉」，而是消耗1点当前生命（最少保留3生命）",
+    "icon": "tac_event_icon_11"
+  },
+  {
+    "id": 60129,
+    "name": "高风险高回报",
+    "type": 1,
+    "group": 40,
+    "quality": 2,
+    "desc": "升级大篷车不再消耗「小小星辉」，而是消耗1点当前生命（最少保留2生命）",
+    "icon": "tac_event_icon_12"
+  },
+  {
+    "id": 60130,
+    "name": "",
+    "type": 1,
+    "group": 40,
+    "quality": 3,
+    "desc": "",
+    "icon": "tac_event_icon_13"
+  },
+  {
+    "id": 60131,
+    "name": "挽回好名声",
+    "type": 1,
+    "group": 41,
+    "quality": 1,
+    "desc": "战斗失败时，随机3名我方团员升1级",
+    "icon": "tac_event_icon_11"
+  },
+  {
+    "id": 60134,
+    "name": "翻新训练室",
+    "type": 1,
+    "group": 42,
+    "quality": 1,
+    "desc": "每次大篷车升级，获得12点突击训练经验",
+    "icon": "tac_event_icon_11"
+  },
+  {
+    "id": 60138,
+    "name": "翻新训练室",
+    "type": 1,
+    "group": 42,
+    "quality": 2,
+    "desc": "每次大篷车升级，获得18点突击训练经验",
+    "icon": "tac_event_icon_12"
+  },
+  {
+    "id": 60142,
+    "name": "全明星阵容",
+    "type": 1,
+    "group": 43,
+    "quality": 3,
+    "desc": "场上每存在1个4星以上团员，获取1次不可刷新的免费突击训练",
+    "icon": "tac_event_icon_13"
+  },
+  {
+    "id": 60143,
+    "name": "高效排班表",
+    "type": 1,
+    "group": 44,
+    "quality": 1,
+    "desc": "回合开始时，若备战席为空，获得7「小小星辉」",
+    "icon": "tac_event_icon_11"
+  },
+  {
+    "id": 60144,
+    "name": "高效排班表",
+    "type": 1,
+    "group": 44,
+    "quality": 2,
+    "desc": "回合开始时，若备战席为空，获得12「小小星辉」",
+    "icon": "tac_event_icon_12"
+  },
+  {
+    "id": 60148,
+    "name": "“大出血”",
+    "type": 1,
+    "group": 45,
+    "quality": 3,
+    "desc": "扣除指挥官生命至1点，每扣除1点生命立即获得16「小小星辉」",
+    "icon": "tac_event_icon_13"
+  }
+]

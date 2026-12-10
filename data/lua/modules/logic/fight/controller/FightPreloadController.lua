@@ -60,7 +60,6 @@ function FightPreloadController:_buildSecondFlow()
 	sequence:addWork(FightPreloadDoneWork.New())
 	sequence:addWork(FightPreloadCardInitWork.New())
 	sequence:addWork(FightPreloadWaitReplayWork.New())
-	sequence:addWork(FightPreloadRoleEffectWork.New())
 
 	return sequence
 end
@@ -79,7 +78,6 @@ function FightPreloadController:_buildReconnectFlow()
 	sequence:addWork(FightPreloadDoneWork.New())
 	sequence:addWork(FightPreloadCardInitWork.New())
 	sequence:addWork(FightPreloadWaitReplayWork.New())
-	sequence:addWork(FightPreloadRoleEffectWork.New())
 
 	return sequence
 end
@@ -232,6 +230,8 @@ function FightPreloadController:releaseTimelineRefAsset()
 end
 
 function FightPreloadController:getFightAssetItem(path)
+	path = getAssetCanonicalPath(path)
+
 	local assetItem = self._assetItemDict[path]
 
 	if assetItem then
@@ -242,6 +242,8 @@ function FightPreloadController:getFightAssetItem(path)
 end
 
 function FightPreloadController:releaseAsset(url)
+	url = getAssetCanonicalPath(url)
+
 	local assetItem = self._assetItemDict and self._assetItemDict[url]
 
 	if assetItem then

@@ -10,7 +10,7 @@ function CollegeRelationShipBoardContainer:buildViews()
 	table.insert(views, CollegeRelationShipBoard.New())
 	table.insert(views, TabViewGroup.New(1, "#go_topleft"))
 
-	local fit = TabViewGroupFit.New(2, "#go_page")
+	local fit = TabViewGroupFit.New(2, "#go_page/#go_ListItemRoot")
 
 	fit:keepCloseVisible(true)
 	table.insert(views, fit)
@@ -33,8 +33,8 @@ function CollegeRelationShipBoardContainer:buildTabViews(tabContainerId)
 
 	if tabContainerId == 2 then
 		local t = {
-			CollegeRelationShipBoardPage.New(CollegeEnum.RelationShipBoardPage.Default),
-			CollegeRelationShipBoardPage.New(CollegeEnum.RelationShipBoardPage.Chapter13)
+			CollegeRelationShipBoardPage.New(CollegeEnum.RelationShipBoardPage.College),
+			CollegeRelationShipBoardPage.New(CollegeEnum.RelationShipBoardPage.Dungeon)
 		}
 
 		return t

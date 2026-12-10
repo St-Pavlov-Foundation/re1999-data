@@ -11,7 +11,7 @@ function CollegeRoleRecruitViewContainer:buildViews()
 	table.insert(views, CollegeRoleRecruitView.New())
 	table.insert(views, CollegeRoleRecruitSuccView.New())
 	table.insert(views, CollegeVisibleBaseView.New())
-	table.insert(views, CollegeCurrencyView.New("#go_righttop"))
+	table.insert(views, CollegeCurrencyView.New("#go_righttop", {}, CollegeEnum.RecruitCurrencyItemIdList))
 	table.insert(views, TabViewGroup.New(1, "#go_lefttop"))
 
 	return views

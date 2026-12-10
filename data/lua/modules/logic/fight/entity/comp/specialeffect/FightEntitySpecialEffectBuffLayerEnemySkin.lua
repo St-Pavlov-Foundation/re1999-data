@@ -13,6 +13,8 @@ function FightEntitySpecialEffectBuffLayerEnemySkin:onConstructor(entity)
 	self._buffType = {}
 	self.playCount = 0
 	self.hideWhenPlayTimeline = {}
+	self.hideEffectWhenPlaying = {}
+	self.hideEffectWhenBigSkill = {}
 
 	self:com_registFightEvent(FightEvent.SetBuffEffectVisible, self._onSetBuffEffectVisible)
 	self:com_registFightEvent(FightEvent.OnBuffUpdate, self._onBuffUpdate)
@@ -78,8 +80,20 @@ end
 function FightEntitySpecialEffectBuffLayerEnemySkin:_onSkillPlayStart(entity, curSkillId, fightStepData)
 	local entityMO = entity:getMO()
 
-	if entityMO and entityMO.id == self._entity.id and FightCardDataHelper.isBigSkill(curSkillId) then
-		self:_onSetBuffEffectVisible(entityMO.id, false, "FightEntitySpecialEffectBuffLayerEnemySkin_onSkillPlayStart")
+	if entityMO and entityMO.id == self._entity.id then
+		if FightCardDataHelper.isBigSkill(curSkillId) then
+			self:_onSetBuffEffectVisible(entityMO.id, false, "FightEntitySpecialEffectBuffLayerEnemySkin_onSkillPlayStart")
+		end
+
+		for uniqueId, effectWrap in pairs(self.hideEffectWhenPlaying) do
+			effectWrap:setActive(false, "FightEntitySpecialEffectBuffLayerEnemySkinHideWhenPlaying")
+		end
+	end
+
+	if FightCardDataHelper.isBigSkill(curSkillId) then
+		for uniqueId, effectWrap in pairs(self.hideEffectWhenBigSkill) do
+			effectWrap:setActive(false, "FightEntitySpecialEffectBuffLayerEnemySkinHideWhenBigSkill")
+		end
 	end
 end
 
@@ -91,7 +105,17 @@ function FightEntitySpecialEffectBuffLayerEnemySkin:_onSkillPlayFinish(entity, c
 			self:_onSetBuffEffectVisible(entityMO.id, true, "FightEntitySpecialEffectBuffLayerEnemySkin_onSkillPlayStart")
 		end
 
+		for uniqueId, effectWrap in pairs(self.hideEffectWhenPlaying) do
+			effectWrap:setActive(true, "FightEntitySpecialEffectBuffLayerEnemySkinHideWhenPlaying")
+		end
+
 		self:afterPlayTimeline()
+	end
+
+	if FightCardDataHelper.isBigSkill(curSkillId) then
+		for uniqueId, effectWrap in pairs(self.hideEffectWhenBigSkill) do
+			effectWrap:setActive(true, "FightEntitySpecialEffectBuffLayerEnemySkinHideWhenBigSkill")
+		end
 	end
 end
 
@@ -246,6 +270,14 @@ function FightEntitySpecialEffectBuffLayerEnemySkin:_refreshEffect(buffId, list,
 		if config.hideWhenPlayTimeline == 1 then
 			table.insert(self.hideWhenPlayTimeline, effectWrap)
 		end
+
+		if config.hideEffectWhenPlaying == 1 then
+			self.hideEffectWhenPlaying[effectWrap.uniqueId] = effectWrap
+		end
+
+		if config.hideEffectWhenBigSkill == 1 then
+			self.hideEffectWhenBigSkill[effectWrap.uniqueId] = effectWrap
+		end
 	end
 
 	if isNew then
@@ -351,6 +383,9 @@ function FightEntitySpecialEffectBuffLayerEnemySkin:_releaseEffect(effectWrap)
 			break
 		end
 	end
+
+	self.hideEffectWhenPlaying[effectWrap.uniqueId] = nil
+	self.hideEffectWhenBigSkill[effectWrap.uniqueId] = nil
 
 	self._entity.effect:removeEffect(effectWrap)
 	FightRenderOrderMgr.instance:onRemoveEffectWrap(self._entity.id, effectWrap)

@@ -1554,6 +1554,18 @@ function JumpController:jumpToVersionEnterView(jumpParam)
 	end
 
 	if not versionActId then
+		if isDebugBuild then
+			local errMsgTbl = {
+				"[JumpControllerHandleFunc - jumpToVersionEnterView] =========== begin",
+				"jumpParam: " .. tostring(jumpParam),
+				"Not found versionActId in ActivityEnum.VersionActivityIdList",
+				"[JumpControllerHandleFunc - jumpToVersionEnterView] =========== end"
+			}
+			local errMsg = table.concat(errMsgTbl, "\n")
+
+			logWarn(gohelper.getRichColorText(errMsg, "#FF0000"))
+		end
+
 		return JumpEnum.JumpResult.Fail
 	end
 
@@ -1562,6 +1574,19 @@ function JumpController:jumpToVersionEnterView(jumpParam)
 	local controller = _G[controllerName]
 
 	if not version then
+		if isDebugBuild then
+			local errMsgTbl = {
+				"[JumpControllerHandleFunc - jumpToVersionEnterView] =========== begin",
+				"jumpParam: " .. tostring(jumpParam),
+				"versionActId: " .. tostring(versionActId),
+				"Not found version by ActivityHelper.getActivityVersion",
+				"[JumpControllerHandleFunc - jumpToVersionEnterView] =========== end"
+			}
+			local errMsg = table.concat(errMsgTbl, "\n")
+
+			logWarn(gohelper.getRichColorText(errMsg, "#FF0000"))
+		end
+
 		return JumpEnum.JumpResult.Fail
 	end
 
@@ -2033,6 +2058,17 @@ function JumpController:jumpToMainSwitchView(jumpParam)
 	return JumpEnum.JumpResult.Success
 end
 
+function JumpController:jumpToVertinSwitchView(jumpParam)
+	VertinUISwitchController.instance:openSwitchViewWithLoading({
+		isSwitch = true,
+		jumpTabs = {
+			MainEnum.SwitchType.VertinUI
+		}
+	})
+
+	return JumpEnum.JumpResult.Success
+end
+
 JumpController.JumpViewToHandleFunc = {
 	[JumpEnum.JumpView.StoreView] = JumpController.jumpToStoreView,
 	[JumpEnum.JumpView.SummonView] = JumpController.jumpToSummonView,
@@ -2104,6 +2140,7 @@ JumpController.JumpViewToHandleFunc = {
 	[JumpEnum.JumpView.TeachingMain] = JumpController.jumpToTeachingMainiew,
 	[JumpEnum.JumpView.Udimo] = JumpController.jumpToUdimoView,
 	[JumpEnum.JumpView.MainSwitchView] = JumpController.jumpToMainSwitchView,
+	[JumpEnum.JumpView.VertinSwitchView] = JumpController.jumpToVertinSwitchView,
 	[JumpEnum.JumpView.V3a9BossRush] = JumpController.jumpToV3a9BossRush,
 	[JumpEnum.JumpView.HeroGroupPreView] = JumpController.jumpToHeroGroupPreView,
 	[JumpEnum.JumpView.College] = JumpController.jumpToCollege,

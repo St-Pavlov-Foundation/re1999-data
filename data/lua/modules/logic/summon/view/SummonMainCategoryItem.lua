@@ -49,6 +49,8 @@ function SummonMainCategoryItem:_editableInitView()
 	self._goSelectEquip = gohelper.findChild(self.viewGO, "#go_select_equip")
 	self._goUnSelectEquip = gohelper.findChild(self.viewGO, "#go_normal_equip")
 	self._goSelectImageMask = gohelper.findChildImage(self.viewGO, "#go_select_role/#image_mask")
+	self._goCanOpenSelect = gohelper.findChild(self._goSelectRole, "#go_canopenRoot")
+	self._goCanOpenUnselect = gohelper.findChild(self._goUnSelectRole, "#go_canopenRoot")
 	self.tipsList = self:getUserDataTb_()
 end
 
@@ -80,6 +82,7 @@ function SummonMainCategoryItem:customAddEvent()
 	self:addEventCb(RedDotController.instance, RedDotEvent.RefreshClientCharacterDot, self._refreshNewFlag, self)
 	self:addEventCb(SummonController.instance, SummonEvent.onSummonProgressRewards, self._refreshNewFlag, self)
 	self:addEventCb(SummonController.instance, SummonEvent.onSummonOptionalProgressRewards, self._refreshNewFlag, self)
+	self:addEventCb(SummonController.instance, SummonEvent.onSummonInfoGot, self._refreshCanOpenFlag, self)
 end
 
 function SummonMainCategoryItem:customRemoveEvent()
@@ -87,6 +90,7 @@ function SummonMainCategoryItem:customRemoveEvent()
 	self:removeEventCb(RedDotController.instance, RedDotEvent.RefreshClientCharacterDot, self._refreshNewFlag, self)
 	self:removeEventCb(SummonController.instance, SummonEvent.onSummonProgressRewards, self._refreshNewFlag, self)
 	self:removeEventCb(SummonController.instance, SummonEvent.onSummonOptionalProgressRewards, self._refreshNewFlag, self)
+	self:removeEventCb(SummonController.instance, SummonEvent.onSummonInfoGot, self._refreshCanOpenFlag, self)
 end
 
 function SummonMainCategoryItem:_btnselfOnClick()
@@ -129,6 +133,7 @@ function SummonMainCategoryItem:_refreshUI()
 		self:_refreshSelected()
 		self:_refreshFlag(isSelect)
 		self:_refreshNewFlag()
+		self:_refreshCanOpenFlag()
 		self:_refreshTipsPosition(isSelect)
 		self:_refreshSpecVfx(isSelect)
 	end
@@ -321,19 +326,40 @@ function SummonMainCategoryItem:_refreshNewFlag()
 	gohelper.setActive(self._imagereddotselect, showReddot)
 end
 
-function SummonMainCategoryItem:_refreshFree(isSelect)
+function SummonMainCategoryItem:_refreshCanOpenFlag()
+	if not self._mo then
+		return
+	end
+
+	local summonMO = SummonMainModel.instance:getPoolServerMO(self._mo.originConf.id)
+	local canOpen = SummonMainModel.poolNeedCanOpen(summonMO)
+
+	gohelper.setActive(self._goCanOpenSelect, canOpen)
+	gohelper.setActive(self._goCanOpenUnselect, canOpen)
+end
+
+function SummonMainCategoryItem:_refreshFree(isSelect, skipLayout)
+	local summonMO = self._mo and SummonMainModel.instance:getPoolServerMO(self._mo.originConf.id)
+
+	self:_refreshFreeSingle(self._goSelectFreeTipsRoot, self._summonSelectFreeTagList, true, summonMO, skipLayout)
+	self:_refreshFreeSingle(self._goUnselectFreeTipsRoot, self._summonUnselectFreeTagList, false, summonMO, skipLayout)
+end
+
+function SummonMainCategoryItem:_refreshFreeSingle(freeTipRoot, freeTipsList, isSelect, summonMO, skipLayout)
+	if not freeTipRoot or not freeTipsList then
+		return
+	end
+
 	local poolCfg = self._mo.originConf
-	local summonMO = SummonMainModel.instance:getPoolServerMO(poolCfg.id)
-	local haveFree = summonMO.haveFree
-	local havefree10Count = summonMO.havefree10Count > 0
-	local freeTipsList = isSelect and self._summonSelectFreeTagList or self._summonUnselectFreeTagList
-	local freeTipRoot = isSelect and self._goSelectFreeTipsRoot or self._goUnselectFreeTipsRoot
-	local goFreeStyleTipGo
+	local haveFree = summonMO and summonMO.haveFree
+	local havefree10Count = summonMO and summonMO.havefree10Count and summonMO.havefree10Count > 0
 	local showSingle = haveFree and not havefree10Count
 	local tagStyleParam = string.splitToNumber(poolCfg.freeTagStyle, "#")
 	local styleId = showSingle and tagStyleParam[1] or tagStyleParam[2]
 
 	styleId = styleId or SummonEnum.DefaultTagStyle
+
+	local goFreeStyleTipGo
 
 	for index, itemGo in ipairs(freeTipsList) do
 		gohelper.setActive(itemGo, index == styleId)
@@ -343,15 +369,46 @@ function SummonMainCategoryItem:_refreshFree(isSelect)
 		end
 	end
 
-	local txttips = isSelect and gohelper.findChildText(goFreeStyleTipGo, "#txt_selecttips") or gohelper.findChildText(goFreeStyleTipGo, "#txt_normaltips")
-
-	if summonMO and (haveFree or havefree10Count) then
-		table.insert(self.tipsList, freeTipRoot)
-		gohelper.setActive(freeTipRoot, true)
-
-		txttips.text = havefree10Count and luaLang("havefree10Count") or luaLang("p_summon_timelimit_flag_free")
-	else
+	if not haveFree and not havefree10Count then
 		gohelper.setActive(freeTipRoot, false)
+
+		return
+	end
+
+	gohelper.setActive(freeTipRoot, true)
+
+	if goFreeStyleTipGo then
+		self:_setFreeTenIconActive(goFreeStyleTipGo, true)
+
+		local txttips = isSelect and gohelper.findChildText(goFreeStyleTipGo, "#txt_selecttips") or gohelper.findChildText(goFreeStyleTipGo, "#txt_normaltips")
+
+		if txttips then
+			txttips.text = havefree10Count and luaLang("havefree10Count") or luaLang("p_summon_timelimit_flag_free")
+		end
+	end
+
+	if isSelect and not skipLayout then
+		table.insert(self.tipsList, freeTipRoot)
+	end
+end
+
+function SummonMainCategoryItem:_setFreeTenIconActive(tagGo, enable)
+	if not tagGo then
+		return
+	end
+
+	local tenRoot = gohelper.findChild(tagGo, "#image_free_ten_1")
+
+	if not tenRoot then
+		return
+	end
+
+	gohelper.setActive(tenRoot, enable)
+
+	local tenIcon = gohelper.findChild(tenRoot, "simage_ten")
+
+	if tenIcon then
+		gohelper.setActive(tenIcon, enable)
 	end
 end
 
@@ -502,6 +559,7 @@ function SummonMainCategoryItem:_refreshSelected_local()
 
 	self._goSelected:SetActive(isSelect)
 	self._goUnselected:SetActive(not isSelect)
+	self:_refreshFree(isSelect, true)
 
 	if not string.nilorempty(poolCfg.banner) then
 		local bannerPath = poolCfg.banner

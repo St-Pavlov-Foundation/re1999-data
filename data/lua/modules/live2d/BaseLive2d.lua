@@ -40,6 +40,10 @@ function BaseLive2d:setResPath(resPath, loadedCb, loadedCbObj)
 		return
 	end
 
+	if SLFramework.FrameworkSettings.IsEditor then
+		ResSizeChecker.checkDirSize(resPath, "Live2d")
+	end
+
 	self:_clear()
 
 	self._resPath = resPath
@@ -233,6 +237,10 @@ function BaseLive2d:_onResLoaded()
 		self._curBodyName = self._curBodyName or SpineAnimState.idle1
 
 		self:setBodyAnimation(self._curBodyName, true, 0.5)
+	end
+
+	if self:getViewType() ~= CharacterVoiceEnum.ViewType.StoryView and self:hasAnimation(StoryAnimName.T_LuChiBiZui) then
+		self:setMouthAnimation(StoryAnimName.T_LuChiBiZui, true, 0)
 	end
 
 	if self._resLoadedCb then

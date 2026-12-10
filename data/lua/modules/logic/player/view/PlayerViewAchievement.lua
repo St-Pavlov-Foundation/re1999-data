@@ -37,7 +37,12 @@ end
 function PlayerViewAchievement:onDestroyView()
 	self:_tryDisposeSingleItems()
 	self:_tryDisposeGroupItems()
-	self._simagegroupbg:UnLoadImage()
+
+	if self._simagegroupbg then
+		self._simagegroupbg:UnLoadImage()
+
+		self._simagegroupbg = nil
+	end
 end
 
 function PlayerViewAchievement:onOpen()
@@ -227,7 +232,9 @@ function PlayerViewAchievement:_refreshGroupBg(groupCfg, taskList)
 
 	local groupBgUrl = AchievementConfig.instance:getGroupBgUrl(groupCfg.id, AchievementEnum.GroupParamType.Player, isGroupUpGrade)
 
-	self._simagegroupbg:LoadImage(groupBgUrl)
+	if self._simagegroupbg then
+		self._simagegroupbg:LoadImage(groupBgUrl)
+	end
 end
 
 function PlayerViewAchievement:_refreshGroupTitle(groupCfg)

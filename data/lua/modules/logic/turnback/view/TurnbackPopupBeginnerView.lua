@@ -44,6 +44,8 @@ end
 function TurnbackPopupBeginnerView:openSubPopupView(viewIndex)
 	local path = self.viewContainer:getSetting().otherRes[self.viewIndex]
 
+	path = getAssetCanonicalPath(path)
+
 	if self.viewObjDict[path] then
 		gohelper.setActive(self.viewObjDict[path], true)
 	end

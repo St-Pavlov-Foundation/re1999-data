@@ -9,8 +9,11 @@ local HandCardWidth = 185
 FightViewHandCard.blockOperate = false
 
 function FightViewHandCard:onInitView()
-	if FightCardDataHelper.getCardSkin() == 672804 then
-		HandCardWidth = 195
+	local curCardSkin = FightCardDataHelper.getCardSkin()
+	local cardShowConfig = lua_fight_card_skin_show.configDict[curCardSkin]
+
+	if cardShowConfig then
+		HandCardWidth = cardShowConfig.space
 	else
 		HandCardWidth = 185
 	end

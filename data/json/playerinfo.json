@@ -1,0 +1,18 @@
+[
+  {
+    "id": 101,
+    "switchIcon": false,
+    "heroineRes": "300101_zhujue_cg/300101_zhujue_cg",
+    "splashRes": "defaultbg",
+    "pos": "",
+    "size": ""
+  },
+  {
+    "id": 102,
+    "switchIcon": false,
+    "heroineRes": "v4a2_300102_zhujue_cg/300102_zhujue_cg",
+    "splashRes": "defaultbg_1",
+    "pos": "0#-296#0",
+    "size": ""
+  }
+]

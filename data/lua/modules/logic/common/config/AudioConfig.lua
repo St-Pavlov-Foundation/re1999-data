@@ -98,35 +98,10 @@ function AudioConfig:_loadAutoMouthConfig()
 	self._allMouthDic = {}
 
 	if GameResMgr.IsFromEditorDir then
-		local arr = SLFramework.FileHelper.GetDirFilePaths(SLFramework.FrameworkSettings.AssetRootDir .. "/configs/auto_mouth")
-		local length = arr.Length
-
-		for i = 1, length do
-			local path = arr[i - 1]
-
-			if not string.find(path, ".meta") then
-				local fileName = SLFramework.FileHelper.GetFileName(path, true)
-				local configPath = "configs/auto_mouth/" .. fileName
-
-				loadNonAbAsset(configPath, SLFramework.AssetType.TEXT, self._onConfigNoAbCallback, self)
-			end
-		end
+		-- block empty
 	else
 		loadAbAsset("configs/auto_mouth", false, self._onConfigAbCallback, self)
 	end
-end
-
-function AudioConfig:_onConfigNoAbCallback(assetItem)
-	if not assetItem.IsLoadSuccess then
-		logError("config load fail: " .. assetItem.ResPath)
-
-		return
-	end
-
-	local fileName = SLFramework.FileHelper.GetFileName(assetItem.ResPath, false)
-	local lua_table = self:_decodeJsonStr(assetItem.TextAsset)
-
-	self._allMouthDic[fileName] = lua_table
 end
 
 function AudioConfig:_decodeJsonStr(jsonString)
@@ -176,10 +151,29 @@ function AudioConfig:getAutoMouthData(audioId, lang)
 			end
 		end
 
+		if data == nil and GameResMgr.IsFromEditorDir then
+			data = self:_loadAutoMouthFromEditor(audioCO.bankName)
+		end
+
 		if data and data[audioCO.eventName] then
 			return data[audioCO.eventName][lang]
 		end
 	end
+end
+
+function AudioConfig:_loadAutoMouthFromEditor(bankName)
+	local filePath = SLFramework.FrameworkSettings.AssetRootDir .. "/configs/auto_mouth/" .. bankName .. ".json"
+	local jsonString = SLFramework.FileHelper.ReadText(filePath)
+
+	if not jsonString or jsonString == "" then
+		return nil
+	end
+
+	local data = self:_decodeJsonStr(jsonString)
+
+	self._allMouthDic[bankName] = data
+
+	return data
 end
 
 AudioConfig.instance = AudioConfig.New()

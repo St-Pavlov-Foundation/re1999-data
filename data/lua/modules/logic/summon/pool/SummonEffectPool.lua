@@ -46,6 +46,8 @@ function SummonEffectPool.dispose()
 end
 
 function SummonEffectPool.getEffect(path, hangPointGO)
+	path = getAssetCanonicalPath(path)
+
 	logNormal("SummonEffectPool.getEffect path = " .. path)
 
 	local assetItem = _path2AssetItemDict[path]

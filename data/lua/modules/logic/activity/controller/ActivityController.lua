@@ -11,6 +11,9 @@ end
 function ActivityController:reInit()
 	self._getGroupSuccess = false
 	self._getActSuccess = false
+
+	TaskDispatcher.cancelTask(self.updateAct101Infos, self)
+	TaskDispatcher.cancelTask(self._onDelayCheckGetActivityInfo, self)
 end
 
 function ActivityController:addConstEvents()
@@ -117,10 +120,10 @@ local kAct101RedList = {
 	VersionActivity3_5Enum.ActivityId.ActivityCollect,
 	ActivityEnum.Activity.SP02_AtomicOperationActivitySignIn,
 	ActivityEnum.Activity.SP02_PaoMianActivityShop,
-	ActivityEnum.Activity.SP02_LinkGift,
 	ActivityEnum.Activity.S02SceneUIPackageAct,
 	ActivityEnum.Activity.V3a9_BDuckLinkage,
-	ActivityEnum.Activity.S02GiftRecommend
+	ActivityEnum.Activity.S02GiftRecommend,
+	ActivityEnum.Activity.DoubleFestivalSign_4_2
 }
 local kAct125List = {
 	ActivityEnum.Activity.VersionActivity1_3Radio,
@@ -143,6 +146,10 @@ local _act101CostIdList = {
 }
 
 function ActivityController:checkGetActivityInfo()
+	TaskDispatcher.runDelay(self._onDelayCheckGetActivityInfo, self, 1)
+end
+
+function ActivityController:_onDelayCheckGetActivityInfo()
 	local COListAct125 = ActivityConfig.instance:typeId2ActivityCOList(ActivityEnum.ActivityTypeID.Act125)
 
 	for _, CO in ipairs(COListAct125) do
@@ -242,6 +249,7 @@ function ActivityController:updateAct101Infos(targetActId)
 	self:_initRoleSign_kAct101RedList()
 	self:_initSpecialSign_kAct101RedList()
 	self:_initLinkGift_kAct101RedList()
+	self:_initSP02LinkGift_kAct101RedList()
 	self:_initVersionSummon_kAct101RedList()
 	self:_initDoubleDan_kAct101RedList()
 	self:_initActivityCollect_kAct101RedList()
@@ -251,7 +259,7 @@ function ActivityController:updateAct101Infos(targetActId)
 	if not targetActId then
 		for _, actId in ipairs(kAct101RedList) do
 			if ActivityType101Model.instance:isOpen(actId) then
-				Activity101Rpc.instance:sendGet101InfosRequest(actId)
+				Activity101Rpc.instance:delaySendGet101InfosRequest(actId)
 			end
 		end
 
@@ -260,7 +268,7 @@ function ActivityController:updateAct101Infos(targetActId)
 
 	for _, actId in ipairs(kAct101RedList) do
 		if targetActId == actId then
-			Activity101Rpc.instance:sendGet101InfosRequest(actId)
+			Activity101Rpc.instance:delaySendGet101InfosRequest(actId)
 
 			return
 		end
@@ -268,7 +276,7 @@ function ActivityController:updateAct101Infos(targetActId)
 end
 
 function ActivityController:_onDailyRefresh()
-	self:updateAct101Infos()
+	TaskDispatcher.runDelay(self.updateAct101Infos, self, 1)
 end
 
 local s_RoleSign = false
@@ -404,6 +412,22 @@ function ActivityController:_initLinkGift_kAct101RedList()
 	local actId = GameBranchMgr.instance:Vxax_ActId("LinkGift", ActivityType101Config.instance:getLinkGiftActId())
 
 	if actId then
+		table.insert(kAct101RedList, actId)
+	end
+end
+
+local s_SP02LinkGift = false
+
+function ActivityController:_initSP02LinkGift_kAct101RedList()
+	if s_SP02LinkGift then
+		return
+	end
+
+	s_SP02LinkGift = true
+
+	local actId = SP02_LinkGiftConfig.instance:getConstActivityId()
+
+	if actId and actId > 0 then
 		table.insert(kAct101RedList, actId)
 	end
 end

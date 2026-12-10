@@ -25,13 +25,15 @@ function Act191NodeDetailMO:init(str)
 	self.fightEventId = result.fightEventId
 
 	if result.matchInfo then
-		self.matchInfo = Act191MatchMO.New()
-
-		self.matchInfo:init(result.matchInfo)
+		self.matchInfo = GameUtil.rpcInfoToMo(result.matchInfo, Act191MatchMO)
 	end
 
 	self.replaceNum = result.replaceNum
 	self.changeItemList = result.changeItemList
+
+	if result.rouletteShop then
+		self.rouletteShop = GameUtil.rpcInfoToMo(result.rouletteShop, Act191RouletteShopMo)
+	end
 end
 
 return Act191NodeDetailMO

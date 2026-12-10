@@ -6783,5 +6783,475 @@
     "id": 924100037,
     "eventName": "play_battle_plot41_npc657101_14",
     "bankName": "npc657101_level_atlantis4_1"
+  },
+  {
+    "id": 924200111,
+    "eventName": "play_level_chap15_hero3162_1",
+    "bankName": "hero3162_level_xianjing4_2"
+  },
+  {
+    "id": 924200112,
+    "eventName": "play_level_chap15_hero3146_2",
+    "bankName": "hero3146_level_xianjing4_2"
+  },
+  {
+    "id": 924200113,
+    "eventName": "play_level_chap15_hero3162_3",
+    "bankName": "hero3162_level_xianjing4_2"
+  },
+  {
+    "id": 924200114,
+    "eventName": "play_level_chap15_npc536502_4",
+    "bankName": "npc536502_level_xianjing4_2"
+  },
+  {
+    "id": 924200121,
+    "eventName": "play_level_chap15_hero3162_5",
+    "bankName": "hero3162_level_xianjing4_2"
+  },
+  {
+    "id": 924200122,
+    "eventName": "play_level_chap15_hero5043_6",
+    "bankName": "hero5043_level_xianjing4_2"
+  },
+  {
+    "id": 924200123,
+    "eventName": "play_level_chap15_hero3162_7",
+    "bankName": "hero3162_level_xianjing4_2"
+  },
+  {
+    "id": 924200124,
+    "eventName": "play_level_chap15_hero3162_8",
+    "bankName": "hero3162_level_xianjing4_2"
+  },
+  {
+    "id": 924200131,
+    "eventName": "play_level_chap15_hero3162_9",
+    "bankName": "hero3162_level_xianjing4_2"
+  },
+  {
+    "id": 924200132,
+    "eventName": "play_level_chap15_hero3162_10",
+    "bankName": "hero3162_level_xianjing4_2"
+  },
+  {
+    "id": 924200141,
+    "eventName": "play_level_chap15_hero3162_11",
+    "bankName": "hero3162_level_xianjing4_2"
+  },
+  {
+    "id": 924200142,
+    "eventName": "play_level_chap15_npc537102_12",
+    "bankName": "npc537102_level_xianjing4_2"
+  },
+  {
+    "id": 924200143,
+    "eventName": "play_level_chap15_hero3162_13",
+    "bankName": "hero3162_level_xianjing4_2"
+  },
+  {
+    "id": 924200151,
+    "eventName": "play_level_chap15_npc541701_14",
+    "bankName": "npc541701_level_xianjing4_2"
+  },
+  {
+    "id": 924200152,
+    "eventName": "play_level_chap15_npc541303_15",
+    "bankName": "npc541303_level_xianjing4_2"
+  },
+  {
+    "id": 924200153,
+    "eventName": "play_level_chap15_npc536602_16",
+    "bankName": "npc536602_level_xianjing4_2"
+  },
+  {
+    "id": 924200154,
+    "eventName": "play_level_chap15_npc536602_17",
+    "bankName": "npc536602_level_xianjing4_2"
+  },
+  {
+    "id": 924200155,
+    "eventName": "play_level_chap15_hero3161_18",
+    "bankName": "hero3161_level_xianjing4_2"
+  },
+  {
+    "id": 924200156,
+    "eventName": "play_level_chap15_hero3161_19",
+    "bankName": "hero3161_level_xianjing4_2"
+  },
+  {
+    "id": 924200201,
+    "eventName": "play_battle_chap15_hero3162_1",
+    "bankName": "hero3162_level_xianjing4_2"
+  },
+  {
+    "id": 924200202,
+    "eventName": "play_battle_chap15_hero3161_2",
+    "bankName": "hero3161_level_xianjing4_2"
+  },
+  {
+    "id": 924200203,
+    "eventName": "play_battle_chap15_hero3161_3",
+    "bankName": "hero3161_level_xianjing4_2"
+  },
+  {
+    "id": 924200204,
+    "eventName": "play_battle_chap15_npc540101_4",
+    "bankName": "npc540101_level_xianjing4_2"
+  },
+  {
+    "id": 924200205,
+    "eventName": "play_battle_chap15_hero3161_5",
+    "bankName": "hero3161_level_xianjing4_2"
+  },
+  {
+    "id": 924200206,
+    "eventName": "play_battle_chap15_npc540101_6",
+    "bankName": "npc540101_level_xianjing4_2"
+  },
+  {
+    "id": 924200207,
+    "eventName": "play_battle_chap15_hero5043_7",
+    "bankName": "hero5043_level_xianjing4_2"
+  },
+  {
+    "id": 924200208,
+    "eventName": "play_battle_chap15_npc540101_8",
+    "bankName": "npc540101_level_xianjing4_2"
+  },
+  {
+    "id": 924200209,
+    "eventName": "play_battle_chap15_npc540101_9",
+    "bankName": "npc540101_level_xianjing4_2"
+  },
+  {
+    "id": 924200301,
+    "eventName": "play_guide507801_systemvoc_1718",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200302,
+    "eventName": "play_guide507801_systemvoc_1719",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200303,
+    "eventName": "play_guide507801_systemvoc_1721",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200304,
+    "eventName": "play_guide507801_systemvoc_1722",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200305,
+    "eventName": "play_guide507801_systemvoc_1723",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200306,
+    "eventName": "play_guide507801_systemvoc_1724",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200307,
+    "eventName": "play_guide507801_systemvoc_1726",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200308,
+    "eventName": "play_guide507801_systemvoc_1727",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200309,
+    "eventName": "play_guide507801_systemvoc_1728",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200310,
+    "eventName": "play_guide507801_systemvoc_1729",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200311,
+    "eventName": "play_guide507801_systemvoc_1730",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200312,
+    "eventName": "play_guide507801_systemvoc_1731",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200313,
+    "eventName": "play_guide507801_systemvoc_1732",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200314,
+    "eventName": "play_guide507801_systemvoc_1733",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200315,
+    "eventName": "play_guide507801_systemvoc_1734",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200316,
+    "eventName": "play_guide507801_systemvoc_1735",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200317,
+    "eventName": "play_guide507801_systemvoc_1737",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200318,
+    "eventName": "play_guide507801_systemvoc_1739",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200319,
+    "eventName": "play_guide507801_systemvoc_1740",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200320,
+    "eventName": "play_guide507801_systemvoc_1741",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200321,
+    "eventName": "play_guide507801_systemvoc_1742",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200322,
+    "eventName": "play_guide507801_systemvoc_1743",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200323,
+    "eventName": "play_guide507801_systemvoc_1744",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200324,
+    "eventName": "play_guide507801_systemvoc_1746",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200325,
+    "eventName": "play_guide507801_systemvoc_1748",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200326,
+    "eventName": "play_guide507801_systemvoc_1749",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200327,
+    "eventName": "play_guide507801_systemvoc_1750",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200328,
+    "eventName": "play_guide507801_systemvoc_1751",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200329,
+    "eventName": "play_guide507801_systemvoc_1752",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200330,
+    "eventName": "play_guide507801_systemvoc_1755",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200331,
+    "eventName": "play_guide507801_systemvoc_1756",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200332,
+    "eventName": "play_guide507801_systemvoc_1757",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200333,
+    "eventName": "play_guide507801_systemvoc_1758",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200334,
+    "eventName": "play_guide507801_systemvoc_1759",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200335,
+    "eventName": "play_guide507801_systemvoc_1760",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200336,
+    "eventName": "play_guide507801_systemvoc_1761",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200337,
+    "eventName": "play_guide507801_systemvoc_1762",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200338,
+    "eventName": "play_guide507801_systemvoc_1763",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200339,
+    "eventName": "play_guide507801_systemvoc_1764",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200340,
+    "eventName": "play_guide507801_systemvoc_1766",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200341,
+    "eventName": "play_guide507801_systemvoc_1768",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200342,
+    "eventName": "play_guide507801_systemvoc_1769",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200343,
+    "eventName": "play_guide507801_systemvoc_1770",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200344,
+    "eventName": "play_guide507801_systemvoc_1771",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200345,
+    "eventName": "play_guide507801_systemvoc_1772",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200346,
+    "eventName": "play_guide507801_systemvoc_1773",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200347,
+    "eventName": "play_guide507801_systemvoc_1774",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200348,
+    "eventName": "play_guide507801_systemvoc_1775",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200349,
+    "eventName": "play_guide507801_systemvoc_1777",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200350,
+    "eventName": "play_guide507801_systemvoc_1779",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200351,
+    "eventName": "play_guide507801_systemvoc_1780",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200352,
+    "eventName": "play_guide507801_systemvoc_1781",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200353,
+    "eventName": "play_guide507801_systemvoc_1782",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200354,
+    "eventName": "play_guide507801_systemvoc_1783",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200355,
+    "eventName": "play_guide507801_systemvoc_1784",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200356,
+    "eventName": "play_guide507801_systemvoc_1785",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200357,
+    "eventName": "play_guide507801_systemvoc_1786",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200358,
+    "eventName": "play_guide507801_systemvoc_1787",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200359,
+    "eventName": "play_guide507801_systemvoc_1788",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200360,
+    "eventName": "play_guide507801_systemvoc_1789",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200361,
+    "eventName": "play_guide507801_systemvoc_1790",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200362,
+    "eventName": "play_guide507801_systemvoc_1791",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200363,
+    "eventName": "play_guide507801_systemvoc_1793",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200364,
+    "eventName": "play_guide507801_systemvoc_1794",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200365,
+    "eventName": "play_guide507801_systemvoc_1795",
+    "bankName": "guide507801_systemvoc_part33"
+  },
+  {
+    "id": 924200366,
+    "eventName": "play_guide507801_systemvoc_1796",
+    "bankName": "guide507801_systemvoc_part33"
   }
 ]

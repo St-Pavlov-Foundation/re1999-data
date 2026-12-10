@@ -12,11 +12,16 @@ GMServerUrlConfig.Presets = {
 	release = {
 		url = "http://game-re-service-localtest3.sl916.com",
 		name = "release内网服"
+	},
+	OutDevelop2 = {
+		url = "https://game-re-service-test3.sl916.com",
+		name = "测试3服"
 	}
 }
 GMServerUrlConfig.PresetOrder = {
 	"weekly",
-	"release"
+	"release",
+	"OutDevelop2"
 }
 GMServerUrlConfig.AllPlatformId = "all"
 

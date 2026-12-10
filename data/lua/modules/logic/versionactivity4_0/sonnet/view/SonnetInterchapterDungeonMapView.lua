@@ -13,16 +13,26 @@ function SonnetInterchapterDungeonMapView:onInitView()
 	self._btntaskAnimator = self._btntask:GetComponent("Animator")
 	self._taskReddotGo = gohelper.findChild(self._btntask.gameObject, "#go_giftredpoint")
 	self._anim = self._goroot:GetComponent("Animator")
-
-	local txt = gohelper.findChildText(self.viewGO, "#go_main/#go_rightbtns/#btn_task/#txt_progress")
-
-	txt.text = ""
+	self._txtProgress = gohelper.findChildText(self.viewGO, "#go_main/#go_rightbtns/#btn_task/#txt_progress")
+	self._txtProgress.text = ""
 
 	gohelper.setActive(self._btntask, false)
+
+	self._chapterBindTaskHandler = {}
+	self._chapterBindTaskHandler[DungeonEnum.ChapterId.Sonnet] = {
+		controller = SonnetInterchapterController.instance,
+		reddot = RedDotEnum.DotNode.SonnetTask
+	}
+	self._chapterBindTaskHandler[DungeonEnum.ChapterId.OrangeWhite] = {
+		controller = OrangeWhiteController.instance,
+		reddot = RedDotEnum.DotNode.OrangeWhiteTask
+	}
 end
 
 function SonnetInterchapterDungeonMapView:_btntaskOnClick()
-	SonnetInterchapterController.instance:openTaskView()
+	if self._controller then
+		self._controller:openTaskView()
+	end
 end
 
 function SonnetInterchapterDungeonMapView:addEvents()
@@ -107,19 +117,19 @@ function SonnetInterchapterDungeonMapView:_checkBtnVisible()
 	end
 end
 
-function SonnetInterchapterDungeonMapView:_updateReddot()
-	local showDot = RedDotModel.instance:isDotShow(RedDotEnum.DotNode.SonnetTask, 0)
+function SonnetInterchapterDungeonMapView:_isTaskReddotShow()
+	return self._reddot and RedDotModel.instance:isDotShow(self._reddot, 0) or false
+end
 
-	gohelper.setActive(self._taskReddotGo, showDot)
+function SonnetInterchapterDungeonMapView:_updateReddot()
+	gohelper.setActive(self._taskReddotGo, self:_isTaskReddotShow())
 	TaskDispatcher.cancelTask(self._showReceiveEffect, self)
 	TaskDispatcher.runDelay(self._showReceiveEffect, self, 0.6)
 end
 
 function SonnetInterchapterDungeonMapView:_showReceiveEffect()
-	local showDot = RedDotModel.instance:isDotShow(RedDotEnum.DotNode.SonnetTask, 0)
-
 	if self._btntaskAnimator then
-		self._btntaskAnimator:Play(showDot and "receive" or "open")
+		self._btntaskAnimator:Play(self:_isTaskReddotShow() and "receive" or "open")
 	end
 end
 
@@ -143,6 +153,11 @@ function SonnetInterchapterDungeonMapView:refreshView()
 
 	self.chapterId = self.viewParam.chapterId
 
+	local config = self._chapterBindTaskHandler[self.chapterId]
+
+	self._reddot = config and config.reddot
+	self._controller = config and config.controller
+
 	self:onActStateChange()
 	self:_updateInfo()
 
@@ -156,9 +171,15 @@ function SonnetInterchapterDungeonMapView:refreshView()
 		SonnetInterchapterRpc.instance:sendSonnetGetInfoRequest()
 	end
 
-	gohelper.setActive(self._btntask, self.chapterId == DungeonEnum.ChapterId.Sonnet)
+	local showTask = self:_canShowTaskBtn()
 
-	if ViewMgr.instance:isOpen(ViewName.DungeonMapLevelView) then
+	gohelper.setActive(self._btntask, showTask)
+
+	if showTask then
+		self._txtProgress.text = luaLang("InterchapterTaskName_" .. self.chapterId) or ""
+	end
+
+	if self:_isLevelListViewOpen() then
 		self:_playAnim("close", 0, 1)
 	else
 		self:_playAnim("open", 0, 0)
@@ -167,14 +188,6 @@ function SonnetInterchapterDungeonMapView:refreshView()
 end
 
 function SonnetInterchapterDungeonMapView:_updateInfo(showFinishEffect)
-	return
-end
-
-function SonnetInterchapterDungeonMapView:_updateEffect()
-	return
-end
-
-function SonnetInterchapterDungeonMapView:_updateLightEffect(force)
 	return
 end
 
@@ -189,13 +202,7 @@ function SonnetInterchapterDungeonMapView:_playAnim(name, value1, value2)
 end
 
 function SonnetInterchapterDungeonMapView:_playAnim2(name, value1, value2)
-	if self._anim then
-		self._anim:Play(name, value1, value2)
-	end
-
-	if self._btntaskAnimator then
-		self._btntaskAnimator:Play(name, value1, value2)
-	end
+	self:_playAnim(name, value1, value2)
 end
 
 function SonnetInterchapterDungeonMapView:onOpen()
@@ -205,9 +212,7 @@ function SonnetInterchapterDungeonMapView:onOpen()
 end
 
 function SonnetInterchapterDungeonMapView:onUpdateParam()
-	if self.episodeConfig then
-		self:refreshView()
-	end
+	self:onOpen()
 end
 
 function SonnetInterchapterDungeonMapView:onOpenView(viewName)
@@ -219,7 +224,7 @@ end
 
 function SonnetInterchapterDungeonMapView:onCloseViewFinish(viewName)
 	if viewName == ViewName.DungeonMapLevelView then
-		gohelper.setActive(self._btntask, self.chapterId == DungeonEnum.ChapterId.Sonnet)
+		self:_refreshTaskBtn()
 		self:_playAnim("open", 0, 0)
 		self:_updateReddot()
 	end
@@ -235,11 +240,23 @@ function SonnetInterchapterDungeonMapView:setEpisodeListVisible(value)
 	if show then
 		self:_playAnim2("open", 0, 0)
 		self:_updateReddot()
-		gohelper.setActive(self._btntask, self.chapterId == DungeonEnum.ChapterId.Sonnet)
+		self:_refreshTaskBtn()
 	else
 		self:_playAnim2("close", 0, 0)
 		gohelper.setActive(self._btntask, false)
 	end
+end
+
+function SonnetInterchapterDungeonMapView:_isLevelListViewOpen()
+	return ViewMgr.instance:isOpen(ViewName.DungeonMapLevelView)
+end
+
+function SonnetInterchapterDungeonMapView:_canShowTaskBtn()
+	return self:_isShowRoot() and not self:_isLevelListViewOpen()
+end
+
+function SonnetInterchapterDungeonMapView:_refreshTaskBtn()
+	gohelper.setActive(self._btntask, self:_canShowTaskBtn())
 end
 
 function SonnetInterchapterDungeonMapView:_checkShowRoot()
@@ -254,7 +271,7 @@ function SonnetInterchapterDungeonMapView:_checkShowRoot()
 end
 
 function SonnetInterchapterDungeonMapView:_isShowRoot()
-	return self.chapterId == DungeonEnum.ChapterId.Sonnet
+	return self._chapterBindTaskHandler[self.chapterId] ~= nil
 end
 
 function SonnetInterchapterDungeonMapView:onActStateChange()

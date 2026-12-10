@@ -15,7 +15,8 @@ function NecrologistStoryConfig:ctor()
 		NecrologistStoryV3A7Config,
 		NecrologistStoryV3A9Config,
 		NecrologistStoryV4A0Config,
-		NecrologistStoryV4A1Config
+		NecrologistStoryV4A1Config,
+		NecrologistStoryV4A2Config
 	}
 end
 

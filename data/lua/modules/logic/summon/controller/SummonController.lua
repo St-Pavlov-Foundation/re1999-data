@@ -20,6 +20,7 @@ function SummonController:onInit()
 	self._isInGuideAnim = false
 	self._isSkipInited = false
 	self.tempOptionalParam = nil
+	self._luckyBagTicketSnapshot = nil
 end
 
 function SummonController:reInit()
@@ -34,6 +35,7 @@ function SummonController:reInit()
 	self._sendPoolId = nil
 	self._isInGuideAnim = false
 	self._isSkipInited = false
+	self._luckyBagTicketSnapshot = nil
 end
 
 function SummonController:onInitFinish()
@@ -47,6 +49,7 @@ end
 
 function SummonController:_onSummonPoolHistorySummonRequest(poolId, count)
 	SummonPoolHistoryModel.instance:addRequestHistoryPool(poolId)
+	self:snapshotLuckyBagTicket(poolId, count)
 	self:checkNewbieConvert(poolId, count)
 end
 
@@ -171,7 +174,20 @@ function SummonController:summonSuccess(summonResult, callingType)
 	self.callingType = callingType or SummonEnum.SummonCallingType.Summon
 
 	SummonModel.instance:updateSummonResult(summonResult, poolId)
+	SummonMainModel.instance:setSummonSuccessPoolId(poolId)
 	SummonPoolHistoryModel.instance:updateSummonResult(summonResult)
+
+	local newBagCount = 0
+
+	for _, result in ipairs(summonResult or {}) do
+		if result.luckyBagId and result.luckyBagId ~= 0 then
+			newBagCount = newBagCount + 1
+		end
+	end
+
+	if newBagCount > 0 then
+		self:checkLuckyBagConvert(poolId, newBagCount)
+	end
 
 	local resultType = SummonMainModel.getResultTypeById(poolId)
 	local isChar = resultType == SummonEnum.ResultType.Char
@@ -1032,6 +1048,254 @@ function SummonController:checkNewbieConvert(poolId, summonCount)
 	end
 
 	SummonMainModel.instance:setItemConvertTag(nil)
+end
+
+function SummonController:snapshotLuckyBagTicket(poolId, count)
+	self._luckyBagTicketSnapshot = nil
+
+	local summonCount = tonumber(count)
+
+	if not summonCount or summonCount <= 0 then
+		return
+	end
+
+	local poolConfig = SummonConfig.instance:getSummonPool(poolId)
+
+	if not poolConfig or not SummonConfig.poolTypeIsLuckyBag(poolConfig.type) then
+		return
+	end
+
+	local tickets = {}
+
+	for _, costParam in ipairs(GameUtil.splitString2(poolConfig.cost1, true) or {}) do
+		local itemConfig = ItemConfig.instance:getItemConfig(costParam[1], costParam[2])
+
+		if itemConfig and SummonEnum.ConvertTicketSubType[itemConfig.subType] then
+			local quantity = ItemModel.instance:getItemQuantity(costParam[1], costParam[2]) or 0
+
+			tickets[tostring(costParam[2])] = {
+				quantity = quantity
+			}
+		end
+	end
+
+	self._luckyBagTicketSnapshot = {
+		poolId = poolId,
+		count = summonCount,
+		tickets = tickets
+	}
+end
+
+function SummonController:clearLuckyBagTicketSnapshot()
+	self._luckyBagTicketSnapshot = nil
+end
+
+function SummonController:getLuckyBagTicketCost(poolConfig, count, materilType, materilId)
+	local costKey = "cost1"
+
+	if count == 10 and not string.nilorempty(poolConfig.cost10) then
+		costKey = "cost10"
+	end
+
+	local cost = 0
+
+	for _, costParam in ipairs(GameUtil.splitString2(poolConfig[costKey], true) or {}) do
+		if tonumber(costParam[1]) == tonumber(materilType) and tonumber(costParam[2]) == tonumber(materilId) then
+			local singleCost = tonumber(costParam[3]) or 0
+
+			cost = cost + (costKey == "cost10" and singleCost or singleCost * count)
+		end
+	end
+
+	return cost
+end
+
+function SummonController:getLuckyBagTicketConvertCount(snapshot, poolConfig, materilType, materilId)
+	local ticket = snapshot and snapshot.tickets[tostring(materilId)]
+
+	if not ticket then
+		local itemCount = ItemModel.instance:getItemQuantity(materilType, materilId)
+
+		return itemCount or 0
+	end
+
+	local cost = self:getLuckyBagTicketCost(poolConfig, snapshot.count, materilType, materilId)
+	local convertCount = math.max((ticket.quantity or 0) - cost, 0)
+
+	return convertCount
+end
+
+function SummonController:checkLuckyBagConvert(poolId, pendingBagCount)
+	local ticketSnapshot = self._luckyBagTicketSnapshot
+
+	self._luckyBagTicketSnapshot = nil
+
+	local isDrained = SummonLuckyBagModel.instance:isPoolDrained(poolId, pendingBagCount)
+
+	if isDrained ~= true then
+		return
+	end
+
+	local poolConfig = SummonConfig.instance:getSummonPool(poolId)
+
+	if not poolConfig then
+		return
+	end
+
+	local costParamList = GameUtil.splitString2(poolConfig.cost1, true)
+
+	for _, costParam in ipairs(costParamList or {}) do
+		local itemConfig = ItemConfig.instance:getItemConfig(costParam[1], costParam[2])
+
+		if itemConfig and SummonEnum.ConvertTicketSubType[itemConfig.subType] then
+			local convertCount = self:getLuckyBagTicketConvertCount(ticketSnapshot, poolConfig, costParam[1], costParam[2])
+
+			if convertCount > 0 then
+				local convertMo = {}
+
+				convertMo.materilType = costParam[1]
+				convertMo.materilId = costParam[2]
+				convertMo.quantity = convertCount
+				convertMo.needShowConvert = true
+				convertMo.poolId = poolId
+
+				SummonMainModel.instance:setItemConvertTag(convertMo)
+
+				return
+			end
+		end
+	end
+end
+
+function SummonController:cacheLuckyBagPreGainState(heroId)
+	if not heroId or heroId == 0 then
+		return
+	end
+
+	self._luckyBagPreGainDict = self._luckyBagPreGainDict or {}
+
+	local hasHero = HeroModel.instance:getByHeroId(heroId) ~= nil
+
+	if not hasHero and self._luckyBagPreGainDict[heroId] then
+		hasHero = true
+	end
+
+	self._luckyBagPreGainDict[heroId] = {
+		hasHero = hasHero,
+		isMaxExSkill = HeroModel.instance:isMaxExSkill(heroId, true)
+	}
+end
+
+function SummonController:isLuckyBagHeroFirstGain(heroId)
+	local state = self._luckyBagPreGainDict and self._luckyBagPreGainDict[heroId]
+
+	if not state then
+		return HeroModel.instance:getByHeroId(heroId) == nil
+	end
+
+	return not state.hasHero
+end
+
+function SummonController:isLuckyBagHeroMaxExSkill(heroId)
+	local state = self._luckyBagPreGainDict and self._luckyBagPreGainDict[heroId]
+
+	if not state then
+		return HeroModel.instance:isMaxExSkill(heroId, true)
+	end
+
+	return state.isMaxExSkill
+end
+
+local function appendRewardStr(items, rewardStr)
+	if string.nilorempty(rewardStr) then
+		return
+	end
+
+	for _, item in ipairs(string.split(rewardStr, "|")) do
+		local itemParams = string.split(item, "#")
+		local itemType = tonumber(itemParams[1])
+		local itemId = tonumber(itemParams[2])
+		local quantity = tonumber(itemParams[3])
+
+		if itemType and itemId and quantity then
+			table.insert(items, {
+				type = itemType,
+				id = itemId,
+				quantity = quantity
+			})
+		end
+	end
+end
+
+function SummonController:showLuckyBagGainPropView(msg)
+	local luckyBagResults = msg and msg.luckyBagResults
+
+	if not luckyBagResults or #luckyBagResults <= 0 then
+		return
+	end
+
+	local rewardDict = {}
+
+	for i = 1, #luckyBagResults do
+		local result = luckyBagResults[i]
+		local heroId = result.heroId
+		local heroConfig = heroId and heroId ~= 0 and HeroConfig.instance:getHeroCO(heroId)
+
+		if heroConfig then
+			local rewardItems = {}
+
+			if result.isNew or self:isLuckyBagHeroFirstGain(heroId) then
+				table.insert(rewardItems, {
+					quantity = 1,
+					type = MaterialEnum.MaterialType.Hero,
+					id = heroId
+				})
+				appendRewardStr(rewardItems, heroConfig.firstItem)
+			elseif self:isLuckyBagHeroMaxExSkill(heroId) then
+				appendRewardStr(rewardItems, heroConfig.duplicateItem2)
+			else
+				for _, matData in ipairs(result.returnMaterials or {}) do
+					table.insert(rewardItems, {
+						type = matData.materilType,
+						id = matData.materilId,
+						quantity = matData.quantity
+					})
+				end
+
+				if #rewardItems <= 0 then
+					appendRewardStr(rewardItems, heroConfig.duplicateItem)
+					appendRewardStr(rewardItems, heroConfig.duplicateItemSpecial)
+				end
+			end
+
+			for j = 1, #rewardItems do
+				local rewardItem = rewardItems[j]
+
+				rewardDict[rewardItem.type] = rewardDict[rewardItem.type] or {}
+				rewardDict[rewardItem.type][rewardItem.id] = (rewardDict[rewardItem.type][rewardItem.id] or 0) + rewardItem.quantity
+			end
+		end
+	end
+
+	local rewards = {}
+
+	for type, idDict in pairs(rewardDict) do
+		for id, quantity in pairs(idDict) do
+			local mo = MaterialDataMO.New()
+
+			mo:initValue(type, id, quantity)
+
+			mo.config = ItemModel.instance:getItemConfig(type, id)
+
+			table.insert(rewards, mo)
+		end
+	end
+
+	if #rewards <= 0 then
+		return
+	end
+
+	PopupController.instance:addPopupView(PopupEnum.PriorityType.SummonLuckyBagGainProp, ViewName.CommonPropView, rewards)
 end
 
 function SummonController:trySelectOptionalProgressReward(poolId, progressId, index, name)

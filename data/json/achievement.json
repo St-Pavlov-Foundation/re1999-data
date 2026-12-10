@@ -4486,5 +4486,113 @@
     "startTime": "",
     "endTime": "",
     "rule": 0
+  },
+  {
+    "id": 413801,
+    "category": 4,
+    "groupId": 138,
+    "order": 4,
+    "name": "就读邀请",
+    "uiPlayerParam": "",
+    "isMask": 0,
+    "startTime": "",
+    "endTime": "",
+    "rule": 0
+  },
+  {
+    "id": 413802,
+    "category": 4,
+    "groupId": 138,
+    "order": 2,
+    "name": "即兴研究",
+    "uiPlayerParam": "",
+    "isMask": 0,
+    "startTime": "",
+    "endTime": "",
+    "rule": 0
+  },
+  {
+    "id": 413803,
+    "category": 4,
+    "groupId": 138,
+    "order": 1,
+    "name": "变局中央",
+    "uiPlayerParam": "",
+    "isMask": 0,
+    "startTime": "",
+    "endTime": "",
+    "rule": 0
+  },
+  {
+    "id": 413804,
+    "category": 4,
+    "groupId": 138,
+    "order": 3,
+    "name": "“重在参与”",
+    "uiPlayerParam": "",
+    "isMask": 0,
+    "startTime": "",
+    "endTime": "",
+    "rule": 0
+  },
+  {
+    "id": 413805,
+    "category": 4,
+    "groupId": 138,
+    "order": 8,
+    "name": "转瞬未逝",
+    "uiPlayerParam": "",
+    "isMask": 0,
+    "startTime": "",
+    "endTime": "",
+    "rule": 0
+  },
+  {
+    "id": 413806,
+    "category": 4,
+    "groupId": 138,
+    "order": 6,
+    "name": "征程感悟",
+    "uiPlayerParam": "",
+    "isMask": 0,
+    "startTime": "",
+    "endTime": "",
+    "rule": 0
+  },
+  {
+    "id": 413807,
+    "category": 4,
+    "groupId": 138,
+    "order": 7,
+    "name": "“幸运色”",
+    "uiPlayerParam": "",
+    "isMask": 0,
+    "startTime": "",
+    "endTime": "",
+    "rule": 0
+  },
+  {
+    "id": 413808,
+    "category": 4,
+    "groupId": 138,
+    "order": 9,
+    "name": "社会身份",
+    "uiPlayerParam": "",
+    "isMask": 0,
+    "startTime": "",
+    "endTime": "",
+    "rule": 0
+  },
+  {
+    "id": 413809,
+    "category": 4,
+    "groupId": 138,
+    "order": 5,
+    "name": "即便徒劳",
+    "uiPlayerParam": "",
+    "isMask": 0,
+    "startTime": "",
+    "endTime": "",
+    "rule": 0
   }
 ]

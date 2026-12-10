@@ -174,5 +174,13 @@
     "ruleIcon": "shen_guize_19",
     "ruleFront": "1#120410024",
     "ruleRear": "1#120410025"
+  },
+  {
+    "timeId": 23,
+    "issueId": 23,
+    "optionalSkills": "2019#2040#2006#2017#2018#2010",
+    "ruleIcon": "shen_guize_19",
+    "ruleFront": "1#120420024",
+    "ruleRear": "1#120420025"
   }
 ]

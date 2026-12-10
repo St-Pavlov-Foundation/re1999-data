@@ -208,5 +208,13 @@ return {
 		1,
 		"headicon_small_14",
 		"v4a0_m_s08_hddt_qz_xt_woman"
+	},
+	{
+		4020009,
+		"老骨头",
+		"unique",
+		3,
+		"headicon_small_7",
+		"v4a2_m_s08_college_gutou"
 	}
 }

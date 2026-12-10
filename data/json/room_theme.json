@@ -394,5 +394,17 @@
     "collectionBonus": "11#14103#1",
     "extraShowBuilding": "",
     "sourcesType": ""
+  },
+  {
+    "id": 4201,
+    "name": "蜡泪所栖",
+    "nameEn": "A Drop of Candlelight",
+    "desc": "烛火摇曳间，你不知晓的国度被照亮。",
+    "rewardIcon": "1703200",
+    "building": "14201|14202|14203",
+    "packages": "4201|4202|4203|4204",
+    "collectionBonus": "11#14203#1",
+    "extraShowBuilding": "14211|14212",
+    "sourcesType": ""
   }
 ]

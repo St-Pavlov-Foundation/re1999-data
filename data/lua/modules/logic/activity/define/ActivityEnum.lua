@@ -158,7 +158,10 @@ ActivityEnum.Activity = {
 	NoviceInsight = 10004,
 	V2a4_Role_SignView_Part2 = 12433,
 	V2a5_WarmUp = 12525,
+	DoubleFestivalSign_4_2 = 14228,
+	VertinSkinGift = 14234,
 	V2a7_Labor_Sign = 12710,
+	V4a2_NationalGift = 14235,
 	WeekWalkHeartShow = 10015,
 	NorSign = 10001,
 	FurnaceTreasure = 11619,
@@ -271,6 +274,7 @@ ActivityEnum.VersionActivityIdDict = {
 	Activity4_1 = 14101,
 	Activity1_2 = 11201,
 	Activity1_7 = 11701,
+	Activity4_2 = 14201,
 	Activity2_5 = 12501,
 	Activity1_6 = 11601,
 	Activity2_3 = 12301,
@@ -296,7 +300,7 @@ ActivityEnum.VersionActivityIdDict = {
 	Activity3_2 = 13222
 }
 ActivityEnum.VersionActivityIdList = {
-	ActivityEnum.VersionActivityIdDict.Activity4_1
+	ActivityEnum.VersionActivityIdDict.Activity4_2
 }
 ActivityEnum.MainIcon = {
 	[ActivityEnum.VersionActivityIdDict.Activity1_1] = "rk1111",
@@ -333,7 +337,8 @@ ActivityEnum.MainIcon = {
 	[ActivityEnum.VersionActivityIdDict.Activity3_9] = "rk_3_9",
 	[ActivityEnum.VersionActivityIdDict.Activity_sp02] = "rk_s02",
 	[ActivityEnum.VersionActivityIdDict.Activity4_0] = "rk_4_0",
-	[ActivityEnum.VersionActivityIdDict.Activity4_1] = "rk_4_1"
+	[ActivityEnum.VersionActivityIdDict.Activity4_1] = "rk_4_1",
+	[ActivityEnum.VersionActivityIdDict.Activity4_2] = "rk_4_2"
 }
 ActivityEnum.ShowVersionActivityEpisode = 10103
 ActivityEnum.MainViewActivityState = {
@@ -375,19 +380,14 @@ ActivityEnum.ConstId = {
 	SceneUIPackageAct = 15,
 	ActivityCollect = 13,
 	BossRushAct = 16,
-	BpSpActId = 5
+	WarmUpAct = 17,
+	BpSpActId = 5,
+	LinkGift = 18
 }
 ActivityEnum.Act101RewardState = {
 	Received = 2,
 	Available = 1,
 	None = 0
-}
-ActivityEnum.CheckFinishActDic = {
-	[ActivityEnum.Activity.V3a7_SkinGift] = true,
-	[ActivityEnum.Activity.SP02_LinkGift] = true,
-	[ActivityEnum.Activity.V2a9_Act208] = true,
-	[ActivityEnum.Activity.V3a9_BDuckLinkage] = true,
-	[ActivityEnum.Activity.V4a0_SkinGift] = true
 }
 
 return ActivityEnum

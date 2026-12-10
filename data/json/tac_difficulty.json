@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1000,
+    "name": "近邻星系I",
+    "preDifficulty": 0,
+    "isAllowSave": 0,
+    "levelLine": 1,
+    "icon": "1",
+    "posOffsetY": "-30",
+    "initGold": "20",
+    "overallEx": "50",
+    "overallCredit": "50"
+  },
+  {
+    "id": 1001,
+    "name": "近邻星系II",
+    "preDifficulty": 1000,
+    "isAllowSave": 0,
+    "levelLine": 2,
+    "icon": "2",
+    "posOffsetY": "-20",
+    "initGold": "20",
+    "overallEx": "100",
+    "overallCredit": "100"
+  },
+  {
+    "id": 1002,
+    "name": "遥远星域I",
+    "preDifficulty": 1001,
+    "isAllowSave": 0,
+    "levelLine": 3,
+    "icon": "3",
+    "posOffsetY": "-10",
+    "initGold": "20",
+    "overallEx": "150",
+    "overallCredit": "150"
+  },
+  {
+    "id": 1003,
+    "name": "遥远星域II",
+    "preDifficulty": 1002,
+    "isAllowSave": 0,
+    "levelLine": 4,
+    "icon": "4",
+    "posOffsetY": "0",
+    "initGold": "20",
+    "overallEx": "250",
+    "overallCredit": "250"
+  },
+  {
+    "id": 1004,
+    "name": "宇宙深处I",
+    "preDifficulty": 1003,
+    "isAllowSave": 1,
+    "levelLine": 5,
+    "icon": "5",
+    "posOffsetY": "10",
+    "initGold": "20",
+    "overallEx": "500",
+    "overallCredit": "500"
+  },
+  {
+    "id": 1005,
+    "name": "宇宙深处II",
+    "preDifficulty": 1004,
+    "isAllowSave": 1,
+    "levelLine": 6,
+    "icon": "6",
+    "posOffsetY": "20",
+    "initGold": "20",
+    "overallEx": "750",
+    "overallCredit": "750"
+  }
+]

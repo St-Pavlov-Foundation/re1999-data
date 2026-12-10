@@ -8,6 +8,7 @@ local BuildingCantUseAlpha = 0.5
 
 function CollegeBuildingInfoView:onInitView()
 	self._imageBuildingLevel = gohelper.findChildImage(self.viewGO, "txt_BuildingLevelLabel/#image_BuildingLevel")
+	self._godesc = gohelper.findChild(self.viewGO, "#scroll_FunctionDescr")
 	self._txtFunctionDescr = gohelper.findChildText(self.viewGO, "#scroll_FunctionDescr/Viewport/#txt_FunctionDescr")
 	self._canvasgroup = gohelper.onceAddComponent(self.viewGO, gohelper.Type_CanvasGroup)
 	self._animator = gohelper.onceAddComponent(self.viewGO, gohelper.Type_Animator)
@@ -25,6 +26,7 @@ end
 
 function CollegeBuildingInfoView:addEvents()
 	self:addEventCb(ViewMgr.instance, ViewEvent.OnCloseViewFinish, self._onCloseViewFinish, self)
+	self:addEventCb(CollegeController.instance, CollegeEvent.OnPlayBuildingUpgradeAnimEnd, self.tryPlayLevelUpAnim, self)
 	self:addEventCb(CollegeController.instance, CollegeEvent.OnStoryPlayEnd, self._onStoryPlayEnd, self)
 end
 
@@ -53,6 +55,10 @@ function CollegeBuildingInfoView:refreshUI()
 
 	local isLevelUp = self._preBuildingMo == self._buildingMo and self._preBuildingLv < self._buildingLv
 
+	if CollegeConfig.instance:getBuildingSlotInfo(self._buildingMo.id).maxSlotNum == 0 then
+		isLevelUp = false
+	end
+
 	if isLevelUp then
 		self._needPlayAnim = true
 
@@ -77,6 +83,10 @@ function CollegeBuildingInfoView:tryPlayLevelUpAnim()
 		return
 	end
 
+	if CollegeModel.instance.isPlayingUpgradeAnim then
+		return
+	end
+
 	self._needPlayAnim = false
 
 	self._animator:Play("leveup", 0, 0)
@@ -88,7 +98,13 @@ end
 function CollegeBuildingInfoView:_reallyRefreshUI()
 	CollegeIconHelper.setBuildingLv(self._imageBuildingLevel, self._showLevel)
 
-	self._txtFunctionDescr.text = CollegeHelper.instance:getBuildingDesc(self._showBuildingLvCo)
+	local showDesc = CollegeConfig.instance:getBuildingSlotInfo(self._buildingMo.id).maxSlotNum == 0
+
+	gohelper.setActive(self._godesc, showDesc)
+
+	if showDesc then
+		self._txtFunctionDescr.text = CollegeHelper.instance:getBuildingDesc(self._showBuildingLvCo)
+	end
 
 	local isCantUse = self._buildingLv <= 0
 	local alpha = isCantUse and BuildingCantUseAlpha or BuildingCanUseAlpha

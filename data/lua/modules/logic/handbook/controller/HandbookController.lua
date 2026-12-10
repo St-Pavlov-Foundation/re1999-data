@@ -108,7 +108,11 @@ function HandbookController:_getHandbookInfoReply()
 end
 
 function HandbookController:openCGView(param)
-	ViewMgr.instance:openView(ViewName.HandbookCGView, param)
+	local resList = HandbookCGResModel.instance:getResList()
+
+	DLCController.instance:checkRes(resList, function()
+		ViewMgr.instance:openView(ViewName.HandbookCGView, param)
+	end, self, MsgBoxEnum.BoxType.Yes_No)
 end
 
 function HandbookController:openCGDetailView(param)
@@ -208,13 +212,7 @@ function HandbookController:isHandbookSkinUnlockRedDotShow(skinId)
 	local skinUnlockReadDic = HandbookModel.instance:getSkinUnlockRedDotReadInfo()
 	local suit = HandbookConfig.instance:getSkinSuitIdBySkinId(skinId)
 
-	if skinUnlockReadDic and skinUnlockReadDic[suit] then
-		local value = skinUnlockReadDic[suit][skinId]
-
-		return value ~= nil and value == 1
-	end
-
-	return false
+	return skinUnlockReadDic and skinUnlockReadDic[suit] and skinUnlockReadDic[suit][skinId] and skinUnlockReadDic[suit][skinId] == 1
 end
 
 function HandbookController:markHandbookSkinNewRedDotShow(suitId)

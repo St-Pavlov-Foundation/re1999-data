@@ -259,6 +259,74 @@ function CollegeRpc:onReceiveCollegeMilestoneReadStateReply(resultCode, msg)
 	end
 end
 
+function CollegeRpc:sendCollegeBuildingRefreshOrder(orderIndex, callback, callobj)
+	local req = CollegeModule_pb.CollegeBuildingRefreshOrderRequest()
+
+	req.orderIndex = orderIndex
+
+	return self:sendMsg(req, callback, callobj)
+end
+
+function CollegeRpc:onReceiveCollegeBuildingRefreshOrderReply(resultCode, msg)
+	if resultCode == 0 then
+		-- block empty
+	end
+end
+
+function CollegeRpc:sendCollegeBuildingOrderReviewReward(orderIndex, uid, callback, callobj)
+	local req = CollegeModule_pb.CollegeBuildingOrderReviewRewardRequest()
+
+	req.orderIndex = orderIndex
+
+	if uid then
+		for _, v in ipairs(uid) do
+			table.insert(req.uid, v)
+		end
+	end
+
+	return self:sendMsg(req, callback, callobj)
+end
+
+function CollegeRpc:onReceiveCollegeBuildingOrderReviewRewardReply(resultCode, msg)
+	if resultCode == 0 then
+		-- block empty
+	end
+end
+
+function CollegeRpc:sendCollegeBuildingStartOrder(orderIndex, uid, callback, callobj)
+	local req = CollegeModule_pb.CollegeBuildingStartOrderRequest()
+
+	req.orderIndex = orderIndex
+
+	if uid then
+		for _, v in ipairs(uid) do
+			table.insert(req.uid, v)
+		end
+	end
+
+	return self:sendMsg(req, callback, callobj)
+end
+
+function CollegeRpc:onReceiveCollegeBuildingStartOrderReply(resultCode, msg)
+	if resultCode == 0 then
+		-- block empty
+	end
+end
+
+function CollegeRpc:sendCollegeBuildingCancelOrder(orderIndex, callback, callobj)
+	local req = CollegeModule_pb.CollegeBuildingCancelOrderRequest()
+
+	req.orderIndex = orderIndex
+
+	return self:sendMsg(req, callback, callobj)
+end
+
+function CollegeRpc:onReceiveCollegeBuildingCancelOrderReply(resultCode, msg)
+	if resultCode == 0 then
+		-- block empty
+	end
+end
+
 function CollegeRpc:onReceiveCollegePushs(resultCode, msg)
 	if resultCode == 0 then
 		CollegeModel.instance:updatePushs(msg.pushs)

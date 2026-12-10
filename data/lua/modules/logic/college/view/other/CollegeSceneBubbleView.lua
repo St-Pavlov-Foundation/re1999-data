@@ -122,7 +122,14 @@ function CollegeSceneBubbleView:loadAllChess()
 
 			role:setScale(1)
 			role:setScaleX(v.chessPosition)
-			role:setActorId(v.actorId)
+
+			if v.actorId > 0 then
+				role:setActorId(v.actorId)
+			else
+				local path = CollegeConfig.instance:getBubbleActorPath(v.actorId)
+
+				role:setPath(path)
+			end
 
 			self._uiPool = self._uiPool or self:getUserDataTb_()
 

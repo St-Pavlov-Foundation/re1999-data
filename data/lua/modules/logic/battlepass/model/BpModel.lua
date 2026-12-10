@@ -280,13 +280,18 @@ function BpModel:checkOpenBpUpdatePopup()
 		local serverTime = ServerTime.now()
 		local key = PlayerModel.instance:getPlayerPrefsKey(PlayerPrefsKey.BpUpdatePopup)
 
-		PlayerPrefsHelper.setNumber(key, serverTime)
+		PlayerPrefsHelper.setString(key, tostring(serverTime))
 
 		return cfg
 	end
 end
 
 function BpModel:getUpdatePopupValidCfg()
+	local key = PlayerModel.instance:getPlayerPrefsKey(PlayerPrefsKey.BpUpdatePopup)
+	local lastTimeS = PlayerPrefsHelper.getString(key, nil)
+
+	lastTimeS = lastTimeS and tonumber(lastTimeS)
+
 	local cfgs = lua_bp_update_popup.configList
 
 	for i, cfg in ipairs(cfgs) do
@@ -297,9 +302,6 @@ function BpModel:getUpdatePopupValidCfg()
 		local serverTime = ServerTime.now()
 
 		if startSeverTimeS <= serverTime and serverTime <= endSeverTimeS then
-			local key = PlayerModel.instance:getPlayerPrefsKey(PlayerPrefsKey.BpUpdatePopup)
-			local lastTimeS = PlayerPrefsHelper.getNumber(key, nil)
-
 			if lastTimeS and startSeverTimeS <= lastTimeS and lastTimeS <= endSeverTimeS then
 				return
 			end

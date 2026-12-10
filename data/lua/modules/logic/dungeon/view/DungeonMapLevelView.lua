@@ -426,6 +426,10 @@ function DungeonMapLevelView:_onCancelDecompose()
 end
 
 function DungeonMapLevelView:_btnstartOnClick()
+	DLCController.instance:checkEpisodeRes(self._config.id, self._btnstartOnClick2, self)
+end
+
+function DungeonMapLevelView:_btnstartOnClick2()
 	if DungeonEnum.MazeGamePlayEpisode[self._config.id] then
 		self:_playStoryAndOpenMazePlayView()
 

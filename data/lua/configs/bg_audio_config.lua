@@ -2920,5 +2920,55 @@ return {
 		3410008,
 		"play_ui_checkpoint_noise_yflhouse_loop",
 		"activtiy_atlantis_4_1_combataudio_noise"
+	},
+	{
+		3420001,
+		"play_battle_xianjing_4_2_normalfight",
+		"activity_xianjing_4_2_combataudio"
+	},
+	{
+		3420002,
+		"play_battle_xianjing_4_2_bossfight",
+		"activity_xianjing_4_2_combataudio"
+	},
+	{
+		3420003,
+		"play_ui_checkpoint_noise_shipyard_outside",
+		"activity_xianjing_4_2_combataudio_noise"
+	},
+	{
+		3420004,
+		"play_ui_checkpoint_noise_room",
+		"activtiy_wangshi_combataudio_noise"
+	},
+	{
+		3420005,
+		"play_ui_checkpoint_noise_hallway",
+		"activity_xianjing_4_2_combataudio_noise"
+	},
+	{
+		3420006,
+		"play_ui_checkpoint_noise_meimeng_loop",
+		"activity_yuanzheng_combataudio_noise"
+	},
+	{
+		3420007,
+		"play_ui_checkpoint_noise_base",
+		"activtiy_youyu_combataudio_noise"
+	},
+	{
+		3420008,
+		"play_ui_checkpoint_noise_manors",
+		"activtiy_youyu_combataudio_noise"
+	},
+	{
+		3420009,
+		"play_activitymusic_xianjing_4_2",
+		"activity4_2_music"
+	},
+	{
+		3420010,
+		"play_activitymusic_xuanyi_4_1",
+		"activity4_1_music"
 	}
 }

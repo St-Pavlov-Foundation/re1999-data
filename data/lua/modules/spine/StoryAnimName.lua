@@ -24,5 +24,6 @@ StoryAnimName.T_NanGuo = "t_nanguo"
 StoryAnimName.T_ShengQi = "t_shengqi"
 StoryAnimName.T_ZhengChang = "t_idle"
 StoryAnimName.T_BiZui = "t_bizui"
+StoryAnimName.T_LuChiBiZui = "t_luchi_bizui"
 
 return StoryAnimName

@@ -1,0 +1,650 @@
+[
+  {
+    "id": 1,
+    "node": 1,
+    "levelType": 1,
+    "levelGroup": "1001",
+    "loseHP": 2,
+    "earnCoin": 30,
+    "earnCoinFail": 24
+  },
+  {
+    "id": 1,
+    "node": 2,
+    "levelType": 1,
+    "levelGroup": "1002",
+    "loseHP": 2,
+    "earnCoin": 40,
+    "earnCoinFail": 32
+  },
+  {
+    "id": 1,
+    "node": 3,
+    "levelType": 2,
+    "levelGroup": "2101",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 1,
+    "node": 4,
+    "levelType": 1,
+    "levelGroup": "1003",
+    "loseHP": 2,
+    "earnCoin": 50,
+    "earnCoinFail": 40
+  },
+  {
+    "id": 1,
+    "node": 5,
+    "levelType": 2,
+    "levelGroup": "2102",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 1,
+    "node": 6,
+    "levelType": 3,
+    "levelGroup": "1004",
+    "loseHP": 2,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 2,
+    "node": 1,
+    "levelType": 2,
+    "levelGroup": "2101",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 2,
+    "node": 2,
+    "levelType": 1,
+    "levelGroup": "2001|2002",
+    "loseHP": 3,
+    "earnCoin": 30,
+    "earnCoinFail": 24
+  },
+  {
+    "id": 2,
+    "node": 3,
+    "levelType": 1,
+    "levelGroup": "2003|2004",
+    "loseHP": 3,
+    "earnCoin": 40,
+    "earnCoinFail": 32
+  },
+  {
+    "id": 2,
+    "node": 4,
+    "levelType": 2,
+    "levelGroup": "2102",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 2,
+    "node": 5,
+    "levelType": 1,
+    "levelGroup": "2005|2006",
+    "loseHP": 3,
+    "earnCoin": 50,
+    "earnCoinFail": 40
+  },
+  {
+    "id": 2,
+    "node": 6,
+    "levelType": 1,
+    "levelGroup": "2007|2008",
+    "loseHP": 3,
+    "earnCoin": 60,
+    "earnCoinFail": 48
+  },
+  {
+    "id": 2,
+    "node": 7,
+    "levelType": 2,
+    "levelGroup": "2102",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 2,
+    "node": 8,
+    "levelType": 1,
+    "levelGroup": "2009|2010",
+    "loseHP": 3,
+    "earnCoin": 70,
+    "earnCoinFail": 56
+  },
+  {
+    "id": 2,
+    "node": 9,
+    "levelType": 1,
+    "levelGroup": "2011|2012",
+    "loseHP": 3,
+    "earnCoin": 80,
+    "earnCoinFail": 64
+  },
+  {
+    "id": 2,
+    "node": 10,
+    "levelType": 2,
+    "levelGroup": "2104",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 2,
+    "node": 11,
+    "levelType": 1,
+    "levelGroup": "2013|2014",
+    "loseHP": 3,
+    "earnCoin": 100,
+    "earnCoinFail": 80
+  },
+  {
+    "id": 2,
+    "node": 12,
+    "levelType": 3,
+    "levelGroup": "2015|2016",
+    "loseHP": 10,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 3,
+    "node": 1,
+    "levelType": 2,
+    "levelGroup": "2101",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 3,
+    "node": 2,
+    "levelType": 1,
+    "levelGroup": "3001|3002",
+    "loseHP": 3,
+    "earnCoin": 30,
+    "earnCoinFail": 24
+  },
+  {
+    "id": 3,
+    "node": 3,
+    "levelType": 1,
+    "levelGroup": "3003|3004",
+    "loseHP": 3,
+    "earnCoin": 40,
+    "earnCoinFail": 32
+  },
+  {
+    "id": 3,
+    "node": 4,
+    "levelType": 2,
+    "levelGroup": "2102",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 3,
+    "node": 5,
+    "levelType": 1,
+    "levelGroup": "3005|3006",
+    "loseHP": 3,
+    "earnCoin": 50,
+    "earnCoinFail": 40
+  },
+  {
+    "id": 3,
+    "node": 6,
+    "levelType": 1,
+    "levelGroup": "3007|3008",
+    "loseHP": 3,
+    "earnCoin": 60,
+    "earnCoinFail": 48
+  },
+  {
+    "id": 3,
+    "node": 7,
+    "levelType": 2,
+    "levelGroup": "2102",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 3,
+    "node": 8,
+    "levelType": 1,
+    "levelGroup": "3009|3010",
+    "loseHP": 3,
+    "earnCoin": 70,
+    "earnCoinFail": 56
+  },
+  {
+    "id": 3,
+    "node": 9,
+    "levelType": 1,
+    "levelGroup": "3011|3012",
+    "loseHP": 3,
+    "earnCoin": 80,
+    "earnCoinFail": 64
+  },
+  {
+    "id": 3,
+    "node": 10,
+    "levelType": 2,
+    "levelGroup": "2104",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 3,
+    "node": 11,
+    "levelType": 1,
+    "levelGroup": "3013|3014",
+    "loseHP": 3,
+    "earnCoin": 100,
+    "earnCoinFail": 80
+  },
+  {
+    "id": 3,
+    "node": 12,
+    "levelType": 3,
+    "levelGroup": "3015|3016",
+    "loseHP": 10,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 4,
+    "node": 1,
+    "levelType": 2,
+    "levelGroup": "2101",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 4,
+    "node": 2,
+    "levelType": 1,
+    "levelGroup": "4001|4002",
+    "loseHP": 3,
+    "earnCoin": 30,
+    "earnCoinFail": 24
+  },
+  {
+    "id": 4,
+    "node": 3,
+    "levelType": 1,
+    "levelGroup": "4003|4004",
+    "loseHP": 3,
+    "earnCoin": 40,
+    "earnCoinFail": 32
+  },
+  {
+    "id": 4,
+    "node": 4,
+    "levelType": 2,
+    "levelGroup": "2102",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 4,
+    "node": 5,
+    "levelType": 1,
+    "levelGroup": "4005|4006",
+    "loseHP": 3,
+    "earnCoin": 50,
+    "earnCoinFail": 40
+  },
+  {
+    "id": 4,
+    "node": 6,
+    "levelType": 1,
+    "levelGroup": "4007|4008",
+    "loseHP": 3,
+    "earnCoin": 60,
+    "earnCoinFail": 48
+  },
+  {
+    "id": 4,
+    "node": 7,
+    "levelType": 2,
+    "levelGroup": "2102",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 4,
+    "node": 8,
+    "levelType": 1,
+    "levelGroup": "4009|4010",
+    "loseHP": 3,
+    "earnCoin": 70,
+    "earnCoinFail": 56
+  },
+  {
+    "id": 4,
+    "node": 9,
+    "levelType": 1,
+    "levelGroup": "4011|4012",
+    "loseHP": 3,
+    "earnCoin": 80,
+    "earnCoinFail": 64
+  },
+  {
+    "id": 4,
+    "node": 10,
+    "levelType": 2,
+    "levelGroup": "2104",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 4,
+    "node": 11,
+    "levelType": 1,
+    "levelGroup": "4013|4014",
+    "loseHP": 3,
+    "earnCoin": 100,
+    "earnCoinFail": 80
+  },
+  {
+    "id": 4,
+    "node": 12,
+    "levelType": 3,
+    "levelGroup": "4015|4016",
+    "loseHP": 10,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 5,
+    "node": 1,
+    "levelType": 2,
+    "levelGroup": "2101",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 5,
+    "node": 2,
+    "levelType": 1,
+    "levelGroup": "5001|5002",
+    "loseHP": 3,
+    "earnCoin": 30,
+    "earnCoinFail": 24
+  },
+  {
+    "id": 5,
+    "node": 3,
+    "levelType": 1,
+    "levelGroup": "5003|5004",
+    "loseHP": 3,
+    "earnCoin": 40,
+    "earnCoinFail": 32
+  },
+  {
+    "id": 5,
+    "node": 4,
+    "levelType": 2,
+    "levelGroup": "2102",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 5,
+    "node": 5,
+    "levelType": 1,
+    "levelGroup": "5005|5006",
+    "loseHP": 3,
+    "earnCoin": 50,
+    "earnCoinFail": 40
+  },
+  {
+    "id": 5,
+    "node": 6,
+    "levelType": 4,
+    "levelGroup": "",
+    "loseHP": 1,
+    "earnCoin": 60,
+    "earnCoinFail": 60
+  },
+  {
+    "id": 5,
+    "node": 7,
+    "levelType": 2,
+    "levelGroup": "2102",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 5,
+    "node": 8,
+    "levelType": 1,
+    "levelGroup": "5007|5008",
+    "loseHP": 3,
+    "earnCoin": 70,
+    "earnCoinFail": 56
+  },
+  {
+    "id": 5,
+    "node": 9,
+    "levelType": 3,
+    "levelGroup": "5009|5010",
+    "loseHP": 3,
+    "earnCoin": 80,
+    "earnCoinFail": 64
+  },
+  {
+    "id": 5,
+    "node": 10,
+    "levelType": 2,
+    "levelGroup": "2104",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 5,
+    "node": 11,
+    "levelType": 1,
+    "levelGroup": "5011|5012",
+    "loseHP": 3,
+    "earnCoin": 80,
+    "earnCoinFail": 64
+  },
+  {
+    "id": 5,
+    "node": 12,
+    "levelType": 4,
+    "levelGroup": "",
+    "loseHP": 1,
+    "earnCoin": 90,
+    "earnCoinFail": 90
+  },
+  {
+    "id": 5,
+    "node": 13,
+    "levelType": 2,
+    "levelGroup": "2104",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 5,
+    "node": 14,
+    "levelType": 1,
+    "levelGroup": "5013|5014",
+    "loseHP": 3,
+    "earnCoin": 100,
+    "earnCoinFail": 80
+  },
+  {
+    "id": 5,
+    "node": 15,
+    "levelType": 3,
+    "levelGroup": "5015|5016",
+    "loseHP": 10,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 6,
+    "node": 1,
+    "levelType": 2,
+    "levelGroup": "2101",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 6,
+    "node": 2,
+    "levelType": 1,
+    "levelGroup": "6001|6002",
+    "loseHP": 3,
+    "earnCoin": 40,
+    "earnCoinFail": 32
+  },
+  {
+    "id": 6,
+    "node": 3,
+    "levelType": 1,
+    "levelGroup": "6003|6004",
+    "loseHP": 3,
+    "earnCoin": 50,
+    "earnCoinFail": 40
+  },
+  {
+    "id": 6,
+    "node": 4,
+    "levelType": 2,
+    "levelGroup": "2102",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 6,
+    "node": 5,
+    "levelType": 1,
+    "levelGroup": "6005|6006",
+    "loseHP": 3,
+    "earnCoin": 60,
+    "earnCoinFail": 48
+  },
+  {
+    "id": 6,
+    "node": 6,
+    "levelType": 4,
+    "levelGroup": "",
+    "loseHP": 1,
+    "earnCoin": 70,
+    "earnCoinFail": 70
+  },
+  {
+    "id": 6,
+    "node": 7,
+    "levelType": 2,
+    "levelGroup": "2102",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 6,
+    "node": 8,
+    "levelType": 1,
+    "levelGroup": "6007|6008",
+    "loseHP": 3,
+    "earnCoin": 80,
+    "earnCoinFail": 64
+  },
+  {
+    "id": 6,
+    "node": 9,
+    "levelType": 3,
+    "levelGroup": "6009|6010",
+    "loseHP": 3,
+    "earnCoin": 90,
+    "earnCoinFail": 72
+  },
+  {
+    "id": 6,
+    "node": 10,
+    "levelType": 2,
+    "levelGroup": "2104",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 6,
+    "node": 11,
+    "levelType": 1,
+    "levelGroup": "6011|6012",
+    "loseHP": 3,
+    "earnCoin": 90,
+    "earnCoinFail": 72
+  },
+  {
+    "id": 6,
+    "node": 12,
+    "levelType": 4,
+    "levelGroup": "",
+    "loseHP": 1,
+    "earnCoin": 100,
+    "earnCoinFail": 100
+  },
+  {
+    "id": 6,
+    "node": 13,
+    "levelType": 2,
+    "levelGroup": "2104",
+    "loseHP": 0,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  },
+  {
+    "id": 6,
+    "node": 14,
+    "levelType": 1,
+    "levelGroup": "6013|6014",
+    "loseHP": 3,
+    "earnCoin": 120,
+    "earnCoinFail": 96
+  },
+  {
+    "id": 6,
+    "node": 15,
+    "levelType": 3,
+    "levelGroup": "6015|6016",
+    "loseHP": 10,
+    "earnCoin": 0,
+    "earnCoinFail": 0
+  }
+]

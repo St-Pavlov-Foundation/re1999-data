@@ -55,7 +55,7 @@ function Act191CharacterDestinyView:_btnselectOnClick()
 end
 
 function Act191CharacterDestinyView:_editableInitView()
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 
 	self:buildEffectItem()
 end

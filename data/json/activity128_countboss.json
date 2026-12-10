@@ -376,5 +376,11 @@
     "monsterId": "109410301",
     "finalMonsterId": "109410301",
     "maxPoints": 0
+  },
+  {
+    "battleId": 109420001,
+    "monsterId": "109420001",
+    "finalMonsterId": "109420001",
+    "maxPoints": 0
   }
 ]

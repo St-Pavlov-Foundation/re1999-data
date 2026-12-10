@@ -324,5 +324,17 @@ return {
 		315503,
 		"juntuan",
 		1
+	},
+	{
+		3156,
+		315603,
+		"baobi|baobi1|baobi2|baobi3|chayao|wanjia",
+		1
+	},
+	{
+		3167,
+		316702,
+		"biji|biji1|biji2|biji3",
+		1
 	}
 }

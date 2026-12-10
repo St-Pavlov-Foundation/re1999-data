@@ -251,17 +251,11 @@ function SettingsVoicePackageController:tryDownload(packInfo, needTip)
 
 			StatController.instance:track(SDKDataTrackMgr.EventName.voice_pack_download_confirm, data)
 			self:startDownload(packInfo)
-			ViewMgr.instance:openView(ViewName.SettingsVoiceDownloadView, {
-				packItemMO = packInfo
-			})
 		end, function()
 			return
 		end, nil, nil, nil, nil, luaLang(packInfo.nameLangId), string.format("%.2f%s", leftSize, units))
 	else
 		self:startDownload(packInfo)
-		ViewMgr.instance:openView(ViewName.SettingsVoiceDownloadView, {
-			packItemMO = packInfo
-		})
 	end
 end
 
@@ -270,12 +264,28 @@ function SettingsVoicePackageController:getPackItemState(lang, latestVersion)
 end
 
 function SettingsVoicePackageController:startDownload(mo)
+	DLCController.instance:pauseQueueDownload()
+	TaskDispatcher.runDelay(function()
+		SettingsVoicePackageController.instance:_startDownload(mo)
+	end, self, 0)
+end
+
+function SettingsVoicePackageController:_startDownload(mo)
 	logNormal("startDownload lang = " .. mo.lang .. " version = " .. mo.latestVersion)
 
 	if not ProjBooter.instance:isUseBigZip() then
-		OptionPackageDownloadMgr.instance:startDownload(mo.lang, {}, {
+		local packageTypeList = HotUpdateOptionPackageMgr.instance:getPackageNameList()
+		local allDLCPackKey = {
 			mo.lang
-		})
+		}
+
+		for i, packageType in ipairs(packageTypeList) do
+			table.insert(allDLCPackKey, HotUpdateOptionPackageMgr.instance:formatLangPackName(mo.lang, packageType))
+		end
+
+		local diffList, allSize = OptionPackageDownloadMgr.instance:checkLocalHash(allDLCPackKey)
+
+		OptionPackageDownloadMgr.instance:startDownload(mo.lang, diffList, allDLCPackKey)
 	else
 		local res = mo.downloadResList
 		local downloadUrl, downloadUrlBak = mo.download_url, mo.download_url_bak
@@ -286,11 +296,14 @@ function SettingsVoicePackageController:startDownload(mo)
 	end
 
 	self:_onDownloadPrepareStart(mo.lang)
+	ViewMgr.instance:openView(ViewName.SettingsVoiceDownloadView, {
+		packItemMO = mo
+	})
 end
 
 function SettingsVoicePackageController:stopDownload(resItem)
 	if not ProjBooter.instance:isUseBigZip() then
-		OptionPackageDownloadMgr.instance:StopDownload()
+		OptionPackageDownloadMgr.instance:StopDownload(true)
 	else
 		self._optionalUpdateInst:StopDownload()
 		self._optionalUpdateInst:ClearThread()

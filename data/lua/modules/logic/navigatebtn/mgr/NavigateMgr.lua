@@ -7,6 +7,7 @@ local IgnoreEscViewNameDict = {
 	[ViewName.ToastView] = true,
 	[ViewName.StorySceneView] = true,
 	[ViewName.FightDiceView] = true,
+	[ViewName.TacBattleView] = true,
 	[ViewName.BpVideoView] = true,
 	[ViewName.PlayerChangeBgListView] = true,
 	[ViewName.GMErrorView] = true,

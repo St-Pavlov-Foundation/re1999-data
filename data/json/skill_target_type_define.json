@@ -438,5 +438,13 @@
   {
     "logicTarget": "252",
     "define": 2
+  },
+  {
+    "logicTarget": "253",
+    "define": 1
+  },
+  {
+    "logicTarget": "254",
+    "define": 1
   }
 ]

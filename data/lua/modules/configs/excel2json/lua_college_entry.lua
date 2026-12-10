@@ -4,10 +4,11 @@ module("modules.configs.excel2json.lua_college_entry", package.seeall)
 
 local lua_college_entry = {}
 local fields = {
-	id = 1,
+	description = 5,
+	orderTags = 4,
 	quality = 2,
-	description = 4,
-	tags = 3
+	tags = 3,
+	id = 1
 }
 local primaryKey = {
 	"id"

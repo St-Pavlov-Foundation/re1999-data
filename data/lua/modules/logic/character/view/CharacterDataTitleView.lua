@@ -134,7 +134,7 @@ function CharacterDataTitleView:_initInfo()
 	self._simagesignature:LoadImage(ResUrl.getSignature(heroinfo.config.signature), self._onSignatureImageLoad, self)
 	self._sp:onUpdateMO({
 		heroId = self._heroId
-	}):setAsML_SpAndName0(self:_getFormatStr(self._sp:getOriCnAndEn()))
+	}):setAsML_SpAndName0(self:_getFormatStr(self._sp:getCnEn()))
 
 	local texts = CharacterDataConfig.instance:getCharacterDataCO(self._heroId, heroinfo.skin, CharacterEnum.CharacterDataItemType.Title, 1).text
 	local textList = not string.nilorempty(texts) and string.split(texts, "\\&") or {}

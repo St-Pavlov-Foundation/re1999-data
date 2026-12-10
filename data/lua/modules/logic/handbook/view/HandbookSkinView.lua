@@ -720,11 +720,12 @@ function HandbookSkinView:updateFilterDrop()
 	local targetIdx = 0
 
 	if self._needSelectRedDotSuit then
-		for i, cfg in ipairs(dropCfgList) do
-			if HandbookController.instance:isHandbookSkinSuitNewRedDotShow(cfg.id) then
-				targetIdx = i - 1
+		local bestCfg
 
-				break
+		for i, cfg in ipairs(dropCfgList) do
+			if HandbookController.instance:isHandbookSkinSuitNewRedDotShow(cfg.id) and (not bestCfg or cfg.show == 1 and bestCfg.show ~= 1 or cfg.show == bestCfg.show and cfg.id > bestCfg.id) then
+				bestCfg = cfg
+				targetIdx = i - 1
 			end
 		end
 	end

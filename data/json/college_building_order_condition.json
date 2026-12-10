@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "desc": "至少派遣1个学员",
+    "name": "orderCharacterCount",
+    "param": "1"
+  },
+  {
+    "id": 2,
+    "desc": "至少派遣1个Lv.3的学员",
+    "name": "orderCharacterLevel",
+    "param": "3#1"
+  },
+  {
+    "id": 3,
+    "desc": "至少派遣1个金色品质的学员",
+    "name": "orderCharacterRarity",
+    "param": "3#1"
+  },
+  {
+    "id": 4,
+    "desc": "派遣的学员中包含与【观象镜】【无眠烛台】相关的专长",
+    "name": "orderEntryTags",
+    "param": "mat1#mat2"
+  },
+  {
+    "id": 5,
+    "desc": "派遣的学员中包含与【银枝新芽】【蜡封标本】相关的专长",
+    "name": "orderEntryTags",
+    "param": "mat3#mat4"
+  },
+  {
+    "id": 6,
+    "desc": "派遣的学员中包含与【观象镜】【蜡封标本】相关的专长",
+    "name": "orderEntryTags",
+    "param": "mat1#mat4"
+  },
+  {
+    "id": 7,
+    "desc": "派遣的学员中包含与【无眠烛台】【蜡封标本】相关的专长",
+    "name": "orderEntryTags",
+    "param": "mat2#mat4"
+  },
+  {
+    "id": 8,
+    "desc": "派遣的学员中包含与【无眠烛台】【银枝新芽】相关的专长",
+    "name": "orderEntryTags",
+    "param": "mat2#mat3"
+  },
+  {
+    "id": 9,
+    "desc": "派遣的学员中包含与【观象镜】【银枝新芽】相关的专长",
+    "name": "orderEntryTags",
+    "param": "mat1#mat3"
+  },
+  {
+    "id": 10,
+    "desc": "派遣的学员中包含与【观象镜】相关的专长",
+    "name": "orderEntryTags",
+    "param": "mat1"
+  },
+  {
+    "id": 11,
+    "desc": "派遣的学员中包含与【无眠烛台】相关的专长",
+    "name": "orderEntryTags",
+    "param": "mat2"
+  },
+  {
+    "id": 12,
+    "desc": "派遣的学员中包含与【银枝新芽】相关的专长",
+    "name": "orderEntryTags",
+    "param": "mat3"
+  },
+  {
+    "id": 13,
+    "desc": "派遣的学员中包含与【蜡封标本】相关的专长",
+    "name": "orderEntryTags",
+    "param": "mat4"
+  }
+]

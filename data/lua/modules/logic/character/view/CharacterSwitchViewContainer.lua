@@ -8,6 +8,7 @@ function CharacterSwitchViewContainer:buildViews()
 	local views = {}
 
 	table.insert(views, CharacterSwitchView.New())
+	table.insert(views, CharacterSwitchPlanView.New())
 
 	local scrollParam = ListScrollParam.New()
 

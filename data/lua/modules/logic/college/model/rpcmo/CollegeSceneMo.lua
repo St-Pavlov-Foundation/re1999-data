@@ -21,6 +21,7 @@ end
 function CollegeSceneMo:updateCharacterStatus()
 	for i, v in ipairs(self.characterBox.characters) do
 		v:setInLocationStatus()
+		v:setInOrder(false)
 
 		v.isRefreshEntry = false
 	end
@@ -40,6 +41,20 @@ function CollegeSceneMo:updateCharacterStatus()
 
 				if characterMo then
 					characterMo.isRefreshEntry = true
+				end
+			end
+
+			if v.co.buildingType == CollegeEnum.BuildingType.Market then
+				for _, orderMo in ipairs(v.orderProp.orders) do
+					if orderMo.state == CollegeEnum.OrderState.Doing then
+						for _, uid in ipairs(orderMo.slotCharacterUid) do
+							local characterMo = self.characterBox.charactersMap[uid]
+
+							if characterMo then
+								characterMo:setInOrder(true)
+							end
+						end
+					end
 				end
 			end
 		end

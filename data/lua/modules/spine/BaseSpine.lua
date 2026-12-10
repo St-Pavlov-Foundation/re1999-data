@@ -40,6 +40,10 @@ function BaseSpine:setResPath(resPath, loadedCb, loadedCbObj)
 		return
 	end
 
+	if SLFramework.FrameworkSettings.IsEditor then
+		ResSizeChecker.checkDirSize(resPath, "Spine")
+	end
+
 	self:_clear()
 
 	self._resPath = resPath

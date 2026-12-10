@@ -30,6 +30,8 @@ function CharacterRecommedTeamItem:onUpdateMO(teamInfo, viewContainer, hidePosIn
 
 	gohelper.CreateObjList(self, self._groupItemCB, self._heroList, self.go, self._goheroitem, CharacterRecommedReplaceHeroIcon)
 	gohelper.setActive(self.go, self._showItem)
+
+	self.viewName = viewContainer.viewName
 end
 
 function CharacterRecommedTeamItem:_groupItemCB(obj, heroInfo, index)

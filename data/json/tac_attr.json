@@ -1,0 +1,164 @@
+[
+  {
+    "id": 20000,
+    "name": "生命",
+    "icon": "",
+    "min": 0,
+    "max": 20000,
+    "isFixed": false,
+    "isDirect": true
+  },
+  {
+    "id": 20001,
+    "name": "生命",
+    "icon": "tac_talent_icon_1",
+    "min": 1,
+    "max": 20000,
+    "isFixed": false,
+    "isDirect": false
+  },
+  {
+    "id": 20002,
+    "name": "攻击",
+    "icon": "tac_talent_icon_2",
+    "min": 0,
+    "max": 999,
+    "isFixed": false,
+    "isDirect": false
+  },
+  {
+    "id": 20003,
+    "name": "防御",
+    "icon": "tac_talent_icon_3",
+    "min": 0,
+    "max": 999,
+    "isFixed": false,
+    "isDirect": false
+  },
+  {
+    "id": 20004,
+    "name": "攻击间隔",
+    "icon": "",
+    "min": 0.1,
+    "max": 3,
+    "isFixed": true,
+    "isDirect": false
+  },
+  {
+    "id": 20005,
+    "name": "攻速",
+    "icon": "tac_talent_icon_5",
+    "min": -0.5,
+    "max": 5,
+    "isFixed": true,
+    "isDirect": false
+  },
+  {
+    "id": 20007,
+    "name": "攻击距离",
+    "icon": "",
+    "min": 0,
+    "max": 100,
+    "isFixed": false,
+    "isDirect": false
+  },
+  {
+    "id": 20008,
+    "name": "移动速度",
+    "icon": "tac_talent_icon_4",
+    "min": 0,
+    "max": 50,
+    "isFixed": false,
+    "isDirect": false
+  },
+  {
+    "id": 20009,
+    "name": "质量",
+    "icon": "",
+    "min": 0.2,
+    "max": 10,
+    "isFixed": false,
+    "isDirect": false
+  },
+  {
+    "id": 20010,
+    "name": "碰撞体积",
+    "icon": "",
+    "min": 0.2,
+    "max": 10,
+    "isFixed": false,
+    "isDirect": false
+  },
+  {
+    "id": 20011,
+    "name": "体积",
+    "icon": "",
+    "min": 0.2,
+    "max": 10,
+    "isFixed": false,
+    "isDirect": false
+  },
+  {
+    "id": 20012,
+    "name": "通用增减伤",
+    "icon": "",
+    "min": 1,
+    "max": 5,
+    "isFixed": true,
+    "isDirect": false
+  },
+  {
+    "id": 20013,
+    "name": "额外增减伤",
+    "icon": "",
+    "min": 1,
+    "max": 5,
+    "isFixed": true,
+    "isDirect": false
+  },
+  {
+    "id": 20014,
+    "name": "格挡值",
+    "icon": "",
+    "min": 0,
+    "max": 20,
+    "isFixed": false,
+    "isDirect": false
+  },
+  {
+    "id": 20016,
+    "name": "护盾",
+    "icon": "",
+    "min": 0,
+    "max": 99999,
+    "isFixed": false,
+    "isDirect": true
+  },
+  {
+    "id": 20017,
+    "name": "受到治疗倍率",
+    "icon": "",
+    "min": 0,
+    "max": 5,
+    "isFixed": true,
+    "isDirect": false
+  },
+  {
+    "id": 20018,
+    "name": "冷却缩减",
+    "icon": "tac_talent_icon_6",
+    "min": 0,
+    "max": 0.6,
+    "isFixed": true,
+    "isDirect": false
+  },
+  {
+    "id": 20019,
+    "name": "受到伤害减免",
+    "icon": "",
+    "min": -0.8,
+    "max": 0.8,
+    "isFixed": true,
+    "isDirect": false
+  }
+]

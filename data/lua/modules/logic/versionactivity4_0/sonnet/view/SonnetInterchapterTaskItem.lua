@@ -84,7 +84,7 @@ function SonnetInterchapterTaskItem:secondAnimationDone()
 	UIBlockMgr.instance:endBlock(SonnetInterchapterTaskItem.FinishKey)
 
 	if self.taskMo.getAll then
-		TaskRpc.instance:sendFinishAllTaskRequest(TaskEnum.TaskType.SonnetInterchapter)
+		TaskRpc.instance:sendFinishAllTaskRequest(TaskEnum.TaskType.SonnetInterchapter, DungeonEnum.ChapterId.Sonnet)
 	else
 		self.animatorPlayer:Play(UIAnimationName.Idle)
 		TaskRpc.instance:sendFinishTaskRequest(self.co.id)

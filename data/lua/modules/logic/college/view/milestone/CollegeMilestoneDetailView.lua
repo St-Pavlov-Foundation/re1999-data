@@ -6,6 +6,7 @@ local CollegeMilestoneDetailView = class("CollegeMilestoneDetailView", BaseView)
 local TitleFirstWordFontSize = 70
 
 function CollegeMilestoneDetailView:onInitView()
+	self._goReward = gohelper.findChild(self.viewGO, "root/Progress/#btn_Reward")
 	self._goDetail = gohelper.findChild(self.viewGO, "root/#go_Detail")
 	self._simageThemeIcon = gohelper.findChildSingleImage(self.viewGO, "root/#go_Detail/#go_ListItemRoot/#simage_ThemeIcon")
 	self._txtThemeTitle = gohelper.findChildText(self.viewGO, "root/#go_Detail/titledec/#txt_ThemeTitle")
@@ -82,6 +83,8 @@ function CollegeMilestoneDetailView:_editableInitView()
 	self._detailAnimator = gohelper.onceAddComponent(self._goDetail, gohelper.Type_Animator)
 	self._iconAnimator = gohelper.onceAddComponent(self._goItemRoot, gohelper.Type_Animator)
 	self._mileStoneBox = CollegeModel.instance:getSceneMo().milestoneBox
+	self._transform = self.viewGO.transform
+	self._tranReward = self._goReward.transform
 	self._goFlyEffect = gohelper.findChild(self.viewGO, "root/fly")
 	self._flyEffectComp = self._goFlyEffect:GetComponent(typeof(UnityEngine.UI.UIFlying))
 
@@ -205,10 +208,12 @@ function CollegeMilestoneDetailView:_isTargetThemeAreaUnlock(isLeft)
 	end
 end
 
-function CollegeMilestoneDetailView:_playMilestoneEffect(screenStartPosX, screenStartPosY)
-	local posX, posY = recthelper.screenPosToAnchorPos2(Vector2(screenStartPosX, screenStartPosY), self.viewGO.transform)
+function CollegeMilestoneDetailView:_playMilestoneEffect(startWorldPos)
+	local startPos = recthelper.rectToRelativeAnchorPos(startWorldPos, self._transform)
+	local endPos = recthelper.rectToRelativeAnchorPos(self._tranReward.position, self._transform)
 
-	self._flyEffectComp.startPosition = Vector2(posX, posY)
+	self._flyEffectComp.startPosition = startPos
+	self._flyEffectComp.endPosition = endPos
 
 	gohelper.setActive(self._goFlyEffect, true)
 	self._flyEffectComp:StartFlying()

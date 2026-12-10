@@ -4,10 +4,11 @@ module("modules.logic.settings.controller.SettingsController", package.seeall)
 
 local SettingsController = class("SettingsController", BaseController)
 
-function SettingsController:openView()
+function SettingsController:openView(selectCategoryId)
 	local data = {}
 
 	data.cateList = SettingsModel.instance:getSettingsCategoryList()
+	data.selectCategoryId = selectCategoryId
 
 	ViewMgr.instance:openView(ViewName.SettingsView, data)
 end

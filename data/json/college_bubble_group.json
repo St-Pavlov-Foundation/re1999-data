@@ -30,14 +30,14 @@
   {
     "id": 5,
     "pos": "",
-    "type": 3,
+    "type": 4010003,
     "dailyPlayOnce": 0,
     "weight": 100
   },
   {
     "id": 6,
     "pos": "",
-    "type": 3,
+    "type": 4010003,
     "dailyPlayOnce": 0,
     "weight": 100
   },
@@ -159,5 +159,152 @@
     "type": 2,
     "dailyPlayOnce": 0,
     "weight": 100
+  },
+  {
+    "id": 24,
+    "pos": "",
+    "type": 4010003,
+    "dailyPlayOnce": 0,
+    "weight": 100
+  },
+  {
+    "id": 25,
+    "pos": "",
+    "type": 4010003,
+    "dailyPlayOnce": 0,
+    "weight": 100
+  },
+  {
+    "id": 26,
+    "pos": "",
+    "type": 4010003,
+    "dailyPlayOnce": 0,
+    "weight": 100
+  },
+  {
+    "id": 27,
+    "pos": "",
+    "type": 4010003,
+    "dailyPlayOnce": 0,
+    "weight": 100
+  },
+  {
+    "id": 28,
+    "pos": "",
+    "type": 4010003,
+    "dailyPlayOnce": 0,
+    "weight": 100
+  },
+  {
+    "id": 29,
+    "pos": "",
+    "type": 4010003,
+    "dailyPlayOnce": 0,
+    "weight": 100
+  },
+  {
+    "id": 30,
+    "pos": "",
+    "type": 4210002,
+    "dailyPlayOnce": 0,
+    "weight": 21
+  },
+  {
+    "id": 32,
+    "pos": "",
+    "type": 4010006,
+    "dailyPlayOnce": 0,
+    "weight": 100
+  },
+  {
+    "id": 33,
+    "pos": "",
+    "type": 4010006,
+    "dailyPlayOnce": 0,
+    "weight": 100
+  },
+  {
+    "id": 34,
+    "pos": "",
+    "type": 4010006,
+    "dailyPlayOnce": 0,
+    "weight": 100
+  },
+  {
+    "id": 36,
+    "pos": "",
+    "type": 4010006,
+    "dailyPlayOnce": 0,
+    "weight": 100
+  },
+  {
+    "id": 37,
+    "pos": "-50.1#13.53",
+    "type": 1,
+    "dailyPlayOnce": 0,
+    "weight": 0
+  },
+  {
+    "id": 38,
+    "pos": "-63.8#7.28",
+    "type": 1,
+    "dailyPlayOnce": 0,
+    "weight": 0
+  },
+  {
+    "id": 39,
+    "pos": "-69.05#10.89",
+    "type": 1,
+    "dailyPlayOnce": 0,
+    "weight": 0
+  },
+  {
+    "id": 40,
+    "pos": "",
+    "type": 4210002,
+    "dailyPlayOnce": 0,
+    "weight": 7
+  },
+  {
+    "id": 41,
+    "pos": "",
+    "type": 4210002,
+    "dailyPlayOnce": 0,
+    "weight": 14
+  },
+  {
+    "id": 42,
+    "pos": "",
+    "type": 4210002,
+    "dailyPlayOnce": 0,
+    "weight": 14
+  },
+  {
+    "id": 43,
+    "pos": "",
+    "type": 4210002,
+    "dailyPlayOnce": 0,
+    "weight": 21
+  },
+  {
+    "id": 44,
+    "pos": "",
+    "type": 4210002,
+    "dailyPlayOnce": 0,
+    "weight": 11
+  },
+  {
+    "id": 45,
+    "pos": "",
+    "type": 4210002,
+    "dailyPlayOnce": 0,
+    "weight": 11
+  },
+  {
+    "id": 46,
+    "pos": "",
+    "type": 4210002,
+    "dailyPlayOnce": 0,
+    "weight": 11
   }
 ]

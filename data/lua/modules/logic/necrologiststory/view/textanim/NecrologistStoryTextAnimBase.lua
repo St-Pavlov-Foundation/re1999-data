@@ -81,9 +81,9 @@ end
 function NecrologistStoryTextAnimBase:setTextDirect(text, finishCallback, callbackObj)
 	self:stop()
 
-	self.metaText = text
+	self.metaText = TextTagParser.strip(text)
 
-	self:setText(text)
+	self:setText(self.metaText)
 
 	self.charIndex = 1
 	self.charCount = 0

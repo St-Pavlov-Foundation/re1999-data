@@ -54,7 +54,9 @@ function NationalGiftController:_onRefreshActivity()
 end
 
 function NationalGiftController:openNationalGiftBuyTipView(param)
-	ViewMgr.instance:openView(ViewName.NationalGiftBuyTipView, param)
+	local viewName = NationalGiftModel.instance:getViewNameByActId("buyTip", ViewName.NationalGiftBuyTipView)
+
+	ViewMgr.instance:openView(viewName, param)
 end
 
 NationalGiftController.instance = NationalGiftController.New()

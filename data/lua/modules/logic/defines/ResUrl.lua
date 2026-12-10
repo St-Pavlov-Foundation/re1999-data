@@ -243,6 +243,10 @@ function ResUrl.getSummonCoverBg(resName)
 	return string.format("singlebg/summon/%s.png", resName)
 end
 
+function ResUrl.getSummonLuckyBagSelectedGroup(selectIcon)
+	return string.format("singlebg/summon/heroversion_4_2/v4a2_fudai/v4a2_fudai_selectedgroup_%s.png", selectIcon)
+end
+
 function ResUrl.getSummonHeroMask(resName)
 	return string.format("singlebg/summon/mask/%s.png", resName)
 end
@@ -1428,6 +1432,10 @@ function ResUrl.getRouge2Icon(resName)
 	return string.format("singlebg/rouge2/%s.png", resName)
 end
 
+function ResUrl.getSummonSurvivalIcon(survivalIcon)
+	return string.format("singlebg/rouge2/buff/%s.png", survivalIcon)
+end
+
 function ResUrl.getRougeBattleRoleIcon(resName)
 	return string.format("singlebg/toughbattle_singlebg/role/%s.png", resName)
 end
@@ -1665,8 +1673,12 @@ function ResUrl.getShortenActSingleBg(resName)
 	return string.format("singlebg/shortenact_singlebg/%s.png", resName)
 end
 
-function ResUrl.getAct191SingleBg(resName)
-	return string.format("singlebg/act191/%s.png", resName)
+function ResUrl.getAct191SingleBg(resName, path)
+	if path then
+		return string.format("singlebg/act191/%s/%s.png", path, resName)
+	else
+		return string.format("singlebg/act191/%s.png", resName)
+	end
 end
 
 function ResUrl.getV2a7WarmUpSingleBg(resName)
@@ -1950,11 +1962,13 @@ function ResUrl.getV4a0ConcertCandyRoomLangIcon(resName)
 	return string.format("singlebg_lang/txt_v4a0_candy_singlebg/%s.png", resName)
 end
 
-function ResUrl.getCollegeSingleBg(resName, path)
+function ResUrl.getCollegeSingleBg(resName, path, ext)
+	ext = ext or ".png"
+
 	if path then
-		return string.format("modules/college/ui/singlebg/%s/%s.png", path, resName)
+		return string.format("modules/college/ui/singlebg/%s/%s%s", path, resName, ext)
 	else
-		return string.format("modules/college/ui/singlebg/%s.png", resName)
+		return string.format("modules/college/ui/singlebg/%s%s", resName, ext)
 	end
 end
 
@@ -1994,6 +2008,14 @@ function ResUrl.getV4a1LibrarySceneRes(resName)
 	return string.format("scenes/v4a1_m_s22_dytsg/%s.prefab", resName)
 end
 
+function ResUrl.getV4a2LibrarySeaSceneRes(resName)
+	return string.format("scenes/v4a2_m_s23_deepsea_exploration/%s.prefab", resName)
+end
+
+function ResUrl.getV4a2LibrarySeaRes(resName)
+	return string.format("singlebg/v4a1_library_singlebg/sea/%s.png", resName)
+end
+
 function ResUrl.getV4a1InvestigationGuessSingleBg(resName)
 	return string.format("singlebg/v4a1_investigation_singlebg/photo/%s.png", resName)
 end
@@ -2008,6 +2030,14 @@ end
 
 function ResUrl.getV4a1LinkGiftSingleBg(resName)
 	return string.format("singlebg/v4a1_linkgift_singlebg/%s.png", resName)
+end
+
+function ResUrl.getTacSingleBg(resName, path)
+	if path then
+		return string.format("modules/tac/singlebg/%s/%s.png", path, resName)
+	else
+		return string.format("modules/tac/singlebg/tac/%s.png", resName)
+	end
 end
 
 return ResUrl

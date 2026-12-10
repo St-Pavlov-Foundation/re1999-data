@@ -45,11 +45,11 @@ CollegeEnum.ConstId = {
 	ShowMaxTaskNum = 15,
 	OutdoorChessDialogInterval = 20,
 	CoinId = 13,
-	GreenhouseEggProbability = 21,
-	GreenhouseEggChessModel = 23,
+	BubbleEggInterval = 22,
+	BubbleEggChessModel = 23,
 	MapDefaultPos = 9,
 	EndTurnCoinCost = 2,
-	GreenhouseEggInterval = 22,
+	BubbleEggProbability = 21,
 	ExtraBuildingPaths = 19,
 	BubbleDialogIntervalTime = 10,
 	CityDefaultPos = 8,
@@ -58,22 +58,23 @@ CollegeEnum.ConstId = {
 	MaxActorNum = 1
 }
 CollegeEnum.MsgPushType = {
-	AreaUpdate = 5,
-	CharacterDel = 4,
+	StatusDel = 13,
+	BuildingUpdate = 11,
 	PropUpdate = 8,
-	CheckAndCompareScene = 1999,
+	CharacterDel = 4,
 	CharacterUpdate = 3,
-	ItemUpdate = 1,
+	OrderComplete = 10,
 	ItemDel = 2,
 	MilestoneUpdate = 9,
-	StatusDel = 13,
+	AreaUpdate = 5,
+	TaskUpdate = 6,
+	CheckAndCompareScene = 1999,
+	ItemUpdate = 1,
 	EventBoxUpdate = 14,
 	MilestoneInfoUpdate = 18,
-	PlayerInfoUpdate = 15,
 	StatusUpdate = 12,
 	CharacterChainUpdate = 7,
-	BuildingUpdate = 11,
-	TaskUpdate = 6
+	PlayerInfoUpdate = 15
 }
 CollegeEnum.MsgPushTypeToName = GameUtil.listToDict(CollegeEnum.MsgPushType, nil, true)
 CollegeEnum.Rare = {
@@ -105,11 +106,20 @@ CollegeEnum.ItemType = {
 CollegeEnum.CurrencyItemTypeList = {
 	CollegeEnum.ItemType.Resource
 }
+CollegeEnum.RecruitCurrencyItemIdList = {
+	4002001,
+	4002002
+}
+CollegeEnum.RefineCurrencyItemIdList = {
+	4002001,
+	4002003
+}
 CollegeEnum.BuildingType = {
 	ProduceResource = "produceResource",
+	Market = "market",
+	RecruitCharacter = "recruitCharacter",
 	TrainCharacter = "trainCharacter",
-	OpenReward = "openReward",
-	RecruitCharacter = "recruitCharacter"
+	OpenReward = "openReward"
 }
 CollegeEnum.StoryType = {
 	ImageText2 = 2,
@@ -120,6 +130,11 @@ CollegeEnum.BuildingViewType = {
 	Info = 1,
 	Dispatch = 3
 }
+CollegeEnum.OrderState = {
+	Done = 2,
+	Doing = 1,
+	None = 0
+}
 CollegeEnum.BuildingActorSlotState = {
 	Use = 2,
 	Lock = 0,
@@ -127,9 +142,14 @@ CollegeEnum.BuildingActorSlotState = {
 }
 CollegeEnum.ItemCostColorType = {
 	Light = 1,
+	Order = 3,
 	Dark = 2
 }
 CollegeEnum.ItemCostColor = {
+	[CollegeEnum.ItemCostColorType.Order] = {
+		Enough = "#F5F4E1",
+		NotEnough = "#C8364E"
+	},
 	[CollegeEnum.ItemCostColorType.Light] = {
 		Enough = "#DDD4BC",
 		NotEnough = "#C8364E"
@@ -142,31 +162,39 @@ CollegeEnum.ItemCostColor = {
 CollegeEnum.ItemIdToAttrSuffix = {
 	[4002003] = 3,
 	[4002002] = 2,
+	[4002004] = 4,
 	[4002001] = 1
 }
 CollegeEnum.AttrId = {
 	AreaBaseItem3 = 3003,
 	BuildingBaseItem3 = 1003,
-	BuildingBaseItem2 = 1002,
-	AreaItem3 = -23,
-	AreaItem1 = -21,
+	BuildingRecruitCostTotal = -7,
+	BuildingItem2 = -12,
+	AreaBaseItem4 = 3004,
 	BuildingBaseItem1 = 1001,
 	RoleRefineCostFix = 9012,
-	BuildingItem2 = -12,
-	PlayerRecruitCostFix = 9021,
+	BuildingBaseItem2 = 1002,
+	PlayerBaseItem3 = 6003,
 	BuildingRefineCostFix = 9002,
 	RoleUpgradeCostRate = 5000,
 	BuildingRecruitCostFix = 9001,
-	PlayerRefineCostFix = 9022,
-	PlayerBaseItem3 = 6003,
+	PlayerBaseItem4 = 6004,
+	PlayerBaseItem1 = 6001,
+	AreaItem1 = -21,
 	RoleRecruitCostFix = 9011,
 	PlayerBaseItem2 = 6002,
 	BuildingItem3 = -13,
 	AreaBaseItem2 = 3002,
+	BuildingBaseItem4 = 1004,
 	AreaBaseItem1 = 3001,
+	AreaItem4 = -24,
+	PlayerRecruitCostFix = 9021,
+	PlayerRefineCostFix = 9022,
 	AreaItem2 = -22,
-	PlayerBaseItem1 = 6001,
-	BuildingItem1 = -11
+	AreaItem3 = -23,
+	BuildingItem4 = -14,
+	BuildingItem1 = -11,
+	BuildingRefineCostTotal = -8
 }
 CollegeEnum.StoryNodeStatus = {
 	Unlocked = 1,
@@ -191,17 +219,35 @@ CollegeEnum.CharacterRelationColor = {
 	(SLFramework.UGUI.GuiHelper.ParseColor("#981528"))
 }
 CollegeEnum.RelationShipBoardPage = {
-	Default = 1,
-	Chapter13 = 2
+	Dungeon = 2,
+	College = 1
 }
+CollegeEnum.RelationShipBoardPageType = {
+	[CollegeEnum.RelationShipBoardPage.College] = {
+		1,
+		3,
+		5
+	},
+	[CollegeEnum.RelationShipBoardPage.Dungeon] = {
+		2,
+		4,
+		6
+	}
+}
+CollegeEnum.RelationShipBoardPageTypeAll = {}
+
+for k, v in pairs(CollegeEnum.RelationShipBoardPageType) do
+	for i, vv in ipairs(v) do
+		table.insert(CollegeEnum.RelationShipBoardPageTypeAll, vv)
+	end
+end
+
 CollegeEnum.PrefsKey = {
 	RelationShipBoardFirstOpenCha = 2,
 	RelationShipBoardFirstOpenLine = 3,
 	RelationShipBoardFirstOpenTeam = 1,
 	CampNewFlag = 4
 }
-CollegeEnum.MaxCampLocationIndex = 7
-CollegeEnum.Page2_ChainId = 200000
 CollegeEnum.ActorType = {
 	Npc = "npc",
 	Unique = "unique"

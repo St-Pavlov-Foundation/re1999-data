@@ -163,6 +163,10 @@ function AudioBgmInfo:_initBgmDatas()
 	self:_addBgmData(AudioBgmEnum.Layer.VersionActivity4_1Main, 0, AudioEnum.Bgm.Stop_LeiMiTeBeiBgm)
 	self:_addBgmData(AudioBgmEnum.Layer.ArcadeSurvivorOutSide, AudioEnum3_3.bgm.play_8bit_music_explore, AudioEnum4_1.ArcadeSurvivorBgm.stop_ui_8bit_music)
 	self:_addBgmData(AudioBgmEnum.Layer.ArcadeSurvivorInSide, AudioEnum3_3.bgm.play_8bit_music_combat, AudioEnum4_1.ArcadeSurvivorBgm.stop_ui_8bit_music)
+	self:_addBgmData(AudioBgmEnum.Layer.VersionActivity4_2Main, 0, AudioEnum.Bgm.Stop_LeiMiTeBeiBgm)
+	self:_addBgmData(AudioBgmEnum.Layer.V4A2AislingLevel, AudioEnum4_2.bgm.play_activitymusic_xianjing_4_2, AudioEnum.Bgm.Stop_LeiMiTeBeiBgm)
+	self:_addBgmData(AudioBgmEnum.Layer.V4A2AislingGame, AudioEnum4_2.bgm.play_activitymusic_xuanyi_4_1, AudioEnum.Bgm.Stop_LeiMiTeBeiBgm)
+	self:_addBgmData(AudioBgmEnum.Layer.Tac, AudioEnum4_2.bgm.play_ui_qunxing_music, AudioEnum4_2.bgm.stop_ui_qunxing_music)
 end
 
 function AudioBgmInfo:_initBgmUsage()
@@ -955,6 +959,28 @@ function AudioBgmInfo:_initBgmUsage()
 		AudioBgmEnum.Layer.ArcadeSurvivorInSide
 	}, AudioBgmEnum.UsageType.View, {
 		ViewName.ArcadeSurvivorGameView
+	}, nil, nil, true)
+	self:_addBgmUsage({
+		AudioBgmEnum.Layer.VersionActivity4_2Main
+	}, AudioBgmEnum.UsageType.View, {
+		ViewName.VersionActivity4_2EnterView
+	}, nil, nil, true)
+	self:_addBgmUsage({
+		AudioBgmEnum.Layer.V4A2AislingLevel
+	}, AudioBgmEnum.UsageType.View, {
+		ViewName.AislingLevelView,
+		ViewName.AislingTaskView
+	}, nil, nil, true)
+	self:_addBgmUsage({
+		AudioBgmEnum.Layer.V4A2AislingGame
+	}, AudioBgmEnum.UsageType.View, {
+		ViewName.AislingGameView
+	}, nil, nil, true)
+	self:_addBgmUsage({
+		AudioBgmEnum.Layer.Tac
+	}, AudioBgmEnum.UsageType.Scene, {
+		SceneType.TacPve,
+		SceneType.TacPvp
 	}, nil, nil, true)
 end
 

@@ -90,9 +90,12 @@ function MassHotUpdateMgr:_setUnmatchRes(diffList)
 	if diffList then
 		SLFramework.GameUpdate.MassHotUpdate.Instance:SetLoadFilesLua(diffList)
 	else
-		local allBigTypeList = ResCheckMgr.instance:getAllLocalResBigType()
+		diffList = {}
 
-		SLFramework.ResChecker.Instance:LoadUnmatchRes(allBigTypeList)
+		local dlcTypeList = ResCheckMgr.instance:getAllLocalResBigType()
+
+		ResCheckMgr.instance:GetUnmatchResSize(dlcTypeList, diffList)
+		SLFramework.GameUpdate.MassHotUpdate.Instance:SetLoadFilesLua(diffList)
 	end
 
 	local allSize = SLFramework.GameUpdate.MassHotUpdate.Instance:GetAllSize()

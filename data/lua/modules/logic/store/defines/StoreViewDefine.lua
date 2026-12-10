@@ -132,6 +132,15 @@ function StoreViewDefine.init(module_views)
 			}
 		}
 	}
+	module_views.ClothesStoreSkinCouponView = {
+		destroy = 0,
+		container = "ClothesStoreSkinCouponViewContainer",
+		bgBlur = 1,
+		mainRes = "ui/viewres/activity/activity_giftbuypanelview4.prefab",
+		layer = "POPUP_TOP",
+		viewType = ViewType.Normal,
+		anim = ViewAnim.Default
+	}
 	module_views.DecorateStoreDefaultShowView = {
 		destroy = 0,
 		container = "DecorateStoreDefaultShowViewContainer",

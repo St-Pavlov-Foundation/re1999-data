@@ -65,11 +65,14 @@ function FightTLEventSpineMaterial:onTrackStart(fightStepData, duration, paramsA
 		self._tweenId = ZProj.TweenHelper.DOTweenFloat(0, 1, transitTime, function(value)
 			for _, entity in ipairs(self._targetEntitys) do
 				local originValue = originValueDict[entity.id]
-				local spineMat = matDict[entity.id]
 
-				valueDict[entity.id] = MaterialUtil.getLerpValue(self._transitType, originValue, targetValue, value, valueDict[entity.id])
+				if originValue then
+					local spineMat = matDict[entity.id]
 
-				MaterialUtil.setPropValue(spineMat, self._transitName, self._transitType, valueDict[entity.id])
+					valueDict[entity.id] = MaterialUtil.getLerpValue(self._transitType, originValue, targetValue, value, valueDict[entity.id])
+
+					MaterialUtil.setPropValue(spineMat, self._transitName, self._transitType, valueDict[entity.id])
+				end
 			end
 		end, nil, nil, nil, EaseType.Linear)
 	elseif needChangeProp then

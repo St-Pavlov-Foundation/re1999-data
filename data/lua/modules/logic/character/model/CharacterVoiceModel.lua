@@ -10,9 +10,17 @@ function CharacterVoiceModel:setVoiceList(infos)
 	if infos then
 		self._moList = infos
 
+		local lockedDic = {}
+
+		for _, mo in ipairs(self._moList) do
+			if lockedDic[mo.id] == nil then
+				lockedDic[mo.id] = CharacterDataModel.instance:isCurHeroAudioLocked(mo.id) and 1 or 0
+			end
+		end
+
 		table.sort(self._moList, function(a, b)
-			local alock = CharacterDataModel.instance:isCurHeroAudioLocked(a.id) and 1 or 0
-			local block = CharacterDataModel.instance:isCurHeroAudioLocked(b.id) and 1 or 0
+			local alock = lockedDic[a.id] or 0
+			local block = lockedDic[b.id] or 0
 
 			if alock ~= block then
 				return alock < block

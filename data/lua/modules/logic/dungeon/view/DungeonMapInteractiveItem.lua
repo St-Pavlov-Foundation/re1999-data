@@ -256,6 +256,12 @@ function DungeonMapInteractiveItem:_btnfightOnClick()
 
 	local episodeId = tonumber(self._config.param)
 
+	DLCController.instance:checkEpisodeRes(episodeId, self._btnfightOnClick_2, self)
+end
+
+function DungeonMapInteractiveItem:_btnfightOnClick_2()
+	local episodeId = tonumber(self._config.param)
+
 	DungeonModel.instance.curLookEpisodeId = episodeId
 
 	if TeachNoteModel.instance:isTeachNoteEpisode(episodeId) then

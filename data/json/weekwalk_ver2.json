@@ -1054,5 +1054,53 @@
     "fightIdRear": 120412800,
     "resIdRear": 102,
     "chooseSkillNum": 6
+  },
+  {
+    "id": 1089,
+    "layer": 1,
+    "issueId": 23,
+    "preId": 0,
+    "sceneId": 41,
+    "fightIdFront": 120424100,
+    "resIdFront": 101,
+    "fightIdRear": 120424200,
+    "resIdRear": 102,
+    "chooseSkillNum": 2
+  },
+  {
+    "id": 1090,
+    "layer": 2,
+    "issueId": 23,
+    "preId": 1089,
+    "sceneId": 42,
+    "fightIdFront": 120424300,
+    "resIdFront": 101,
+    "fightIdRear": 120424400,
+    "resIdRear": 102,
+    "chooseSkillNum": 4
+  },
+  {
+    "id": 1091,
+    "layer": 3,
+    "issueId": 23,
+    "preId": 1090,
+    "sceneId": 43,
+    "fightIdFront": 120424500,
+    "resIdFront": 101,
+    "fightIdRear": 120424600,
+    "resIdRear": 102,
+    "chooseSkillNum": 6
+  },
+  {
+    "id": 1092,
+    "layer": 4,
+    "issueId": 23,
+    "preId": 1091,
+    "sceneId": 44,
+    "fightIdFront": 120424700,
+    "resIdFront": 101,
+    "fightIdRear": 120424800,
+    "resIdRear": 102,
+    "chooseSkillNum": 6
   }
 ]

@@ -216,17 +216,16 @@ function ActivityCategoryItem:_refreshItem()
 			RedDotController.instance:addRedDot(self._goreddot, redDotId, nil, self.checkIsAct217NeedReddot, self)
 		elseif actId == ActivityEnum.Activity.V3a5_SchoolStart or actId == VersionActivity3_8Enum.ActivityId.FreeMonthCard then
 			RedDotController.instance:addRedDot(self._goreddot, redDotId)
-		elseif actId == ActivityEnum.Activity.SP02_LinkGift then
+		elseif actId == ActivityEnum.Activity.VertinSkinGift then
+			RedDotController.instance:addRedDot(self._goreddot, redDotId)
+		elseif actId == SP02_LinkGiftConfig.instance:getConstActivityId() then
 			local infoList_red = {
 				{
 					id = RedDotEnum.DotNode.ActivityNoviceTab,
 					uid = actId
 				},
 				{
-					id = RedDotEnum.DotNode.SPO2LinkGift
-				},
-				{
-					id = RedDotEnum.DotNode.SPO2LinkGiftPackage
+					id = redDotId
 				}
 			}
 

@@ -18083,5 +18083,490 @@
     "id": 410122,
     "eventName": "play_ui_atlantis4_1_skinopen",
     "bankName": "ui_activity_4_1_atlantis_yunying"
+  },
+  {
+    "id": 420001,
+    "eventName": "play_ui_molu_jlbn_open",
+    "bankName": "ui_activity_molu"
+  },
+  {
+    "id": 420002,
+    "eventName": "play_ui_xianjing_ready_appear",
+    "bankName": "ui_activity_4_2_xianjing_aisilin"
+  },
+  {
+    "id": 420003,
+    "eventName": "play_ui_xianjing_go_appear",
+    "bankName": "ui_activity_4_2_xianjing_aisilin"
+  },
+  {
+    "id": 420004,
+    "eventName": "play_ui_tangren_chess_move",
+    "bankName": "ui_activity_2_5_tangren_zizouqi"
+  },
+  {
+    "id": 420005,
+    "eventName": "play_ui_xianjing_bean_eat",
+    "bankName": "ui_activity_4_2_xianjing_aisilin"
+  },
+  {
+    "id": 420006,
+    "eventName": "play_ui_xianjing_role_death",
+    "bankName": "ui_activity_4_2_xianjing_aisilin"
+  },
+  {
+    "id": 420007,
+    "eventName": "play_ui_xianjing_charging_start",
+    "bankName": "ui_activity_4_2_xianjing_aisilin"
+  },
+  {
+    "id": 420008,
+    "eventName": "play_ui_xianjing_charging_loop",
+    "bankName": "ui_activity_4_2_xianjing_aisilin"
+  },
+  {
+    "id": 420009,
+    "eventName": "stop_ui_xianjing_charging_loop",
+    "bankName": "ui_activity_4_2_xianjing_aisilin"
+  },
+  {
+    "id": 420010,
+    "eventName": "play_ui_pkls_endpoint_arrival",
+    "bankName": "ui_activity"
+  },
+  {
+    "id": 420011,
+    "eventName": "play_ui_xianjing_chiren",
+    "bankName": "ui_activity_4_2_xianjing_aisilin"
+  },
+  {
+    "id": 420012,
+    "eventName": "play_ui_pkls_challenge_fail",
+    "bankName": "ui_activity"
+  },
+  {
+    "id": 420013,
+    "eventName": "play_ui_xianjing_export_appear",
+    "bankName": "ui_activity_4_2_xianjing_aisilin"
+  },
+  {
+    "id": 420014,
+    "eventName": "play_activitymusic_theme_4_2",
+    "bankName": "activity4_2_music"
+  },
+  {
+    "id": 420015,
+    "eventName": "play_ui_qunxing_music",
+    "bankName": "ui_qunxing_music_4_2"
+  },
+  {
+    "id": 420016,
+    "eventName": "stop_ui_qunxing_music",
+    "bankName": "ui_qunxing_music_4_2"
+  },
+  {
+    "id": 420017,
+    "eventName": "play_ui_xianjing_4_2_fog",
+    "bankName": "ui_activity_4_2_xianjing_yunying"
+  },
+  {
+    "id": 420018,
+    "eventName": "play_ui_xianjing_4_2_kv_open",
+    "bankName": "ui_activity_4_2_xianjing"
+  },
+  {
+    "id": 420019,
+    "eventName": "stop_ui_xianjing_4_2_kv_open",
+    "bankName": "ui_activity_4_2_xianjing"
+  },
+  {
+    "id": 420020,
+    "eventName": "play_ui_xianjing_4_2_kv_open2",
+    "bankName": "ui_activity_4_2_xianjing"
+  },
+  {
+    "id": 421001,
+    "eventName": "play_ui_xianjing_dqq_common",
+    "bankName": "ui_activity_4_2_xianjing_dqq"
+  },
+  {
+    "id": 421002,
+    "eventName": "play_ui_xianjing_dqq_assemble",
+    "bankName": "ui_activity_4_2_xianjing_dqq"
+  },
+  {
+    "id": 421003,
+    "eventName": "play_ui_xianjing_dqq_rotate",
+    "bankName": "ui_activity_4_2_xianjing_dqq"
+  },
+  {
+    "id": 421004,
+    "eventName": "play_ui_xianjing_dqq_sale",
+    "bankName": "ui_activity_4_2_xianjing_dqq"
+  },
+  {
+    "id": 421005,
+    "eventName": "stop_ui_xianjing_dqq_rotate",
+    "bankName": "ui_activity_4_2_xianjing_dqq"
+  },
+  {
+    "id": 422001,
+    "eventName": "play_replay_music_theme_4_2",
+    "bankName": "ui_replay_mainmusic4_2"
+  },
+  {
+    "id": 422002,
+    "eventName": "play_replay_music_xianjing_4_2",
+    "bankName": "ui_replay_mainmusic4_2"
+  },
+  {
+    "id": 422003,
+    "eventName": "play_replay_music_quanmou_4_2",
+    "bankName": "ui_replay_mainmusic4_2"
+  },
+  {
+    "id": 422016,
+    "eventName": "play_ui_xianjing4_2_vvskingift_open",
+    "bankName": "ui_activity_4_2_xianjing_yunying"
+  },
+  {
+    "id": 422017,
+    "eventName": "play_ui_xianjing4_2_vvskingift_show",
+    "bankName": "ui_activity_4_2_xianjing_yunying"
+  },
+  {
+    "id": 422018,
+    "eventName": "play_ui_xianjing_deepsea_water",
+    "bankName": "ui_activity_4_2_xianjing_deepsea"
+  },
+  {
+    "id": 422019,
+    "eventName": "stop_ui_xianjing_deepsea_water",
+    "bankName": "ui_activity_4_2_xianjing_deepsea"
+  },
+  {
+    "id": 422020,
+    "eventName": "play_ui_xianjing_deepsea_impact",
+    "bankName": "ui_activity_4_2_xianjing_deepsea"
+  },
+  {
+    "id": 422021,
+    "eventName": "play_ui_xianjing_deepsea_alarm",
+    "bankName": "ui_activity_4_2_xianjing_deepsea"
+  },
+  {
+    "id": 422022,
+    "eventName": "stop_ui_xianjing_deepsea_alarm",
+    "bankName": "ui_activity_4_2_xianjing_deepsea"
+  },
+  {
+    "id": 423001,
+    "eventName": "play_ui_wulu_aizila_forward_paper",
+    "bankName": "ui_activity_1_5_wulu_aizila"
+  },
+  {
+    "id": 423002,
+    "eventName": "play_ui_yingmen_refresh_gear2",
+    "bankName": "ui_activity_4_0_yingmen_xueyuan"
+  },
+  {
+    "id": 423003,
+    "eventName": "play_ui_common_click",
+    "bankName": "uiclick"
+  },
+  {
+    "id": 423004,
+    "eventName": "play_ui_wulu_aizila_forward_paper",
+    "bankName": "ui_activity_1_5_wulu_aizila"
+  },
+  {
+    "id": 424001,
+    "eventName": "play_ui_xianjing_qunxing_unfold",
+    "bankName": "ui_activity_4_2_xianjing_qunxing"
+  },
+  {
+    "id": 424002,
+    "eventName": "play_ui_xianjing_deliver_shine",
+    "bankName": "ui_activity_4_2_xianjing_qunxing"
+  },
+  {
+    "id": 424003,
+    "eventName": "play_ui_xianjing_game_start",
+    "bankName": "ui_activity_4_2_xianjing_qunxing"
+  },
+  {
+    "id": 424004,
+    "eventName": "play_ui_mln_unlock",
+    "bankName": "ui_activity"
+  },
+  {
+    "id": 424005,
+    "eventName": "play_ui_xianjing_expedition_start",
+    "bankName": "ui_activity_4_2_xianjing_qunxing"
+  },
+  {
+    "id": 424006,
+    "eventName": "play_ui_wulu_lucky_bag_gain",
+    "bankName": "ui_activity_1_5_wulu_lucky_bag"
+  },
+  {
+    "id": 424007,
+    "eventName": "play_ui_yuzhou_ball_star",
+    "bankName": "ui_activity_2_7_yuzhou_kubohuahuan"
+  },
+  {
+    "id": 424008,
+    "eventName": "play_ui_tangren_chess_buff",
+    "bankName": "ui_activity_2_5_tangren_zizouqi"
+  },
+  {
+    "id": 424009,
+    "eventName": "play_ui_yuzhou_level_lit",
+    "bankName": "ui_activity_2_7_yuzhou_kubohuahuan"
+  },
+  {
+    "id": 424010,
+    "eventName": "play_ui_wulu_kerandian_monster02_stand",
+    "bankName": "ui_activity_1_5_wulu_kerandian_checkpoint"
+  },
+  {
+    "id": 424011,
+    "eventName": "play_ui_xianjing_harm_settle",
+    "bankName": "ui_activity_4_2_xianjing_qunxing"
+  },
+  {
+    "id": 424012,
+    "eventName": "play_ui_xianjing_win_play",
+    "bankName": "ui_activity_4_2_xianjing_qunxing"
+  },
+  {
+    "id": 424013,
+    "eventName": "play_ui_gudu_kaishi",
+    "bankName": "ui_activity_1_9_gudu"
+  },
+  {
+    "id": 424014,
+    "eventName": "play_ui_wenming_cards_cover",
+    "bankName": "ui_activity_2_6_wenming_xugouji"
+  },
+  {
+    "id": 424015,
+    "eventName": "play_ui_xianjing_event_choose",
+    "bankName": "ui_activity_4_2_xianjing_qunxing"
+  },
+  {
+    "id": 424016,
+    "eventName": "play_ui_action_cardsopen",
+    "bankName": "ui_action"
+  },
+  {
+    "id": 424017,
+    "eventName": "play_ui_xianjing_pvp_oppose",
+    "bankName": "ui_activity_4_2_xianjing_qunxing"
+  },
+  {
+    "id": 424018,
+    "eventName": "play_ui_xianjing_win_settle",
+    "bankName": "ui_activity_4_2_xianjing_qunxing"
+  },
+  {
+    "id": 424019,
+    "eventName": "play_ui_xianjing_fail_play",
+    "bankName": "ui_activity_4_2_xianjing_qunxing"
+  },
+  {
+    "id": 424020,
+    "eventName": "play_ui_action_cardsopen",
+    "bankName": "ui_action"
+  },
+  {
+    "id": 424021,
+    "eventName": "play_ui_youyu_front_buff",
+    "bankName": "ui_activity_2_2_youyu"
+  },
+  {
+    "id": 424022,
+    "eventName": "play_ui_role_culture_open",
+    "bankName": "ui_role"
+  },
+  {
+    "id": 424023,
+    "eventName": "play_ui_gudu_input_right",
+    "bankName": "ui_activity_1_9_gudu"
+  },
+  {
+    "id": 424024,
+    "eventName": "play_ui_molu_sky_open",
+    "bankName": "ui_activity_molu"
+  },
+  {
+    "id": 424025,
+    "eventName": "play_ui_xianjing_crystal_loop",
+    "bankName": "ui_activity_4_2_xianjing_yure"
+  },
+  {
+    "id": 424026,
+    "eventName": "stop_ui_xianjing_crystal_loop",
+    "bankName": "ui_activity_4_2_xianjing_yure"
+  },
+  {
+    "id": 424027,
+    "eventName": "play_ui_xianjing_run_loop",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424028,
+    "eventName": "stop_ui_xianjing_run_loop",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424029,
+    "eventName": "play_ui_xianjing_dandao_general",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424030,
+    "eventName": "play_ui_xianjing_xuli_general",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424031,
+    "eventName": "play_ui_xianjing_hit_general",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424032,
+    "eventName": "play_ui_xianjing_bone_straight",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424033,
+    "eventName": "play_ui_xianjing_bone_rotate",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424034,
+    "eventName": "play_ui_xianjing_rider_sprint",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424035,
+    "eventName": "play_ui_xianjing_jijiu_treat",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424036,
+    "eventName": "play_ui_xianjing_jijiu_gain",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424037,
+    "eventName": "play_ui_xianjing_swamp",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424038,
+    "eventName": "play_ui_xianjing_mushroom_launch",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424039,
+    "eventName": "play_ui_xianjing_jinzhuan_appear",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424040,
+    "eventName": "play_ui_xianjing_caltrop",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424041,
+    "eventName": "play_ui_xianjing_dingshen",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424042,
+    "eventName": "play_ui_xianjing_weiyi",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424043,
+    "eventName": "play_ui_xianjing_flamerain",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424044,
+    "eventName": "play_ui_xianjing_hockeyrain",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424045,
+    "eventName": "play_ui_xianjing_spitfire",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424046,
+    "eventName": "play_ui_xianjing_zadi",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424047,
+    "eventName": "play_ui_xianjing_barrier_open",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 424048,
+    "eventName": "play_ui_xianjing_spike",
+    "bankName": "ui_activity_4_2_xianjing_qxfight"
+  },
+  {
+    "id": 425001,
+    "eventName": "play_ui_dungeon_1_9_role_move_loop",
+    "bankName": "ui_dungeon_1_9"
+  },
+  {
+    "id": 425002,
+    "eventName": "stop_ui_dungeon_1_9_role_move_loop",
+    "bankName": "ui_dungeon_1_9"
+  },
+  {
+    "id": 425003,
+    "eventName": "play_ui_xianjing_transfer",
+    "bankName": "ui_activity_4_2_xianjing_qingzhi"
+  },
+  {
+    "id": 425004,
+    "eventName": "play_ui_settleaccounts_win",
+    "bankName": "ui_settleaccounts"
+  },
+  {
+    "id": 425005,
+    "eventName": "play_ui_fuleyuan_nuodika_failed",
+    "bankName": "ui_activity_2_8_fuleyuan_nuodika"
+  },
+  {
+    "id": 425006,
+    "eventName": "play_ui_xianjing_light",
+    "bankName": "ui_activity_4_2_xianjing_qingzhi"
+  },
+  {
+    "id": 425007,
+    "eventName": "play_ui_xianjing_unlock",
+    "bankName": "ui_activity_4_2_xianjing_qingzhi"
+  },
+  {
+    "id": 425008,
+    "eventName": "play_ui_bulaochuan_laser_hit",
+    "bankName": "ui_activity_3_4_bulaochuan_gameplay_04"
+  },
+  {
+    "id": 425009,
+    "eventName": "play_ui_xianjing_4_2_skin_atlas",
+    "bankName": "ui_activity_4_2_xianjing_yunying"
+  },
+  {
+    "id": 426001,
+    "eventName": "play_ui_xianjing_yishi_click",
+    "bankName": "ui_activity_4_2_xianjing_yishi_mingmingri"
   }
 ]

@@ -854,12 +854,12 @@ function StoryHeroItem:_playGenericHeroEffect(effectCos)
 		return
 	end
 
-	if self._heroLoader then
-		self._heroLoader:dispose()
-	end
-
 	if not effectCos or #effectCos < 1 then
 		return
+	end
+
+	if self._heroLoader then
+		self._heroLoader:dispose()
 	end
 
 	self._heroLoader = MultiAbLoader.New()
@@ -1106,7 +1106,8 @@ function StoryHeroItem:_clearHeroBlackFog()
 end
 
 function StoryHeroItem:_setStyDissolve()
-	self:setSpineMat(self._styDissolveMat)
+	self._heroSkeletonGraphic.material = self._styDissolveMat
+
 	gohelper.clone(self._styDissolvePrefab, self._heroSpineGo)
 end
 

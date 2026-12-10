@@ -38,7 +38,7 @@ end
 function Act191FetterTipView:_editableInitView()
 	gohelper.setActive(self._goSpecDesc, false)
 
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 
 	SkillHelper.addHyperLinkClick(self._txtDesc, Activity191Helper.clickHyperLinkSkill)
 end

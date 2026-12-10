@@ -90,16 +90,22 @@ function FightEffectPool.dispose()
 end
 
 function FightEffectPool.hasLoaded(path)
+	path = getAssetCanonicalPath(path)
+
 	local assetItem = _path2AssetItemDict and _path2AssetItemDict[path]
 
 	return assetItem ~= nil
 end
 
 function FightEffectPool.isLoading(path)
+	path = getAssetCanonicalPath(path)
+
 	return _loadingWrapList[path]
 end
 
 function FightEffectPool.getEffect(path, side, callback, callbackObj, hangPointGO, dontPlay)
+	path = getAssetCanonicalPath(path)
+
 	local assetItem = _path2AssetItemDict[path]
 	local poolContainer = FightEffectPool.getPoolContainerGO()
 	local effectWrap

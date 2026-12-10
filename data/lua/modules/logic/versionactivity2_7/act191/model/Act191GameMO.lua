@@ -10,7 +10,7 @@ function Act191GameMO:ctor()
 end
 
 function Act191GameMO:init(info)
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 	self.coin = info.coin
 	self.curStage = info.curStage
 	self.curNode = info.curNode
@@ -26,11 +26,18 @@ function Act191GameMO:init(info)
 	self.rankMark = 0
 	self.recordInfo = info.recordInfo
 	self.initBuildInfo = info.initBuildInfo
+	self.rouletteInfo = GameUtil.rpcInfoToMo(info.rouletteInfo, Act191RouletteInfoMo, self.rouletteInfo)
 end
 
 function Act191GameMO:update(info)
 	if self.curNode ~= info.curNode then
 		self.nodeChange = true
+	end
+
+	local coinChange = info.coin - self.coin
+
+	if coinChange ~= 0 then
+		Activity191Controller.instance:dispatchEvent(Activity191Event.CoinChange, coinChange)
 	end
 
 	self.coin = info.coin
@@ -48,6 +55,7 @@ function Act191GameMO:update(info)
 
 	self.recordInfo = info.recordInfo
 	self.initBuildInfo = info.initBuildInfo
+	self.rouletteInfo = GameUtil.rpcInfoToMo(info.rouletteInfo, Act191RouletteInfoMo, self.rouletteInfo)
 end
 
 function Act191GameMO:updateRank(rank)

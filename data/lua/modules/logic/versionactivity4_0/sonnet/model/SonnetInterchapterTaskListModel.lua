@@ -12,10 +12,12 @@ function SonnetInterchapterTaskListModel:setTaskList()
 
 	if moList then
 		for _, mo in pairs(moList) do
-			if mo.config.isGrandPrize == 0 then
-				table.insert(self._taskMoList, mo)
-			else
-				self._grandPrizeTaskMo = mo
+			if tonumber(mo.config.chapterId) == DungeonEnum.ChapterId.Sonnet then
+				if mo.config.isGrandPrize == 0 then
+					table.insert(self._taskMoList, mo)
+				else
+					self._grandPrizeTaskMo = mo
+				end
 			end
 		end
 	end

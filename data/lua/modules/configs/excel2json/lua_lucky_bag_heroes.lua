@@ -4,20 +4,27 @@ module("modules.configs.excel2json.lua_lucky_bag_heroes", package.seeall)
 
 local lua_lucky_bag_heroes = {}
 local fields = {
-	heroChoices = 3,
-	name = 4,
-	nameEn = 5,
-	sceneIcon = 7,
-	icon = 6,
+	nameEn = 9,
+	name = 8,
+	survivalIcon = 12,
+	sceneIcon = 11,
+	groupId = 4,
 	bagId = 2,
-	poolId = 1
+	poolId = 1,
+	showGroupId = 3,
+	heroChoices = 6,
+	sampleName = 7,
+	icon = 10,
+	selectIcon = 13,
+	order = 5
 }
 local primaryKey = {
 	"poolId",
 	"bagId"
 }
 local mlStringKey = {
-	name = 1
+	sampleName = 1,
+	name = 2
 }
 local _configList, _configDict
 local configPath = "configs.lucky_bag_heroes_config"

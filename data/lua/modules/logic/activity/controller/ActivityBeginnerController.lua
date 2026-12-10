@@ -50,6 +50,9 @@ function ActivityBeginnerController:_initHandlers()
 		[ActivityEnum.Activity.V2a4_WarmUp] = {
 			self.checkRedDotWithActivityId,
 			Activity125Controller.checkRed_Task
+		},
+		[ActivityEnum.Activity.VertinSkinGift] = {
+			self.checkRedDotUidZero
 		}
 	}
 	self._defaultHandler = {
@@ -134,6 +137,16 @@ function ActivityBeginnerController:checkRedDotWithActivityId(activityId)
 
 	if reddotid > 0 then
 		return RedDotModel.instance:isDotShow(reddotid, activityId)
+	end
+
+	return false
+end
+
+function ActivityBeginnerController:checkRedDotUidZero(activityId)
+	local reddotid = self:_getRedDotId(activityId)
+
+	if reddotid > 0 then
+		return RedDotModel.instance:isDotShow(reddotid, 0)
 	end
 
 	return false

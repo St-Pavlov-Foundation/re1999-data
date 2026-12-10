@@ -124,6 +124,7 @@ function FightPreloadFirstMonsterSpineWork:_getSpineUrlList()
 		if skinCO and not string.nilorempty(skinCO.spine) then
 			local url = ResUrl.getSpineFightPrefabBySkin(skinCO)
 
+			url = getAssetCanonicalPath(url)
 			spineUrlDict[url] = spineUrlDict[url] and spineUrlDict[url] + 1 or 1
 		end
 	end

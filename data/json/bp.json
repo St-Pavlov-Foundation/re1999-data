@@ -798,5 +798,30 @@
     "activityId": 14124,
     "specialBonus": 498,
     "specialPropDesc": "解锁即赠十连/电池2选1"
+  },
+  {
+    "bpId": 32,
+    "chargeId1": 710001,
+    "chargeId2": 710002,
+    "chargeId1to2": 710003,
+    "payStatus1Bonus": "1#824201#1|1#481010#1",
+    "payStatus2Bonus": "1#174201#1|2#2#400|10#21#3|1#120013#5",
+    "name": "",
+    "payStatus2AddLevel": 10,
+    "expLevelUp": 1000,
+    "bpSkinDesc": "直到传奇成真",
+    "bpSkinNametxt": "——野树莓",
+    "bpSkinEnNametxt": "The Legend-to-Be",
+    "bpviewicon": "",
+    "bpviewpos": "",
+    "showBonus": "",
+    "showBonusDate": "2026-12-31 05:00:00",
+    "isSp": false,
+    "weekLimitTimes": 0,
+    "expUpShow": false,
+    "promptDays": 7,
+    "activityId": 14219,
+    "specialBonus": 518,
+    "specialPropDesc": "解锁即赠十连/电池2选1"
   }
 ]

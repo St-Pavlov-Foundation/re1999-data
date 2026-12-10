@@ -35,6 +35,7 @@ function PlayerView:onInitView()
 	self._viewAnim = self.viewGO:GetComponent(typeof(UnityEngine.Animator))
 	self._loader = MultiAbLoader.New()
 	self._btnplayercard = gohelper.findChildButtonWithAudio(self.viewGO, "btn_personalcard/#btn_changebg")
+	self._btnchange = gohelper.findChildButtonWithAudio(self.viewGO, "#btn_change")
 
 	if self._editableInitView then
 		self:_editableInitView()
@@ -51,6 +52,7 @@ function PlayerView:addEvents()
 	self._btnmodifyname:AddClickListener(self._btnmodifynameOnClick, self)
 	self._btnchangebg:AddClickListener(self._btnchangebgOnClick, self)
 	self._btnGetAssistReward:AddClickListener(self._btnGetAssistRewardOnClick, self)
+	self._btnchange:AddClickListener(self._btnchangeOnClick, self)
 	self:addEventCb(ViewMgr.instance, ViewEvent.OnCloseFullView, self._onCloseFullView, self, LuaEventSystem.Low)
 	PlayerController.instance:registerCallback(PlayerEvent.ChangePlayerinfo, self.updateBg, self)
 	ViewMgr.instance:registerCallback(ViewEvent.OnCloseView, self.resetBg, self)
@@ -66,6 +68,7 @@ function PlayerView:removeEvents()
 	self._btnmodifyname:RemoveClickListener()
 	self._btnchangebg:RemoveClickListener()
 	self._btnGetAssistReward:RemoveClickListener()
+	self._btnchange:RemoveClickListener()
 
 	if self._playerSelf then
 		self:removeEventCb(PlayerController.instance, PlayerEvent.UpdateAssistRewardCount, self._refreshIsHasAssistReward, self)
@@ -113,6 +116,14 @@ function PlayerView:_btnchangebgOnClick()
 	self:_closeAndDelayOpenView(ViewName.PlayerChangeBgView, {
 		bgComp = self._bgComp
 	})
+end
+
+function PlayerView:_btnchangeOnClick()
+	if not self._playerSelf then
+		return
+	end
+
+	JumpController.instance:jumpByParam(tostring(JumpEnum.JumpView.VertinSwitchView))
 end
 
 function PlayerView:_closeAndDelayOpenView(viewName, param)
@@ -223,11 +234,21 @@ function PlayerView:onUpdateParam()
 	self:onOpen()
 end
 
+function PlayerView:checkParam()
+	local parentGo = self.viewParam.parent
+
+	if not gohelper.isNil(parentGo) then
+		gohelper.setParent(self.viewGO, parentGo)
+	end
+end
+
 function PlayerView:onOpenFinish()
 	self._viewAnim.enabled = true
 end
 
 function PlayerView:onOpen()
+	self:checkParam()
+
 	self._info = self.viewParam.playerInfo
 	self._playerSelf = self.viewParam.playerSelf
 
@@ -264,6 +285,7 @@ function PlayerView:onOpen()
 	RedDotController.instance:addRedDot(self._gochangebgreddot, RedDotEnum.DotNode.PlayerChangeBgNew)
 	gohelper.setActive(self._gochangebgreddot, self._playerSelf)
 	gohelper.setActive(self._btnsignature.gameObject, self._playerSelf)
+	gohelper.setActive(self._btnchange.gameObject, self._playerSelf)
 
 	self._isGamePad = SDKNativeUtil.isGamePad()
 

@@ -32,6 +32,8 @@ function AvProMgr:_onPreloadCallback()
 end
 
 function AvProMgr:_getGOInstance(prefabUrl, parentGO, name)
+	prefabUrl = getAssetCanonicalPath(prefabUrl)
+
 	local prefabAssetItem = self._resDict[prefabUrl]
 
 	if prefabAssetItem then

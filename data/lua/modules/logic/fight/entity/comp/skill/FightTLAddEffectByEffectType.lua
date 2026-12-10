@@ -38,7 +38,7 @@ function FightTLAddEffectByEffectType:onTrackStart(fightStepData, duration, para
 
 	if self.hangType == "1" then
 		self.effectWrap = self:addHangEffect(self.effectRes, entity, self.hangParam, self.releaseTime, self.offset)
-	elseif self.hangType == "1" then
+	elseif self.hangType == "3" then
 		self.effectWrap = self:addGlobalEffect(self.effectRes, entity, self.hangParam, self.releaseTime, self.offset)
 	else
 		self.effectWrap = self:addWorldPosEffect(self.effectRes, entity, self.hangParam, self.releaseTime, self.offset)

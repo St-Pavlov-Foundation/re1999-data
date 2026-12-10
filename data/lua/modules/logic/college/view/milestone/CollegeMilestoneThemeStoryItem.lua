@@ -107,10 +107,7 @@ function CollegeMilestoneThemeStoryItem:_tryPlayActiveAnim()
 	self._waitRefresh = false
 
 	self._animatorPlayer:Play("active", self._onPlayActiveAnimDone, self)
-
-	local screenPosX, screenPosY = recthelper.uiPosToScreenPos2(self.viewGO.transform)
-
-	CollegeController.instance:dispatchEvent(CollegeEvent.PlayMilestoneEffect, screenPosX, screenPosY)
+	CollegeController.instance:dispatchEvent(CollegeEvent.PlayMilestoneEffect, self.viewGO.transform.position)
 end
 
 function CollegeMilestoneThemeStoryItem:_onPlayActiveAnimDone()

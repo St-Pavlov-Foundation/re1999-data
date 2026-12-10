@@ -49,26 +49,13 @@ function StoryEffectItem:reset(go, effCo, order)
 	end
 
 	self:setAnimState(self._effectCo.stateName)
+	self:refreshPosAndScale()
 end
 
 function StoryEffectItem:_buildNormalEffect()
 	self._uieffectGo = gohelper.create2d(self.viewGO, "effect")
 	self._uieffectTransform = self._uieffectGo.transform
 	self._canvas = gohelper.onceAddComponent(self._uieffectGo, typeof(UnityEngine.CanvasGroup))
-
-	local width, height = UnityEngine.Screen.width, UnityEngine.Screen.height
-	local scalex = width / height > 1.7777777777777777 and 1080 * width / (1920 * height) or 1
-	local scaley = width / height < 2 and 1 or 1080 * width / (1920 * height * scalex)
-	local isMatch = self._effectCo.orderType == StoryEnum.EffectOrderType.ContinuityUnscale or self._effectCo.orderType == StoryEnum.EffectOrderType.SingleUnscale or self._effectCo.orderType == StoryEnum.EffectOrderType.NoSettingUnScale
-
-	if isMatch then
-		scalex = 1
-		scaley = 1
-	end
-
-	transformhelper.setLocalPosXY(self._uieffectTransform, self._effectCo.pos[1], self._effectCo.pos[2])
-	transformhelper.setLocalScale(self._uieffectTransform, scalex, scaley, 1)
-
 	self._effectLoader = PrefabInstantiate.Create(self._uieffectGo)
 
 	self._effectLoader:startLoad(self._effectPath, self._onNormalEffectLoaded, self)
@@ -90,7 +77,7 @@ function StoryEffectItem:_onNormalEffectLoaded()
 	elseif self._effectCo.layer == 14 or self._effectCo.layer == 13 then
 		gohelper.setLayer(self._effectGo, UnityLayer.UISecond, true)
 	else
-		gohelper.setLayer(self._effectGo, UnityLayer.UITop, true)
+		gohelper.setLayer(self._effectGo, UnityLayer.UISecond, true)
 	end
 
 	local inTime = self._effectCo.inTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()]
@@ -123,6 +110,25 @@ function StoryEffectItem:_onNormalEffectLoaded()
 
 	self._effectOrderContainer:SetBaseOrder(self._effOrder)
 	self:setAnimState(self._effectCo.stateName)
+	self:refreshPosAndScale()
+end
+
+function StoryEffectItem:refreshPosAndScale()
+	local width, height = UnityEngine.Screen.width, UnityEngine.Screen.height
+	local scalex = width / height > 1.7777777777777777 and 1080 * width / (1920 * height) or 1
+	local scaley = width / height < 2 and 1 or 1080 * width / (1920 * height * scalex)
+	local isMatch = self._effectCo.orderType == StoryEnum.EffectOrderType.ContinuityUnscale or self._effectCo.orderType == StoryEnum.EffectOrderType.SingleUnscale or self._effectCo.orderType == StoryEnum.EffectOrderType.NoSettingUnScale
+
+	if isMatch then
+		scalex = 1
+		scaley = 1
+	else
+		scalex = scalex * self._effectCo.scale
+		scaley = scaley * self._effectCo.scale
+	end
+
+	transformhelper.setLocalPosXY(self._uieffectTransform, self._effectCo.pos[1], self._effectCo.pos[2])
+	transformhelper.setLocalScale(self._uieffectTransform, scalex, scaley, 1)
 end
 
 function StoryEffectItem:_setParticleStencil(stencilValue, stencilComp, stencilOp)

@@ -142,6 +142,14 @@ function VersionActivityMainFixedDungeonEnterView:_editableInitView()
 	self:_setDesc()
 	self:refreshDot()
 	self:_updateBg()
+
+	self._videoStarted = false
+	self._videoPausedByCover = false
+
+	if not SettingsModel.instance:isAvproVideo() then
+		self:addEventCb(ViewMgr.instance, ViewEvent.OnOpenView, self._onOpenView, self)
+		self:addEventCb(ViewMgr.instance, ViewEvent.OnCloseViewFinish, self._onCloseViewFinish, self)
+	end
 end
 
 function VersionActivityMainFixedDungeonEnterView:_updateBg()
@@ -174,9 +182,46 @@ function VersionActivityMainFixedDungeonEnterView:onOpen()
 	self:refreshUI()
 	self.animComp:playOpenAnim()
 	TaskDispatcher.runRepeat(self.everyMinuteCall, self, TimeUtil.OneMinuteSecond)
+
+	self._isViewClose = false
+
+	self:_checkViewTop()
+end
+
+function VersionActivityMainFixedDungeonEnterView:_onOpenView(viewName)
+	self:_checkViewTop()
+end
+
+function VersionActivityMainFixedDungeonEnterView:_onCloseViewFinish(viewName)
+	self:_checkViewTop()
+end
+
+function VersionActivityMainFixedDungeonEnterView:_checkViewTop()
+	if not self._videoStarted or not self._videoComp then
+		return
+	end
+
+	if SettingsModel.instance:isAvproVideo() then
+		return
+	end
+
+	local isPaused = self._isViewClose or not ViewHelper.instance:checkViewOnTheTop(self.viewName)
+
+	if isPaused == self._videoPausedByCover then
+		return
+	end
+
+	self._videoPausedByCover = isPaused
+
+	if isPaused then
+		self._videoComp:pause()
+	else
+		self._videoComp:continue()
+	end
 end
 
 function VersionActivityMainFixedDungeonEnterView:onOpenFinish()
+	self._videoPausedByCover = false
 	self._videoPath = VersionActivityMainFixedHelper.getVersionActivityEnum().EnterLoopVideoName
 
 	if self.viewParam and self.viewParam.playVideo and self.viewContainer then
@@ -191,7 +236,13 @@ function VersionActivityMainFixedDungeonEnterView:onOpenFinish()
 		if container and container:isOpen() and container.viewGO then
 			self._fullviewParent = container.viewGO.transform.parent
 
-			gohelper.addChildPosStay(self.viewGO, container.viewGO)
+			gohelper.addChildPosStay(self._gobg, container.viewGO)
+
+			local canvasGroup = gohelper.findChildComponent(container.viewGO, "", typeof(UnityEngine.CanvasGroup))
+
+			if canvasGroup then
+				canvasGroup.ignoreParentGroups = true
+			end
 		end
 	else
 		if SDKMgr.instance:isEmulator() and self._animator then
@@ -203,6 +254,8 @@ function VersionActivityMainFixedDungeonEnterView:onOpenFinish()
 
 			self._videoComp:setStartCallback(self._onVideoStart, self)
 		end
+
+		self._videoStarted = true
 
 		self._videoComp:play(self._videoPath, true)
 	end
@@ -219,6 +272,9 @@ function VersionActivityMainFixedDungeonEnterView:onPlayVideoDone()
 	self:removeEventCb(VideoController.instance, VideoEvent.OnVideoPlayFinished, self.onPlayVideoDone, self)
 	self:removeEventCb(VideoController.instance, VideoEvent.OnVideoPlayOverTime, self.onPlayVideoDone, self)
 	self._videoComp:play(self._videoPath, true)
+
+	self._videoStarted = true
+	self._videoPausedByCover = false
 end
 
 function VersionActivityMainFixedDungeonEnterView:everyMinuteCall()
@@ -305,6 +361,10 @@ end
 
 function VersionActivityMainFixedDungeonEnterView:onClose()
 	TaskDispatcher.cancelTask(self.everyMinuteCall, self)
+
+	self._isViewClose = true
+
+	self:_checkViewTop()
 end
 
 function VersionActivityMainFixedDungeonEnterView:onDestroyView()
@@ -318,6 +378,9 @@ function VersionActivityMainFixedDungeonEnterView:onDestroyView()
 	end
 
 	TaskDispatcher.cancelTask(self._onVideoStart, self)
+
+	self._videoStarted = false
+	self._videoPausedByCover = false
 end
 
 return VersionActivityMainFixedDungeonEnterView

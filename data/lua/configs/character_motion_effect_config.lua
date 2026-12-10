@@ -1138,7 +1138,7 @@ return {
 	{
 		"313902_llzhd",
 		"CommonRoleEffect",
-		"b_duren|b_wuqiku",
+		"b_xia2|b_wuqiku|b_wuqiku2",
 		"Drawables/bone/effect-Bone/roleeffect_llzhd_x0|Drawables/bone/effect-Bone/roleeffect_llzhd_wqk0#Drawables/bone2/effect-Bone/roleeffect_llzhd_wqk2#Drawables/bone4/effect-Bone/roleeffect_llzhd_wqk4#Drawables/bone5/effect-Bone/roleeffect_llzhd_wqk5#Drawables/bone6/effect-Bone/roleeffect_llzhd_wqk6#Drawables/bone7/effect-Bone/roleeffect_llzhd_wqk7#Drawables/bone8/effect-Bone/roleeffect_llzhd_wqk8#Drawables/bone9/effect-Bone/roleeffect_llzhd_wqk9#Drawables/bone10/effect-Bone/roleeffect_llzhd_wqk10|Drawables/bone/effect-Bone/roleeffect_llzhd_wqk0#Drawables/bone2/effect-Bone/roleeffect_llzhd_wqk2_2#Drawables/bone4/effect-Bone/roleeffect_llzhd_wqk4#Drawables/bone5/effect-Bone/roleeffect_llzhd_wqk5#Drawables/bone6/effect-Bone/roleeffect_llzhd_wqk6#Drawables/bone7/effect-Bone/roleeffect_llzhd_wqk7#Drawables/bone8/effect-Bone/roleeffect_llzhd_wqk8#Drawables/bone9/effect-Bone/roleeffect_llzhd_wqk9#Drawables/bone10/effect-Bone/roleeffect_llzhd_wqk10#Drawables/bone3/effect-Bone/roleeffect_llzhd_wqk2_3",
 		""
 	},
@@ -1159,8 +1159,8 @@ return {
 	{
 		"312703_mes",
 		"CommonRoleEffect",
-		"b_zhaoliang|b_qidao|b_shiyan2",
-		"Drawables/bone2/effect-Bone/roleeffect_mes_zl2#Drawables/bone/effect-Bone/roleeffect_mes_zl0|Drawables/bone/effect-Bone/roleeffect_mes_qd0|Drawables/bone/effect-Bone/roleeffect_mes_sy0",
+		"b_idle|b_zhaoliang|b_qidao|b_shiyan2",
+		"Drawables/bone2/effect-Bone/roleeffect_mes_idle2|Drawables/bone2/effect-Bone/roleeffect_mes_zl2#Drawables/bone/effect-Bone/roleeffect_mes_zl0|Drawables/bone/effect-Bone/roleeffect_mes_qd0|Drawables/bone/effect-Bone/roleeffect_mes_sy0",
 		""
 	},
 	{
@@ -1250,8 +1250,8 @@ return {
 	{
 		"312803_kr",
 		"CommonRoleEffect",
-		"b_liandao|b_zhushi|b_xianhua",
-		"Drawables/bone5/effect-Bone/roleeffect_kr_ld5|Drawables/bone/effect-Bone/roleeffect_kr_zs0_1#Drawables/bone/effect-Bone/roleeffect_kr_zs0_2#Drawables/bone2/effect-Bone/roleeffect_kr_zs2#Drawables/bone3/effect-Bone/roleeffect_kr_zs3#Drawables/bone5/effect-Bone/roleeffect_kr_zs5#Drawables/bone6/effect-Bone/roleeffect_kr_zs6|Drawables/bone7/effect-Bone/roleeffect_kr_xh7",
+		"b_liandao|b_zhushi|b_xianhua|b_xianhua1",
+		"Drawables/bone5/effect-Bone/roleeffect_kr_ld5|Drawables/bone/effect-Bone/roleeffect_kr_zs0_1#Drawables/bone/effect-Bone/roleeffect_kr_zs0_2#Drawables/bone2/effect-Bone/roleeffect_kr_zs2#Drawables/bone3/effect-Bone/roleeffect_kr_zs3#Drawables/bone5/effect-Bone/roleeffect_kr_zs5#Drawables/bone6/effect-Bone/roleeffect_kr_zs6|Drawables/bone7/effect-Bone/roleeffect_kr_xh7|Drawables/bone7/effect-Bone/roleeffect_kr_xh7",
 		""
 	},
 	{
@@ -1596,5 +1596,68 @@ return {
 		"",
 		"",
 		""
+	},
+	{
+		"316102_asl",
+		"CommonRoleEffect",
+		"b_yanjing",
+		"Drawables/bone28/effect-Bone/roleeffect_asl_yj28#Drawables/bone29/effect-Bone/roleeffect_asl_yj29#Drawables/bone32/effect-Bone/roleeffect_asl_yj32#Drawables/bone33/effect-Bone/roleeffect_asl_yj33#Drawables/bone34/effect-Bone/roleeffect_asl_yj34#Drawables/bone35/effect-Bone/roleeffect_asl_yj35#Drawables/bone36/effect-Bone/roleeffect_asl_yj36#Drawables/bone37/effect-Bone/roleeffect_asl_yj37#Drawables/bone39/effect-Bone/roleeffect_asl_yj39#Drawables/bone40/effect-Bone/roleeffect_asl_yj40#Drawables/bone41/effect-Bone/roleeffect_asl_yj41#Drawables/bone42/effect-Bone/roleeffect_asl_yj42#Drawables/bone43/effect-Bone/roleeffect_asl_yj43#Drawables/bone44/effect-Bone/roleeffect_asl_yj44#Drawables/bone46/effect-Bone/roleeffect_asl_yj46",
+		""
+	},
+	{
+		"316701_bzd",
+		"CommonRoleEffect",
+		"b_shuazi|b_shuazi1",
+		"Drawables/bone2/effect-Bone/roleeffect_bzd_sz2|Drawables/bone3/effect-Bone/roleeffect_bzd_sz1_3",
+		""
+	},
+	{
+		"316702_bzd",
+		"CommonRoleEffect",
+		"b_shuazi|b_shuazi1|b_ruanhua",
+		"Drawables/bone2/effect-Bone/roleeffect_bzd_sz2|Drawables/bone3/effect-Bone/roleeffect_bzd_sz1_3|Drawables/bone3/effect-Bone/roleeffect_bzd_rh3#Drawables/bone5/effect-Bone/roleeffect_bzd_rh5",
+		""
+	},
+	{
+		"314203_lmn",
+		"CommonRoleEffectContinue",
+		"b_chuling1|b_chuling2|b_chuling3|b_lazhu1|b_lazhu2|b_lazhu3|b_wanou|b_jingti|b_chuling|b_lazhu",
+		"Drawables/bone12/effect-Bone/roleeffect_lmn_cl12_1#Drawables/bone3/effect-Bone/roleeffect_lmn_cl03|Drawables/bone12/effect-Bone/roleeffect_lmn_cl12_1#Drawables/bone3/effect-Bone/roleeffect_lmn_cl03|Drawables/bone12/effect-Bone/roleeffect_lmn_cl12_2#Drawables/bone3/effect-Bone/roleeffect_lmn_cl03|Drawables/bone2/effect-Bone/roleeffect_lmn_lz2_1|Drawables/bone2/effect-Bone/roleeffect_lmn_lz2_1|Drawables/bone2/effect-Bone/roleeffect_lmn_lz2_2|Drawables/bone5/effect-Bone/roleeffect_lmn_wo05|Drawables/bone6/effect-Bone/roleeffect_lmn_jt06#Drawables/bone11/effect-Bone/roleeffect_lmn_jt011|Drawables/bone12/effect-Bone/roleeffect_lmn_cl12_3#Drawables/bone3/effect-Bone/roleeffect_lmn_cl03|Drawables/bone2/effect-Bone/roleeffect_lmn_lz2_3",
+		""
+	},
+	{
+		"312505_ysm",
+		"CommonRoleEffect",
+		"b_chuidizi",
+		"Drawables/bone/effect-Bone/roleeffect_ysm_cdz0",
+		""
+	},
+	{
+		"315703_nxss",
+		"CommonRoleEffect",
+		"b_maozi",
+		"Drawables/bone/effect-Bone/roleeffect_nxss_mz0#Drawables/bone3/effect-Bone/roleeffect_nxss_mz3",
+		""
+	},
+	{
+		"316201_ngqz",
+		"CommonRoleEffect",
+		"",
+		"",
+		"Drawables/bone/effect-Bone/roleeffect_ngqz_idle0"
+	},
+	{
+		"316202_ngqz",
+		"CommonRoleEffect",
+		"b_hua|b_moshu",
+		"Drawables/bone4/effect-Bone/roleeffect_ble_h04|Drawables/bone3/effect-Bone/roleeffect_ble_ms03",
+		"Drawables/bone/effect-Bone/roleeffect_ngqz_idle0"
+	},
+	{
+		"315603_hdn",
+		"CommonRoleEffectContinue",
+		"b_liancheng|b_yanhuo|b_yan|b_huo|b_yan1|b_yan2|b_yan3|b_huo1|b_huo2|b_huo3",
+		"Drawables/bone3/effect-Bone/roleeffect_hdn_lc03#Drawables/bone5/effect-Bone/roleeffect_hdn_lc05|Drawables/bone11/effect-Bone/roleeffect_hdn_yh11|Drawables/bone5/effect-Bone/roleeffect_hdn_y05|Drawables/bone5/effect-Bone/roleeffect_hdn_h05|Drawables/bone5/effect-Bone/roleeffect_hdn_y05|Drawables/bone5/effect-Bone/roleeffect_hdn_y05|Drawables/bone5/effect-Bone/roleeffect_hdn_y05|Drawables/bone5/effect-Bone/roleeffect_hdn_h05|Drawables/bone5/effect-Bone/roleeffect_hdn_h05|Drawables/bone5/effect-Bone/roleeffect_hdn_h05",
+		"Drawables/bone2/effect-Bone/roleeffect_hdn_idle02#Drawables/bone5/effect-Bone/roleeffect_hdn_idle05"
 	}
 }

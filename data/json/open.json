@@ -2110,5 +2110,21 @@
     "bindActivityId": 0,
     "roomLevel": 0,
     "dailyOpenTime": ""
+  },
+  {
+    "id": 420001,
+    "name": "跳转功能入口",
+    "isOnline": 1,
+    "playerLv": 1,
+    "episodeId": 1501,
+    "elementId": 0,
+    "verifingEpisodeId": 1501,
+    "isAlwaysShowBtn": 0,
+    "showInEpisode": 0,
+    "dec": 2001,
+    "verifingHide": 1,
+    "bindActivityId": 0,
+    "roomLevel": 0,
+    "dailyOpenTime": ""
   }
 ]

@@ -122,6 +122,7 @@ function SettingsVoiceDownloadView:onClose()
 	self:removeEventCb(OptionPackageController.instance, OptionPackageEvent.DownloadFinish, self._onDownloadPackSuccess, self)
 	self:removeEventCb(OptionPackageController.instance, OptionPackageEvent.DownladErrorMsg, self._onDownladErrorMsg, self)
 	ConnectAliveMgr.instance:unregisterCallback(ConnectEvent.OnReconnectSucc, self._onReconnectSucc, self)
+	DLCController.instance:resumeQueueDownload()
 end
 
 function SettingsVoiceDownloadView:_refreshDownloadProgress(packName, curSize, allSize)

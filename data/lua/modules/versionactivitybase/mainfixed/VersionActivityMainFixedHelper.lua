@@ -3,13 +3,9 @@
 module("modules.versionactivitybase.mainfixed.VersionActivityMainFixedHelper", package.seeall)
 
 local VersionActivityMainFixedHelper = class("VersionActivityMainFixedHelper")
-local _version = {
-	big = 4,
-	small = 0
-}
 
 function VersionActivityMainFixedHelper.getActivityChapter()
-	return DungeonEnum.ChapterId.Main1_14
+	return DungeonEnum.ChapterId.Main1_15
 end
 
 function VersionActivityMainFixedHelper.getDungeonEnterReddot()
@@ -48,7 +44,9 @@ local foramt2 = "V%sa%s"
 local foramt3 = "v%sa%s"
 
 local function _getVersion(big, small)
-	return big or _version.big, small or _version.small
+	local _big, _small = VersionActivityFixedHelper.getVersion()
+
+	return big or _big, small or _small
 end
 
 local function _getVersionFuncForamt(funcName, foramt, big, small)
@@ -370,7 +368,9 @@ function VersionActivityMainFixedHelper.getVersionActivityEnterViewTabItem2(big,
 end
 
 function VersionActivityMainFixedHelper.isTargetVersion(big, small)
-	return _version.big == big and _version.small == small
+	local _big, _small = VersionActivityFixedHelper.getVersion()
+
+	return _big == big and _small == small
 end
 
 return VersionActivityMainFixedHelper

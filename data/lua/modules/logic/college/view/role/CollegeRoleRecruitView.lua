@@ -46,7 +46,7 @@ function CollegeRoleRecruitView:_btnAbandonOnClick()
 end
 
 function CollegeRoleRecruitView:_onRealAbandon()
-	self._animatorPlayer:Play("again", self._defaultAnimDone, self)
+	self._animatorPlayer:Play("again", nil, nil)
 	self:_playRolePanelAnim("empty")
 
 	self._abandonRpcId = CollegeRpc.instance:sendCollegeBuildingRecruitmentConfirm(2, 0, self._sendAbandonRpcCallback, self)

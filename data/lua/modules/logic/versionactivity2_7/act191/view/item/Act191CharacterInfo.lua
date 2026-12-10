@@ -35,10 +35,6 @@ function Act191CharacterInfo:init(go)
 	self._skillContainer = MonoHelper.addNoUpdateLuaComOnceToGo(self.goSkill, Act191SkillContainer)
 end
 
-function Act191CharacterInfo:onDestroy()
-	return
-end
-
 function Act191CharacterInfo:setData(roleCo)
 	self.config = roleCo
 	self.passiveSkillIds = Activity191Config.instance:getHeroPassiveSkillIdList(roleCo.id)

@@ -29,7 +29,7 @@ function Act191EnhanceTipView:_btnCloseOnClick()
 end
 
 function Act191EnhanceTipView:_editableInitView()
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 end
 
 function Act191EnhanceTipView:onOpen()

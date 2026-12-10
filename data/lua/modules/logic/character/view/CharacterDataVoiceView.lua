@@ -58,6 +58,8 @@ function CharacterDataVoiceView:_editableInitView()
 end
 
 function CharacterDataVoiceView:_onPlayVoice(audioId)
+	local prevAudioId = self._curAudio
+
 	self._curAudio = audioId
 
 	local config = CharacterDataConfig.instance:getCharacterVoiceCO(self._heroId, self._curAudio)
@@ -78,10 +80,15 @@ function CharacterDataVoiceView:_onPlayVoice(audioId)
 	end
 
 	self._uiSpine:playVoice(config, function()
-		CharacterDataModel.instance:setCurHeroAudioFinished(self._curAudio)
-		self:_refreshVoice()
+		CharacterDataModel.instance:setCurHeroAudioFinished(audioId)
+		CharacterController.instance:dispatchEvent(CharacterEvent.VoicePlayStateChanged, audioId)
 	end, self._txtvoicecontent, self._txtvoiceengcontent)
-	self:_refreshVoice()
+
+	if prevAudioId and prevAudioId ~= 0 and prevAudioId ~= audioId then
+		CharacterController.instance:dispatchEvent(CharacterEvent.VoicePlayStateChanged, prevAudioId)
+	end
+
+	CharacterController.instance:dispatchEvent(CharacterEvent.VoicePlayStateChanged, audioId)
 
 	local isHandbook = self.viewParam and type(self.viewParam) == "table" and self.viewParam.fromHandbookView
 
@@ -101,7 +108,7 @@ function CharacterDataVoiceView:_onStopVoice(audioId, immediately)
 
 	CharacterDataModel.instance:setCurHeroAudioFinished(audioId)
 	self._uiSpine:stopVoice()
-	self:_refreshVoice()
+	CharacterController.instance:dispatchEvent(CharacterEvent.VoicePlayStateChanged, audioId)
 end
 
 function CharacterDataVoiceView:_disableClipAlpha()

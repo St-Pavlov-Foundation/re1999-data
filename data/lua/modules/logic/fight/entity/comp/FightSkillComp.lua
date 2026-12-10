@@ -75,6 +75,7 @@ FightSkillComp.FrameEventHandlerCls = {
 	FightTLEventRevertScene,
 	FightTLEventOpenView,
 	FightTLEvent4_0HNJAction,
+	FightTLEvent4_2NGQZHit,
 	[1001] = FightTLEventObjFly,
 	[1002] = FightTLEventSetSign,
 	[2001] = FightScreenTextByTimeline

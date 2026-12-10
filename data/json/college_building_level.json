@@ -158,5 +158,175 @@
     "skillIds": "",
     "description": "进入白岸夜读会",
     "buildingAsset": 1
+  },
+  {
+    "id": 4010001,
+    "level": 4,
+    "slots": 4,
+    "upgradeCost": "4002001:16500&4002002:8000&4002004:30",
+    "param": "",
+    "skillIds": "421006#421106",
+    "description": "",
+    "buildingAsset": 2
+  },
+  {
+    "id": 4010001,
+    "level": 5,
+    "slots": 5,
+    "upgradeCost": "4002001:48000&4002002:19200&4002004:1450",
+    "param": "",
+    "skillIds": "421007#421107",
+    "description": "",
+    "buildingAsset": 2
+  },
+  {
+    "id": 4010002,
+    "level": 4,
+    "slots": 4,
+    "upgradeCost": "4002001:19000&4002002:7800&4002004:410",
+    "param": "",
+    "skillIds": "421008#421108",
+    "description": "",
+    "buildingAsset": 2
+  },
+  {
+    "id": 4010002,
+    "level": 5,
+    "slots": 5,
+    "upgradeCost": "4002001:37000&4002002:21900&4002004:1400",
+    "param": "",
+    "skillIds": "421009#421109",
+    "description": "",
+    "buildingAsset": 2
+  },
+  {
+    "id": 4010003,
+    "level": 4,
+    "slots": 4,
+    "upgradeCost": "4002001:22000&4002002:9400&4002004:125",
+    "param": "",
+    "skillIds": "421010#421110",
+    "description": "",
+    "buildingAsset": 2
+  },
+  {
+    "id": 4010003,
+    "level": 5,
+    "slots": 5,
+    "upgradeCost": "4002001:41000&4002002:21600&4002004:1400",
+    "param": "",
+    "skillIds": "421011#421111",
+    "description": "",
+    "buildingAsset": 2
+  },
+  {
+    "id": 4010004,
+    "level": 4,
+    "slots": 4,
+    "upgradeCost": "4002001:12000&4002002:5500&4002004:45",
+    "param": "3#4002001:500&4002002:300",
+    "skillIds": "",
+    "description": "消耗资源以结识新<#FFEA73>同伴</color>\n同伴委托栏位增加1个",
+    "buildingAsset": 2
+  },
+  {
+    "id": 4010005,
+    "level": 4,
+    "slots": 4,
+    "upgradeCost": "4002001:15500&4002002:7200&4002004:250",
+    "param": "0#4002001:100&4002003:10_1#4002001:200&4002003:20_2#4002001:500&4002003:50_3#4002001:800&4002003:80_4#4002001:1200&4002003:120",
+    "skillIds": "",
+    "description": "重置<#FFEA73>同伴专长</color>\n消耗资源可锁定更多<#FFEA73>专长</color>，锁定的<#FFEA73>专长</color>不会被重置",
+    "buildingAsset": 2
+  },
+  {
+    "id": 4210001,
+    "level": 1,
+    "slots": 1,
+    "upgradeCost": "4002001:6000&4002002:3000&4002003:150",
+    "param": "",
+    "skillIds": "421001#421101",
+    "description": "",
+    "buildingAsset": 1
+  },
+  {
+    "id": 4210001,
+    "level": 2,
+    "slots": 2,
+    "upgradeCost": "4002001:13000&4002002:5800&4002004:50",
+    "param": "",
+    "skillIds": "421002#421102",
+    "description": "",
+    "buildingAsset": 1
+  },
+  {
+    "id": 4210001,
+    "level": 3,
+    "slots": 3,
+    "upgradeCost": "4002001:22500&4002002:9400&4002004:950",
+    "param": "",
+    "skillIds": "421003#421103",
+    "description": "",
+    "buildingAsset": 2
+  },
+  {
+    "id": 4210001,
+    "level": 4,
+    "slots": 4,
+    "upgradeCost": "4002001:27000&4002002:12300&4002004:1150",
+    "param": "",
+    "skillIds": "421004#421104",
+    "description": "",
+    "buildingAsset": 2
+  },
+  {
+    "id": 4210001,
+    "level": 5,
+    "slots": 5,
+    "upgradeCost": "4002001:45000&4002002:24000&4002004:1950",
+    "param": "",
+    "skillIds": "421005#421105",
+    "description": "",
+    "buildingAsset": 2
+  },
+  {
+    "id": 4210002,
+    "level": 1,
+    "slots": 0,
+    "upgradeCost": "4002001:7000&4002002:3000&4002004:5",
+    "param": "1",
+    "skillIds": "",
+    "description": "派遣<#FFEA73>同伴</color>完成交易\n",
+    "buildingAsset": 1
+  },
+  {
+    "id": 4210002,
+    "level": 2,
+    "slots": 0,
+    "upgradeCost": "4002001:14500&4002002:6500&4002004:525",
+    "param": "2",
+    "skillIds": "",
+    "description": "派遣<#FFEA73>同伴</color>完成交易\n交易栏位增加1个",
+    "buildingAsset": 1
+  },
+  {
+    "id": 4210002,
+    "level": 3,
+    "slots": 0,
+    "upgradeCost": "4002001:19000&4002002:8700&4002004:625",
+    "param": "3",
+    "skillIds": "",
+    "description": "派遣<#FFEA73>同伴</color>完成交易\n交易栏位增加1个",
+    "buildingAsset": 2
+  },
+  {
+    "id": 4210002,
+    "level": 4,
+    "slots": 0,
+    "upgradeCost": "4002001:26000&4002002:11600&4002004:1125",
+    "param": "4",
+    "skillIds": "",
+    "description": "派遣<#FFEA73>同伴</color>完成交易\n交易栏位增加1个",
+    "buildingAsset": 3
   }
 ]

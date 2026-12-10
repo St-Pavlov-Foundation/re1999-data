@@ -54,5 +54,21 @@
     "textId": 0,
     "text": "",
     "unlockId": 0
+  },
+  {
+    "id": 8,
+    "camp": "鸽子屋",
+    "location": 0,
+    "textId": 0,
+    "text": "",
+    "unlockId": 0
+  },
+  {
+    "id": 9,
+    "camp": "格拉斯哥小镇",
+    "location": 0,
+    "textId": 0,
+    "text": "",
+    "unlockId": 0
   }
 ]

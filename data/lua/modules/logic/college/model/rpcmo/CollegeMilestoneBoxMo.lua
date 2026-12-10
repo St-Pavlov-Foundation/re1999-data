@@ -32,9 +32,14 @@ end
 
 function CollegeMilestoneBoxMo:updateLastChainId(chainId)
 	local chainCo = lua_college_character_chain.configDict[chainId]
-	local chainType = chainCo and chainCo.type or CollegeEnum.RelationShipBoardPage.Default
 
-	self.lastChainId[chainType] = chainId
+	if not chainCo then
+		logError("没有对应的关系ID" .. tostring(chainId))
+
+		return
+	end
+
+	self.lastChainId[chainCo.type] = chainId
 end
 
 function CollegeMilestoneBoxMo:updateInfo(theme)

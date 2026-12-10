@@ -1,0 +1,233 @@
+[
+  {
+    "id": 1,
+    "name": "学徒专长评估",
+    "desc": "导师反映，部分学徒的专长尚未在实践中得到充分发挥。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "1",
+    "rarity": 1,
+    "reward": "item#4002001:10000&4002004:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 2,
+    "name": "“蜡”的传闻",
+    "desc": "请确认辉光庭院的传闻是否仍有研究价值。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2",
+    "rarity": 1,
+    "reward": "item#4002002:5000&4002004:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 3,
+    "name": "夜间值守",
+    "desc": "有几份“样本”需要周密看护。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "1#2#13",
+    "rarity": 2,
+    "reward": "item#4002002:5000&4002003:500&4002004:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 4,
+    "name": "烛语译本校勘",
+    "desc": "请判断三位学者的译文谁更接近原意。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2#3#4",
+    "rarity": 3,
+    "reward": "skill#423001",
+    "expiredRound": 3
+  },
+  {
+    "id": 5,
+    "name": "新芽生长观测",
+    "desc": "请记录新芽的生长情况。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2#3#5",
+    "rarity": 3,
+    "reward": "skill#423002",
+    "expiredRound": 3
+  },
+  {
+    "id": 6,
+    "name": "来源核查",
+    "desc": "这批蜡封标本似乎经过多次转手，需确认原始来源。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2#3#6",
+    "rarity": 3,
+    "reward": "skill#423003",
+    "expiredRound": 3
+  },
+  {
+    "id": 7,
+    "name": "蜡烛的遗愿",
+    "desc": "它希望在燃尽之前，完成最后一项实验。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2#3#7",
+    "rarity": 3,
+    "reward": "skill#423004",
+    "expiredRound": 3
+  },
+  {
+    "id": 8,
+    "name": "异常生长调查",
+    "desc": "请调查银枝的新芽为何生长迟缓。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2#3#8",
+    "rarity": 3,
+    "reward": "skill#423005",
+    "expiredRound": 3
+  },
+  {
+    "id": 9,
+    "name": "学术答疑",
+    "desc": "针对近期出现的新芽突然枯萎等问题，现安排专题答疑。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2#3#9",
+    "rarity": 3,
+    "reward": "skill#423006",
+    "expiredRound": 3
+  },
+  {
+    "id": 10,
+    "name": "观象镜校准",
+    "desc": "近日，烛火似乎开始传递一些难以解读的信息。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "1#2#10",
+    "rarity": 2,
+    "reward": "item#4002001:10000&4002002:5000&4002003:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 11,
+    "name": "烛台维护",
+    "desc": "当无眠烛台开始休眠，事情就不太对了。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "1#2#11",
+    "rarity": 2,
+    "reward": "item#4002001:10000&4002002:5000&4002004:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 12,
+    "name": "除草委托",
+    "desc": "新芽尚未长成，杂草倒是先占据了温室的大半空间。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "1#2#12",
+    "rarity": 2,
+    "reward": "item#4002001:10000&4002003:500&4002004:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 13,
+    "name": "临时征调",
+    "desc": "本次交易需要经验丰富、无其他安排的学员。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "3",
+    "rarity": 1,
+    "reward": "item#4002001:10000&4002002:5000",
+    "expiredRound": 3
+  },
+  {
+    "id": 14,
+    "name": "镜面清洁",
+    "desc": "请擦拭观象镜面上多余的烛痕。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "1",
+    "rarity": 1,
+    "reward": "item#4002001:10000&4002003:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 15,
+    "name": "借阅记录整理",
+    "desc": "逾期未还的书籍，比学徒的总数都多。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2",
+    "rarity": 1,
+    "reward": "item#4002002:5000&4002003:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 16,
+    "name": "轮值安排",
+    "desc": "引光室人手不足，现招募学徒协助值守。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2#3#4",
+    "rarity": 3,
+    "reward": "item#4002001:10000&4002002:5000&4002003:500&4002004:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 17,
+    "name": "神秘生物观测",
+    "desc": "观察员已完成记录，观察对象对此表示不满。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2#3#5",
+    "rarity": 3,
+    "reward": "item#4002001:10000&4002002:5000&4002003:500&4002004:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 18,
+    "name": "线路调查",
+    "desc": "关于蜡中船的经停地，学徒们各执一词。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2#3#6",
+    "rarity": 3,
+    "reward": "item#4002001:10000&4002002:5000&4002003:500&4002004:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 19,
+    "name": "野外实践",
+    "desc": "本次实践地点不包括安温石环。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2#3#7",
+    "rarity": 3,
+    "reward": "item#4002001:10000&4002002:5000&4002003:500&4002004:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 20,
+    "name": "幽灵导师",
+    "desc": "请记录幽灵导师本周内出没的时间。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2#3#8",
+    "rarity": 3,
+    "reward": "item#4002001:10000&4002002:5000&4002003:500&4002004:500",
+    "expiredRound": 3
+  },
+  {
+    "id": 21,
+    "name": "学会物资联合采购",
+    "desc": "请勿采购清单上尚未列出的物品。",
+    "finishRound": 3,
+    "num": 3,
+    "conditions": "2#3#9",
+    "rarity": 3,
+    "reward": "item#4002001:10000&4002002:5000&4002003:500&4002004:500",
+    "expiredRound": 3
+  }
+]

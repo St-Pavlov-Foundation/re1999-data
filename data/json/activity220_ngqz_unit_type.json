@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "type": 1,
+    "resName": "v4a2_ngqz_game_icon3"
+  },
+  {
+    "id": 2,
+    "type": 1,
+    "resName": "v4a2_ngqz_game_icon3"
+  },
+  {
+    "id": 3,
+    "type": 1,
+    "resName": "v4a2_ngqz_game_icon3"
+  },
+  {
+    "id": 4,
+    "type": 2,
+    "resName": "v4a2_ngqz_game_icon5"
+  },
+  {
+    "id": 5,
+    "type": 3,
+    "resName": "v4a2_ngqz_game_icon2"
+  },
+  {
+    "id": 6,
+    "type": 4,
+    "resName": "v4a2_ngqz_game_icon1"
+  },
+  {
+    "id": 7,
+    "type": 5,
+    "resName": "v4a2_ngqz_game_icon4"
+  }
+]

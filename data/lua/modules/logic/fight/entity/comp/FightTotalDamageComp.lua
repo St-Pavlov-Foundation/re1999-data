@@ -6,10 +6,19 @@ local FightTotalDamageComp = class("FightTotalDamageComp", FightBaseClass)
 
 function FightTotalDamageComp:onConstructor(entity)
 	self.entity = entity
+	self.entityId = entity.id
 	self._damageDict = {}
+	self.updateHandle = UpdateBeat:CreateListener(self.onFrame, self)
+
+	UpdateBeat:AddListener(self.updateHandle)
+
+	self.started = false
+	self.floatList = {}
+	self.floatItemPool = {}
 
 	self:com_registFightEvent(FightEvent.OnDamageTotal, self._onDamageTotal)
 	self:com_registFightEvent(FightEvent.OnSkillPlayFinish, self._onSkillPlayFinish)
+	self:com_registFightEvent(FightEvent.FloatTotalDamage, self.onFloatTotalDamage)
 end
 
 function FightTotalDamageComp:_onDamageTotal(fightStepData, defender, damage, isLastHit)
@@ -132,6 +141,81 @@ function FightTotalDamageComp:_showTotalFloat()
 			self._damageDict[fightStepData] = nil
 		end
 	end
+end
+
+function FightTotalDamageComp:getFloatItem()
+	if #self.floatItemPool >= 1 then
+		return table.remove(self.floatItemPool)
+	end
+
+	return {}
+end
+
+function FightTotalDamageComp:recycleFloatItem(floatItem)
+	floatItem.param = nil
+	floatItem.executeTime = nil
+
+	table.insert(self.floatItemPool, floatItem)
+end
+
+function FightTotalDamageComp:onFloatTotalDamage(entityId, damage, param, isAssassinate, delay)
+	if self.entityId ~= entityId then
+		return
+	end
+
+	delay = delay or 0
+	delay = math.max(0, delay)
+
+	local floatItem = self:getFloatItem()
+
+	floatItem.damage = damage
+	floatItem.param = param
+	floatItem.isAssassinate = isAssassinate
+	floatItem.executeTime = Time.realtimeSinceStartup + delay
+
+	table.insert(self.floatList, floatItem)
+
+	self.started = true
+end
+
+function FightTotalDamageComp:onFrame()
+	if not self.started then
+		return
+	end
+
+	local curTime = Time.realtimeSinceStartup
+
+	for i = #self.floatList, 1, -1 do
+		local floatItem = self.floatList[i]
+
+		if curTime >= floatItem.executeTime then
+			FightFloatMgr.instance:float(self.entityId, FightEnum.FloatType.total, floatItem.damage, floatItem.param, floatItem.isAssassinate)
+			table.remove(self.floatList, i)
+			self:recycleFloatItem(floatItem)
+		end
+	end
+
+	if #self.floatList < 1 then
+		self.started = false
+	end
+end
+
+function FightTotalDamageComp:onDestructor()
+	if self.updateHandle then
+		UpdateBeat:RemoveListener(self.updateHandle)
+
+		self.updateHandle = nil
+	end
+
+	self.started = false
+
+	tabletool.clear(self.floatList)
+
+	self.floatList = nil
+
+	tabletool.clear(self.floatItemPool)
+
+	self.floatItemPool = nil
 end
 
 return FightTotalDamageComp

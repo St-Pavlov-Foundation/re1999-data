@@ -86,6 +86,54 @@ function CollegeJumpHelper:jump_OpenView(viewName)
 	ViewMgr.instance:openView(viewName)
 end
 
+function CollegeJumpHelper:jump_BuildingOrder(toastId)
+	local buildingMo = CollegeModel.instance:getBuildingMoByType(CollegeEnum.BuildingType.Market)
+
+	if not buildingMo then
+		if toastId and toastId > 0 then
+			GameFacade.showToast(toastId)
+		else
+			logError("无法跳转且未配置飘字ID")
+		end
+
+		return true
+	end
+
+	ViewMgr.instance:openView(ViewName.CollegeOrderView)
+end
+
+function CollegeJumpHelper:jump_RecruitCharacter(toastId)
+	local buildingMo = CollegeModel.instance:getBuildingMoByType(CollegeEnum.BuildingType.RecruitCharacter)
+
+	if not buildingMo then
+		if toastId and toastId > 0 then
+			GameFacade.showToast(toastId)
+		else
+			logError("无法跳转且未配置飘字ID")
+		end
+
+		return true
+	end
+
+	ViewMgr.instance:openView(ViewName.CollegeRoleRecruitView)
+end
+
+function CollegeJumpHelper:jump_TrainCharacter(toastId)
+	local buildingMo = CollegeModel.instance:getBuildingMoByType(CollegeEnum.BuildingType.TrainCharacter)
+
+	if not buildingMo then
+		if toastId and toastId > 0 then
+			GameFacade.showToast(toastId)
+		else
+			logError("无法跳转且未配置飘字ID")
+		end
+
+		return true
+	end
+
+	ViewMgr.instance:openView(ViewName.CollegeRoleRefinedView)
+end
+
 CollegeJumpHelper.instance = CollegeJumpHelper.New()
 
 return CollegeJumpHelper

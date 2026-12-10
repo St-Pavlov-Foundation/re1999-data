@@ -59,8 +59,11 @@ function FightViewPlayCardItem:init(go)
 
 	self._innerGO = viewContainer:getResInst(path, self.go, "card")
 
-	if FightCardDataHelper.getCardSkin() == 672804 then
+	local blood_pool_root = gohelper.findChild(self._innerGO.gameObject, "blood_pool")
+
+	if cardSkin == 672804 or cardSkin == 672803 then
 		recthelper.setAnchorY(self._innerGO.transform, 24)
+		recthelper.setAnchorY(blood_pool_root.transform, -26)
 	end
 
 	transformhelper.setLocalScale(self._innerGO.transform, CardScale, CardScale, CardScale)

@@ -10,6 +10,7 @@ PlayerCardEnum.LeftContent = {
 	Act128Level = 9,
 	ExploreCollection = 5,
 	RougeDifficulty = 1,
+	Act128Level2 = 10,
 	WeekwalkVer2PlatinumCup = 8,
 	RoomCollection = 3,
 	TowerLayer = 6,

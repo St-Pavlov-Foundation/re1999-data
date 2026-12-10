@@ -424,5 +424,29 @@ return {
 		"奇遇之夜",
 		"La noche de los dones",
 		""
+	},
+	{
+		18,
+		1,
+		0,
+		"荒野或仙境",
+		"To the Waters and the Wild",
+		"1935"
+	},
+	{
+		19,
+		1,
+		0,
+		"橙与白",
+		"The Orange and the White",
+		"1935"
+	},
+	{
+		1036,
+		2,
+		0,
+		"无存之地",
+		"The Heavy Hollow",
+		""
 	}
 }

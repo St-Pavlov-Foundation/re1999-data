@@ -105,6 +105,26 @@ function Act101VersionSummonController:getSavedTakeALookSummon()
 	return value ~= 0
 end
 
+function Act101VersionSummonController:entryNeedTuziRed()
+	if self:getSavedTakeALookSummon() then
+		return false
+	end
+
+	if not self:isCliamed() then
+		return false
+	end
+
+	local dayBonusList = ActivityType101Config.instance:getDayBonusList(self:actId(), 1)
+
+	if dayBonusList and #dayBonusList > 0 then
+		local itemCO = dayBonusList[1]
+
+		return ItemModel.instance:getItemQuantity(itemCO[1], itemCO[2]) > 0
+	end
+
+	return false
+end
+
 function Act101VersionSummonController:markDirty()
 	self._actId = nil
 end

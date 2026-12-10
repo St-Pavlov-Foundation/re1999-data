@@ -3,6 +3,9 @@
 module("modules.logic.college.view.relation.CollegeRelationShipBoard", package.seeall)
 
 local CollegeRelationShipBoard = class("CollegeRelationShipBoard", BaseView)
+local SwitchPageTime = 0.3
+local SwitchDuration = 0.6666666666666666
+local SwitchBlockKey = "CollegeRelationShipBoard_switchBoard"
 
 function CollegeRelationShipBoard:onInitView()
 	self._gopage = gohelper.findChild(self.viewGO, "#go_page")
@@ -20,25 +23,69 @@ end
 function CollegeRelationShipBoard:addEvents()
 	self._btnLeft:AddClickListener(self._btnLeftOnClick, self)
 	self._btnRight:AddClickListener(self._btnRightOnClick, self)
+	CollegeController.instance:registerCallback(CollegeEvent.PlayPageSwitchAnim, self._playPageSwitchAnim, self)
 end
 
 function CollegeRelationShipBoard:removeEvents()
 	self._btnLeft:RemoveClickListener()
 	self._btnRight:RemoveClickListener()
+	CollegeController.instance:unregisterCallback(CollegeEvent.PlayPageSwitchAnim, self._playPageSwitchAnim, self)
 end
 
 function CollegeRelationShipBoard:_btnLeftOnClick()
-	self._pageIndex = self._pageIndex - 1
-
-	self.viewContainer:changePage(self._pageIndex)
-	self:_updatePageStatus()
+	self:_switchBoard(self._pageIndex - 1, "switch_left")
 end
 
 function CollegeRelationShipBoard:_btnRightOnClick()
-	self._pageIndex = self._pageIndex + 1
+	self:_switchBoard(self._pageIndex + 1, "switch_right")
+end
 
-	self.viewContainer:changePage(self._pageIndex)
+function CollegeRelationShipBoard:_playPageSwitchAnim()
+	self._animator.enabled = true
+
+	self._animator:Play("switch", 0, 0)
+end
+
+function CollegeRelationShipBoard:_switchBoard(targetIndex, animName)
+	if self._switchAnim then
+		return
+	end
+
+	self._switchTarget = targetIndex
+	self._switchAnim = animName
+	self._pageAnimator.enabled = true
+
+	self._pageAnimator:Play(animName, 0, 0)
+	self._pageAnimator:Update(0)
+	GameUtil.setActiveUIBlock(SwitchBlockKey, true, false)
+	TaskDispatcher.runDelay(self._onPageSwitchOut, self, SwitchPageTime)
+	TaskDispatcher.runDelay(self._finishPageSwitch, self, SwitchDuration)
+end
+
+function CollegeRelationShipBoard:_onPageSwitchOut()
+	self._pageIndex = self._switchTarget
+	self._switchTarget = nil
+
 	self:_updatePageStatus()
+	self.viewContainer:changePage(self._pageIndex)
+end
+
+function CollegeRelationShipBoard:_finishPageSwitch()
+	GameUtil.setActiveUIBlock(SwitchBlockKey, false, true)
+	self._pageAnimator:Play(self._switchAnim, 0, 1)
+	self._pageAnimator:Update(0)
+
+	self._pageAnimator.enabled = false
+	self._switchAnim = nil
+	self._switchTarget = nil
+end
+
+function CollegeRelationShipBoard:_cancelPageSwitch()
+	if self._switchAnim then
+		TaskDispatcher.cancelTask(self._onPageSwitchOut, self)
+		TaskDispatcher.cancelTask(self._finishPageSwitch, self)
+		self:_finishPageSwitch()
+	end
 end
 
 function CollegeRelationShipBoard:_editableInitView()
@@ -47,6 +94,7 @@ function CollegeRelationShipBoard:_editableInitView()
 	self:addEventCb(ViewMgr.instance, ViewEvent.OnCloseView, self._OnCloseView, self)
 
 	self._animator = self.viewGO:GetComponent("Animator")
+	self._pageAnimator = self._gopage:GetComponent("Animator")
 end
 
 function CollegeRelationShipBoard:_OnOpenView(viewName)
@@ -71,13 +119,14 @@ function CollegeRelationShipBoard:_onRefreshActivity()
 	self:_updatePageNum()
 
 	if max ~= self._pageMax then
+		self:_cancelPageSwitch()
 		self.viewContainer:changePage(self._pageIndex)
 		self:_updatePageStatus()
 	end
 end
 
 function CollegeRelationShipBoard:_initPageInfo()
-	self._pageIndex = CollegeController.showNewChapterPage() and CollegeEnum.RelationShipBoardPage.Chapter13 or CollegeEnum.RelationShipBoardPage.Default
+	self._pageIndex = CollegeController.showNewChapterPage() and CollegeEnum.RelationShipBoardPage.Dungeon or CollegeEnum.RelationShipBoardPage.College
 	self._pageMax = 1
 
 	self:_updatePageNum()
@@ -171,6 +220,7 @@ function CollegeRelationShipBoard:onOpenFinish()
 end
 
 function CollegeRelationShipBoard:onClose()
+	self:_cancelPageSwitch()
 	self:_clearCameraAnim()
 end
 

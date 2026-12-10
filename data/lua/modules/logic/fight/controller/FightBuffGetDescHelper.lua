@@ -84,7 +84,8 @@ function FightBuffGetDescHelper.getBuffFeatureHandle(feature)
 			[FightEnum.BuffFeature.NarcissusAddAttrByPassionEx] = FightBuffGetDescHelper.formatActInfoOneParam,
 			[FightEnum.BuffFeature.Burn] = FightBuffGetDescHelper.getBurnDesc,
 			[FightEnum.BuffFeature.GuardianPuppet] = FightBuffGetDescHelper.formatActInfoOneParam,
-			[FightEnum.BuffFeature.DotMaxHpQTE] = FightBuffGetDescHelper.getDotMaxHpQTEDesc
+			[FightEnum.BuffFeature.DotMaxHpQTE] = FightBuffGetDescHelper.getDotMaxHpQTEDesc,
+			[FightEnum.BuffFeature.DeathDance] = FightBuffGetDescHelper.getDeathDanceEDesc
 		}
 	end
 
@@ -351,6 +352,12 @@ function FightBuffGetDescHelper.getDotMaxHpQTEDesc(buffMo, buffCo, buffActCo, pa
 	local param = tonumber(buffActInfo.param[1])
 
 	return GameUtil.getSubPlaceholderLuaLangOneParam(buffCo.desc, param / 10)
+end
+
+function FightBuffGetDescHelper.getDeathDanceEDesc(buffMo, buffCo, buffActCo, paramArray, buffActInfo)
+	local param = tonumber(buffActInfo.param[1])
+
+	return GameUtil.getSubPlaceholderLuaLangOneParam(buffCo.desc, param)
 end
 
 return FightBuffGetDescHelper

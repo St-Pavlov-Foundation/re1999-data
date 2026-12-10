@@ -2696,6 +2696,662 @@
     "itemParam": ""
   },
   {
+    "id": 1130141,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "rite#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130151,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "enlightenment#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130161,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "electricity#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130171,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "lossLife#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130181,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "afterglow#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130191,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "counter#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130201,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "upgrade#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130211,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "unusual#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130221,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "remodeling#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130231,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "1#greenDeer",
+    "itemParam": ""
+  },
+  {
+    "id": 1130241,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "1#flashlight",
+    "itemParam": ""
+  },
+  {
+    "id": 1130251,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "1#lapras",
+    "itemParam": ""
+  },
+  {
+    "id": 1130261,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "1#legend",
+    "itemParam": ""
+  },
+  {
+    "id": 1130271,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "1#sportsMeet",
+    "itemParam": ""
+  },
+  {
+    "id": 1130281,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "1#artist",
+    "itemParam": ""
+  },
+  {
+    "id": 1130291,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "1#warfare",
+    "itemParam": ""
+  },
+  {
+    "id": 1130301,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "1#tarotCards",
+    "itemParam": ""
+  },
+  {
+    "id": 1130311,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "1#revival",
+    "itemParam": ""
+  },
+  {
+    "id": 1130321,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "1#chess",
+    "itemParam": ""
+  },
+  {
+    "id": 1130331,
+    "group": 0,
+    "tag": "",
+    "type": 29,
+    "typeParam": "3",
+    "itemParam": ""
+  },
+  {
+    "id": 1130341,
+    "group": 0,
+    "tag": "",
+    "type": 31,
+    "typeParam": "",
+    "itemParam": ""
+  },
+  {
+    "id": 1130351,
+    "group": 0,
+    "tag": "",
+    "type": 30,
+    "typeParam": "1#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130381,
+    "group": 0,
+    "tag": "",
+    "type": 1,
+    "typeParam": "50",
+    "itemParam": ""
+  },
+  {
+    "id": 1130391,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "rite#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130401,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "enlightenment#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130411,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "electricity#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130421,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "lossLife#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130431,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "afterglow#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130441,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "counter#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130451,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "upgrade#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130461,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "unusual#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130471,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "remodeling#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130481,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "4#greenDeer",
+    "itemParam": ""
+  },
+  {
+    "id": 1130482,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40571#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130491,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "4#flashlight",
+    "itemParam": ""
+  },
+  {
+    "id": 1130492,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40691#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130501,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "4#lapras",
+    "itemParam": ""
+  },
+  {
+    "id": 1130502,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40781#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130511,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "4#legend",
+    "itemParam": ""
+  },
+  {
+    "id": 1130512,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40611#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130521,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "4#sportsMeet",
+    "itemParam": ""
+  },
+  {
+    "id": 1130522,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40801#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130531,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "4#artist",
+    "itemParam": ""
+  },
+  {
+    "id": 1130532,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40791#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130541,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "4#warfare",
+    "itemParam": ""
+  },
+  {
+    "id": 1130542,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40501#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130551,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "4#tarotCards",
+    "itemParam": ""
+  },
+  {
+    "id": 1130552,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40521#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130561,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "4#revival",
+    "itemParam": ""
+  },
+  {
+    "id": 1130562,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40841#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130571,
+    "group": 0,
+    "tag": "",
+    "type": 33,
+    "typeParam": "4#chess",
+    "itemParam": ""
+  },
+  {
+    "id": 1130572,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40621#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130581,
+    "group": 0,
+    "tag": "",
+    "type": 26,
+    "typeParam": "1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130371,
+    "group": 0,
+    "tag": "",
+    "type": 3,
+    "typeParam": "6#4#1#1000#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130881,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "rite#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130891,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "enlightenment#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130901,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "electricity#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130911,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "lossLife#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130921,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "afterglow#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130931,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "counter#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130941,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "upgrade#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130951,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "unusual#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130961,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "remodeling#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1130661,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "rite#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130671,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "enlightenment#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130681,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "electricity#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130691,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "lossLife#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130701,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "afterglow#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130711,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "counter#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130721,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "upgrade#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130731,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "unusual#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1130741,
+    "group": 0,
+    "tag": "",
+    "type": 27,
+    "typeParam": "remodeling#1",
+    "itemParam": ""
+  },
+  {
+    "id": 1131001,
+    "group": 0,
+    "tag": "",
+    "type": 35,
+    "typeParam": "1",
+    "itemParam": ""
+  },
+  {
+    "id": 1131011,
+    "group": 0,
+    "tag": "",
+    "type": 34,
+    "typeParam": "1",
+    "itemParam": ""
+  },
+  {
+    "id": 1131021,
+    "group": 0,
+    "tag": "",
+    "type": 36,
+    "typeParam": "1",
+    "itemParam": ""
+  },
+  {
+    "id": 1131041,
+    "group": 0,
+    "tag": "",
+    "type": 1,
+    "typeParam": "30",
+    "itemParam": ""
+  },
+  {
+    "id": 1121,
+    "group": 23,
+    "tag": "",
+    "type": 10,
+    "typeParam": "2#1131",
+    "itemParam": ""
+  },
+  {
+    "id": 1122,
+    "group": 23,
+    "tag": "",
+    "type": 10,
+    "typeParam": "2#1132",
+    "itemParam": ""
+  },
+  {
+    "id": 1123,
+    "group": 23,
+    "tag": "",
+    "type": 10,
+    "typeParam": "2#1133",
+    "itemParam": ""
+  },
+  {
+    "id": 1131,
+    "group": 0,
+    "tag": "",
+    "type": 1,
+    "typeParam": "20",
+    "itemParam": ""
+  },
+  {
+    "id": 1132,
+    "group": 0,
+    "tag": "",
+    "type": 1,
+    "typeParam": "20#20#2",
+    "itemParam": ""
+  },
+  {
+    "id": 1133,
+    "group": 0,
+    "tag": "",
+    "type": 1,
+    "typeParam": "25#20#3",
+    "itemParam": ""
+  },
+  {
     "id": 3501,
     "group": 0,
     "tag": "",
@@ -2781,6 +3437,62 @@
     "tag": "",
     "type": 2,
     "typeParam": "30741#1",
+    "itemParam": ""
+  },
+  {
+    "id": 2400091,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40761#1",
+    "itemParam": ""
+  },
+  {
+    "id": 2400101,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40791#1",
+    "itemParam": ""
+  },
+  {
+    "id": 2400111,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40831#1",
+    "itemParam": ""
+  },
+  {
+    "id": 2400121,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40821#1",
+    "itemParam": ""
+  },
+  {
+    "id": 2400131,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40641#1",
+    "itemParam": ""
+  },
+  {
+    "id": 2400141,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40451#1",
+    "itemParam": ""
+  },
+  {
+    "id": 2400151,
+    "group": 0,
+    "tag": "",
+    "type": 2,
+    "typeParam": "40741#1",
     "itemParam": ""
   }
 ]

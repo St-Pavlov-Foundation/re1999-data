@@ -64,5 +64,17 @@
     "icon": "655501",
     "resType": 0,
     "path": "rolesprefab/v3a9_655501_yzwet_p/655501_yzwet_p.prefab"
+  },
+  {
+    "id": 12,
+    "icon": "652902",
+    "resType": 0,
+    "path": "rolesprefab/s02_652902_wetbdg/652902_wetbdg.prefab"
+  },
+  {
+    "id": 13,
+    "icon": "543103",
+    "resType": 0,
+    "path": "rolesprefab/v4a2_543103_wetxytx_p/543103_wetxytx_p.prefab"
   }
 ]

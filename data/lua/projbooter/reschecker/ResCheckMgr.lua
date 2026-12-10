@@ -94,10 +94,7 @@ function ResCheckMgr:onCheckFinish(allPass, allSize)
 		self:markLastCheckAppVersion()
 	end
 
-	allSize = tonumber(tostring(allSize))
-
-	logNormal("ResCheckMgr:onCheckFinish:allPass = " .. tostring(allPass) .. " #allSize = " .. allSize .. " #cost time: " .. SLFramework.TimeWatch.Instance:Watch() .. " s")
-	self:doCallBack(allPass)
+	self:checkLocalHash()
 end
 
 function ResCheckMgr:doCallBack(allPass, diffList, skipCheck)
@@ -155,20 +152,82 @@ function ResCheckMgr:markLastCheckAppVersion()
 end
 
 function ResCheckMgr:checkLocalHash()
-	SLFramework.ResChecker.Instance:CheckAllResFast()
+	if GameResMgr.IsFromEditorDir then
+		local resInfoPath = "configs/resinfo.json"
+
+		loadNonAbAsset(resInfoPath, SLFramework.AssetType.TEXT, self._onCheckLocalHash, self)
+	else
+		local resInfoPath = "configs/resinfo" .. SLFramework.FrameworkSettings.DataExt
+
+		loadNonAbAsset(resInfoPath, SLFramework.AssetType.DATA, self._onCheckLocalHash, self)
+	end
+end
+
+function ResCheckMgr:_onCheckLocalHash(assetItem)
+	local jsonString = GameResMgr.IsFromEditorDir and assetItem.TextAsset or SLFramework.GameUpdate.UnityZipUtil.UnzipStr(assetItem.DataAsset)
+	local remoteJson = cjson.decode(jsonString)
+
+	jsonString = SLFramework.FileHelper.ReadText(ResCheckMgr.instance._loaclHashPath)
+
+	local _allFileLocalHash = string.nilorempty(jsonString) and {} or cjson.decode(jsonString)
+
+	self._diffFileListDic = {}
+	self._diffFileSizeDic = {}
+
+	local md5Key = "md5"
+	local sizeKey = "size"
+
+	for _, remoteDic in pairs(remoteJson) do
+		for dlcType, v in pairs(remoteDic) do
+			local fileList = {}
+
+			for key, value in pairs(v) do
+				if value[md5Key] ~= _allFileLocalHash[key] then
+					table.insert(fileList, key)
+
+					self._diffFileSizeDic[key] = value[sizeKey]
+				end
+			end
+
+			self._diffFileListDic[dlcType] = fileList
+		end
+	end
 
 	local dlcTypeList = self:getAllLocalResBigType()
-	local allSize = SLFramework.ResChecker.Instance:GetUnmatchResSize(dlcTypeList)
-
-	allSize = tonumber(tostring(allSize))
+	local diffList = {}
+	local allSize = self:GetUnmatchResSize(dlcTypeList, diffList)
 
 	if allSize > 0 then
 		logNormal(allSize .. "文件大小不一致，需要重新下载")
-		self:doCallBack(false)
+		self:doCallBack(false, diffList)
 	else
 		logNormal("所有文件都一致，不需要重新下载")
 		self:doCallBack(true, nil, true)
 	end
+end
+
+function ResCheckMgr:GetUnmatchResSize(dlcTypeList, diffList)
+	local localDiffDic = {}
+	local localDiffSize = 0
+
+	for i, dlcType in ipairs(dlcTypeList) do
+		local fileList = self._diffFileListDic[dlcType]
+
+		if fileList then
+			for _, filePath in pairs(fileList) do
+				if not localDiffDic[filePath] then
+					localDiffDic[filePath] = true
+					localDiffSize = localDiffSize + self._diffFileSizeDic[filePath]
+
+					if diffList then
+						table.insert(diffList, filePath)
+					end
+				end
+			end
+		end
+	end
+
+	return localDiffSize
 end
 
 function ResCheckMgr:_quitGame()

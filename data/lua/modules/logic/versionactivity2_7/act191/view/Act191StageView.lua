@@ -38,7 +38,7 @@ function Act191StageView:_btnEnterOnClick()
 end
 
 function Act191StageView:_editableInitView()
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 
 	gohelper.setActive(self._btnEnter, false)
 
@@ -91,178 +91,26 @@ function Act191StageView:onOpen()
 
 				self.nodeDetailMoList[i] = mo
 
-				local stageItem = self:getUserDataTb_()
 				local isPve = Activity191Helper.isPveBattle(mo.type)
 				local isPvp = Activity191Helper.isPvpBattle(mo.type)
+				local stageItem
 
 				if isPve or isPvp then
 					local go = gohelper.clone(self._goFightStage, rootGo)
 
-					stageItem.canvasGroup = go:GetComponent(gohelper.Type_CanvasGroup)
+					stageItem = MonoHelper.addNoUpdateLuaComOnceToGo(go, Act191StageFightItem, self)
 
-					local btnClick = gohelper.findChildButton(go, "")
-
-					self:addClickCb(btnClick, self.clickStage, self, i)
-
-					local btnCheck = gohelper.findChildButtonWithAudio(go, "btn_Check")
-
-					self:addClickCb(btnCheck, self.clickCheck, self, i)
-					gohelper.setActive(btnCheck, isPve)
-
-					local goSpine = gohelper.findChild(go, "stage/go_Spine")
-
-					stageItem.goMask = gohelper.findChild(go, "stage/go_mask")
-
-					local goUnknown = gohelper.findChild(go, "stage/go_Unknown")
-
-					stageItem.goSelect = gohelper.findChild(go, "go_Select")
-
-					local imageNodeNum = gohelper.findChildImage(go, "image_NodeNum")
-					local imageLevel = gohelper.findChildImage(go, "info/image_Level")
-					local goAttr = gohelper.findChild(go, "info/go_attribute")
-
-					gohelper.setActive(goSpine, isPve)
-					gohelper.setActive(goUnknown, isPvp)
-					UISpriteSetMgr.instance:setAct174Sprite(imageNodeNum, "act174_stage_num_0" .. i)
-
-					local rewardList
-
-					if isPve then
-						local eventCo = lua_activity191_fight_event.configDict[mo.fightEventId]
-						local fightLvl = eventCo.fightLevel
-
-						UISpriteSetMgr.instance:setAct174Sprite(imageLevel, "act191_level_" .. string.lower(fightLvl))
-						self:createSpine(goSpine, eventCo)
-
-						rewardList = GameUtil.splitString2(eventCo.rewardView, true)
-
-						gohelper.setActive(goAttr, false)
-					else
-						local fightLvl = lua_activity191_match_rank.configDict[mo.matchInfo.rank].fightLevel
-
-						UISpriteSetMgr.instance:setAct174Sprite(imageLevel, "act191_level_" .. string.lower(fightLvl))
-
-						local typeKey = Activity191Enum.NodeType2Key[mo.type]
-						local matchCo = lua_activity191_pvp_match.configDict[typeKey]
-
-						rewardList = GameUtil.splitString2(matchCo.rewardView, true)
-
-						local attrFixList = GameUtil.splitString2(matchCo.attribute, true)
-
-						if attrFixList then
-							for j = 1, 2 do
-								local fixGo = gohelper.findChild(goAttr, j)
-
-								if attrFixList[j] then
-									local attrId = attrFixList[j][1]
-									local value = attrFixList[j][2]
-
-									if value > 0 then
-										value = string.format("+%s%%", value / 10)
-									else
-										value = string.format("%s%%", value / 10)
-									end
-
-									local icon = gohelper.findChildImage(fixGo, "icon")
-
-									UISpriteSetMgr.instance:setCommonSprite(icon, "icon_att_" .. attrId)
-
-									local txtAttr = gohelper.findChildText(fixGo, "txt_attribute")
-
-									txtAttr.text = value
-								end
-
-								gohelper.setActive(fixGo, attrFixList[j])
-							end
-						end
-
-						gohelper.setActive(goAttr, attrFixList)
-					end
-
-					local data = rewardList[1]
-
-					if data then
-						local txtCoin = gohelper.findChildText(go, "reward/txt_Coin")
-
-						txtCoin.text = data[2] or ""
-
-						local config = lua_activity191_item.configDict[data[1]]
-
-						if config then
-							local imageCoin = gohelper.findChildImage(go, "reward/image_Coin")
-
-							UISpriteSetMgr.instance:setAct174Sprite(imageCoin, config.icon)
-						end
-					end
+					stageItem:setData(mo, i, isPve, isPvp)
 				else
+					if not GuideModel.instance:isGuideFinish(42601) and mo.type == Activity191Enum.NodeType.Roulette then
+						Activity191Controller.instance:dispatchEvent(Activity191Event.ZTrigger42601)
+					end
+
 					local go = gohelper.clone(self._goNormalStage, rootGo)
 
-					stageItem.canvasGroup = go:GetComponent(gohelper.Type_CanvasGroup)
+					stageItem = MonoHelper.addNoUpdateLuaComOnceToGo(go, Act191StageNormalItem, self)
 
-					local btnClick = gohelper.findChildButton(go, "")
-
-					self:addClickCb(btnClick, self.clickStage, self, i)
-
-					local simageStage = gohelper.findChildSingleImage(go, "stage/simage_Stage")
-
-					stageItem.goSelect = gohelper.findChild(go, "go_Select")
-
-					local imageNodeNum = gohelper.findChildImage(go, "image_NodeNum")
-					local txtName = gohelper.findChildText(go, "info/txt_Name")
-					local txtDesc = gohelper.findChildText(go, "detail/scroll_desc/Viewport/Content/txt_Desc")
-					local goTag = gohelper.findChild(go, "tag")
-					local txtTag = gohelper.findChildText(go, "tag/txt_Tag")
-					local goAfterGlow = gohelper.findChild(go, "go_AfterGlow")
-
-					UISpriteSetMgr.instance:setAct174Sprite(imageNodeNum, "act174_stage_num_0" .. i)
-
-					local isShop = Activity191Helper.isShopNode(mo.type)
-					local resPath
-
-					if isShop then
-						local shopCo = lua_activity191_shop.configDict[self.actId][mo.shopId]
-
-						if mo.type == Activity191Enum.NodeType.RoleShop then
-							txtTag.text = lua_activity191_const.configDict[Activity191Enum.ConstKey.RoleTag].value2
-						elseif mo.type == Activity191Enum.NodeType.CollectionShop then
-							txtTag.text = lua_activity191_const.configDict[Activity191Enum.ConstKey.CollectionTag].value2
-						elseif mo.type == Activity191Enum.NodeType.TagShop then
-							txtTag.text = lua_activity191_const.configDict[Activity191Enum.ConstKey.FetterTag].value2
-						end
-
-						txtName.text = shopCo.name
-						txtDesc.text = shopCo.desc
-						resPath = ResUrl.getAct191SingleBg("stage/act191_stage_mode_3")
-					elseif mo.type == Activity191Enum.NodeType.Enhance then
-						txtName.text = lua_activity191_const.configDict[Activity191Enum.ConstKey.EnhanceTitle].value2
-						txtDesc.text = lua_activity191_const.configDict[Activity191Enum.ConstKey.EnhanceDesc].value2
-						resPath = ResUrl.getAct191SingleBg("stage/act191_stage_mode_2")
-					elseif mo.type == Activity191Enum.NodeType.BattleEvent or mo.type == Activity191Enum.NodeType.RewardEvent then
-						local eventCo = lua_activity191_event.configDict[mo.eventId]
-
-						txtName.text = eventCo.title
-						txtDesc.text = eventCo.outDesc
-						resPath = ResUrl.getAct191SingleBg("stage/act191_stage_mode_1")
-					elseif mo.type == Activity191Enum.NodeType.ReplaceEvent then
-						txtTag.text = lua_activity191_const.configDict[Activity191Enum.ConstKey.ReplaceTag].value2
-						txtName.text = lua_activity191_const.configDict[Activity191Enum.ConstKey.ReplaceTitle].value2
-						txtDesc.text = lua_activity191_const.configDict[Activity191Enum.ConstKey.ReplaceDesc].value2
-						resPath = ResUrl.getAct191SingleBg("stage/act191_stage_mode_4")
-					elseif mo.type == Activity191Enum.NodeType.UpgradeEvent then
-						txtTag.text = lua_activity191_const.configDict[Activity191Enum.ConstKey.UpgradeTag].value2
-						txtName.text = lua_activity191_const.configDict[Activity191Enum.ConstKey.UpgradeTitle].value2
-						txtDesc.text = lua_activity191_const.configDict[Activity191Enum.ConstKey.UpgradeDesc].value2
-						resPath = ResUrl.getAct191SingleBg("stage/act191_stage_mode_4")
-					end
-
-					local showTag = isShop and mo.type ~= Activity191Enum.NodeType.MixStore or mo.type == Activity191Enum.NodeType.ReplaceEvent or mo.type == Activity191Enum.NodeType.UpgradeEvent
-
-					gohelper.setActive(goTag, showTag)
-					gohelper.setActive(goAfterGlow, mo.type == Activity191Enum.NodeType.AfterGlowShop)
-
-					if resPath then
-						simageStage:LoadImage(resPath)
-					end
+					stageItem:setData(mo, i)
 				end
 
 				gohelper.setActive(rootGo, true)
@@ -314,12 +162,7 @@ function Act191StageView:clickStage(index)
 	self.selectIndex = index
 
 	for k, stageItem in ipairs(self.stageItemList) do
-		local alpha = k == index and 1 or 0.5
-
-		stageItem.canvasGroup.alpha = alpha
-
-		gohelper.setActive(stageItem.goSelect, k == index)
-		gohelper.setActive(stageItem.goMask, k ~= index)
+		stageItem:setSelect(k == index)
 	end
 end
 
@@ -346,23 +189,6 @@ end
 
 function Act191StageView:delayClose()
 	ViewMgr.instance:closeView(self.viewName)
-end
-
-function Act191StageView:createSpine(parentGo, config)
-	local uiSpine = GuiSpine.Create(parentGo, false)
-	local skinCo = FightConfig.instance:getSkinCO(config.skinId)
-
-	uiSpine:setResPath(ResUrl.getSpineUIPrefab(skinCo.spine), nil, nil, true)
-
-	if not string.nilorempty(config.offset) then
-		local offsetArr = string.splitToNumber(config.offset, "#")
-
-		recthelper.setAnchor(parentGo.transform, offsetArr[1], offsetArr[2])
-
-		if offsetArr[3] then
-			transformhelper.setLocalScale(parentGo.transform, offsetArr[3], offsetArr[3], 1)
-		end
-	end
 end
 
 function Act191StageView:onCloseView(viewName)

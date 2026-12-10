@@ -105,5 +105,12 @@ return {
 		"modules\\matchgame\\singlebg_lang\\matchgame\\v4a0_matchgame_banner.png",
 		1,
 		1
+	},
+	{
+		16,
+		"",
+		"modules/tac/singlebg_lang/tac/tac_banner_enter.png",
+		1,
+		1
 	}
 }

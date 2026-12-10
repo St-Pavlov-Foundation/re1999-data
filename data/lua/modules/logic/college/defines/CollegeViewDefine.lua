@@ -75,10 +75,51 @@ function CollegeViewDefine.init(module_views)
 			}
 		}
 	}
+	module_views.CollegeCharacterTaskView = {
+		destroy = 0,
+		container = "CollegeCharacterTaskViewContainer",
+		mainRes = "modules/college/ui/viewres/college_taskview_4_2.prefab",
+		layer = "POPUP_TOP",
+		viewType = ViewType.Full,
+		anim = ViewAnim.Default,
+		tabRes = {
+			{
+				{
+					NavigateButtonsView.prefabPath
+				}
+			}
+		},
+		otherRes = {
+			"modules/college/ui/viewres/college_taskitem_4_2.prefab"
+		}
+	}
+	module_views.CollegeOrderView = {
+		destroy = 0,
+		container = "CollegeOrderViewContainer",
+		mainRes = "modules/college/ui/viewres/college_orderview.prefab",
+		layer = "POPUP_TOP",
+		viewType = ViewType.Modal,
+		anim = ViewAnim.Internal,
+		tabRes = {
+			{
+				{
+					NavigateButtonsView.prefabPath
+				}
+			}
+		}
+	}
+	module_views.CollegeOrderFinishView = {
+		destroy = 0,
+		container = "CollegeOrderFinishViewContainer",
+		mainRes = "modules/college/ui/viewres/college_orderfinishview.prefab",
+		layer = "POPUP_TOP",
+		viewType = ViewType.Modal,
+		anim = ViewAnim.Internal
+	}
 	module_views.CollegeBuildingView = {
 		destroy = 0,
 		container = "CollegeBuildingViewContainer",
-		mainRes = "modules/college/ui/viewres/college_bottominfoview.prefab",
+		mainRes = "modules/college/ui/viewres/college_buildinginfoview.prefab",
 		layer = "POPUP_TOP",
 		viewType = ViewType.Normal,
 		anim = ViewAnim.Internal
@@ -119,6 +160,8 @@ function CollegeViewDefine.init(module_views)
 	}
 	module_views.CollegeRoleDispatchView = tabletool.copy(module_views.CollegeRoleBagView)
 	module_views.CollegeRoleDispatchView.container = "CollegeRoleDispatchViewContainer"
+	module_views.CollegeOrderDispatchView = tabletool.copy(module_views.CollegeRoleBagView)
+	module_views.CollegeOrderDispatchView.container = "CollegeOrderDispatchViewContainer"
 	module_views.CollegeRoleRefinedBagView = tabletool.copy(module_views.CollegeRoleBagView)
 	module_views.CollegeRoleRefinedBagView.container = "CollegeRoleRefinedBagViewContainer"
 	module_views.CollegeRoleRecruitView = {
@@ -266,14 +309,6 @@ function CollegeViewDefine.init(module_views)
 				}
 			}
 		}
-	}
-	module_views.CollegeTeamDetailView = {
-		destroy = 0,
-		container = "CollegeTeamDetailViewContainer",
-		bgBlur = 1,
-		mainRes = "modules/college/ui/viewres/college_teamprofileview.prefab",
-		layer = "POPUP_TOP",
-		viewType = ViewType.Modal
 	}
 end
 

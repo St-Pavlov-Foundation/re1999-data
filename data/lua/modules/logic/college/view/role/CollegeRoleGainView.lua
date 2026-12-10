@@ -32,7 +32,7 @@ end
 function CollegeRoleGainView:_editableInitView()
 	self._goPanelItem = self:getResInst(CollegeEnum.PrefabPath.RolePanel, self._goRoleContent, "#go_PanelItem")
 
-	NavigateMgr.instance:addEscape(self.viewName, self._btnExitOnClick, self)
+	NavigateMgr.instance:addEscape(self.viewName, self._btnCloseOnClick, self)
 end
 
 function CollegeRoleGainView:onOpen()

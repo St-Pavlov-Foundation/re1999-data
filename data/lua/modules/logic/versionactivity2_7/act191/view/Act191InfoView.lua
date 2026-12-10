@@ -37,7 +37,7 @@ function Act191InfoView:onOpen()
 	Act191StatController.instance:onViewOpen(self.viewName)
 	self:addEventCb(ViewMgr.instance, ViewEvent.OnCloseView, self.onViewClose, self)
 
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 	self.actInfo = Activity191Model.instance:getActInfo()
 
 	self:initCharacterItem()

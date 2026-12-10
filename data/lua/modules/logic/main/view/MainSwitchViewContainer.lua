@@ -35,6 +35,7 @@ function MainSwitchViewContainer:buildTabViews(tabContainerId)
 		self:_addCharacterSwitch(t)
 		self:_addSceneClassify(t)
 		self:_addFightUISwitch(t)
+		self:_addVertinUISwitch(t)
 
 		return t
 	end
@@ -73,8 +74,10 @@ function MainSwitchViewContainer:_addCharacterSwitch(t)
 	local views = {}
 
 	self._characterSwitchView = CharacterSwitchView.New()
+	self._characterSwitchPlanView = CharacterSwitchPlanView.New()
 
 	table.insert(views, self._characterSwitchView)
+	table.insert(views, self._characterSwitchPlanView)
 
 	local scrollParam = ListScrollParam.New()
 
@@ -94,7 +97,52 @@ function MainSwitchViewContainer:_addCharacterSwitch(t)
 
 	table.insert(views, self._characterScrollView)
 
+	local planeHeroScrollParam = ListScrollParam.New()
+
+	planeHeroScrollParam.scrollGOPath = "right/#go_plan/editor/#scroll_card"
+	planeHeroScrollParam.prefabType = ScrollEnum.ScrollPrefabFromRes
+	planeHeroScrollParam.prefabUrl = self._viewSetting.tabRes[1][1][2]
+	planeHeroScrollParam.cellClass = CharacterSwitchPlanHeroItem
+	planeHeroScrollParam.scrollDir = ScrollEnum.ScrollDirV
+	planeHeroScrollParam.lineCount = 3
+	planeHeroScrollParam.cellWidth = 170
+	planeHeroScrollParam.cellHeight = 208
+	planeHeroScrollParam.cellSpaceH = 5
+	planeHeroScrollParam.cellSpaceV = 0
+	planeHeroScrollParam.startSpace = 5
+	planeHeroScrollParam.endSpace = 0
+	self._characterPlanHeroScrollView = LuaListScrollView.New(CharacterSwitchPlanHeroListModel.instance, planeHeroScrollParam)
+
+	table.insert(views, self._characterPlanHeroScrollView)
+
+	local planeHeroSkinScrollParam = ListScrollParam.New()
+
+	planeHeroSkinScrollParam.scrollGOPath = "left/#go_heroskin/plane/#scroll_plan"
+	planeHeroSkinScrollParam.prefabType = ScrollEnum.ScrollPrefabFromView
+	planeHeroSkinScrollParam.prefabUrl = "left/#go_heroskin/plane/#scroll_plan/Viewport/Content/#go_heroskinItem"
+	planeHeroSkinScrollParam.cellClass = CharacterPlanSkinItem
+	planeHeroSkinScrollParam.scrollDir = ScrollEnum.ScrollDirV
+	planeHeroSkinScrollParam.lineCount = 1
+	planeHeroSkinScrollParam.cellWidth = 143
+	planeHeroSkinScrollParam.cellHeight = 213
+	planeHeroSkinScrollParam.cellSpaceH = 0
+	planeHeroSkinScrollParam.cellSpaceV = 0
+	self._planHeroSkinScrollView = LuaListScrollView.New(CharacterPlanHeroSkinListModel.instance, planeHeroSkinScrollParam)
+
+	table.insert(views, self._planHeroSkinScrollView)
+
 	t[MainEnum.SwitchType.Character] = MultiView.New(views)
+end
+
+function MainSwitchViewContainer:refreshPlanHeroSkinScrollView(lineCount)
+	local param = self._planHeroSkinScrollView._param
+
+	param.lineCount = lineCount or 1
+
+	local listScorll = self._planHeroSkinScrollView:getCsListScroll()
+
+	listScorll:Init(param.scrollDir, param.lineCount, param.cellWidth, param.cellHeight, param.cellSpaceH, param.cellSpaceV, param.startSpace, param.endSpace, param.sortMode, param.frameUpdateMs, param.minUpdateCountInFrame, self._planHeroSkinScrollView._onUpdateCell, self._planHeroSkinScrollView.onUpdateFinish, self._planHeroSkinScrollView._onSelectCell, self._planHeroSkinScrollView)
+	self._planHeroSkinScrollView:refreshScroll()
 end
 
 function MainSwitchViewContainer:getCharacterScrollView()
@@ -256,6 +304,26 @@ function MainSwitchViewContainer:_addFightUISwitch(t)
 	table.insert(views, LuaMixScrollView.New(FightUISwitchListModel.instance, scrollParam))
 
 	t[MainEnum.SwitchType.FightUI] = MultiView.New(views)
+end
+
+function MainSwitchViewContainer:_addVertinUISwitch(t)
+	local views = {}
+
+	table.insert(views, VertinUISwitchView.New())
+	table.insert(views, VertinPlayerPreView.New())
+
+	local scrollParam = MixScrollParam.New()
+
+	scrollParam.scrollGOPath = "root/#go_right/#scroll_style"
+	scrollParam.prefabType = ScrollEnum.ScrollPrefabFromRes
+	scrollParam.prefabUrl = self._viewSetting.tabRes[1][4][2]
+	scrollParam.cellClass = VertinUISwitchItem
+	scrollParam.scrollDir = ScrollEnum.ScrollDirV
+	scrollParam.lineCount = 1
+
+	table.insert(views, LuaMixScrollView.New(VertinUISwitchListModel.instance, scrollParam))
+
+	t[MainEnum.SwitchType.VertinUI] = MultiView.New(views)
 end
 
 function MainSwitchViewContainer:switchTab(tabId)

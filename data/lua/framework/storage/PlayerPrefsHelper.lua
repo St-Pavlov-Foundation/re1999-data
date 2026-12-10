@@ -120,6 +120,24 @@ function PlayerPrefsHelper.flush()
 
 			if numOrStr then
 				UnityEngine.PlayerPrefs.SetFloat(key, value)
+
+				if isDebugBuild and UnityEngine.PlayerPrefs.HasKey(key) and PlayerPrefsHelper._keySet[key] then
+					local luaSideVal = value
+					local unitySideVal = UnityEngine.PlayerPrefs.GetFloat(key) or luaSideVal
+
+					if value ~= unitySideVal then
+						local tbl = {
+							"[PlayerPrefsHelper - flush] =========== begin",
+							"key: " .. key,
+							"luaSideVal: " .. luaSideVal,
+							"unitySideVal: " .. unitySideVal,
+							"Please use PlayerPrefs.SetString instead",
+							"[PlayerPrefsHelper - flush] =========== end"
+						}
+
+						logError(table.concat(tbl, "\n"))
+					end
+				end
 			else
 				UnityEngine.PlayerPrefs.SetString(key, value)
 			end

@@ -21400,6 +21400,1376 @@
     "bankName": "activitystory_atlantis4_1_yishi_alaifu_sfx"
   },
   {
+    "id": 42500001,
+    "eventName": "play_activitystory_xueyuan_lake_loop",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx"
+  },
+  {
+    "id": 42500002,
+    "eventName": "play_activitystory_xueyuan_slab_etch",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx"
+  },
+  {
+    "id": 42500003,
+    "eventName": "play_activitystory_xueyuan_unfold_shenmi",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx"
+  },
+  {
+    "id": 42500004,
+    "eventName": "play_activitystory_xueyuan_footstep_approach",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx"
+  },
+  {
+    "id": 42500005,
+    "eventName": "play_activitystory_xueyuan_footstep_stop",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx"
+  },
+  {
+    "id": 42500006,
+    "eventName": "play_activitystory_xueyuan_projector_loop",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx"
+  },
+  {
+    "id": 42500007,
+    "eventName": "play_chap15_amb_bar_lp",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500008,
+    "eventName": "play_chap15_amb_bar_lp_fx",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500009,
+    "eventName": "play_chap15_wipe_potato",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500010,
+    "eventName": "play_chap15_open_door",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500011,
+    "eventName": "play_chap15_eat_musus",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500012,
+    "eventName": "play_chap15_run_scraed",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500013,
+    "eventName": "play_chap15_amb_street_lp",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500014,
+    "eventName": "play_chap15_amb_street_quiet_lp",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500015,
+    "eventName": "play_chap15_amb_street_quiet_lp_fx",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500016,
+    "eventName": "play_chap15_take_up_stick",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500017,
+    "eventName": "play_chap15_stairs_steps_lp",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500018,
+    "eventName": "play_chap15_amb_study_lp",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500019,
+    "eventName": "play_chap15_amb_hallway_lp",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500020,
+    "eventName": "play_chap15_run_hallway",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500021,
+    "eventName": "play_chap15_fight_hallway",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500022,
+    "eventName": "play_chap15_steps_hallway_slow",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500023,
+    "eventName": "play_chap15_knock_book",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500024,
+    "eventName": "play_chap15_vow_atmosphere_lp",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500025,
+    "eventName": "play_chap15_chair_cloth",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500026,
+    "eventName": "play_chap15_chair_against",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500027,
+    "eventName": "play_chap15_coins_fall_down",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500028,
+    "eventName": "play_chap15_ladle_water",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500029,
+    "eventName": "play_chap15_breath_female",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500030,
+    "eventName": "play_chap15_handshake",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500031,
+    "eventName": "play_chap15_telephone_booth",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500032,
+    "eventName": "play_chap15_rotrary_phone_call",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500033,
+    "eventName": "play_chap15_rotrary_phone_answer",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500034,
+    "eventName": "play_chap15_tram_transfer",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500035,
+    "eventName": "play_chap15_flick",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500036,
+    "eventName": "play_chap15_wallet_take_money",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500037,
+    "eventName": "play_chap15_hole_girl",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500038,
+    "eventName": "play_chap15_paper_stuff",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500039,
+    "eventName": "play_chap15_amb_abandon_factory_lp",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500040,
+    "eventName": "play_chap15_amb_abandon_room_lp",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500041,
+    "eventName": "play_chap15_abandon_room_rummage",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500042,
+    "eventName": "play_chap15_arrange_candle",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500043,
+    "eventName": "play_chap15_strike_match",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500044,
+    "eventName": "play_chap15_pound_ground",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500045,
+    "eventName": "play_chap15_close_wooddoor",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500046,
+    "eventName": "play_chap15_horse_hoofs",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500047,
+    "eventName": "play_chap15_horse_hoof_one",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500048,
+    "eventName": "play_chap15_horse_stop",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500049,
+    "eventName": "play_chap15_draw_sword",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500050,
+    "eventName": "play_chap15_stun_sword",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500051,
+    "eventName": "play_chap15_organ_mystical",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500052,
+    "eventName": "play_chap15_mystical_arrow",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500053,
+    "eventName": "play_chap15_woodstairs_steps_two",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500054,
+    "eventName": "play_chap15_stagger_step",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500055,
+    "eventName": "play_chap15_take_out_medicine",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500056,
+    "eventName": "play_chap15_break_medicine",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500057,
+    "eventName": "play_chap15_cough_medicine",
+    "bankName": "prologuechapter_15_part01"
+  },
+  {
+    "id": 42500058,
+    "eventName": "play_chap15_cartoon_body",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500059,
+    "eventName": "play_chap15_cartoon_run",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500060,
+    "eventName": "play_chap15_cartoon_parkour",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500061,
+    "eventName": "play_chap15_stagger_cavalier",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500062,
+    "eventName": "play_chap15_flip_page",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500063,
+    "eventName": "play_chap15_ending",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500064,
+    "eventName": "play_chap15_steps_walk_lp",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500065,
+    "eventName": "play_chap15_girl_eat_cry",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500066,
+    "eventName": "play_chap15_sea_diving_transfer",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500067,
+    "eventName": "play_chap15_throw_stick",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500068,
+    "eventName": "play_chap15_sit_down_peoples",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500069,
+    "eventName": "play_chap15_bullet_push_hit",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500070,
+    "eventName": "play_chap15_interphone_press",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500071,
+    "eventName": "play_chap15_interphone_close",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500072,
+    "eventName": "play_chap15_interphone_button",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500073,
+    "eventName": "play_chap15_tears_fall",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500074,
+    "eventName": "play_chap15_magic_teleport",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500075,
+    "eventName": "play_chap15_suspense_single",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500076,
+    "eventName": "play_chap15_fight_sword_gun",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500077,
+    "eventName": "play_chap15_bullet_hang_time",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500078,
+    "eventName": "play_chap15_alarm_escalate",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500079,
+    "eventName": "play_chap15_alarm",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500080,
+    "eventName": "play_chap15_bullet_pry",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500081,
+    "eventName": "play_chap15_fog_dissipate",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500082,
+    "eventName": "play_chap15_spike_grab",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500083,
+    "eventName": "play_chap15_spike_pull",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500084,
+    "eventName": "play_chap15_hat_remove",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500085,
+    "eventName": "play_chap15_computer_click",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500086,
+    "eventName": "play_chap15_notebook",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500087,
+    "eventName": "play_chap15_box_open",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500088,
+    "eventName": "play_chap15_box_close",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500089,
+    "eventName": "play_chap15_bird_peck",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500090,
+    "eventName": "play_chap15_girl_walk_nervous_lp",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500091,
+    "eventName": "play_chap15_girl_walk_lp",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500092,
+    "eventName": "play_chap15_group_steps_lp",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500093,
+    "eventName": "play_chap15_clayball_retrieve",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500094,
+    "eventName": "play_chap15_clayball_splat",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500095,
+    "eventName": "play_chap15_helmet_drop",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500096,
+    "eventName": "play_chap15_helmet_pickup_walk",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500097,
+    "eventName": "play_chap15_wipe_water",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500098,
+    "eventName": "play_chap15_arm_drop",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500099,
+    "eventName": "play_chap15_magic_circle_activate_lp",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500100,
+    "eventName": "play_chap15_curl_up_pain_lp",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500101,
+    "eventName": "play_chap15_helmet_equip",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500102,
+    "eventName": "play_chap15_crouch_sob",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500103,
+    "eventName": "play_chap15_slap",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500104,
+    "eventName": "play_chap15_children_play",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500105,
+    "eventName": "play_chap15_sheep_summon",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500106,
+    "eventName": "play_chap15_mario_magic",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500107,
+    "eventName": "play_chap15_mario_one",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500108,
+    "eventName": "play_chap15_amb_night_street_lp",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500109,
+    "eventName": "play_chap15_vertin_sneeze",
+    "bankName": "prologuechapter_15_part02"
+  },
+  {
+    "id": 42500110,
+    "eventName": "play_chap15_special_hurried_door_steps",
+    "bankName": "prologuechapter_15_special"
+  },
+  {
+    "id": 42500111,
+    "eventName": "play_chap15_special_teacup",
+    "bankName": "prologuechapter_15_special"
+  },
+  {
+    "id": 42500112,
+    "eventName": "play_chap15_special_take_letter",
+    "bankName": "prologuechapter_15_special"
+  },
+  {
+    "id": 42500113,
+    "eventName": "play_chap15_special_gavel",
+    "bankName": "prologuechapter_15_special"
+  },
+  {
+    "id": 42500114,
+    "eventName": "play_chap15_special_chess_move",
+    "bankName": "prologuechapter_15_special"
+  },
+  {
+    "id": 42500115,
+    "eventName": "play_chap15_special_footsteps_two_lp",
+    "bankName": "prologuechapter_15_special"
+  },
+  {
+    "id": 42500116,
+    "eventName": "play_chap15_special_punch_wall",
+    "bankName": "prologuechapter_15_special"
+  },
+  {
+    "id": 42500117,
+    "eventName": "play_chap15_special_pigeons_feed_lp",
+    "bankName": "prologuechapter_15_special"
+  },
+  {
+    "id": 42500118,
+    "eventName": "play_chap15_special_pigeons_fly",
+    "bankName": "prologuechapter_15_special"
+  },
+  {
+    "id": 42500119,
+    "eventName": "play_activitystory_qingzhi_wax_figure_jump",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500120,
+    "eventName": "play_activitystory_qingzhi_follow_footstep",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500121,
+    "eventName": "play_activitystory_qingzhi_tie_ribbon",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500122,
+    "eventName": "play_activitystory_qingzhi_cloth",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500123,
+    "eventName": "play_activitystory_qingzhi_running_rain",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500124,
+    "eventName": "play_activitystory_qingzhi_spellcaster",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500125,
+    "eventName": "play_activitystory_qingzhi_search_clothes",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500126,
+    "eventName": "play_activitystory_qingzhi_wave_hand",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500127,
+    "eventName": "play_activitystory_qingzhi_spell_wave",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500128,
+    "eventName": "play_activitystory_qingzhi_clean_up",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500129,
+    "eventName": "play_activitystory_qingzhi_spell_repair",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500130,
+    "eventName": "play_activitystory_qingzhi_backflow",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500131,
+    "eventName": "play_activitystory_qingzhi_heal_weak",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500132,
+    "eventName": "play_activitystory_qingzhi_heal_intensify",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500133,
+    "eventName": "play_activitystory_qingzhi_hug",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500134,
+    "eventName": "play_activitystory_qingzhi_polaroid_shutter",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500135,
+    "eventName": "play_activitystory_qingzhi_polaroid_printing",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500136,
+    "eventName": "play_activitystory_mingri_anniu1",
+    "bankName": "activitystory_xianjing4_2_yishi_mingri_sfx"
+  },
+  {
+    "id": 42500137,
+    "eventName": "play_activitystory_mingri_close1",
+    "bankName": "activitystory_xianjing4_2_yishi_mingri_sfx"
+  },
+  {
+    "id": 42500138,
+    "eventName": "play_activitystory_mingri_cidailp1",
+    "bankName": "activitystory_xianjing4_2_yishi_mingri_sfx"
+  },
+  {
+    "id": 42500139,
+    "eventName": "play_activitystory_mingri_cidailp2",
+    "bankName": "activitystory_xianjing4_2_yishi_mingri_sfx"
+  },
+  {
+    "id": 42500140,
+    "eventName": "play_activitystory_aislin_chouzhi",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500141,
+    "eventName": "play_activitystory_aislin_watiao",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500142,
+    "eventName": "play_activitystory_aislin_heshu",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500143,
+    "eventName": "play_activitystory_aislin_watiao2",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500144,
+    "eventName": "play_activitystory_aislin_zhuoyi",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500145,
+    "eventName": "play_activitystory_aislin_gua",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500146,
+    "eventName": "play_activitystory_aislin_pifu",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500147,
+    "eventName": "play_activitystory_aislin_shangche",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500148,
+    "eventName": "play_activitystory_aislin_pada",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500149,
+    "eventName": "play_activitystory_aislin_knock",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500150,
+    "eventName": "play_activitystory_aislin_daoxia",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500151,
+    "eventName": "play_activitystory_aislin_anjian",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500152,
+    "eventName": "play_activitystory_aislin_wuhui_lp",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx"
+  },
+  {
+    "id": 42500153,
+    "eventName": "play_chap15_raindrop_amb_lp",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500154,
+    "eventName": "play_chap15_raindrop_small_lp",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500155,
+    "eventName": "play_chap15_raindrop_medium_lp",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500156,
+    "eventName": "play_chap15_raindrop_large_lp",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500157,
+    "eventName": "play_chap15_typing",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500158,
+    "eventName": "play_chap15_blood_1",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500159,
+    "eventName": "play_chap15_blood_2",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500160,
+    "eventName": "play_chap15_blood_3_lp",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500161,
+    "eventName": "play_chap15_blood_4",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500162,
+    "eventName": "play_chap15_urd_memory_1",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500163,
+    "eventName": "play_chap15_urd_memory_2_lp",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500164,
+    "eventName": "play_chap15_urd_memory_3",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500165,
+    "eventName": "play_chap15_bullet_1_lp",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500166,
+    "eventName": "play_chap15_bullet_2",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500167,
+    "eventName": "play_chap15_xms_1_lp",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500168,
+    "eventName": "play_chap15_xms_2",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500169,
+    "eventName": "play_chap15_xms_3_lp",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500170,
+    "eventName": "play_chap15_teleport",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500171,
+    "eventName": "play_chap15_mengye_1",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500172,
+    "eventName": "play_chap15_mengye_2",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500173,
+    "eventName": "play_chap15_mengye_3_lp",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500174,
+    "eventName": "play_chap15_sdrh_1",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500175,
+    "eventName": "play_chap15_sdrh_2_lp",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500176,
+    "eventName": "play_chap15_sd_magic",
+    "bankName": "prologuechapter_15_part03"
+  },
+  {
+    "id": 42500177,
+    "eventName": "play_chap15_split",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500178,
+    "eventName": "play_chap15_draw_sword",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500179,
+    "eventName": "play_chap15_videotape_noise",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500180,
+    "eventName": "play_chap15_sew_basket",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500181,
+    "eventName": "play_chap15_candle_loop",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500182,
+    "eventName": "play_chap15_wooddoor_creaking",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500183,
+    "eventName": "play_chap15_switch",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500184,
+    "eventName": "play_chap15_stumbling",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500185,
+    "eventName": "play_chap15_graves_lp",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500186,
+    "eventName": "play_chap15_candle",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500187,
+    "eventName": "play_chap15_bow_drop",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500188,
+    "eventName": "play_chap15_throw_jewel",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500189,
+    "eventName": "play_chap15_candle_burn_loop",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500190,
+    "eventName": "play_chap15_tears_drop",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500191,
+    "eventName": "play_chap15_patted",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500192,
+    "eventName": "play_chap15_echo_stone_noise",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500193,
+    "eventName": "play_chap15_clockwise",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500194,
+    "eventName": "play_chap15_sword_armor_strike",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500195,
+    "eventName": "play_chap15_scrape_fabric",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500196,
+    "eventName": "play_chap15_rain_1",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500197,
+    "eventName": "play_chap15_open_wooddoor",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500198,
+    "eventName": "play_chap15_reasoning_loop",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500199,
+    "eventName": "play_chap15_mercury_loop",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500200,
+    "eventName": "play_chap15_swordshing",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500201,
+    "eventName": "play_chap15_glowing",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500202,
+    "eventName": "play_chap15_staggering",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500203,
+    "eventName": "play_chap15_crowded",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500204,
+    "eventName": "play_chap15_dyeing_loop",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500205,
+    "eventName": "play_chap15_sea_blood",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500206,
+    "eventName": "play_chap15_boots_approach",
+    "bankName": "prologuechapter_15_fuyong_01"
+  },
+  {
+    "id": 42500207,
+    "eventName": "play_chap15_close_wooden_door",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500208,
+    "eventName": "play_chap15_clothes",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500209,
+    "eventName": "play_chap15_cloth",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500210,
+    "eventName": "play_chap15_mist_dissipate",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500211,
+    "eventName": "play_chap15_flap",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500212,
+    "eventName": "play_chap15_window",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500213,
+    "eventName": "play_chap15_mj",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500214,
+    "eventName": "play_chap15_huxi1_lp",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500215,
+    "eventName": "play_chap15_night_snowfield",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500216,
+    "eventName": "play_chap15_struggle",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500217,
+    "eventName": "play_chap15_children_laugh",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500218,
+    "eventName": "play_chap15_child_closer",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500219,
+    "eventName": "play_chap15_ftsp1",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500220,
+    "eventName": "play_chap15_push_crowd",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500221,
+    "eventName": "play_chap15_kid_playing",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500222,
+    "eventName": "play_chap15_arcane_music",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500223,
+    "eventName": "play_chap15_pushing",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500224,
+    "eventName": "play_chap15_grass_run",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500225,
+    "eventName": "play_chap15_wept1",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500226,
+    "eventName": "play_chap15_arcane_dagger",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500227,
+    "eventName": "play_chap15_apparatus_beep",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500228,
+    "eventName": "play_chap15_apparatus_failure",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500229,
+    "eventName": "play_chap15_bag_drop",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500230,
+    "eventName": "play_chap15_diamond_throw",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500231,
+    "eventName": "play_chap15_chimes_reverb",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500232,
+    "eventName": "play_chap15_put_down_rifle",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500233,
+    "eventName": "play_chap15_pistol1",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500234,
+    "eventName": "play_chap15_eat_drink",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500235,
+    "eventName": "play_chap15_fault_2_lp",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500236,
+    "eventName": "play_chap15_communicator_2",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500237,
+    "eventName": "play_chap15_communicator_3",
+    "bankName": "prologuechapter_15_fuyong_02"
+  },
+  {
+    "id": 42500238,
+    "eventName": "play_chap15_special_close_folder",
+    "bankName": "prologuechapter_15_special_fuyong"
+  },
+  {
+    "id": 42500239,
+    "eventName": "play_chap15_special_meeting_room_lp",
+    "bankName": "prologuechapter_15_special_fuyong"
+  },
+  {
+    "id": 42500240,
+    "eventName": "play_chap15_special_boots_walk",
+    "bankName": "prologuechapter_15_special_fuyong"
+  },
+  {
+    "id": 42500241,
+    "eventName": "play_chap15_special_phone",
+    "bankName": "prologuechapter_15_special_fuyong"
+  },
+  {
+    "id": 42500242,
+    "eventName": "play_chap15_special_boots_approach",
+    "bankName": "prologuechapter_15_special_fuyong"
+  },
+  {
+    "id": 42500243,
+    "eventName": "play_chap15_special_boots_stop",
+    "bankName": "prologuechapter_15_special_fuyong"
+  },
+  {
+    "id": 42500244,
+    "eventName": "play_chap15_special_document",
+    "bankName": "prologuechapter_15_special_fuyong"
+  },
+  {
+    "id": 42500245,
+    "eventName": "play_chap15_special_fighting",
+    "bankName": "prologuechapter_15_special_fuyong"
+  },
+  {
+    "id": 42500246,
+    "eventName": "play_chap15_special_camera_shutter",
+    "bankName": "prologuechapter_15_special_fuyong"
+  },
+  {
+    "id": 42500247,
+    "eventName": "play_chap15_special_pace_loop",
+    "bankName": "prologuechapter_15_special_fuyong"
+  },
+  {
+    "id": 42500248,
+    "eventName": "play_chap15_special_huxi_lp",
+    "bankName": "prologuechapter_15_special_fuyong"
+  },
+  {
+    "id": 42500249,
+    "eventName": "play_activitystory_qingzhi_touch_hair",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500250,
+    "eventName": "play_activitystory_qingzhi_tears_paper",
+    "bankName": "activitystory_xianjing4_2_qingzhi_sfx"
+  },
+  {
+    "id": 42500251,
+    "eventName": "play_activitystory_xueyuan_crystalball_loop",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx_fuyong"
+  },
+  {
+    "id": 42500252,
+    "eventName": "play_activitystory_xueyuan_grassland_wind",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx_fuyong"
+  },
+  {
+    "id": 42500253,
+    "eventName": "play_activitystory_xueyuan_firefly_amb",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx_fuyong"
+  },
+  {
+    "id": 42500254,
+    "eventName": "play_activitystory_xueyuan_stand_barely",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx_fuyong"
+  },
+  {
+    "id": 42500255,
+    "eventName": "play_activitystory_xueyuan_bell_soft_lp",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx_fuyong"
+  },
+  {
+    "id": 42500256,
+    "eventName": "play_activitystory_xueyuan_video_play",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx_fuyong"
+  },
+  {
+    "id": 42500257,
+    "eventName": "play_activitystory_xueyuan_slide_transition",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx_fuyong"
+  },
+  {
+    "id": 42500258,
+    "eventName": "play_activitystory_xueyuan_continuous_tape",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx_fuyong"
+  },
+  {
+    "id": 42500259,
+    "eventName": "play_activitystory_xueyuan_videotape_noise",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx_fuyong"
+  },
+  {
+    "id": 42500260,
+    "eventName": "play_activitystory_xueyuan_whispering",
+    "bankName": "activitystory_xianjing4_2_xueyuan_sfx_fuyong"
+  },
+  {
+    "id": 42500261,
+    "eventName": "play_activitystory_mingri_rise",
+    "bankName": "activitystory_xianjing4_2_yishi_mingri_sfx"
+  },
+  {
+    "id": 42500262,
+    "eventName": "play_activitystory_mingri_bag_cloth",
+    "bankName": "activitystory_xianjing4_2_yishi_mingri_sfx"
+  },
+  {
+    "id": 42500263,
+    "eventName": "play_activitystory_mingri_xueshan_loop",
+    "bankName": "activitystory_xianjing4_2_yishi_mingri_sfx"
+  },
+  {
+    "id": 42500264,
+    "eventName": "play_activitystory_mingri_footsteps4_lp",
+    "bankName": "activitystory_xianjing4_2_yishi_mingri_sfx"
+  },
+  {
+    "id": 42500265,
+    "eventName": "play_activitystory_aislin_leg_mike",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx_fuyong"
+  },
+  {
+    "id": 42500266,
+    "eventName": "play_activitystory_aislin_paper_friction",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx_fuyong"
+  },
+  {
+    "id": 42500267,
+    "eventName": "play_activitystory_aislin_grassland_daytime_02",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx_fuyong"
+  },
+  {
+    "id": 42500268,
+    "eventName": "play_activitystory_aislin_crowd_retreat_corridor",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx_fuyong"
+  },
+  {
+    "id": 42500269,
+    "eventName": "play_activitystory_aislin__door_open",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx_fuyong"
+  },
+  {
+    "id": 42500270,
+    "eventName": "play_activitystory_aislin_pace",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx_fuyong"
+  },
+  {
+    "id": 42500271,
+    "eventName": "play_activitystory_aislin_symbol",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx_fuyong"
+  },
+  {
+    "id": 42500272,
+    "eventName": "play_activitystory_aislin_grassland_step_lp",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx_fuyong"
+  },
+  {
+    "id": 42500273,
+    "eventName": "play_activitystory_aislin_wall_touch",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx_fuyong"
+  },
+  {
+    "id": 42500274,
+    "eventName": "play_activitystory_aislin_cloudy_office",
+    "bankName": "activitystory_xianjing4_2_aislin_sfx_fuyong"
+  },
+  {
     "id": 530053,
     "eventName": "play_activitymusic_thememusic_full_2_0",
     "bankName": "activity2_0_music"
@@ -22068,6 +23438,61 @@
     "id": 41530005,
     "eventName": "play_activitymusic_themesong_p2_4_1",
     "bankName": "activity4_1_music"
+  },
+  {
+    "id": 42530001,
+    "eventName": "play_activitymusic_theme_4_2",
+    "bankName": "activity4_2_music"
+  },
+  {
+    "id": 42530002,
+    "eventName": "play_activitymusic_xianjing_4_2",
+    "bankName": "activity4_2_music"
+  },
+  {
+    "id": 42530003,
+    "eventName": "play_activitymusic_quanmou_4_2",
+    "bankName": "activity4_2_music"
+  },
+  {
+    "id": 42530004,
+    "eventName": "play_activitymusic_themesong_acomp_4_2",
+    "bankName": "activity4_2_music"
+  },
+  {
+    "id": 42530005,
+    "eventName": "play_activitymusic_themesong_ending_4_2",
+    "bankName": "activity4_2_music"
+  },
+  {
+    "id": 42530006,
+    "eventName": "play_activitymusic_themesong_live_4_2",
+    "bankName": "activity4_2_music"
+  },
+  {
+    "id": 42530007,
+    "eventName": "play_pmf_langman_music_4_2",
+    "bankName": "paomianfan_4_2_music"
+  },
+  {
+    "id": 42530008,
+    "eventName": "play_pmf_huiyi_music_4_2",
+    "bankName": "paomianfan_4_2_music"
+  },
+  {
+    "id": 42530009,
+    "eventName": "play_pmf_qingsong_music_4_2",
+    "bankName": "paomianfan_4_2_music"
+  },
+  {
+    "id": 42530010,
+    "eventName": "play_pmf_xuanyi_music_4_2",
+    "bankName": "paomianfan_4_2_music"
+  },
+  {
+    "id": 42530011,
+    "eventName": "play_pmf_pojie_music_4_2",
+    "bankName": "paomianfan_4_2_music"
   },
   {
     "id": 520105,
@@ -22970,6 +24395,36 @@
     "bankName": "atlantis4_1_cutscene_sfx_vo"
   },
   {
+    "id": 42520001,
+    "eventName": "play_plotpvsfx_jinxueyuan_chap15",
+    "bankName": "prologuechapter_15_cutscene"
+  },
+  {
+    "id": 42520002,
+    "eventName": "play_plotpvsfx_save_vertin_chap15",
+    "bankName": "prologuechapter_15_cutscene"
+  },
+  {
+    "id": 42520003,
+    "eventName": "play_plotpvsfx_mfdz_chap15",
+    "bankName": "prologuechapter_15_cutscene"
+  },
+  {
+    "id": 42520004,
+    "eventName": "play_plotpvsfx_back_college_chap15",
+    "bankName": "prologuechapter_15_cutscene"
+  },
+  {
+    "id": 42520005,
+    "eventName": "play_xianjing4_2_pv_sfx_vo_music",
+    "bankName": "xianjing4_2_cutscene_sfx_vo"
+  },
+  {
+    "id": 42520006,
+    "eventName": "play_ui_checkpoint_4_2xianjing_open",
+    "bankName": "ui_checkpoint_chap15_4_2xianjing"
+  },
+  {
     "id": 20530011,
     "eventName": "play_battle_leimi_1_1_normalfight",
     "bankName": "activtiy_leimi_combataudio"
@@ -23030,6 +24485,11 @@
     "bankName": "activity_mingdi_combataudio"
   },
   {
+    "id": 20530033,
+    "eventName": "play_battle_yuanzheng_3_3_normalfight",
+    "bankName": "activity_yuanzheng_combataudio"
+  },
+  {
     "id": 20530037,
     "eventName": "play_battle_beiai_3_7_merelbattle",
     "bankName": "activity_beiai_combataudio"
@@ -23038,10 +24498,5 @@
     "id": 20530040,
     "eventName": "play_battle_yingmen_4_0_normalfight",
     "bankName": "activity_yingmen_4_0_combataudio"
-  },
-  {
-    "id": 20530033,
-    "eventName": "play_battle_yuanzheng_3_3_normalfight",
-    "bankName": "activity_yuanzheng_combataudio"
   }
 ]

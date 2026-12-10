@@ -530,7 +530,6 @@ function MainView:_editableInitView()
 	self:_setPlayerInfo(PlayerModel.instance:getPlayinfo())
 	self:_updateMainSceneClothes()
 	self:showKeyTips()
-	self:_refreshSummonTuziRed()
 
 	local audioEnum = AudioEnum.UI
 
@@ -564,6 +563,7 @@ function MainView:_initFreeTag()
 	self._goSummonFreeOne = gohelper.findChild(self.viewGO, "right/#btn_summon/Tag/single")
 	self._goSummonFreeTen = gohelper.findChild(self.viewGO, "right/#btn_summon/Tag/ten")
 	self._goSummonCanget = gohelper.findChild(self.viewGO, "right/#btn_summon/Tag/canget")
+	self._goSummonCanopen = gohelper.findChild(self.viewGO, "right/#btn_summon/Tag/canopen")
 	self._summonFreeSingleTagList = self:getUserDataTb_()
 	self._summonFreeTenTagList = self:getUserDataTb_()
 
@@ -589,10 +589,9 @@ function MainView:_initFreeTag()
 end
 
 function MainView:_isShowSummonReddot()
-	local isSummonUnlock = OpenModel.instance:isFuncBtnShow(OpenEnum.UnlockFunc.Summon)
-	local needReddot = SummonMainModel.instance:entryNeedReddot()
+	local state = self._entryTipState or SummonMainModel.instance:getEntryTipState()
 
-	return isSummonUnlock and needReddot
+	return state.showReddot
 end
 
 function MainView:_refreshRedDot()
@@ -659,7 +658,7 @@ function MainView:thumbnailRedDotRefreshFunc(redDotIcon)
 		isShow = isShow or BGMSwitchController.instance:hasBgmRedDot()
 		isShow = isShow or LifeCircleController.instance:isShowRed()
 		isShow = isShow or HandbookController.instance:hasAnyHandBookSkinGroupRedDot()
-		isShow = isShow or FightUISwitchModel.instance:isNewUnlockStyle()
+		isShow = isShow or FightUISwitchModel.instance:isNewUnlockStyle() or VertinUISwitchModel.instance:isNewUnlockStyle()
 		isShow = isShow or ClickUISwitchModel.instance:hasReddot()
 		isShow = isShow or TeachingModel.instance:haveCanReceiveRewardTeaching() or TeachNoteModel.instance:hasRewardCouldGet()
 		redDotIcon.show = isShow
@@ -877,7 +876,7 @@ end
 
 function MainView:_onCloseViewFinish(viewName)
 	if viewName == ViewName.SummonView then
-		self:_refreshSummonTuziRed()
+		self:_refreshSummonNewFlag()
 	end
 
 	if viewName == ViewName.MainThumbnailView then
@@ -1173,54 +1172,44 @@ function MainView:_refreshSummonNewFlagStyle()
 	local isShowReddot = self:_isShowSummonReddot()
 
 	if isShowReddot and self._summonreddot then
-		local curSkinId = MainUISwitchModel.instance:getCurUseUI()
-		local style = MainUISwitchModel.instance:getUIReddotType(curSkinId)
-
-		style = style or RedDotEnum.Style.Normal
+		local style = MainUISwitchModel.instance:getCurUseRedDotNewStyle() or RedDotEnum.Style.Normal
 
 		self._summonreddot:setShowType(style)
 	end
 end
 
 function MainView:_refreshSummonNewFlag()
+	local state = SummonMainModel.instance:getEntryTipState()
+
+	self._entryTipState = state
+
 	self:_refreshSummonNewFlagStyle()
-
-	local isSummonUnlock = OpenModel.instance:isFuncBtnShow(OpenEnum.UnlockFunc.Summon)
-	local needReddot = SummonMainModel.instance:entryNeedReddot()
-
 	self._summonreddot:refreshRedDot()
 
-	local hasFree, freeSinglePoolId = SummonMainModel.instance:entryHasFree()
-	local hasFree10Count, freeTenPoolId = SummonMainModel.instance:entryHasFree10Count()
-	local hasNew = SummonMainModel.instance:entryHasNew()
-	local hasCanget = SummonMainModel.instance:entryHasCanget()
-	local showNew = isSummonUnlock and not needReddot and not hasFree10Count and hasNew
+	self._entryTipState = nil
 
 	for _, new in ipairs(self._imagesummonnews) do
-		gohelper.setActive(new, showNew)
+		gohelper.setActive(new, state.showNew)
 	end
 
-	gohelper.setActive(self._goFreeTag, isSummonUnlock and (hasFree or hasFree10Count or hasCanget))
-	gohelper.setActive(self._goSummonFreeOne.gameObject, isSummonUnlock and hasFree and not hasFree10Count)
-	gohelper.setActive(self._goSummonFreeTen.gameObject, isSummonUnlock and hasFree10Count)
-	gohelper.setActive(self._goSummonCanget, isSummonUnlock and hasCanget and not hasFree and not hasFree10Count)
+	for _, go in ipairs(self._tuziGoList) do
+		gohelper.setActive(go, state.showRabbit)
+	end
 
-	if not isSummonUnlock or not hasFree and not hasFree10Count then
+	gohelper.setActive(self._goFreeTag, state.showTag)
+	gohelper.setActive(self._goSummonFreeOne.gameObject, state.showSingle)
+	gohelper.setActive(self._goSummonFreeTen.gameObject, state.showTen)
+	gohelper.setActive(self._goSummonCanget, state.showCanget)
+	gohelper.setActive(self._goSummonCanopen, state.showCanOpen)
+
+	if not state.showSingle and not state.showTen then
 		return
 	end
 
-	local showSingle = hasFree and not hasFree10Count
-	local poolId = showSingle and freeSinglePoolId or freeTenPoolId
-	local poolConfig = SummonConfig.instance:getSummonPool(poolId)
-	local tagStyleParam = string.splitToNumber(poolConfig.freeTagStyle, "#")
-	local styleId = showSingle and tagStyleParam[1] or tagStyleParam[2]
-
-	styleId = styleId or SummonEnum.DefaultTagStyle
-
-	local tagItemList = showSingle and self._summonFreeSingleTagList or self._summonFreeTenTagList
+	local tagItemList = state.showSingle and self._summonFreeSingleTagList or self._summonFreeTenTagList
 
 	for index, itemGo in ipairs(tagItemList) do
-		gohelper.setActive(itemGo, index == styleId)
+		gohelper.setActive(itemGo, index == state.tagStyleId)
 	end
 end
 
@@ -1273,40 +1262,13 @@ function MainView:onDestroyView()
 	self._summonFreeTenTagList = nil
 end
 
-function MainView:_refreshSummonTuziRed()
-	local bLooked = Act101VersionSummonController.instance:getSavedTakeALookSummon()
-	local bShowRed = not bLooked
-
-	if not bLooked then
-		bShowRed = Act101VersionSummonController.instance:isCliamed()
-
-		local actId = Act101VersionSummonController.instance:actId()
-		local dayBonusList = ActivityType101Config.instance:getDayBonusList(actId, 1)
-
-		if bShowRed and dayBonusList and #dayBonusList > 0 then
-			local itemCO = dayBonusList[1]
-			local materilType = itemCO[1]
-			local materilId = itemCO[2]
-			local has = ItemModel.instance:getItemQuantity(materilType, materilId)
-
-			bShowRed = has > 0
-		else
-			bShowRed = false
-		end
-	end
-
-	for _, go in ipairs(self._tuziGoList) do
-		gohelper.setActive(go, bShowRed)
-	end
-end
-
 function MainView:_onSendGetActivityInfosRequestCb()
 	self:_onRefreshSummonTuziRed()
 end
 
 function MainView:_onRefreshSummonTuziRed()
 	Act101VersionSummonController.instance:markDirty()
-	self:_refreshSummonTuziRed()
+	self:_refreshSummonNewFlag()
 end
 
 return MainView

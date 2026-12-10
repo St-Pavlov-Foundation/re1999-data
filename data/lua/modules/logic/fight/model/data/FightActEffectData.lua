@@ -135,6 +135,15 @@ end
 
 function FightActEffectData:initClientData()
 	self.custom_nuoDiKaDamageSign = nil
+	self.skipWork = nil
+end
+
+function FightActEffectData:setSkipWork()
+	self.skipWork = true
+end
+
+function FightActEffectData:checkSkipWork()
+	return self.skipWork
 end
 
 return FightActEffectData

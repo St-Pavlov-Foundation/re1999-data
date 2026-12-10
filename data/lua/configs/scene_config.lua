@@ -4999,5 +4999,77 @@ return {
 		{
 			41001
 		}
+	},
+	{
+		15403,
+		"郊外森林",
+		"Countryside Woods",
+		{
+			15403
+		}
+	},
+	{
+		26302,
+		"格拉斯哥·街道",
+		"Street, Glasgow",
+		{
+			26302
+		}
+	},
+	{
+		30802,
+		"寻常的村落",
+		"An Ordinary Village",
+		{
+			30802
+		}
+	},
+	{
+		404,
+		"废弃船厂·外部",
+		"Outside the Factory",
+		{
+			40401
+		}
+	},
+	{
+		405,
+		"废弃船厂·房间",
+		"Room, the Factory",
+		{
+			40501
+		}
+	},
+	{
+		406,
+		"白岸学会·走廊",
+		"Hallway, Ashmere Society",
+		{
+			40601
+		}
+	},
+	{
+		407,
+		"仙境交界地",
+		"Border of the Faerie",
+		{
+			40701
+		}
+	},
+	{
+		408,
+		"白岸学会·广场",
+		"Quadrangle, Ashmere Society",
+		{
+			40801
+		}
+	},
+	{
+		409,
+		"静谧育幼院",
+		"Creche",
+		{
+			40901
+		}
 	}
 }

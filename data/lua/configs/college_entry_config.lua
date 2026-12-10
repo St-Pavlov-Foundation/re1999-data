@@ -5,180 +5,357 @@ return {
 		4023101,
 		1,
 		"b_mat1",
+		"mat1",
 		"委托到<#FFEA73>建筑</color>中时，<sprite=0><#FFEA73>观象镜</color>产出提升<#FFEA73>20%</color>"
 	},
 	{
 		4023102,
 		1,
 		"b_mat2",
+		"mat2",
 		"委托到<#FFEA73>建筑</color>中时，<sprite=1><#FFEA73>无眠烛台</color>产出提升<#FFEA73>20%</color>"
 	},
 	{
 		4023103,
 		1,
 		"b_mat3",
+		"mat3",
 		"委托到<#FFEA73>建筑</color>中时，<sprite=2><#FFEA73>银枝的新芽</color>产出提升<#FFEA73>20%</color>"
 	},
 	{
 		4023104,
 		1,
 		"l_mat1",
+		"mat1",
 		"委托到<#FFEA73>据点</color>中时，<sprite=0><#FFEA73>观象镜</color>产出提升<#FFEA73>20%</color>"
 	},
 	{
 		4023105,
 		1,
 		"l_mat2",
+		"mat2",
 		"委托到<#FFEA73>据点</color>中时，<sprite=1><#FFEA73>无眠烛台</color>产出提升<#FFEA73>20%</color>"
 	},
 	{
 		4023106,
 		1,
 		"l_mat3",
+		"mat3",
 		"委托到<#FFEA73>据点</color>中时，<sprite=2><#FFEA73>银枝的新芽</color>产出提升<#FFEA73>20%</color>"
 	},
 	{
 		4023108,
 		1,
 		"dorm",
+		"",
 		"委托到宿舍时，出现<#FFEA73>高级同伴</color>的概率提升<#FFEA73>2%</color>"
 	},
 	{
 		4023109,
 		1,
 		"dorm",
-		"委托到宿舍时，结识<#FFEA73>同伴</color>的消耗降低5%"
+		"",
+		"委托到宿舍时，结识<#FFEA73>同伴</color>的消耗降低5%（最高降低90%）"
 	},
 	{
 		4023110,
 		1,
 		"refresh",
+		"",
 		"委托到学院主楼时，重置<#FFEA73>专长</color>时出现<#FFEA73>高级专长</color>的概率提升<#FFEA73>2%</color>"
 	},
 	{
 		4023111,
 		1,
 		"refresh",
-		"委托到学院主楼时，重置<#FFEA73>专长</color>消耗降低5%"
+		"",
+		"委托到学院主楼时，重置<#FFEA73>专长</color>消耗降低5%（最高降低90%）"
 	},
 	{
 		4023201,
 		2,
 		"b_mat1",
+		"mat1",
 		"委托到<#FFEA73>建筑</color>中时，<sprite=0><#FFEA73>观象镜</color>产出提升<#FFEA73>40%</color>"
 	},
 	{
 		4023202,
 		2,
 		"b_mat2",
+		"mat2",
 		"委托到<#FFEA73>建筑</color>中时，<sprite=1><#FFEA73>无眠烛台</color>产出提升<#FFEA73>40%</color>"
 	},
 	{
 		4023203,
 		2,
 		"b_mat3",
+		"mat3",
 		"委托到<#FFEA73>建筑</color>中时，<sprite=2><#FFEA73>银枝的新芽</color>产出提升<#FFEA73>40%</color>"
 	},
 	{
 		4023204,
 		2,
 		"l_mat1",
+		"mat1",
 		"委托到<#FFEA73>据点</color>中时，<sprite=0><#FFEA73>观象镜</color>产出提升<#FFEA73>40%</color>"
 	},
 	{
 		4023205,
 		2,
 		"l_mat2",
+		"mat2",
 		"委托到<#FFEA73>据点</color>中时，<sprite=1><#FFEA73>无眠烛台</color>产出提升<#FFEA73>40%</color>"
 	},
 	{
 		4023206,
 		2,
 		"l_mat3",
+		"mat3",
 		"委托到<#FFEA73>据点</color>中时，<sprite=2><#FFEA73>银枝的新芽</color>产出提升<#FFEA73>40%</color>"
 	},
 	{
 		4023208,
 		2,
 		"dorm",
+		"",
 		"委托到宿舍时，出现<#FFEA73>高级同伴</color>的概率提升<#FFEA73>3%</color>"
 	},
 	{
 		4023209,
 		2,
 		"dorm",
-		"委托到宿舍时，结识<#FFEA73>同伴</color>消耗降低8%"
+		"",
+		"委托到宿舍时，结识<#FFEA73>同伴</color>消耗降低8%（最高降低90%）"
 	},
 	{
 		4023210,
 		2,
 		"refresh",
+		"",
 		"委托到学院主楼时，重置<#FFEA73>专长</color>出现<#FFEA73>高级专长</color>的概率提升<#FFEA73>3%</color>"
 	},
 	{
 		4023211,
 		2,
 		"refresh",
-		"委托到学院主楼时，重置<#FFEA73>专长</color>消耗降低8%"
+		"",
+		"委托到学院主楼时，重置<#FFEA73>专长</color>消耗降低8%（最高降低90%）"
 	},
 	{
 		4023301,
 		3,
 		"b_mat1",
+		"mat1",
 		"委托到<#FFEA73>建筑</color>中时，<sprite=0><#FFEA73>观象镜</color>产出提升<#FFEA73>50%</color>"
 	},
 	{
 		4023302,
 		3,
 		"b_mat2",
+		"mat2",
 		"委托到<#FFEA73>建筑</color>中时，<sprite=1><#FFEA73>无眠烛台</color>产出提升<#FFEA73>50%</color>"
 	},
 	{
 		4023303,
 		3,
 		"b_mat3",
+		"mat3",
 		"委托到<#FFEA73>建筑</color>中时，<sprite=2><#FFEA73>银枝的新芽</color>产出提升<#FFEA73>50%</color>"
 	},
 	{
 		4023304,
 		3,
 		"l_mat1",
+		"mat1",
 		"委托到<#FFEA73>据点</color>中时，<sprite=0><#FFEA73>观象镜</color>产出提升<#FFEA73>50%</color>"
 	},
 	{
 		4023305,
 		3,
 		"l_mat2",
+		"mat2",
 		"委托到<#FFEA73>据点</color>中时，<sprite=1><#FFEA73>无眠烛台</color>产出提升<#FFEA73>50%</color>"
 	},
 	{
 		4023306,
 		3,
 		"l_mat3",
+		"mat3",
 		"委托到<#FFEA73>据点</color>中时，<sprite=2><#FFEA73>银枝的新芽</color>产出提升<#FFEA73>50%</color>"
 	},
 	{
 		4023308,
 		3,
 		"dorm",
+		"",
 		"委托到宿舍时，出现<#FFEA73>高级同伴</color>的概率提升<#FFEA73>5%</color>"
 	},
 	{
 		4023309,
 		3,
 		"dorm",
-		"委托到宿舍时，结识<#FFEA73>同伴</color>的消耗降低10%"
+		"",
+		"委托到宿舍时，结识<#FFEA73>同伴</color>的消耗降低10%（最高降低90%）"
 	},
 	{
 		4023310,
 		3,
 		"refresh",
+		"",
 		"委托到学院主楼时，重置<#FFEA73>专长</color>出现<#FFEA73>高级专长</color>的概率提升<#FFEA73>5%</color>"
 	},
 	{
 		4023311,
 		3,
 		"refresh",
-		"委托到学院主楼时，重置<#FFEA73>专长</color>消耗降低10%"
+		"",
+		"委托到学院主楼时，重置<#FFEA73>专长</color>消耗降低10%（最高降低90%）"
+	},
+	{
+		4223101,
+		1,
+		"b_mat4",
+		"mat4",
+		"委托到<#FFEA73>建筑</color>中时，<sprite=6><#FFEA73>蜡封标本</color>产出提升<#FFEA73>20%</color>"
+	},
+	{
+		4223102,
+		1,
+		"l_mat4",
+		"mat4",
+		"委托到<#FFEA73>据点</color>中时，<sprite=6><#FFEA73>蜡封标本</color>产出提升<#FFEA73>20%</color>"
+	},
+	{
+		4223103,
+		1,
+		"market",
+		"",
+		"订单的资源类奖励提升20%"
+	},
+	{
+		4223104,
+		1,
+		"market",
+		"mat1",
+		"完成订单时额外获得<sprite=0><#FFEA73>观象镜</color>×1000"
+	},
+	{
+		4223105,
+		1,
+		"market",
+		"mat2",
+		"完成订单时额外获得<sprite=1><#FFEA73>无眠烛台</color>×500"
+	},
+	{
+		4223106,
+		1,
+		"market",
+		"mat3",
+		"完成订单时额外获得<sprite=2><#FFEA73>银枝的新芽</color>×50"
+	},
+	{
+		4223107,
+		1,
+		"market",
+		"mat4",
+		"完成订单时额外获得<sprite=6><#FFEA73>蜡封标本</color>×50"
+	},
+	{
+		4223201,
+		2,
+		"b_mat4",
+		"mat4",
+		"委托到<#FFEA73>建筑</color>中时，<sprite=6><#FFEA73>蜡封标本</color>产出提升<#FFEA73>40%</color>"
+	},
+	{
+		4223202,
+		2,
+		"l_mat4",
+		"mat4",
+		"委托到<#FFEA73>据点</color>中时，<sprite=6><#FFEA73>蜡封标本</color>产出提升<#FFEA73>40%</color>"
+	},
+	{
+		4223203,
+		2,
+		"market",
+		"",
+		"订单的资源类奖励提升40%"
+	},
+	{
+		4223204,
+		2,
+		"market",
+		"mat1",
+		"完成订单时额外获得<sprite=0><#FFEA73>观象镜</color>×2000"
+	},
+	{
+		4223205,
+		2,
+		"market",
+		"mat2",
+		"完成订单时额外获得<sprite=1><#FFEA73>无眠烛台</color>×1000"
+	},
+	{
+		4223206,
+		2,
+		"market",
+		"mat3",
+		"完成订单时额外获得<sprite=2><#FFEA73>银枝的新芽</color>×100"
+	},
+	{
+		4223207,
+		2,
+		"market",
+		"mat4",
+		"完成订单时额外获得<sprite=6><#FFEA73>蜡封标本</color>×100"
+	},
+	{
+		4223301,
+		3,
+		"b_mat4",
+		"mat4",
+		"委托到<#FFEA73>建筑</color>中时，<sprite=6><#FFEA73>蜡封标本</color>产出提升<#FFEA73>50%</color>"
+	},
+	{
+		4223302,
+		3,
+		"l_mat4",
+		"mat4",
+		"委托到<#FFEA73>据点</color>中时，<sprite=6><#FFEA73>蜡封标本</color>产出提升<#FFEA73>50%</color>"
+	},
+	{
+		4223303,
+		3,
+		"market",
+		"",
+		"订单的资源类奖励提升50%"
+	},
+	{
+		4223304,
+		3,
+		"market",
+		"mat1",
+		"完成订单时额外获得<sprite=0><#FFEA73>观象镜</color>×2500"
+	},
+	{
+		4223305,
+		3,
+		"market",
+		"mat2",
+		"完成订单时额外获得<sprite=1><#FFEA73>无眠烛台</color>×1250"
+	},
+	{
+		4223306,
+		3,
+		"market",
+		"mat3",
+		"完成订单时额外获得<sprite=2><#FFEA73>银枝的新芽</color>×125"
+	},
+	{
+		4223307,
+		3,
+		"market",
+		"mat4",
+		"完成订单时额外获得<sprite=6><#FFEA73>蜡封标本</color>×125"
 	}
 }

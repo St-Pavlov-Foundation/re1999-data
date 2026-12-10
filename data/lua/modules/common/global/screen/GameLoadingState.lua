@@ -19,6 +19,8 @@ GameLoadingState.PartyGameLobbyLoadingView = 12
 GameLoadingState.PartyGameCardDropLoadingView = 13
 GameLoadingState.V3a9RacingCarLoadingView = 14
 GameLoadingState.V4a1_Library_Loading = 15
+GameLoadingState.TacPveRouteView = 16
+GameLoadingState.TacPvpLoadingView = 17
 
 local ViewNames = {
 	[GameLoadingState.LoadingView] = ViewName.LoadingView,
@@ -35,7 +37,9 @@ local ViewNames = {
 	[GameLoadingState.PartyGameLobbyLoadingView] = ViewName.PartyGameLobbyLoadingView,
 	[GameLoadingState.PartyGameCardDropLoadingView] = ViewName.CardDropLoadingView,
 	[GameLoadingState.V3a9RacingCarLoadingView] = ViewName.V3a9RacingCarLoadingView,
-	[GameLoadingState.V4a1_Library_Loading] = ViewName.V4a1_Library_Loading
+	[GameLoadingState.V4a1_Library_Loading] = ViewName.V4a1_Library_Loading,
+	[GameLoadingState.TacPveRouteView] = ViewName.TacPveRouteView,
+	[GameLoadingState.TacPvpLoadingView] = ViewName.TacPvpLoadingView
 }
 local ViewNameDict = {
 	[ViewName.LoadingView] = GameLoadingState.LoadingView,
@@ -52,7 +56,9 @@ local ViewNameDict = {
 	[ViewName.PartyGameLobbyLoadingView] = GameLoadingState.PartyGameLobbyLoadingView,
 	[ViewName.CardDropLoadingView] = GameLoadingState.PartyGameCardDropLoadingView,
 	[ViewName.V3a9RacingCarLoadingView] = GameLoadingState.V3a9RacingCarLoadingView,
-	[ViewName.V4a1_Library_Loading] = GameLoadingState.V4a1_Library_Loading
+	[ViewName.V4a1_Library_Loading] = GameLoadingState.V4a1_Library_Loading,
+	[ViewName.TacPveRouteView] = GameLoadingState.TacPveRouteView,
+	[ViewName.TacPvpLoadingView] = GameLoadingState.TacPvpLoadingView
 }
 
 function GameLoadingState:ctor()
@@ -137,6 +143,8 @@ function GameLoadingState:_closeLoading()
 	elseif self._showLoadingView == ViewName.V1a6_CachotLayerChangeView then
 		-- block empty
 	elseif self._showLoadingView == ViewName.SurvivalLoadingView then
+		-- block empty
+	elseif self._showLoadingView == ViewName.TacPveRouteView or self._showLoadingView == ViewName.TacPvpLoadingView then
 		-- block empty
 	elseif self._showLoadingView == ViewName.V3a9RacingCarLoadingView then
 		GameSceneMgr.instance:dispatchEvent(SceneEventName.CanCloseLoading)

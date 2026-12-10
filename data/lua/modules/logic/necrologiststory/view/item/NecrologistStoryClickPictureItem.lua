@@ -10,6 +10,7 @@ function NecrologistStoryClickPictureItem:onInit()
 	self.btnClick = gohelper.findChildButtonWithAudio(self.viewGO, "root/go_click")
 	self.simageNormal = gohelper.findChildSingleImage(self.viewGO, "root/go_click/normal")
 	self.simageFinished = gohelper.findChildSingleImage(self.viewGO, "root/go_click/finished")
+	self.finishAnim = gohelper.findChildAnim(self.viewGO, "root/go_click/finished")
 	self.goTips = gohelper.findChild(self.viewGO, "root/go_click/tips")
 end
 
@@ -45,10 +46,13 @@ function NecrologistStoryClickPictureItem:onPlayStory()
 
 	self.txtContent.text = desc
 
-	local picResList = string.split(self._controlParam, "#")
+	local paramList = string.split(self._controlParam, "#")
 
-	self.simageNormal:LoadImage(ResUrl.getNecrologistStoryPicBg(picResList[1]), self.onSimageNormalLoaded, self)
-	self.simageFinished:LoadImage(ResUrl.getNecrologistStoryPicBg(picResList[2]), self.onSimageFinishedLoaded, self)
+	self.simageNormal:LoadImage(ResUrl.getNecrologistStoryPicBg(paramList[1]), self.onSimageNormalLoaded, self)
+	self.simageFinished:LoadImage(ResUrl.getNecrologistStoryPicBg(paramList[2]), self.onSimageFinishedLoaded, self)
+
+	self._clickEffect = tonumber(paramList[3]) or 0
+
 	self:refreshState()
 end
 
@@ -62,17 +66,38 @@ function NecrologistStoryClickPictureItem:refreshState()
 
 	if isDone then
 		self.anim:Play("finish")
+
+		if self._clickEffect == 1 then
+			self.finishAnim:Play("shake")
+		end
 	else
 		self.anim:Play("open")
 	end
+
+	self:refreshItemSize()
 end
 
 function NecrologistStoryClickPictureItem:onSimageNormalLoaded()
 	ZProj.UGUIHelper.SetImageSize(self.simageNormal.gameObject)
+	self:refreshItemSize()
 end
 
 function NecrologistStoryClickPictureItem:onSimageFinishedLoaded()
 	ZProj.UGUIHelper.SetImageSize(self.simageFinished.gameObject)
+	self:refreshItemSize()
+end
+
+function NecrologistStoryClickPictureItem:refreshItemSize()
+	local isFinish = self:isDone()
+	local imgae = isFinish and self.simageFinished or self.simageNormal
+	local imageHeight = recthelper.getHeight(imgae.transform)
+	local txtHeight = self.txtContent.preferredHeight
+	local startY = 5
+
+	self._height = txtHeight + imageHeight + startY
+
+	recthelper.setHeight(self.btnClick.transform, imageHeight)
+	recthelper.setAnchorY(self.btnClick.transform, -txtHeight - startY)
 end
 
 function NecrologistStoryClickPictureItem:isDone()
@@ -80,7 +105,7 @@ function NecrologistStoryClickPictureItem:isDone()
 end
 
 function NecrologistStoryClickPictureItem:caleHeight()
-	return 400
+	return self._height or 400
 end
 
 function NecrologistStoryClickPictureItem:onDestroy()

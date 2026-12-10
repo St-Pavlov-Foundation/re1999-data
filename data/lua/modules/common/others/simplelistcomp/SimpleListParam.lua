@@ -18,6 +18,8 @@ function SimpleListParam:ctor()
 	self.frameUpdateMs = 10
 	self.minUpdateCountInFrame = 1
 	self.isClickAutoSelect = false
+	self.multiSelect = false
+	self.maxSelectCount = 0
 end
 
 return SimpleListParam

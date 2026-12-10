@@ -58,5 +58,11 @@
     "actId": 14003,
     "resource": "v3a7_store_chess",
     "unlockCondition": 0
+  },
+  {
+    "groupId": 12,
+    "actId": 14203,
+    "resource": "v4a2_enterview_task_role",
+    "unlockCondition": 0
   }
 ]

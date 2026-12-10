@@ -163,11 +163,16 @@ function FightLorentzCardCopyView:hideViewAndCopyNode()
 	local viewContainer = ViewMgr.instance:getContainer(ViewName.FightView)
 	local viewGo = viewContainer.viewGO
 	local btnRoot = gohelper.findChild(viewGo, "root/btns")
-	local anchorX, anchorY = recthelper.getAnchor(btnRoot.transform)
 
 	btnRoot = gohelper.clone(btnRoot, self.viewGO)
 
-	recthelper.setAnchor(btnRoot.transform, anchorX, anchorY)
+	recthelper.setAnchor(btnRoot.transform, 0, -25.19995)
+
+	local canvasGroup = gohelper.onceAddComponent(btnRoot, gohelper.Type_CanvasGroup)
+
+	canvasGroup.alpha = 1
+	canvasGroup.interactable = true
+	canvasGroup.blocksRaycasts = false
 
 	local goBtn = gohelper.findChild(btnRoot, "cardBox")
 

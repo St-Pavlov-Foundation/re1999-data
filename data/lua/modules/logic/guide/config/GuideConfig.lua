@@ -57,6 +57,16 @@ function GuideConfig:onConfigLoaded(configName, configTable)
 			if not stepList then
 				stepList = {}
 				self._guide2StepList[stepCO.id] = stepList
+
+				if SLFramework.FrameworkSettings.IsEditor then
+					if string.find(stepCO.action, "^20[12]$") and string.nilorempty(stepCO.exception) then
+						logError("指引第一步不能有点击，重登会直接跑点击导致指引失败！！！guideId = ", stepCO.id, " stepId = ", stepCO.stepId)
+					end
+
+					if string.nilorempty(stepCO.action) and stepCO.id > 40000 and stepCO.id ~= 130505 then
+						logError("指引步骤第一步action为空，重登会直接跑指引失败！！！guideId = ", stepCO.id, " stepId = ", stepCO.stepId)
+					end
+				end
 			end
 
 			table.insert(stepList, stepCO)

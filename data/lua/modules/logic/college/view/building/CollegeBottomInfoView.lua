@@ -14,6 +14,7 @@ function CollegeBottomInfoView:onInitView()
 	self._goInfoDispatch = gohelper.findChild(self.viewGO, "Bottom/#go_StateInfo/#go_InfoDispatch")
 	self._goInfoBuff = gohelper.findChild(self.viewGO, "Bottom/#go_StateInfo/#go_InfoBuff")
 	self._goStateUpgrade = gohelper.findChild(self.viewGO, "Bottom/#go_StateUpgrade")
+	self._goMarket = gohelper.findChild(self.viewGO, "Bottom/#go_Btns/#btn_Market")
 	self._goRecruit = gohelper.findChild(self.viewGO, "Bottom/#go_Btns/#btn_Recruit")
 	self._goRefresh = gohelper.findChild(self.viewGO, "Bottom/#go_Btns/#btn_Refresh")
 	self._goGoUpgrade = gohelper.findChild(self.viewGO, "Bottom/#go_Btns/#btn_GoUpgrade")
@@ -63,6 +64,7 @@ function CollegeBottomInfoView:resetBtns()
 	gohelper.setActive(self._goBuild, false)
 	gohelper.setActive(self._goUpgrade, false)
 	gohelper.setActive(self._goMilestone, false)
+	gohelper.setActive(self._goMarket, false)
 end
 
 return CollegeBottomInfoView

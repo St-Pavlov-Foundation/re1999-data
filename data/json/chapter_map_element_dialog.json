@@ -23568,5 +23568,975 @@
     "speaker": "？？？",
     "content": "别担心，不管你选择哪条路，我们都会再见的，毕竟地球也是个圆。",
     "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 1,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200301,
+    "speaker": "？？？",
+    "content": "不出我所料，年轻人，我们又见面了。",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 2,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200302,
+    "speaker": "？？？",
+    "content": "你是怎么到这儿来的？",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 3,
+    "type": "options",
+    "param": "1#2",
+    "audio": 0,
+    "speaker": "",
+    "content": "我跳进了一个树洞#我没留意",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 4,
+    "type": "selector",
+    "param": "1",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 5,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200303,
+    "speaker": "？？？",
+    "content": "啊哈，童话故事。",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 6,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200304,
+    "speaker": "？？？",
+    "content": "古怪的朋友把你带到了古怪的地方。",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 7,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200305,
+    "speaker": "？？？",
+    "content": "希望突然来到新世界的感觉不会让你想吐。",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 8,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200306,
+    "speaker": "？？？",
+    "content": "如果你不舒服，就闭上眼睛，深呼吸，再睁开眼……",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 9,
+    "type": "selector",
+    "param": "2",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 10,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200307,
+    "speaker": "？？？",
+    "content": "时间走得很快，对不对？",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 11,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200308,
+    "speaker": "？？？",
+    "content": "你感到无聊，急着向前，回过神来就已经在这儿和我聊天了。",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 12,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200309,
+    "speaker": "？？？",
+    "content": "让我们快速回忆一遍，动起你的小脑瓜！",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 13,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200310,
+    "speaker": "？？？",
+    "content": "最初，你跟着古灵精怪的新朋友跳入了一个树洞……",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 14,
+    "type": "selectorend",
+    "param": "",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 15,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200311,
+    "speaker": "？？？",
+    "content": "现在，你已经脚踏新世界的土地！",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 16,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200312,
+    "speaker": "？？？",
+    "content": "看呐，新世界，新朋友。",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 17,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200313,
+    "speaker": "？？？",
+    "content": "不管是铁皮人的心脏还是稻草人的脑子，这里一定有你所需要的转机……当真如此吗？",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 18,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200314,
+    "speaker": "？？？",
+    "content": "要知道，对于这里的居民来说，你才是来自其他世界的神仙教母，神奇的玛丽·波平斯。",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 19,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200315,
+    "speaker": "？？？",
+    "content": "或许他们的麻烦不输于你的？",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 20,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200316,
+    "speaker": "？？？",
+    "content": "比如持续缩小的住房面积。",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 21,
+    "type": "options",
+    "param": "3#4",
+    "audio": 0,
+    "speaker": "",
+    "content": "我们可以互惠互利#那么，你就是我的神奇跟班",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 22,
+    "type": "selector",
+    "param": "3",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 23,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200317,
+    "speaker": "？？？",
+    "content": "是啊，团结，友爱，互帮互助，我们一起攻克难关！",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 24,
+    "type": "selector",
+    "param": "4",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 25,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200318,
+    "speaker": "？？？",
+    "content": "哈哈哈，好回答，我是快乐的源泉！危急关头团结所有人的吉祥物！",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 26,
+    "type": "selectorend",
+    "param": "",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 27,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200319,
+    "speaker": "？？？",
+    "content": "不过你也要小心，坏人们就是不乐见这种事发生。",
+    "res": ""
+  },
+  {
+    "id": 68,
+    "stepId": 28,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200320,
+    "speaker": "？？？",
+    "content": "在所有人团结起来之前，总会出现互相猜忌的氛围……",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 1,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200321,
+    "speaker": "？？？",
+    "content": "呼……呼……",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 2,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200322,
+    "speaker": "？？？",
+    "content": "噢，我等你们好久了，怎么样，你们到哪儿了？",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 3,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200323,
+    "speaker": "？？？",
+    "content": "你们是否有开诚布公，拧成一根麻绳，是否击败了究极的邪恶？",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 4,
+    "type": "options",
+    "param": "1#2",
+    "audio": 0,
+    "speaker": "",
+    "content": "究极的邪恶？#也许？",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 5,
+    "type": "selector",
+    "param": "1",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 6,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200324,
+    "speaker": "？？？",
+    "content": "就是欺骗！以及永不停止的隐瞒！",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 7,
+    "type": "selector",
+    "param": "2",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 8,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200325,
+    "speaker": "？？？",
+    "content": "啊哈，看来还没有，否则你不会用问题回答问题！",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 9,
+    "type": "selectorend",
+    "param": "",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 10,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200326,
+    "speaker": "？？？",
+    "content": "隐瞒信息是真诚的大敌，它会大幅拖延冒险的进程，让故事变得无意义地复杂。",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 11,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200327,
+    "speaker": "？？？",
+    "content": "真正的英雄会把要做的事列成清单，把过往的故事写成旁白供吟游诗人阅读！",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 12,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200328,
+    "speaker": "？？？",
+    "content": "可是你向那位可怜的、看不见的女士撒谎了，对不对？你没有告诉她真相。",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 13,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200329,
+    "speaker": "？？？",
+    "content": "用谜语和故弄玄虚的口气交流可不是英雄的行为，这是种坏习惯。",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 14,
+    "type": "options",
+    "param": "3#4",
+    "audio": 0,
+    "speaker": "",
+    "content": "你？抵制谜语？认真的？#你才是最故弄玄虚的",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 15,
+    "type": "selector",
+    "param": "3",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 16,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200330,
+    "speaker": "？？？",
+    "content": "我又不是英雄，我连主角都不是。",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 17,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200331,
+    "speaker": "？？？",
+    "content": "每个人都有不可告人的秘密，年轻人，唯独你不能有。",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 18,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200332,
+    "speaker": "？？？",
+    "content": "我们，他们，数不清的人时刻盯着你，所以你只能用真诚拯救世界。",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 19,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200333,
+    "speaker": "？？？",
+    "content": "比如那位窘迫的格拉斯哥小姑娘，她显然还有些话没有说出口。",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 20,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200334,
+    "speaker": "？？？",
+    "content": "你没法说谎，所以在面对真相时，一定要慎重决策……",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 21,
+    "type": "selector",
+    "param": "4",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 22,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200330,
+    "speaker": "？？？",
+    "content": "我又不是英雄，我连主角都不是。",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 23,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200331,
+    "speaker": "？？？",
+    "content": "每个人都有不可告人的秘密，年轻人，唯独你不能有。",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 24,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200332,
+    "speaker": "？？？",
+    "content": "我们，他们，数不清的人时刻盯着你，所以你只能用真诚拯救世界。",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 25,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200333,
+    "speaker": "？？？",
+    "content": "比如那位窘迫的格拉斯哥小姑娘，她显然还有些话没有说出口。",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 26,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200334,
+    "speaker": "？？？",
+    "content": "你没法说谎，所以在面对真相时，一定要慎重决策……",
+    "res": ""
+  },
+  {
+    "id": 69,
+    "stepId": 27,
+    "type": "selectorend",
+    "param": "",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 1,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200335,
+    "speaker": "？？？",
+    "content": "就这样，冒险告一段落，英雄们用真诚破除了看似美好的幻象。",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 2,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200336,
+    "speaker": "？？？",
+    "content": "她们得以享受象征和平的下午茶。",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 3,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200337,
+    "speaker": "？？？",
+    "content": "看看这壶茶，看看这浓郁红亮的颜色。",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 4,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200338,
+    "speaker": "？？？",
+    "content": "再加入牛奶和方糖，每个英国人都会被它勾走灵魂。",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 5,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200339,
+    "speaker": "？？？",
+    "content": "喝了它吧，打起精神，还有无尽的黑夜等着你呢。",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 6,
+    "type": "options",
+    "param": "1#2",
+    "audio": 0,
+    "speaker": "",
+    "content": "可晚上是睡觉的时间#给我杯咖啡吧",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 7,
+    "type": "selector",
+    "param": "1",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 8,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200340,
+    "speaker": "？？？",
+    "content": "就算在梦里也要冒险，时间就是如此紧迫！",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 9,
+    "type": "selector",
+    "param": "2",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 10,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200341,
+    "speaker": "？？？",
+    "content": "噢，咖啡，邪恶豆子的精华，没有梦想的苦味，受大人爱戴却被孩童嫌弃的饮品。",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 11,
+    "type": "selectorend",
+    "param": "",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 12,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200342,
+    "speaker": "？？？",
+    "content": "你应该趁现在好好休息，让自己放松，年轻人。",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 13,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200343,
+    "speaker": "？？？",
+    "content": "在这么一场恰到好处的道别之后，身边有着理解你、愿意为你提供帮助的朋友。",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 14,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200344,
+    "speaker": "？？？",
+    "content": "显然，之后会有一场大战。",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 15,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200345,
+    "speaker": "？？？",
+    "content": "看不见的女士还想不起自己是谁，她需要一个切实的家，需要温暖的壁炉和舒适的椅子！",
+    "res": ""
+  },
+  {
+    "id": 70,
+    "stepId": 16,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200346,
+    "speaker": "？？？",
+    "content": "你必须到未曾去过的、更深的地方去寻找更大的奇迹，做好准备！",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 1,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200347,
+    "speaker": "？？？",
+    "content": "嗯哼……也许下一次应该读这本书……",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 2,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200348,
+    "speaker": "？？？",
+    "content": "一个关于自我与自由的传统剧本……就是它了！",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 3,
+    "type": "options",
+    "param": "1#2",
+    "audio": 0,
+    "speaker": "",
+    "content": "咚咚咚！#什么书？",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 4,
+    "type": "selector",
+    "param": "1",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 5,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200349,
+    "speaker": "？？？",
+    "content": "谁在那儿？",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 6,
+    "type": "selector",
+    "param": "2",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 7,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200350,
+    "speaker": "？？？",
+    "content": "这是要在下一次见面时揭露的小秘密～",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 8,
+    "type": "selectorend",
+    "param": "",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 9,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200351,
+    "speaker": "？？？",
+    "content": "哦？哦！你还在这儿？！",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 10,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200352,
+    "speaker": "？？？",
+    "content": "噢……这是我的错，我忘记要和你说再见。",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 11,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200353,
+    "speaker": "？？？",
+    "content": "我不能让来访者走空，让我想想还有什么能讲的。",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 12,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200354,
+    "speaker": "？？？",
+    "content": "虽然这次的故事已经结束了，但它只是个故事中的故事……",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 13,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200355,
+    "speaker": "？？？",
+    "content": "所以……也许我可以给一些“大故事”的提示，下不为例哟～",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 14,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200356,
+    "speaker": "？？？",
+    "content": "千禧年是个值得纪念的年份，这代表着年复一年的积累得到了大突破。",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 15,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200357,
+    "speaker": "？？？",
+    "content": "像千年虫这样的大混乱更是让人兴奋，困难越大，克服时的奖励越多！",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 16,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200358,
+    "speaker": "？？？",
+    "content": "美妙的词汇就像橱窗里的糖果那样鲜亮诱人。",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 17,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200359,
+    "speaker": "？？？",
+    "content": "太空探索、互联网、移动通讯、世界和平、战胜死亡、实现星际外交……真是数都数不完。",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 18,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200360,
+    "speaker": "？？？",
+    "content": "但或许是希望得到的奖励太多了，困难也比想象中大得多。",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 19,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200361,
+    "speaker": "？？？",
+    "content": "全世界被一场雨浇了个透，糖果店里只剩下咬不动的糖球。",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 20,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200362,
+    "speaker": "？？？",
+    "content": "那之后的故事，你就都知道了。",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 21,
+    "type": "options",
+    "param": "3",
+    "audio": 0,
+    "speaker": "",
+    "content": "1999年究竟发生了什么？",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 22,
+    "type": "selector",
+    "param": "3",
+    "audio": 0,
+    "speaker": "",
+    "content": "",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 23,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200363,
+    "speaker": "？？？",
+    "content": "那不重要，它不过是你的最终目标，而冒险的真正意义在于你这一路上的经历！",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 24,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200364,
+    "speaker": "？？？",
+    "content": "这真是个老土的解释，但是我爱它。把它记在心里！",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 25,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200365,
+    "speaker": "？？？",
+    "content": "我可以和你打赌，千禧年之后的日子绝对没有想象中那么美好，大部分幻想终究是不可能实现的梦。",
+    "res": ""
+  },
+  {
+    "id": 71,
+    "stepId": 26,
+    "type": "dialog",
+    "param": "",
+    "audio": 924200366,
+    "speaker": "？？？",
+    "content": "可你总要去争取，年轻人，活着就要追逐奇迹。",
+    "res": ""
   }
 ]

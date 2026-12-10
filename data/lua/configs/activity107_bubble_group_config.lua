@@ -60,5 +60,11 @@ return {
 		14003,
 		"v3a7_store_chess",
 		0
+	},
+	{
+		12,
+		14203,
+		"v4a2_enterview_task_role",
+		0
 	}
 }

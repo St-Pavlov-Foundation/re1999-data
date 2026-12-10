@@ -86,6 +86,7 @@ function SummonMainView:_editableInitView()
 
 	SummonMainModel.instance:setFirstTimeSwitch(true)
 	gohelper.addUIClickAudio(self._btnconvertStore.gameObject, AudioEnum.UI.play_ui_checkpoint_click)
+	gohelper.addUIClickAudio(self._btnconvertStore2.gameObject, AudioEnum.UI.play_ui_checkpoint_click)
 	gohelper.addUIClickAudio(self._btndetail.gameObject, AudioEnum.UI.play_ui_checkpoint_click)
 
 	self._summonPoolBtnDic = self:getUserDataTb_()

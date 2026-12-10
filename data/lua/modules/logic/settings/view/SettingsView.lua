@@ -31,9 +31,22 @@ function SettingsView:_editableInitView()
 end
 
 function SettingsView:onUpdateParam()
-	local cateList = SettingsModel.instance:getSettingsCategoryList()
+	self:_selectCategory(self:_getSelectCategoryId())
+end
 
-	self:_selectCategory(cateList[1].id)
+function SettingsView:_getSelectCategoryId()
+	local cateList = SettingsModel.instance:getSettingsCategoryList()
+	local selectId = self.viewParam and self.viewParam.selectCategoryId
+
+	if selectId then
+		for _, v in ipairs(cateList) do
+			if v.id == selectId then
+				return selectId
+			end
+		end
+	end
+
+	return cateList[1].id
 end
 
 function SettingsView:_selectCategory(id)
@@ -47,9 +60,7 @@ function SettingsView:_selectCategory(id)
 end
 
 function SettingsView:onOpen()
-	local cateList = SettingsModel.instance:getSettingsCategoryList()
-
-	self:_selectCategory(cateList[1].id)
+	self:_selectCategory(self:_getSelectCategoryId())
 	self:addEventCb(SettingsController.instance, SettingsEvent.SelectCategory, self._selectCategory, self)
 	self:addEventCb(SettingsController.instance, SettingsEvent.OnChangeLangTxt, self._refreshLangTxt, self)
 end

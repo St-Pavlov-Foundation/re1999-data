@@ -12,8 +12,11 @@ function CollegeConfig:reqConfigNames()
 		"college_building",
 		"college_building_level",
 		"college_location",
+		"college_building_order",
+		"college_building_order_condition",
 		"college_const",
 		"college_stage",
+		"college_attr",
 		"college_event",
 		"college_event_option",
 		"college_item",
@@ -26,6 +29,7 @@ function CollegeConfig:reqConfigNames()
 		"college_story_theme",
 		"college_story_dialog",
 		"college_task",
+		"college_character_task",
 		"college_character",
 		"college_character_chain",
 		"college_character_state",
@@ -93,6 +97,16 @@ function CollegeConfig:process_college_bubble(configTable)
 	end
 end
 
+function CollegeConfig:process_college_bubble_group(configTable)
+	self._bubbleGroupDict = {}
+
+	for _, bubbleGroupCo in ipairs(configTable.configList) do
+		self._bubbleGroupDict[bubbleGroupCo.type] = self._bubbleGroupDict[bubbleGroupCo.type] or {}
+
+		table.insert(self._bubbleGroupDict[bubbleGroupCo.type], bubbleGroupCo)
+	end
+end
+
 function CollegeConfig:process_college_task(configTable)
 	self._stageId2TaskList = {}
 
@@ -102,6 +116,14 @@ function CollegeConfig:process_college_task(configTable)
 		self._stageId2TaskList[stageId] = self._stageId2TaskList[stageId] or {}
 
 		table.insert(self._stageId2TaskList[stageId], taskCo)
+	end
+end
+
+function CollegeConfig:process_college_building(configTable)
+	self._buildingTypeToId = {}
+
+	for _, buildingCo in ipairs(configTable.configList) do
+		self._buildingTypeToId[buildingCo.buildingType] = buildingCo.id
 	end
 end
 
@@ -304,25 +326,15 @@ function CollegeConfig:isEntryTendencyBuilding(entryId, buildingId)
 	return GameUtil.getTbValue(self._entryId2BuildingMap, entryId, buildingId) or false
 end
 
-function CollegeConfig:process_college_character_camp(configTable)
-	self._campLocationMap = {}
-
-	for i, v in ipairs(configTable.configList) do
-		if v.location > 0 then
-			self._campLocationMap[v.location] = v.id
-		end
-	end
-end
-
 function CollegeConfig:process_college_character_chain(configTable)
-	self._page1ChainStateList = {}
+	self._pageTypeToChainStateDict = {}
 
 	for i, v in ipairs(configTable.configList) do
 		for _, stateId in ipairs(v.stateId) do
-			if v.id < CollegeEnum.Page2_ChainId then
-				self._page1ChainStateList[stateId] = true
-			elseif self._page1ChainStateList[stateId] then
-				logError("CollegeConfig page2 chain stateId repeat:" .. stateId)
+			if not self._pageTypeToChainStateDict[stateId] then
+				self._pageTypeToChainStateDict[stateId] = v.type
+			elseif self._pageTypeToChainStateDict[stateId] ~= v.type then
+				logError("CollegeConfig page chain stateId repeat:" .. stateId)
 			end
 		end
 	end
@@ -332,15 +344,28 @@ function CollegeConfig:process_college_character_state(configTable)
 	self._characterFirstStateList = {}
 	self._characterLastStateList = {}
 	self._characterPosMap = {}
-	self._characterFirstStateList2 = {}
-	self._characterLastStateList2 = {}
-	self._characterPosMap2 = {}
 
 	for i, v in ipairs(configTable.configList) do
-		local isPage1 = self._page1ChainStateList and self._page1ChainStateList[v.stateId]
-		local _characterPosMap = isPage1 and self._characterPosMap or self._characterPosMap2
-		local _characterFirstStateList = isPage1 and self._characterFirstStateList or self._characterFirstStateList2
-		local _characterLastStateList = isPage1 and self._characterLastStateList or self._characterLastStateList2
+		local chainType = self._pageTypeToChainStateDict[v.stateId]
+
+		if not chainType then
+			logError(string.format("CollegeConfig process_college_character_state stateId不存在 stateId = %s", v.stateId))
+
+			return
+		end
+
+		local _characterPosMap = self._characterPosMap[chainType] or {}
+
+		self._characterPosMap[chainType] = _characterPosMap
+
+		local _characterFirstStateList = self._characterFirstStateList[chainType] or {}
+
+		self._characterFirstStateList[chainType] = _characterFirstStateList
+
+		local _characterLastStateList = self._characterLastStateList[chainType] or {}
+
+		self._characterLastStateList[chainType] = _characterLastStateList
+
 		local chaId = tonumber(v.chaId)
 
 		if SLFramework.FrameworkSettings.IsEditor then
@@ -367,36 +392,40 @@ function CollegeConfig:process_college_character_state(configTable)
 	end
 end
 
-function CollegeConfig:getCampByLocation(location)
-	return self._campLocationMap and self._campLocationMap[location]
-end
-
 function CollegeConfig:getCharacterPos(stateId, chaId)
-	if self._page1ChainStateList and self._page1ChainStateList[stateId] then
-		return self._characterPosMap and self._characterPosMap[chaId]
+	local chainType = self._pageTypeToChainStateDict[stateId]
+
+	if not chainType then
+		logError(string.format("CollegeConfig getCharacterPos stateId不存在 stateId = %s", stateId))
+
+		return
 	end
 
-	return self._characterPosMap2 and self._characterPosMap2[chaId]
+	return GameUtil.getTbValue(self._characterPosMap, chainType, chaId)
 end
 
 function CollegeConfig:getCharacterLastShowState(stateId, chaId)
-	if self._page1ChainStateList and self._page1ChainStateList[stateId] then
-		local config = self._characterLastStateList and self._characterLastStateList[chaId]
+	local chainType = self._pageTypeToChainStateDict[stateId]
 
-		return config and config.stateId or 0
+	if not chainType then
+		logError(string.format("CollegeConfig getCharacterLastShowState stateId不存在 stateId = %s", stateId))
+
+		return 0
 	end
 
-	local config = self._characterLastStateList2 and self._characterLastStateList2[chaId]
-
-	return config and config.stateId or 0
+	return GameUtil.getTbValue(self._characterLastStateList, chainType, chaId, "stateId") or 0
 end
 
 function CollegeConfig:getCharacterFirstShowState(stateId, chaId)
-	if self._page1ChainStateList and self._page1ChainStateList[stateId] then
-		return self._characterFirstStateList and self._characterFirstStateList[chaId]
+	local chainType = self._pageTypeToChainStateDict[stateId]
+
+	if not chainType then
+		logError(string.format("CollegeConfig getCharacterFirstShowState stateId不存在 stateId = %s", stateId))
+
+		return 0
 	end
 
-	return self._characterFirstStateList2 and self._characterFirstStateList2[chaId]
+	return GameUtil.getTbValue(self._characterFirstStateList, chainType, chaId) or 0
 end
 
 function CollegeConfig:getStoryListByThemeId(themeId)
@@ -420,6 +449,36 @@ function CollegeConfig:getMilestoneThemeUIPos(themeId)
 	end
 
 	return posList
+end
+
+function CollegeConfig:getBuildingIdByType(buildingType)
+	return self._buildingTypeToId[buildingType]
+end
+
+function CollegeConfig:getBubbleCoByType(type)
+	return self._bubbleGroupDict[type]
+end
+
+function CollegeConfig:getBubbleActorPath(id)
+	if not self._bubbleActorPathDict then
+		self._bubbleActorPathDict = {}
+
+		local path = self:getConstVal(CollegeEnum.ConstId.BubbleEggChessModel)
+
+		if not string.nilorempty(path) then
+			local arr = GameUtil.splitString2(path)
+
+			for _, vv in ipairs(arr) do
+				local id2 = tonumber(vv[1])
+
+				if id2 then
+					self._bubbleActorPathDict[id2] = vv[2]
+				end
+			end
+		end
+	end
+
+	return self._bubbleActorPathDict[id]
 end
 
 CollegeConfig.instance = CollegeConfig.New()

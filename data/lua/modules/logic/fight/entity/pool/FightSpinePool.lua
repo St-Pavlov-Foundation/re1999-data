@@ -7,6 +7,8 @@ local _poolDict = {}
 local _assetItemDict = {}
 
 function FightSpinePool.getSpine(url)
+	url = getAssetCanonicalPath(url)
+
 	local pool = _poolDict[url]
 
 	if not pool then
@@ -29,6 +31,8 @@ function FightSpinePool.getSpine(url)
 end
 
 function FightSpinePool.putSpine(url, spineGO)
+	url = getAssetCanonicalPath(url)
+
 	local pool = _poolDict[url]
 
 	if pool then
@@ -73,6 +77,8 @@ function FightSpinePool._resetFunc(spineGO)
 end
 
 function FightSpinePool.releaseUrl(url)
+	url = getAssetCanonicalPath(url)
+
 	local pool = _poolDict and _poolDict[url]
 
 	if pool then

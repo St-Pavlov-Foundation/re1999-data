@@ -145,6 +145,12 @@ function GMCommand.clearTrialData(battleId)
 	end
 end
 
+function GMCommand.clearLuckyBagAutoPopup(poolId)
+	local cleared = SummonLuckyBagModel.instance:clearAutoPopupRecords(tonumber(poolId))
+
+	GameFacade.showToast(ToastEnum.IconId, string.format("福袋自动弹窗记录已清: %s 条", tostring(cleared)))
+end
+
 function GMCommand.enterSurvival(copyId)
 	GMSubViewSurvival.enterSurvival(_, tonumber(copyId))
 end

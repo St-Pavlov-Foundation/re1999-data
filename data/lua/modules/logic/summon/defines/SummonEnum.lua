@@ -226,8 +226,13 @@ SummonEnum.TenSummonAgainOpen = false
 SummonEnum.MultiProbUp4ShowRate = 25
 SummonEnum.LuckyBagRare = 5
 SummonEnum.CustomPickRare = 5
+SummonEnum.ConvertTicketSubType = {
+	[ItemEnum.SubType.ItemConvert] = true,
+	[ItemEnum.SubType.ItemConvert2] = true
+}
 SummonEnum.PoolId = {
 	Normal = 2,
+	HuDeLiYu = 42181,
 	QuNiang = 16111
 }
 SummonEnum.ChooseNeedFirstHeroIds = {
@@ -236,16 +241,19 @@ SummonEnum.ChooseNeedFirstHeroIds = {
 SummonEnum.ChooseNeedMiddleHeroIds = {
 	3108
 }
+SummonEnum.DefaultOneSummonItemId = 140001
+SummonEnum.DefaultTenSummonItemId = 140002
 SummonEnum.CurrencyShowAddItemIds = {
-	140001,
-	140002
+	SummonEnum.DefaultOneSummonItemId,
+	SummonEnum.DefaultTenSummonItemId
 }
 SummonEnum.CharacterCoBrandingGiftView = {
 	SummonCharacterCoBranding291 = "V2a9_LinkGiftView2",
 	SummonCharacterCoBranding292 = "V2a9_LinkGiftView"
 }
 SummonEnum.ShowHighStoreById = {
-	[33171] = true
+	[33171] = true,
+	[42171] = true
 }
 SummonEnum.InfallibleItemState = {
 	Using = 1,

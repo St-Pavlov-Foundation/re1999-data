@@ -1176,6 +1176,10 @@ function StoryView:_onConFinished(auto)
 			return
 		end
 
+		if self:_isGostMagicSelfAdvance() then
+			return
+		end
+
 		if self._dialogItem then
 			if self._dialogItem:isAudioPlaying() then
 				self._dialogItem:checkAutoEnterNext(self._onAutoDialogFinished, self)
@@ -1184,6 +1188,18 @@ function StoryView:_onConFinished(auto)
 			end
 		end
 	end
+end
+
+function StoryView:_isGostMagicSelfAdvance()
+	local co = self._stepCo and self._stepCo.conversation
+
+	if not co or co.type ~= StoryEnum.ConversationType.ScreenDialog or co.effType ~= StoryEnum.ConversationEffectType.GostMagic then
+		return false
+	end
+
+	local showTime = co.showTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()] or 0
+
+	return showTime >= 0.1
 end
 
 function StoryView:_onAutoDialogFinished()

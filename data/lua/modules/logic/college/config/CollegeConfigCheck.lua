@@ -10,8 +10,6 @@ function CollegeConfigCheck:process_college_building(configTable)
 
 		if not list or not list[1] then
 			logError("建筑等级配置不存在！" .. v.id)
-		elseif #list > 3 then
-			logError("建筑等级配置超过3级！" .. v.id)
 		else
 			for _, vv in ipairs(list) do
 				if vv.level > 1 and string.nilorempty(vv.upgradeCost) then

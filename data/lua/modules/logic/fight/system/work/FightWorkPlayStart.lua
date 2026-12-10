@@ -16,6 +16,7 @@ function FightWorkPlayStart:onStart()
 	local flow = self:com_registFlowSequence()
 
 	flow:addWork(FightGameMgr.necessaryAssetLoaderMgr:registWorkLoadAsset())
+	flow:registWork(FightWorkFunction, self.loadEntityCardSkillIcon, self)
 	flow:registWork(FightWorkFunction, FightDataHelper.stateMgr.setMark, FightDataHelper.stateMgr, FightStateDataMgr.Mark.NewAllEntityWhenEnter)
 	flow:addWork(FightGameMgr.entityMgr:registNewAllEntityWork())
 	flow:registWork(FightWorkFunction, FightDataHelper.stateMgr.clearMark, FightDataHelper.stateMgr, FightStateDataMgr.Mark.NewAllEntityWhenEnter)
@@ -192,6 +193,30 @@ function FightWorkPlayStart:_setMonsterVisible(visible)
 	for _, entity in ipairs(enemySideEntitys) do
 		entity:setActive(visible)
 	end
+end
+
+function FightWorkPlayStart:loadEntityCardSkillIcon()
+	local entityList = FightDataHelper.entityMgr:getMyNormalList()
+
+	if not entityList then
+		return
+	end
+
+	local pathList = {}
+
+	for _, entityMO in ipairs(entityList) do
+		for _, skillId in ipairs(entityMO.skillList) do
+			if not entityMO.passiveSkillDic[skillId] then
+				local skillCO = lua_skill.configDict[skillId]
+
+				if skillCO and not string.nilorempty(skillCO.icon) then
+					table.insert(pathList, ResUrl.getSkillIcon(skillCO.icon))
+				end
+			end
+		end
+	end
+
+	FightGameMgr.silentAssetLoaderMgr:addAssets(pathList)
 end
 
 return FightWorkPlayStart

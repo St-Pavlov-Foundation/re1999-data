@@ -234,6 +234,8 @@ function ActivityModel:getRemainTime(actId)
 end
 
 function ActivityModel:removeFinishedCategory(actCo)
+	ActivityFinishHelper.checkSelfOnce()
+
 	for index, id in pairs(actCo) do
 		if id == ActivityEnum.Activity.DreamShow then
 			local taskMos = TaskModel.instance:getAllUnlockTasks(TaskEnum.TaskType.ActivityShow)
@@ -275,13 +277,10 @@ function ActivityModel:removeFinishedCategory(actCo)
 					end
 				end
 			end
-		elseif ActivityEnum.CheckFinishActDic[id] then
-			local functionName = string.format("CheckActivity%sFinish", id)
-			local checkFunc = ActivityFinishHelper[functionName]
+		else
+			local checkFunc = ActivityFinishHelper.getCheckFunc(id)
 
-			if not checkFunc then
-				logError("没有找到对应的活动隐藏检测函数 actId:" .. tostring(id))
-			elseif checkFunc(id) then
+			if checkFunc and checkFunc(id) then
 				actCo[index] = nil
 
 				self:addFinishActivity(id)

@@ -733,6 +733,16 @@ function GameUtil.getSubPlaceholderLuaLangThreeParam(text, param1, param2, param
 	return text
 end
 
+function GameUtil.getSubPlaceholderLuaLangMultParam(text, ...)
+	local len = select("#", ...)
+
+	for i = 1, len do
+		text = string.gsub(text, "▩" .. i .. "%%s", (select(i, ...)))
+	end
+
+	return text
+end
+
 function GameUtil.getMarkIndexList(text)
 	local startParser = "<em>"
 	local endParser = "</em>"

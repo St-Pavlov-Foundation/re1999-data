@@ -2,7 +2,7 @@
 
 module("modules.live2d.Live2dVoiceMouth", package.seeall)
 
-local Live2dVoiceMouth = class("Live2dVoiceMouth", SpineVoiceMouth)
+local Live2dVoiceMouth = class("Live2dVoiceMouth", Live2dVoiceBaseMouth)
 
 function Live2dVoiceMouth:removeTaskActions()
 	Live2dVoiceMouth.super.removeTaskActions(self)
@@ -58,10 +58,8 @@ function Live2dVoiceMouth:onVoiceStop()
 	self:removeTaskActions()
 
 	self._isVoiceStop = false
-end
 
-function Live2dVoiceMouth:suspend()
-	self:removeTaskActions()
+	Live2dVoiceMouth.super.onVoiceStop(self)
 end
 
 return Live2dVoiceMouth

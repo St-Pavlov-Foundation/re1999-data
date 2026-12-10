@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "name": "食雾虫",
+    "icon": 1,
+    "desc": "热衷于捉弄、干扰旅者。主要负责限制移动路线。",
+    "behaviorMode": 1,
+    "ambushDistance": 0,
+    "patrolSwitchSteps": 0,
+    "blockPointRate": 0,
+    "frightenedMode": 1
+  },
+  {
+    "id": 2,
+    "name": "智慧鲑",
+    "icon": 2,
+    "desc": "热衷于守护知识。会在“记忆堆集”附近进行巡逻。",
+    "behaviorMode": 2,
+    "ambushDistance": 0,
+    "patrolSwitchSteps": 0,
+    "blockPointRate": 0,
+    "frightenedMode": 1
+  },
+  {
+    "id": 3,
+    "name": "普卡",
+    "icon": 3,
+    "desc": "伪装成各种动物的怪物，热衷于诱骗人们落入陷阱。会预判移动路线并进行拦截。",
+    "behaviorMode": 3,
+    "ambushDistance": 2,
+    "patrolSwitchSteps": 0,
+    "blockPointRate": 0,
+    "frightenedMode": 1
+  },
+  {
+    "id": 4,
+    "name": "塞尔奇",
+    "icon": 4,
+    "desc": "以海豹人形象出现的怪物，热衷于哄诱人们掉进海中。会一直追逐并尝试捕获。",
+    "behaviorMode": 4,
+    "ambushDistance": 0,
+    "patrolSwitchSteps": 8,
+    "blockPointRate": 0,
+    "frightenedMode": 1
+  },
+  {
+    "id": 5,
+    "name": "巡游型幽灵",
+    "icon": 1,
+    "desc": "在合法通道中随机选择方向移动，尽量避免立即原路返回，不主动锁定玩家",
+    "behaviorMode": 5,
+    "ambushDistance": 0,
+    "patrolSwitchSteps": 0,
+    "blockPointRate": 0,
+    "frightenedMode": 1
+  }
+]

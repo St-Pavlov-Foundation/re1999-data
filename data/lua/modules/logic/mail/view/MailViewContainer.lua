@@ -31,6 +31,7 @@ function MailViewContainer:buildViews()
 	table.insert(views, LuaListScrollViewWithAnimator.New(MailCategroyModel.instance, scrollParam, AnimationDelayTimes))
 	table.insert(views, MailView.New())
 	table.insert(views, TabViewGroup.New(1, "#go_btns"))
+	table.insert(views, MailReserveScheduleView.New())
 
 	return views
 end

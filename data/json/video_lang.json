@@ -351,5 +351,12 @@
       "en",
       "zh"
     ]
+  },
+  {
+    "name": "4_2_pv",
+    "supportLang": [
+      "en",
+      "zh"
+    ]
   }
 ]

@@ -28051,5 +28051,2102 @@
     "count": "3",
     "label": "guding",
     "shownum": 1
+  },
+  {
+    "id": 4200030,
+    "group": "jshd_ngqz_42_1",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "30",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200031,
+    "group": "jshd_ngqz_42_1",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200032,
+    "group": "jshd_ngqz_42_1",
+    "materialType": 1,
+    "materialId": 111002,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200033,
+    "group": "jshd_ngqz_42_2",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "20",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200034,
+    "group": "jshd_ngqz_42_2",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200035,
+    "group": "jshd_ngqz_42_2",
+    "materialType": 9,
+    "materialId": 1003,
+    "count": "4",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200036,
+    "group": "jshd_ngqz_42_3",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "20",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200037,
+    "group": "jshd_ngqz_42_3",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200038,
+    "group": "jshd_ngqz_42_3",
+    "materialType": 1,
+    "materialId": 111012,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200039,
+    "group": "jshd_ngqz_42_4",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "30",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200040,
+    "group": "jshd_ngqz_42_4",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200041,
+    "group": "jshd_ngqz_42_4",
+    "materialType": 1,
+    "materialId": 110703,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200042,
+    "group": "jshd_ngqz_42_5",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "30",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200043,
+    "group": "jshd_ngqz_42_5",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200044,
+    "group": "jshd_ngqz_42_5",
+    "materialType": 9,
+    "materialId": 1003,
+    "count": "4",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200045,
+    "group": "jshd_ngqz_42_6",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "30",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200046,
+    "group": "jshd_ngqz_42_6",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200047,
+    "group": "jshd_ngqz_42_6",
+    "materialType": 1,
+    "materialId": 110603,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200048,
+    "group": "jshd_ngqz_42_7",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "20",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200049,
+    "group": "jshd_ngqz_42_7",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200050,
+    "group": "jshd_ngqz_42_7",
+    "materialType": 9,
+    "materialId": 1003,
+    "count": "4",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200051,
+    "group": "jshd_ngqz_42_8",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "20",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200052,
+    "group": "jshd_ngqz_42_8",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200053,
+    "group": "jshd_ngqz_42_8",
+    "materialType": 1,
+    "materialId": 110403,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200054,
+    "group": "jshd_ngqz_42_9",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "40",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200055,
+    "group": "jshd_ngqz_42_9",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200056,
+    "group": "jshd_ngqz_42_9",
+    "materialType": 1,
+    "materialId": 111012,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200088,
+    "group": "zx_jz_42_1",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200089,
+    "group": "zx_jz_42_1",
+    "materialType": 1,
+    "materialId": 110802,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200090,
+    "group": "zx_jz_42_2",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "15000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200091,
+    "group": "zx_jz_42_2",
+    "materialType": 1,
+    "materialId": 110703,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200092,
+    "group": "zx_jz_42_3",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "15000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200093,
+    "group": "zx_jz_42_3",
+    "materialType": 1,
+    "materialId": 110804,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200094,
+    "group": "zx_jz_42_4",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "20000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200095,
+    "group": "zx_jz_42_4",
+    "materialType": 1,
+    "materialId": 110902,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200096,
+    "group": "zx_jz_42_5",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "20000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200097,
+    "group": "zx_jz_42_5",
+    "materialType": 1,
+    "materialId": 110803,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200098,
+    "group": "zx_jz_42_6",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "25000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200099,
+    "group": "zx_jz_42_6",
+    "materialType": 1,
+    "materialId": 180001,
+    "count": "10",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200100,
+    "group": "zx_jz_42_7",
+    "materialType": 9,
+    "materialId": 1454,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200001,
+    "group": "jshd_asl_42_1",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "20",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200002,
+    "group": "jshd_asl_42_1",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200003,
+    "group": "jshd_asl_42_1",
+    "materialType": 9,
+    "materialId": 1003,
+    "count": "4",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200004,
+    "group": "jshd_asl_42_2",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "20",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200005,
+    "group": "jshd_asl_42_2",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200006,
+    "group": "jshd_asl_42_2",
+    "materialType": 9,
+    "materialId": 1003,
+    "count": "4",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200007,
+    "group": "jshd_asl_42_3",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "20",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200008,
+    "group": "jshd_asl_42_3",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200009,
+    "group": "jshd_asl_42_3",
+    "materialType": 1,
+    "materialId": 111103,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200010,
+    "group": "jshd_asl_42_4",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "30",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200011,
+    "group": "jshd_asl_42_4",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200012,
+    "group": "jshd_asl_42_4",
+    "materialType": 1,
+    "materialId": 111012,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200013,
+    "group": "jshd_asl_42_5",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "20",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200014,
+    "group": "jshd_asl_42_5",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200015,
+    "group": "jshd_asl_42_5",
+    "materialType": 9,
+    "materialId": 1003,
+    "count": "4",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200016,
+    "group": "jshd_asl_42_6",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "30",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200017,
+    "group": "jshd_asl_42_6",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200018,
+    "group": "jshd_asl_42_6",
+    "materialType": 1,
+    "materialId": 110303,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200019,
+    "group": "jshd_asl_42_7",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "30",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200020,
+    "group": "jshd_asl_42_7",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200021,
+    "group": "jshd_asl_42_7",
+    "materialType": 1,
+    "materialId": 110803,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200022,
+    "group": "jshd_asl_42_8",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200023,
+    "group": "jshd_asl_42_8",
+    "materialType": 9,
+    "materialId": 1003,
+    "count": "4",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200024,
+    "group": "jshd_asl_42_9",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "30",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200025,
+    "group": "jshd_asl_42_9",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200026,
+    "group": "jshd_asl_42_9",
+    "materialType": 1,
+    "materialId": 110903,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200027,
+    "group": "jshd_asl_42_10",
+    "materialType": 2,
+    "materialId": 2,
+    "count": "40",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200028,
+    "group": "jshd_asl_42_10",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200029,
+    "group": "jshd_asl_42_10",
+    "materialType": 1,
+    "materialId": 110103,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200101,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 311003,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200102,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 305305,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200103,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 310003,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200104,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 308603,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200105,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 308303,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200106,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 306604,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200107,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 302504,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200108,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 312603,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200109,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 312103,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200110,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 309504,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200111,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 312503,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200112,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 307905,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200113,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 308104,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200114,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 307704,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200115,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 311303,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200116,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 309403,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200117,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 310503,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200118,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 310703,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200119,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 311403,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200120,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 310803,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200121,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 310403,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200122,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 309803,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200123,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 300904,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200124,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 308003,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200125,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 300404,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200126,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 306503,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200127,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 308703,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200128,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 308103,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200129,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 307003,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200130,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 307303,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200131,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 305603,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200132,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 300305,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200133,
+    "group": "skin_4_2",
+    "materialType": 5,
+    "materialId": 300703,
+    "count": "1",
+    "label": "none",
+    "shownum": 0
+  },
+  {
+    "id": 4200057,
+    "group": "ys_mmr_42_1",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200058,
+    "group": "ys_mmr_42_1",
+    "materialType": 1,
+    "materialId": 115013,
+    "count": "4",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200059,
+    "group": "ys_mmr_42_2",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200060,
+    "group": "ys_mmr_42_2",
+    "materialType": 1,
+    "materialId": 110503,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200061,
+    "group": "ys_mmr_42_3",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200062,
+    "group": "ys_mmr_42_3",
+    "materialType": 1,
+    "materialId": 110103,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200063,
+    "group": "ys_mmr_42_4",
+    "materialType": 9,
+    "materialId": 1453,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200064,
+    "group": "ys_mmr_42_4",
+    "materialType": 9,
+    "materialId": 1003,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200065,
+    "group": "ys_mmr_42_5",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200066,
+    "group": "ys_mmr_42_5",
+    "materialType": 1,
+    "materialId": 110603,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200067,
+    "group": "ys_mmr_42_6",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200068,
+    "group": "ys_mmr_42_6",
+    "materialType": 1,
+    "materialId": 110403,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200069,
+    "group": "ys_mmr_42_7",
+    "materialType": 9,
+    "materialId": 1001,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200070,
+    "group": "ys_mmr_42_7",
+    "materialType": 9,
+    "materialId": 1003,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200071,
+    "group": "ys_mmr_42_8",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200072,
+    "group": "ys_mmr_42_8",
+    "materialType": 1,
+    "materialId": 111012,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200073,
+    "group": "ys_mmr_42_9",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200074,
+    "group": "ys_mmr_42_9",
+    "materialType": 1,
+    "materialId": 180003,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200075,
+    "group": "ys_mmr_42_9",
+    "materialType": 1,
+    "materialId": 120011,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200134,
+    "group": "zx_easy_15_01_main",
+    "materialType": 1,
+    "materialId": 110302,
+    "count": "1",
+    "label": "guding",
+    "shownum": 0
+  },
+  {
+    "id": 4200135,
+    "group": "zx_easy_15_03_main",
+    "materialType": 1,
+    "materialId": 110502,
+    "count": "2",
+    "label": "guding",
+    "shownum": 0
+  },
+  {
+    "id": 4200136,
+    "group": "zx_easy_15_07_main",
+    "materialType": 1,
+    "materialId": 110802,
+    "count": "1",
+    "label": "guding",
+    "shownum": 0
+  },
+  {
+    "id": 4200137,
+    "group": "zx_easy_15_08_main",
+    "materialType": 1,
+    "materialId": 110902,
+    "count": "1",
+    "label": "guding",
+    "shownum": 0
+  },
+  {
+    "id": 4200138,
+    "group": "zx_easy_15_12_main",
+    "materialType": 1,
+    "materialId": 110102,
+    "count": "1",
+    "label": "guding",
+    "shownum": 0
+  },
+  {
+    "id": 4200139,
+    "group": "zx_easy_15_14_main",
+    "materialType": 1,
+    "materialId": 111001,
+    "count": "1",
+    "label": "dagailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200140,
+    "group": "zx_easy_15_16_main",
+    "materialType": 1,
+    "materialId": 110202,
+    "count": "1",
+    "label": "guding",
+    "shownum": 0
+  },
+  {
+    "id": 4200141,
+    "group": "zx_easy_15_18_main",
+    "materialType": 1,
+    "materialId": 110602,
+    "count": "1",
+    "label": "guding",
+    "shownum": 0
+  },
+  {
+    "id": 4200142,
+    "group": "zx_dream_15_01_first",
+    "materialType": 1,
+    "materialId": 110402,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200143,
+    "group": "zx_dream_15_03_first",
+    "materialType": 1,
+    "materialId": 110602,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200144,
+    "group": "zx_dream_15_06_first",
+    "materialType": 1,
+    "materialId": 111001,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200145,
+    "group": "zx_dream_15_07_first",
+    "materialType": 1,
+    "materialId": 110902,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200146,
+    "group": "zx_dream_15_08_first",
+    "materialType": 1,
+    "materialId": 110802,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200147,
+    "group": "zx_dream_15_09_first",
+    "materialType": 1,
+    "materialId": 110202,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200148,
+    "group": "zx_dream_15_12_first",
+    "materialType": 1,
+    "materialId": 111102,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200149,
+    "group": "zx_dream_15_14_first",
+    "materialType": 1,
+    "materialId": 110302,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200150,
+    "group": "zx_dream_15_15_first",
+    "materialType": 1,
+    "materialId": 110502,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200151,
+    "group": "zx_dream_15_16_first",
+    "materialType": 1,
+    "materialId": 110702,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200152,
+    "group": "zx_dream_15_18_first",
+    "materialType": 1,
+    "materialId": 110102,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200153,
+    "group": "zx_dream_15_19_first",
+    "materialType": 1,
+    "materialId": 111001,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200154,
+    "group": "zx_hard_15_01_main_1",
+    "materialType": 1,
+    "materialId": 110203,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200155,
+    "group": "zx_hard_15_01_main_1",
+    "materialType": 1,
+    "materialId": 110201,
+    "count": "1",
+    "label": "dagailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200156,
+    "group": "zx_hard_15_01_main_2",
+    "materialType": 1,
+    "materialId": 110202,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200157,
+    "group": "zx_hard_15_03_main_1",
+    "materialType": 1,
+    "materialId": 110103,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200158,
+    "group": "zx_hard_15_03_main_1",
+    "materialType": 1,
+    "materialId": 110101,
+    "count": "1",
+    "label": "dagailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200159,
+    "group": "zx_hard_15_03_main_2",
+    "materialType": 1,
+    "materialId": 110102,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200160,
+    "group": "zx_hard_15_06_main_1",
+    "materialType": 1,
+    "materialId": 111103,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200161,
+    "group": "zx_hard_15_06_main_1",
+    "materialType": 1,
+    "materialId": 110401,
+    "count": "1",
+    "label": "dagailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200162,
+    "group": "zx_hard_15_06_main_2",
+    "materialType": 1,
+    "materialId": 111102,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200163,
+    "group": "zx_hard_15_07_main_1",
+    "materialType": 1,
+    "materialId": 110503,
+    "count": "1",
+    "label": "dagailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200164,
+    "group": "zx_hard_15_07_main_1",
+    "materialType": 1,
+    "materialId": 110501,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200165,
+    "group": "zx_hard_15_07_main_2",
+    "materialType": 1,
+    "materialId": 110502,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200166,
+    "group": "zx_hard_15_09_main_1",
+    "materialType": 1,
+    "materialId": 110303,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200167,
+    "group": "zx_hard_15_09_main_1",
+    "materialType": 1,
+    "materialId": 110301,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200168,
+    "group": "zx_hard_15_09_main_2",
+    "materialType": 1,
+    "materialId": 110302,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200169,
+    "group": "zx_hard_15_12_main_1",
+    "materialType": 1,
+    "materialId": 110703,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200170,
+    "group": "zx_hard_15_12_main_1",
+    "materialType": 1,
+    "materialId": 110501,
+    "count": "1",
+    "label": "dagailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200171,
+    "group": "zx_hard_15_12_main_2",
+    "materialType": 1,
+    "materialId": 110702,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200172,
+    "group": "zx_hard_15_14_main_1",
+    "materialType": 1,
+    "materialId": 110903,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200173,
+    "group": "zx_hard_15_14_main_1",
+    "materialType": 1,
+    "materialId": 110101,
+    "count": "1",
+    "label": "dagailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200174,
+    "group": "zx_hard_15_14_main_2",
+    "materialType": 1,
+    "materialId": 110904,
+    "count": "1",
+    "label": "jixiaogailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200175,
+    "group": "zx_hard_15_16_main_1",
+    "materialType": 1,
+    "materialId": 111002,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200176,
+    "group": "zx_hard_15_16_main_1",
+    "materialType": 1,
+    "materialId": 110401,
+    "count": "1",
+    "label": "dagailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200177,
+    "group": "zx_hard_15_16_main_2",
+    "materialType": 1,
+    "materialId": 110402,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200178,
+    "group": "zx_hard_15_18_main_1",
+    "materialType": 1,
+    "materialId": 110603,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200179,
+    "group": "zx_hard_15_18_main_1",
+    "materialType": 1,
+    "materialId": 110201,
+    "count": "1",
+    "label": "dagailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200180,
+    "group": "zx_hard_15_18_main_2",
+    "materialType": 1,
+    "materialId": 110602,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200181,
+    "group": "zx_hard_15_19_main_1",
+    "materialType": 1,
+    "materialId": 110803,
+    "count": "1",
+    "label": "gailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200182,
+    "group": "zx_hard_15_19_main_1",
+    "materialType": 1,
+    "materialId": 110201,
+    "count": "1",
+    "label": "dagailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200183,
+    "group": "zx_hard_15_19_main_2",
+    "materialType": 1,
+    "materialId": 110804,
+    "count": "1",
+    "label": "jixiaogailv",
+    "shownum": 0
+  },
+  {
+    "id": 4200184,
+    "group": "zx_plot_15_05_first",
+    "materialType": 1,
+    "materialId": 221323,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200185,
+    "group": "zx_plot_15_11_first",
+    "materialType": 1,
+    "materialId": 221322,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200076,
+    "group": "xy_42_1",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "50000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200085,
+    "group": "xy_42_10",
+    "materialType": 1,
+    "materialId": 110903,
+    "count": "4",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200086,
+    "group": "xy_42_11",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "100000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200087,
+    "group": "xy_42_12",
+    "materialType": 1,
+    "materialId": 111007,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200186,
+    "group": "xy_42_13",
+    "materialType": 1,
+    "materialId": 110902,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200187,
+    "group": "xy_42_13",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200188,
+    "group": "xy_42_14",
+    "materialType": 1,
+    "materialId": 110202,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200189,
+    "group": "xy_42_14",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200190,
+    "group": "xy_42_15",
+    "materialType": 1,
+    "materialId": 110402,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200191,
+    "group": "xy_42_15",
+    "materialType": 9,
+    "materialId": 1003,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200192,
+    "group": "xy_42_16",
+    "materialType": 1,
+    "materialId": 110702,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200193,
+    "group": "xy_42_16",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200194,
+    "group": "xy_42_17",
+    "materialType": 1,
+    "materialId": 120011,
+    "count": "5",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200195,
+    "group": "xy_42_17",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200196,
+    "group": "xy_42_18",
+    "materialType": 1,
+    "materialId": 111012,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200197,
+    "group": "xy_42_18",
+    "materialType": 9,
+    "materialId": 1003,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200198,
+    "group": "xy_42_19",
+    "materialType": 1,
+    "materialId": 110403,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200199,
+    "group": "xy_42_19",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200077,
+    "group": "xy_42_2",
+    "materialType": 1,
+    "materialId": 111103,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200200,
+    "group": "xy_42_20",
+    "materialType": 1,
+    "materialId": 110103,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200201,
+    "group": "xy_42_20",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200202,
+    "group": "xy_42_21",
+    "materialType": 1,
+    "materialId": 110603,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200203,
+    "group": "xy_42_21",
+    "materialType": 9,
+    "materialId": 1004,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200204,
+    "group": "xy_42_22",
+    "materialType": 1,
+    "materialId": 120012,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200205,
+    "group": "xy_42_22",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200206,
+    "group": "xy_42_23",
+    "materialType": 1,
+    "materialId": 110304,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200207,
+    "group": "xy_42_23",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200208,
+    "group": "xy_42_24",
+    "materialType": 4,
+    "materialId": 3167,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200209,
+    "group": "xy_42_25",
+    "materialType": 1,
+    "materialId": 120013,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200210,
+    "group": "xy_42_25",
+    "materialType": 9,
+    "materialId": 1005,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200211,
+    "group": "xy_42_26",
+    "materialType": 1,
+    "materialId": 111006,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200212,
+    "group": "xy_42_26",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "20000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200078,
+    "group": "xy_42_3",
+    "materialType": 1,
+    "materialId": 111003,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200079,
+    "group": "xy_42_4",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "100000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200080,
+    "group": "xy_42_5",
+    "materialType": 1,
+    "materialId": 110703,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200081,
+    "group": "xy_42_6",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "75000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200082,
+    "group": "xy_42_7",
+    "materialType": 1,
+    "materialId": 110104,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200083,
+    "group": "xy_42_8",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "100000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200084,
+    "group": "xy_42_9",
+    "materialType": 1,
+    "materialId": 481010,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200213,
+    "group": "tzzzq_42_1",
+    "materialType": 1,
+    "materialId": 110102,
+    "count": "10",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200214,
+    "group": "tzzzq_42_1",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200215,
+    "group": "tzzzq_42_2",
+    "materialType": 1,
+    "materialId": 110203,
+    "count": "6",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200216,
+    "group": "tzzzq_42_2",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200217,
+    "group": "tzzzq_42_3",
+    "materialType": 1,
+    "materialId": 111104,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200218,
+    "group": "tzzzq_42_3",
+    "materialType": 9,
+    "materialId": 1004,
+    "count": "4",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200219,
+    "group": "tzzzq_42_4",
+    "materialType": 1,
+    "materialId": 180003,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200220,
+    "group": "tzzzq_42_4",
+    "materialType": 9,
+    "materialId": 1005,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200221,
+    "group": "tzzzq_42_5",
+    "materialType": 1,
+    "materialId": 120013,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200222,
+    "group": "tzzzq_42_5",
+    "materialType": 9,
+    "materialId": 1005,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200223,
+    "group": "tzzzq_42_6",
+    "materialType": 1,
+    "materialId": 110503,
+    "count": "6",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200224,
+    "group": "tzzzq_42_6",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200225,
+    "group": "tzzzq_42_7",
+    "materialType": 1,
+    "materialId": 120012,
+    "count": "3",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200226,
+    "group": "tzzzq_42_7",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "5000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200227,
+    "group": "tzzzq_42_8",
+    "materialType": 1,
+    "materialId": 110904,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200228,
+    "group": "tzzzq_42_8",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200229,
+    "group": "tzzzq_42_9",
+    "materialType": 5,
+    "materialId": 313603,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200231,
+    "group": "tzzzq_42_10",
+    "materialType": 1,
+    "materialId": 111009,
+    "count": "1",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200234,
+    "group": "tzzzq_42_10",
+    "materialType": 2,
+    "materialId": 5,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200235,
+    "group": "jshd_ngqz_42_10",
+    "materialType": 2,
+    "materialId": 3,
+    "count": "10000",
+    "label": "guding",
+    "shownum": 1
+  },
+  {
+    "id": 4200236,
+    "group": "jshd_ngqz_42_10",
+    "materialType": 1,
+    "materialId": 110703,
+    "count": "2",
+    "label": "guding",
+    "shownum": 1
   }
 ]

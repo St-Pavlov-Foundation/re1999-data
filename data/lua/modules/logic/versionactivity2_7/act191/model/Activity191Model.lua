@@ -24,7 +24,7 @@ function Activity191Model:setActInfo(activityId, actInfo)
 	Act191StatController.instance:setActInfo(self.actMoDic[activityId])
 end
 
-function Activity191Model:getCurActId()
+function Activity191Model:getActId()
 	return self.curActId
 end
 

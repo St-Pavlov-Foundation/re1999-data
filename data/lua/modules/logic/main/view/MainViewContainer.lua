@@ -22,7 +22,8 @@ function MainViewContainer:buildViews()
 		MainNoticeRequestView.New(),
 		MainUIPartView.New(),
 		MainEagleAnimView.New(),
-		MainBirdAnimView.New()
+		MainBirdAnimView.New(),
+		MainDownloadView.New()
 	}
 end
 

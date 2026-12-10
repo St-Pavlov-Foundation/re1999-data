@@ -29,7 +29,7 @@ function Act191EnhanceView:_btnclosetipOnClick()
 end
 
 function Act191EnhanceView:_editableInitView()
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 	self._goContent = gohelper.findChild(self.viewGO, "#go_scrolltips/viewport/content")
 end
 

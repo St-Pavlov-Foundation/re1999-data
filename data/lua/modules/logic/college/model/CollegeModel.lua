@@ -12,6 +12,7 @@ function CollegeModel:onInit()
 	self.cacheMsgPushs = {}
 	self.curFocusData = nil
 	self.curSceneType = nil
+	self.isPlayingUpgradeAnim = nil
 end
 
 function CollegeModel:reInit()
@@ -138,6 +139,24 @@ function CollegeModel:setMsgLock(isLock)
 
 		CollegeController.instance:dispatchEvent(CollegeEvent.OnServerMsgUpdate)
 	end
+end
+
+function CollegeModel:tryDoMsgByType(msgType)
+	for i, v in ipairs(self.cacheMsgPushs) do
+		if v.type == msgType then
+			self.lockMsgUpdate = false
+
+			self:updatePush(v)
+
+			self.lockMsgUpdate = true
+
+			table.remove(self.cacheMsgPushs, i)
+
+			return true
+		end
+	end
+
+	return false
 end
 
 function CollegeModel:updatePushs(msgs)

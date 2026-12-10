@@ -11,6 +11,9 @@ end
 function V4a1_LibrarySceneGoComp:onSceneStart(sceneId, levelId)
 	self:_clear()
 	GameSceneMgr.instance:registerCallback(SceneEventName.SceneGoChangeVisible, self._onSceneGoChangeVisible, self)
+	V4a2_LibraryController.instance:registerCallback(V4a2_LibraryEvent.onEnterGame, self._onEnterSeaGame, self)
+	V4a2_LibraryController.instance:registerCallback(V4a2_LibraryEvent.OnQuitGameFinish, self._OnQuitSeaGame, self)
+	self:_showLevelCharacter(true)
 end
 
 function V4a1_LibrarySceneGoComp:onScenePrepared(sceneId, levelId)
@@ -24,6 +27,8 @@ end
 
 function V4a1_LibrarySceneGoComp:_clear()
 	GameSceneMgr.instance:unregisterCallback(SceneEventName.SceneGoChangeVisible, self._onSceneGoChangeVisible, self)
+	V4a2_LibraryController.instance:unregisterCallback(V4a2_LibraryEvent.onEnterGame, self._onEnterSeaGame, self)
+	V4a2_LibraryController.instance:unregisterCallback(V4a2_LibraryEvent.OnQuitGameFinish, self._OnQuitSeaGame, self)
 
 	for _, memberName in pairs(V4a1_LibraryEnum.SceneGoName) do
 		self[memberName] = nil
@@ -58,6 +63,26 @@ function V4a1_LibrarySceneGoComp:_onSceneGoChangeVisible(bActive)
 	if bActive then
 		self:onPlayIdleAnim()
 	end
+end
+
+function V4a1_LibrarySceneGoComp:getSeaRootGo()
+	return self:_getGoImpl(V4a1_LibraryEnum.SceneGoName.Sea)
+end
+
+function V4a1_LibrarySceneGoComp:_onEnterSeaGame()
+	self:_showLevelCharacter(false)
+end
+
+function V4a1_LibrarySceneGoComp:_OnQuitSeaGame()
+	self:_showLevelCharacter(true)
+end
+
+function V4a1_LibrarySceneGoComp:_showLevelCharacter(isShow)
+	local characterRoot = self:getCharsRootGo()
+	local levelGo = self:levelGo()
+
+	gohelper.setActive(characterRoot, isShow)
+	gohelper.setActive(levelGo, isShow)
 end
 
 return V4a1_LibrarySceneGoComp

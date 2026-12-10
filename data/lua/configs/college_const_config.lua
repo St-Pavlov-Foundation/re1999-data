@@ -78,7 +78,7 @@ return {
 	},
 	{
 		21,
-		"10",
+		"30",
 		""
 	},
 	{
@@ -88,7 +88,7 @@ return {
 	},
 	{
 		23,
-		"v4a0_m_s08_hddt_qz_3",
+		"-1#v4a0_m_s08_hddt_qz_3|-2#v4a2_m_s08_college_dan",
 		""
 	}
 }

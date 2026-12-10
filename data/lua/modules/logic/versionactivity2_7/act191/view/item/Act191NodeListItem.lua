@@ -38,7 +38,7 @@ function Act191NodeListItem:onClick()
 end
 
 function Act191NodeListItem:onStart()
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 
 	self:refreshUI()
 end

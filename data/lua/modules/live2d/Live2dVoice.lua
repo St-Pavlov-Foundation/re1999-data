@@ -56,6 +56,7 @@ function Live2dVoice:onSpineVoiceAudioStop()
 		self._spineVoiceMouth:onVoiceStop()
 	end
 
+	self._spineVoiceMouth:checkShowSpecialMouth()
 	self:_doCallback()
 end
 

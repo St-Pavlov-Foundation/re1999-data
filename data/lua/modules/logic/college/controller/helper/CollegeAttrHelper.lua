@@ -107,11 +107,21 @@ function CollegeAttrHelper.getRefineCostAndRate(lockNum)
 		return {}, 1
 	end
 
-	local rate1 = 1 + refinedBuildingMo.attributeContainer:getAttrVal(CollegeEnum.AttrId.BuildingRefineCostFix) / 1000
-	local rate2 = refinedBuildingMo.attributeContainer:getAttrVal(CollegeEnum.AttrId.RoleRefineCostFix) / 1000
-	local rate3 = CollegeModel.instance:getSceneMo().player.attributeContainer:getAttrVal(CollegeEnum.AttrId.PlayerRefineCostFix) / 1000
+	local rate1 = refinedBuildingMo.attributeContainer:getAttrVal(CollegeEnum.AttrId.BuildingRefineCostFix)
+	local rate2 = refinedBuildingMo.attributeContainer:getAttrVal(CollegeEnum.AttrId.RoleRefineCostFix)
+	local rate3 = CollegeModel.instance:getSceneMo().player.attributeContainer:getAttrVal(CollegeEnum.AttrId.PlayerRefineCostFix)
+	local total = rate1 + rate2 + rate3
+	local co = lua_college_attr.configDict[CollegeEnum.AttrId.BuildingRefineCostTotal]
 
-	return refinedBuildingMo.refineCostDict[lockNum] or {}, rate1 + rate2 + rate3
+	if co then
+		total = math.max(total, co.min)
+
+		if co.max ~= 0 then
+			total = math.min(total, co.max)
+		end
+	end
+
+	return refinedBuildingMo.refineCostDict[lockNum] or {}, (1000 + total) / 1000
 end
 
 function CollegeAttrHelper.getRecruitCostAndRate()
@@ -121,11 +131,21 @@ function CollegeAttrHelper.getRecruitCostAndRate()
 		return {}, 1
 	end
 
-	local rate1 = 1 + recruitBuildingMo.attributeContainer:getAttrVal(CollegeEnum.AttrId.BuildingRecruitCostFix) / 1000
-	local rate2 = recruitBuildingMo.attributeContainer:getAttrVal(CollegeEnum.AttrId.RoleRecruitCostFix) / 1000
-	local rate3 = CollegeModel.instance:getSceneMo().player.attributeContainer:getAttrVal(CollegeEnum.AttrId.PlayerRecruitCostFix) / 1000
+	local rate1 = recruitBuildingMo.attributeContainer:getAttrVal(CollegeEnum.AttrId.BuildingRecruitCostFix)
+	local rate2 = recruitBuildingMo.attributeContainer:getAttrVal(CollegeEnum.AttrId.RoleRecruitCostFix)
+	local rate3 = CollegeModel.instance:getSceneMo().player.attributeContainer:getAttrVal(CollegeEnum.AttrId.PlayerRecruitCostFix)
+	local total = rate1 + rate2 + rate3
+	local co = lua_college_attr.configDict[CollegeEnum.AttrId.BuildingRecruitCostTotal]
 
-	return recruitBuildingMo.recruitCost, rate1 + rate2 + rate3
+	if co then
+		total = math.max(total, co.min)
+
+		if co.max ~= 0 then
+			total = math.min(total, co.max)
+		end
+	end
+
+	return recruitBuildingMo.recruitCost, (1000 + total) / 1000
 end
 
 return CollegeAttrHelper

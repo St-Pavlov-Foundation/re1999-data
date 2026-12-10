@@ -41,7 +41,7 @@ function StoryBgEffsBlindFilter:onLoadFinished()
 	StoryTool.enablePostProcess(true)
 
 	local prefAssetItem = self._loader:getAssetItem(self._filterEffPrefPath)
-	local frontGo = StoryViewMgr.instance:getStoryFrontView()
+	local frontGo = StoryViewMgr.instance:getStoryView()
 
 	self._filterGo = gohelper.clone(prefAssetItem:GetResource(), frontGo)
 
@@ -61,17 +61,16 @@ function StoryBgEffsBlindFilter:_setBlindFilter()
 	self._imgFilter = self._filterGo:GetComponent(typeof(UnityEngine.UI.Image))
 
 	self._imgFilter.material:SetTexture("_MainTex", self._blitEff.capturedTexture)
+	self:_setViewTop(true)
 
 	if self._bgCo.effTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()] < 0.1 then
 		self:_filterUpdate(filterEffDegrees[self._bgCo.effDegree + 1])
+		self:_filterFinished()
 	else
 		local value = self._bgCo.effDegree > 0 and 1 or self._imgFilter.material:GetFloat("_SourceColLerp")
 
 		self._bgFilterId = ZProj.TweenHelper.DOTweenFloat(value, filterEffDegrees[self._bgCo.effDegree + 1], self._bgCo.effTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()], self._filterUpdate, self._filterFinished, self)
 	end
-
-	self:_setViewTop(true)
-	gohelper.setLayer(self._blitEff.gameObject, UnityLayer.UISecond, true)
 end
 
 function StoryBgEffsBlindFilter:_filterUpdate(value)
@@ -83,6 +82,10 @@ function StoryBgEffsBlindFilter:_filterFinished()
 		ZProj.TweenHelper.KillById(self._bgFilterId)
 
 		self._bgFilterId = nil
+	end
+
+	if self._bgCo.effDegree == 0 then
+		self:callFinished()
 	end
 end
 
@@ -124,6 +127,12 @@ function StoryBgEffsBlindFilter:reset(bgCo)
 end
 
 function StoryBgEffsBlindFilter:destroy()
+	StoryBgEffsBlindFilter.super.destroy(self)
+
+	if not self._effLoaded then
+		return
+	end
+
 	if self._bgFilterId then
 		ZProj.TweenHelper.KillById(self._bgFilterId)
 
@@ -139,7 +148,6 @@ function StoryBgEffsBlindFilter:destroy()
 	ViewMgr.instance:unregisterCallback(ViewEvent.OnOpenView, self._onOpenView, self)
 	ViewMgr.instance:unregisterCallback(ViewEvent.OnCloseViewFinish, self._onCloseView, self)
 	self:_setViewTop(false)
-	gohelper.setLayer(self._blitEff.gameObject, UnityLayer.UI, true)
 end
 
 return StoryBgEffsBlindFilter

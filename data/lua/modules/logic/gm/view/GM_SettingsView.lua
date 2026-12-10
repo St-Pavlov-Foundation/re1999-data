@@ -35,7 +35,6 @@ function GM_SettingsView.SettingsAccountView_register(T)
 
 	function T.onOpen(selfObj, ...)
 		GMMinusModel.instance:callOriginalSelfFunc(selfObj, "onOpen", ...)
-		selfObj:_gm_showNodeAccountInfo()
 	end
 
 	function T._gm_showNodeAccountInfo(selfObj)

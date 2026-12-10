@@ -27,21 +27,26 @@ function SettingsDelUnusedResView:removeEvents()
 end
 
 function SettingsDelUnusedResView:_btndeleteOnClick()
-	if self._selecetType == 2 then
-		local supportLangList = HotUpdateVoiceMgr.instance:getSupportVoiceLangs()
-
-		for i, packname in pairs(OptionPackageEnum.Package) do
-			HotUpdateOptionPackageMgr.instance:delLocalPackSetName(packname)
-			HotUpdateOptionPackageMgr.instance:delLocalPackSetName(HotUpdateOptionPackageMgr.instance:formatLangPackName("res", packname))
-			HotUpdateOptionPackageMgr.instance:delLocalPackSetName(HotUpdateOptionPackageMgr.instance:formatLangPackName("media", packname))
-
-			for n, lang in pairs(supportLangList) do
-				HotUpdateOptionPackageMgr.instance:delLocalPackSetName(HotUpdateOptionPackageMgr.instance:formatLangPackName(lang, packname))
+	if OptionPackageDownloadMgr.instance:useLuaCheck() then
+		if self._selecetType == 2 then
+			for i, packname in pairs(OptionPackageEnum.Package) do
+				OptionPackageDownloadMgr.instance:deleteDLCTypeRes(packname)
 			end
 		end
+
+		SLFramework.ResChecker.Instance:DelUnusedRes(1)
+	else
+		if self._selecetType == 2 then
+			local supportLangList = HotUpdateVoiceMgr.instance:getSupportVoiceLangs()
+
+			for i, packname in pairs(OptionPackageEnum.Package) do
+				HotUpdateOptionPackageMgr.instance:delLocalPackSetName(packname)
+			end
+		end
+
+		SLFramework.ResChecker.Instance:DelUnusedRes(self._selecetType)
 	end
 
-	SLFramework.ResChecker.Instance:DelUnusedRes(self._selecetType)
 	PlayerPrefsHelper.setNumber(PlayerPrefsKey.Manual_FixRes, 1)
 	SLFramework.FileHelper.DeleteFile(SLFramework.ResChecker.OutVersionPath)
 	ResCheckMgr.instance:DeleteOutVersion()
@@ -74,8 +79,21 @@ function SettingsDelUnusedResView:_editableInitView()
 		"res-HD"
 	}
 	local unusedResSizeArr = SLFramework.ResChecker.Instance:GetUnusedResSize(saveType)
+	local delDLCTypeList = {}
+
+	for i, dlcType in pairs(OptionPackageEnum.Package) do
+		table.insert(delDLCTypeList, dlcType)
+	end
+
 	local size1 = tonumber(tostring(unusedResSizeArr[0]))
 	local size2 = tonumber(tostring(unusedResSizeArr[1])) + size1
+
+	if OptionPackageDownloadMgr.instance:useLuaCheck() then
+		local allFileDict, allFileSize = OptionPackageDownloadMgr.instance:getCanDeleteDLCTypeRes(delDLCTypeList, true)
+
+		size2 = size1 + allFileSize
+	end
+
 	local sizeStr1 = size1 > 0 and HotUpdateMgr.fixSizeStr(size1) or "0KB"
 	local sizeStr2 = size2 > 0 and HotUpdateMgr.fixSizeStr(size2) or "0KB"
 

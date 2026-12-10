@@ -38,6 +38,7 @@ function CollegeRoleBaseViewContainer:buildScrollView()
 	local modelCls = self:getRoleListModelCls()
 	local model = modelCls and modelCls.New()
 
+	self._model = model
 	self._scrollView = LuaListScrollView.New(model, scrollParam)
 
 	return self._scrollView

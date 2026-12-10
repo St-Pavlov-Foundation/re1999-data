@@ -121,22 +121,24 @@ function SwitchMainUIShowView:_editableInitView()
 	gohelper.setActive(self._goactivity.gameObject, false)
 
 	self._imagesummonnews = self:getUserDataTb_()
+	self._tuziGoList = self:getUserDataTb_()
 
 	for _, skinId in pairs(MainUISwitchEnum.Skin) do
 		local newName = string.format("right/#btn_summon/%s/layout/#image_summonnew", skinId)
+		local tuziName = string.format("right/#btn_summon/%s/layout/#image_tuzi", skinId)
 		local new = gohelper.findChild(self.viewGO, newName)
 
 		table.insert(self._imagesummonnews, new)
+		table.insert(self._tuziGoList, gohelper.findChild(self.viewGO, tuziName))
 	end
 
 	self:initFreeTag()
 end
 
 function SwitchMainUIShowView:_isShowSummonReddot()
-	local isSummonUnlock = OpenModel.instance:isFuncBtnShow(OpenEnum.UnlockFunc.Summon)
-	local needReddot = SummonMainModel.instance:entryNeedReddot()
+	local state = self._entryTipState or SummonMainModel.instance:getEntryTipState()
 
-	return isSummonUnlock and needReddot
+	return state.showReddot
 end
 
 function SwitchMainUIShowView:initFreeTag()
@@ -144,6 +146,8 @@ function SwitchMainUIShowView:initFreeTag()
 	self._gosummonreddot = gohelper.findChild(self.viewGO, "right/#btn_summon/#go_summonreddot")
 	self._goSummonFreeOne = gohelper.findChild(self.viewGO, "right/#btn_summon/Tag/single")
 	self._goSummonFreeTen = gohelper.findChild(self.viewGO, "right/#btn_summon/Tag/ten")
+	self._goSummonCanget = gohelper.findChild(self.viewGO, "right/#btn_summon/Tag/canget")
+	self._goSummonCanopen = gohelper.findChild(self.viewGO, "right/#btn_summon/Tag/canopen")
 	self._summonFreeSingleTagList = self:getUserDataTb_()
 	self._summonFreeTenTagList = self:getUserDataTb_()
 
@@ -326,44 +330,37 @@ function SwitchMainUIShowView:_refreshSummonNewFlagStyle()
 end
 
 function SwitchMainUIShowView:_refreshSummonNewFlag()
+	local state = SummonMainModel.instance:getEntryTipState()
+
+	self._entryTipState = state
+
 	self:_refreshSummonNewFlagStyle()
-
-	local isSummonUnlock = OpenModel.instance:isFuncBtnShow(OpenEnum.UnlockFunc.Summon)
-	local needReddot = SummonMainModel.instance:entryNeedReddot()
-
 	self._summonreddot:refreshRedDot()
 
-	local hasFree, freeSinglePoolId = SummonMainModel.instance:entryHasFree()
-	local hasFree10Count, freeTenPoolId = SummonMainModel.instance:entryHasFree10Count()
-	local hasNew = SummonMainModel.instance:entryHasNew()
-	local hasCanget = SummonMainModel.instance:entryHasCanget()
-	local showNew = isSummonUnlock and not needReddot and not hasFree10Count and hasNew
+	self._entryTipState = nil
 
 	for _, new in ipairs(self._imagesummonnews) do
-		gohelper.setActive(new, showNew)
+		gohelper.setActive(new, state.showNew)
 	end
 
-	gohelper.setActive(self._goFreeTag, isSummonUnlock and (hasFree or hasFree10Count or hasCanget))
-	gohelper.setActive(self._goSummonFreeOne.gameObject, isSummonUnlock and hasFree and not hasFree10Count)
-	gohelper.setActive(self._goSummonFreeTen.gameObject, isSummonUnlock and hasFree10Count)
-	gohelper.setActive(self._goSummonCanget, isSummonUnlock and hasCanget and not hasFree and not hasFree10Count)
+	for _, go in ipairs(self._tuziGoList) do
+		gohelper.setActive(go, state.showRabbit)
+	end
 
-	if not isSummonUnlock or not hasFree and not hasFree10Count then
+	gohelper.setActive(self._goFreeTag, state.showTag)
+	gohelper.setActive(self._goSummonFreeOne.gameObject, state.showSingle)
+	gohelper.setActive(self._goSummonFreeTen.gameObject, state.showTen)
+	gohelper.setActive(self._goSummonCanget, state.showCanget)
+	gohelper.setActive(self._goSummonCanopen, state.showCanOpen)
+
+	if not state.showSingle and not state.showTen then
 		return
 	end
 
-	local showSingle = hasFree and not hasFree10Count
-	local poolId = showSingle and freeSinglePoolId or freeTenPoolId
-	local poolConfig = SummonConfig.instance:getSummonPool(poolId)
-	local tagStyleParam = string.splitToNumber(poolConfig.freeTagStyle, "#")
-	local styleId = showSingle and tagStyleParam[1] or tagStyleParam[2]
-
-	styleId = styleId or SummonEnum.DefaultTagStyle
-
-	local tagItemList = showSingle and self._summonFreeSingleTagList or self._summonFreeTenTagList
+	local tagItemList = state.showSingle and self._summonFreeSingleTagList or self._summonFreeTenTagList
 
 	for index, itemGo in ipairs(tagItemList) do
-		gohelper.setActive(itemGo, index == styleId)
+		gohelper.setActive(itemGo, index == state.tagStyleId)
 	end
 end
 

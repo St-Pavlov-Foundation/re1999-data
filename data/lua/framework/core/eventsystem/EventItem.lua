@@ -80,14 +80,7 @@ function EventItem:dispatch(...)
 	if not self.hasCbObj then
 		callWithCatch(self.callback, ...)
 	else
-		local args = ...
-		local len = args ~= nil and select("#", ...) or 0
-
-		if len > 0 then
-			_xpcall(self.callback, __G__TRACKBACK__, self.cbObjContainer.value, select(1, ...))
-		else
-			_xpcall(self.callback, __G__TRACKBACK__, self.cbObjContainer.value)
-		end
+		_xpcall(self.callback, __G__TRACKBACK__, self.cbObjContainer.value, ...)
 	end
 
 	return true

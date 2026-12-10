@@ -537,8 +537,18 @@ function WeatherComp:setReport(report)
 	end
 
 	self:changeLightEffectColor()
-	self:initRoleParam(self._curReport)
+
+	if self._isMain then
+		PlayerRpc.instance:sendGetRandomShowboardGroupsRequest(self._refreshMainHero, self)
+	else
+		self:_refreshMainHero()
+	end
+
 	self:startSwitchReport(self._prevReport, self._curReport)
+end
+
+function WeatherComp:_refreshMainHero()
+	self:initRoleParam(self._curReport)
 end
 
 function WeatherComp:getCurrReport()
@@ -1212,6 +1222,10 @@ function WeatherComp:getId(str)
 end
 
 function WeatherComp:initRoleParam(targetReport)
+	if not targetReport then
+		return
+	end
+
 	local heroId, skinId = CharacterSwitchListModel.instance:getMainHero(self._randomMainHero)
 
 	self._randomMainHero = false

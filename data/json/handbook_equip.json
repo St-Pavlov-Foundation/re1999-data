@@ -916,5 +916,23 @@
     "order": 0,
     "equipId": 1452,
     "desc": "阿莱夫心相"
+  },
+  {
+    "id": 4053,
+    "order": 0,
+    "equipId": 1453,
+    "desc": ""
+  },
+  {
+    "id": 4054,
+    "order": 0,
+    "equipId": 1454,
+    "desc": ""
+  },
+  {
+    "id": 5084,
+    "order": 0,
+    "equipId": 1582,
+    "desc": ""
   }
 ]

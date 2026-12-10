@@ -30,5 +30,7 @@ SettingsEvent.OnSetVoiceRoleFiltered = 503
 SettingsEvent.OnKeyMapChange = 601
 SettingsEvent.OnKeyTipsChange = 602
 SettingsEvent.OnChangeSelecetDelUnusedRes = 701
+SettingsEvent.OnChangeSelecetDeleteDLC = 702
+SettingsEvent.OnDLCBigTypeChange = 703
 
 return SettingsEvent

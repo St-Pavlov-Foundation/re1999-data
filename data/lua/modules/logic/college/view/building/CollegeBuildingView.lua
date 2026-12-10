@@ -86,6 +86,7 @@ function CollegeBuildingView:_realSwitchView()
 
 	gohelper.setActive(viewGO, true)
 	self:openExclusiveView(1, self._viewType, cls, viewGO, self.viewGO, self)
+	CollegeController.instance:dispatchEvent(CollegeEvent.BuildingViewTypeChange, self._viewType)
 end
 
 function CollegeBuildingView:refreshCost(upgradeCost)

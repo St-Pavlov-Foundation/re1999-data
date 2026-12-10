@@ -132,7 +132,7 @@
   {
     "heroId": 3070,
     "slotsId": 3070,
-    "facetsId": "307001"
+    "facetsId": "307001#307002"
   },
   {
     "heroId": 3081,
@@ -233,5 +233,10 @@
     "heroId": 3107,
     "slotsId": 3107,
     "facetsId": "310701"
+  },
+  {
+    "heroId": 3125,
+    "slotsId": 3125,
+    "facetsId": "312501"
   }
 ]

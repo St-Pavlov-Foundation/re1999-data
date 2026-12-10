@@ -346,6 +346,16 @@ function DungeonMapChapterLayout:setFocusItem(focusItemGo, tween)
 	end
 end
 
+function DungeonMapChapterLayout:setFocusEpisodeItemById(episodeId, tween)
+	local item = self._levelItemList[episodeId]
+
+	if not item then
+		return
+	end
+
+	self:setFocusEpisodeItem(item, tween)
+end
+
 function DungeonMapChapterLayout:setFocusEpisodeItem(item, tween)
 	local offsetX = -item.scrollContentPosX + self._constDungeonNormalPosX
 

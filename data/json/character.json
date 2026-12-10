@@ -42,7 +42,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3004,
@@ -87,7 +88,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3005,
@@ -132,7 +134,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3006,
@@ -177,7 +180,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3007,
@@ -213,8 +217,8 @@
     "actor": "——",
     "roleBirthday": "2/29",
     "trust": 0,
-    "birthdayBonus": "14#10074#1;14#10074#1",
-    "desc": "未锈铠将四年一度的生日设立为“骑士笑话节”，并希望借那些古老的笑话来重现骑士精神中反常的风趣与幽默。|未锈铠对于这顶生日花环十分感激，但希望明年能收到更加实用之物。噢，抱歉……下一次是四年之后。",
+    "birthdayBonus": "14#10074#1;14#10074#1;14#10074#1",
+    "desc": "未锈铠将四年一度的生日设立为“骑士笑话节”，并希望借那些古老的笑话来重现骑士精神中反常的风趣与幽默。|未锈铠对于这顶生日花环十分感激，但希望明年能收到更加实用之物。噢，抱歉……下一次是四年之后。|经过四年的压抑，今年的“骑士笑话节”气氛空前热烈！J骑着摩托给未锈铠送来了一整套摩托防锈保养套装。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "彬彬有礼的流浪骑士，知名骑士笑话爱好者，你最忠诚的朋友之一。",
     "mvskinId": 0,
@@ -222,7 +226,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3009,
@@ -267,7 +272,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3010,
@@ -312,7 +318,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3011,
@@ -357,7 +364,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3012,
@@ -402,7 +410,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3013,
@@ -447,7 +456,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3014,
@@ -492,7 +502,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3015,
@@ -537,7 +548,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3016,
@@ -573,8 +585,8 @@
     "actor": "——",
     "roleBirthday": "3/14",
     "trust": 0,
-    "birthdayBonus": "14#10087#1;14#10087#1;14#10087#1",
-    "desc": "在这一天，婴儿蓝梦境之中的朋友们，会为她献上最盛大的生日派对茶会。|巨大的蜂蜜蛋糕、盛满果浆的茶壶，还有一座挂满气球的粉红城堡，是兔子先生每年的固定筹备。|婴儿蓝不知道的是，当年的小贝丝也为她准备了一份小小的蛋糕——就在她的床头。",
+    "birthdayBonus": "14#10087#1;14#10087#1;14#10087#1;14#10087#1;14#10087#1",
+    "desc": "在这一天，婴儿蓝梦境之中的朋友们，会为她献上最盛大的生日派对茶会。|巨大的蜂蜜蛋糕、盛满果浆的茶壶，还有一座挂满气球的粉红城堡，是兔子先生每年的固定筹备。|婴儿蓝不知道的是，当年的小贝丝也为她准备了一份小小的蛋糕——就在她的床头。|佩施塔送给婴儿蓝一只小小的玩偶，在不陪婴儿蓝冒险的那些日子，它会忠诚地为她看管桌上的茶具。|今天，婴儿蓝决定来一场特殊的冒险：她要和维尔汀一起吃掉五个和她们一样高的蜂蜜浆果夹心巧克力蛋糕。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "徜徉于美梦的少女，仙境所爱的爱丽丝，你最悠闲的朋友之一。",
     "mvskinId": 0,
@@ -582,7 +594,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3017,
@@ -627,7 +640,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3018,
@@ -672,7 +686,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3020,
@@ -708,8 +723,8 @@
     "actor": "——",
     "roleBirthday": "2/9",
     "trust": 0,
-    "birthdayBonus": "14#10034#1;14#10034#1;14#10034#1",
-    "desc": "尽管上级非常清楚今天是柏林以东的生日，但他们从不会送上任何祝福。幸好，柏林以东对此并不在乎。|柏林以东聆听着一个女孩拆开礼物后惊喜的声音。她难以察觉地笑了，轻声地说：“祝你生日快乐，还有我自己。”|在这个时代，一份像样的礼物总会被当作违禁品处理。当然——阳光，野花，或是夜莺的歌唱，都可以成为最好的生日礼物。",
+    "birthdayBonus": "14#10034#1;14#10034#1;14#10034#1;14#10034#1;14#10034#1",
+    "desc": "尽管上级非常清楚今天是柏林以东的生日，但他们从不会送上任何祝福。幸好，柏林以东对此并不在乎。|柏林以东聆听着一个女孩拆开礼物后惊喜的声音。她难以察觉地笑了，轻声地说：“祝你生日快乐，还有我自己。”|在这个时代，一份像样的礼物总会被当作违禁品处理。当然——阳光，野花，或是夜莺的歌唱，都可以成为最好的生日礼物。|在电台的最后一次连线中，来电的听众为朋友唱了一曲《生日快乐歌》。柏林以东轻轻地跟着哼唱了全曲。窗外，星星明亮地闪烁着。|柏林以东今天收到了一份来自基金会的低优先级简报，当她有空阅读的时候已经是傍晚，而上面的命令是“生日快乐，放假一日”。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "并不沉默的监听员，深爱生活的理想主义者，你最擅长倾听的朋友之一。",
     "mvskinId": 0,
@@ -717,7 +732,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3022,
@@ -762,7 +778,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3023,
@@ -807,7 +824,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3024,
@@ -852,7 +870,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3025,
@@ -897,7 +916,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3026,
@@ -942,7 +962,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3027,
@@ -987,7 +1008,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3028,
@@ -1032,7 +1054,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3029,
@@ -1077,7 +1100,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "未上线"
   },
   {
     "id": 3030,
@@ -1122,7 +1146,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3031,
@@ -1167,7 +1192,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3032,
@@ -1212,7 +1238,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3033,
@@ -1248,8 +1275,8 @@
     "actor": "——",
     "roleBirthday": "3/12",
     "trust": 0,
-    "birthdayBonus": "14#10070#1;14#10070#1;14#10070#1",
-    "desc": "为表示对生日贺礼的答谢，TTT要告诉你一个小秘密：其实今天不是她的生日，而是万维网的诞生日！|TTT喜欢四处聆听那些为某人准备生日惊喜的秘密会议，她对此感到十分兴奋，并乐此不疲。|在发现自己没法吹灭生日蛋糕上的蜡烛后，TTT许下了生日愿望：希望能找回自己的身体。",
+    "birthdayBonus": "14#10070#1;14#10070#1;14#10070#1;14#10070#1;14#10070#1",
+    "desc": "为表示对生日贺礼的答谢，TTT要告诉你一个小秘密：其实今天不是她的生日，而是万维网的诞生日！|TTT喜欢四处聆听那些为某人准备生日惊喜的秘密会议，她对此感到十分兴奋，并乐此不疲。|在发现自己没法吹灭生日蛋糕上的蜡烛后，TTT许下了生日愿望：希望能找回自己的身体。|一个由电子代码构成的像素柠檬蛋糕——这是TTT收到过的最好的生日礼物。像素没有味道，也不会腐坏，她最后决定把它放在屏幕上展示一个月。|“我没办法翻动纸质书！你能给我一份电子版吗？”收到《汽车旅馆名册》的TTT说道，“没什么比本人不能拆封的生日礼物更令人好奇的了！”",
     "useDesc": "",
     "desc2": "",
     "mvskinId": 0,
@@ -1257,7 +1284,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3034,
@@ -1302,7 +1330,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3035,
@@ -1347,7 +1376,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3036,
@@ -1392,7 +1422,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3037,
@@ -1437,7 +1468,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3038,
@@ -1482,7 +1514,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3039,
@@ -1527,7 +1560,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3040,
@@ -1572,7 +1606,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3041,
@@ -1617,7 +1652,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3042,
@@ -1662,7 +1698,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3043,
@@ -1707,7 +1744,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3044,
@@ -1752,7 +1790,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3045,
@@ -1797,7 +1836,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3046,
@@ -1842,7 +1882,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3047,
@@ -1887,7 +1928,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3048,
@@ -1932,7 +1974,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3049,
@@ -1977,7 +2020,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3050,
@@ -2022,7 +2066,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3051,
@@ -2067,7 +2112,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3052,
@@ -2112,7 +2158,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3053,
@@ -2157,7 +2204,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.2"
   },
   {
     "id": 3054,
@@ -2193,8 +2241,8 @@
     "actor": "——",
     "roleBirthday": "2/5",
     "trust": 0,
-    "birthdayBonus": "14#10085#1;14#10085#1;14#10085#1",
-    "desc": "本日快讯：《Headonion》首席记者于家中突然收到洋葱头样式蛋糕，疑似为电视台的有心准备。据悉，当事人对此毫无心理准备。|出于职业道德，洋葱头不能把自己的生日作为栏目头条。当然，她并不将此视为遗憾。|每天都有许多真相等待着洋葱头的挖掘，即使是生命中独一无二的这一天也不例外。",
+    "birthdayBonus": "14#10085#1;14#10085#1;14#10085#1;14#10085#1;14#10085#1",
+    "desc": "本日快讯：《Headonion》首席记者于家中突然收到洋葱头样式蛋糕，疑似为电视台的有心准备。据悉，当事人对此毫无心理准备。|出于职业道德，洋葱头不能把自己的生日作为栏目头条。当然，她并不将此视为遗憾。|每天都有许多真相等待着洋葱头的挖掘，即使是生命中独一无二的这一天也不例外。|今日，洋葱头追寻着线索一路挖掘，最终在箱中找到了一个专属于她的生日蛋糕。|新闻是对真相的报道，那新闻学能够帮助我们抵达真相吗？这是洋葱头今日收到一本《新闻学概要》后的思考。",
     "useDesc": "",
     "desc2": "",
     "mvskinId": 0,
@@ -2202,7 +2250,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3055,
@@ -2247,7 +2296,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3056,
@@ -2292,7 +2342,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.2"
   },
   {
     "id": 3057,
@@ -2337,7 +2388,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3058,
@@ -2382,7 +2434,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3059,
@@ -2427,7 +2480,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.0"
   },
   {
     "id": 3060,
@@ -2472,7 +2526,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.2"
   },
   {
     "id": 3061,
@@ -2517,7 +2572,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.2"
   },
   {
     "id": 3062,
@@ -2553,8 +2609,8 @@
     "actor": "——",
     "roleBirthday": "3/20",
     "trust": 0,
-    "birthdayBonus": "14#10055#1;14#10055#1;14#10055#1",
-    "desc": "梅兰妮为今天准备了6套不同的生日计划，并希望在同时完成后拿下至少4个A+。|猜测艾西老师为她准备的惊喜是每年生日会上的保留节目，毫无意外地，她再次翻出了让梅兰妮十分意外的礼物。|只要是想要得到之物，梅兰妮总能轻而易举地得到。唯独这一天，她希望得到别人主动赠予之物。",
+    "birthdayBonus": "14#10055#1;14#10055#1;14#10055#1;14#10055#1;14#10055#1",
+    "desc": "梅兰妮为今天准备了6套不同的生日计划，并希望在同时完成后拿下至少4个A+。|猜测艾西老师为她准备的惊喜是每年生日会上的保留节目，毫无意外地，她再次翻出了让梅兰妮十分意外的礼物。|只要是想要得到之物，梅兰妮总能轻而易举地得到。唯独这一天，她希望得到别人主动赠予之物。|艾西老师拿走了梅兰妮为自己准备好的生日礼物，又给她换了一个更加出乎意料的“礼物”：一个蛋糕造型的烟雾彩弹。|\n伊芙琳为大家筹办的密室生日派对提供了一个绝妙“安保”点子，对梅兰妮来说，没什么比这个新谜题更好的生日礼物了。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "天马行空的国际大盗，一丝不苟的优等生，你最富计划性的朋友之一。",
     "mvskinId": 0,
@@ -2562,7 +2618,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3063,
@@ -2607,7 +2664,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.1"
   },
   {
     "id": 3064,
@@ -2643,8 +2701,8 @@
     "actor": "——",
     "roleBirthday": "2/15",
     "trust": 0,
-    "birthdayBonus": "14#10072#1;14#10072#1;14#10072#1",
-    "desc": "情人节的第二天，伦敦街头总会出现一些令人瞠目结舌的街头涂鸦。伦敦警方认为这并非巧合，也许与某种社会猎奇心理有关。|2月15日，挖掘艺术迎来了属于他的重大节日。他迈上街头，向路过的所有行人致意，而后，他收下祝福，以及对新艺术的惯常拒意。|这场如期而至的烟花秀已经成为了伦敦市民的一种期待。无论你是在大本钟旁还是伦敦桥上，都不要太过惊讶。",
+    "birthdayBonus": "14#10072#1;14#10072#1;14#10072#1;14#10072#1;14#10072#1",
+    "desc": "情人节的第二天，伦敦街头总会出现一些令人瞠目结舌的街头涂鸦。伦敦警方认为这并非巧合，也许与某种社会猎奇心理有关。|2月15日，挖掘艺术迎来了属于他的重大节日。他迈上街头，向路过的所有行人致意，而后，他收下祝福，以及对新艺术的惯常拒意。|这场如期而至的烟花秀已经成为了伦敦市民的一种期待。无论你是在大本钟旁还是伦敦桥上，都不要太过惊讶。|派对气球被一个个扎破，挖掘艺术意外发现每一个扎破的气球中都掉下了一张小纸条，上面用涂鸦画满了祝福。|皮克勒斯将一颗棒球推给了挖掘艺术。这或许是一种新艺术的载体，也可能是一份富含哲学与祝福的礼物。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "反叛传统的艺术家，爱、灵感与泡泡的传播者，你最有艺术气质的朋友之一。",
     "mvskinId": 0,
@@ -2652,7 +2710,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 9998,
@@ -2697,7 +2756,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "未上线"
   },
   {
     "id": 3070,
@@ -2742,7 +2802,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.3"
   },
   {
     "id": 3071,
@@ -2787,7 +2848,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.3"
   },
   {
     "id": 3072,
@@ -2799,7 +2861,7 @@
     "dmgType": 1,
     "gender": 1,
     "battleTag": "101#108#117",
-    "equipRec": "1512#1568",
+    "equipRec": "1512",
     "rank": 1,
     "uniqueSkill_point": "0#5",
     "deviceId": 0,
@@ -2823,8 +2885,8 @@
     "actor": "——",
     "roleBirthday": "3/22",
     "trust": 0,
-    "birthdayBonus": "14#11226#1;14#11226#1;14#11226#1",
-    "desc": "多年以前的今天，老萨满为年少的鬃毛沙砾戴上面具。他跳了一天一夜的舞，那是他第一次感知到面具中的灵魂。|在修行中，鬃毛沙砾曾被肆虐的暴风雪困于山谷间。当清晨到来，第一缕阳光让雪变得晶莹剔透时，他忽然想起：那是他成年的第一天。|结束隐居修行后，鬃毛沙砾开始为自己筹备简单的生日会，并总是大大咧咧地向大家索要糖果作为礼物。",
+    "birthdayBonus": "14#11226#1;14#11226#1;14#11226#1;14#11226#1;14#11226#1",
+    "desc": "多年以前的今天，老萨满为年少的鬃毛沙砾戴上面具。他跳了一天一夜的舞，那是他第一次感知到面具中的灵魂。|在修行中，鬃毛沙砾曾被肆虐的暴风雪困于山谷间。当清晨到来，第一缕阳光让雪变得晶莹剔透时，他忽然想起：那是他成年的第一天。|结束隐居修行后，鬃毛沙砾开始为自己筹备简单的生日会，并总是大大咧咧地向大家索要糖果作为礼物。|铅玻璃送给鬃毛沙砾一副纸做的面具，鬃毛沙砾戴着它为在场的孩子们跳了一支祈福的舞蹈。在这个本应收获祝福的日子里，他慷慨地给予了其他人祝福。|在这特殊的一天，鬃毛沙砾决定换一个庆祝方式：他为那些曾与他一起起舞的生灵们准备了一份大餐。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "自融雪山麓而来的旅者，与过去挥别的萨满传人，你最豁达的朋友之一。",
     "mvskinId": 0,
@@ -2832,7 +2894,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3066,
@@ -2877,7 +2940,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.4"
   },
   {
     "id": 3079,
@@ -2913,8 +2977,8 @@
     "actor": "——",
     "roleBirthday": "2/13",
     "trust": 0,
-    "birthdayBonus": "14#17213#1;14#17213#1;14#17213#1",
-    "desc": "6从未向他人透露过今天是自己的生日。他因此得以如同往日一般地走过沙滩，来到自己的办公室。|6早已在“启示”中见证过无数次的生日，里面满是嘈杂的声音与熙熙攘攘的人群……他因此从未期待过这一日。|6在自己房间的门口见到了一份别出心裁的礼物——一份记录了薯条烹饪方式的食谱，这恐怕是某只海鸥带来的“礼物”。",
+    "birthdayBonus": "14#17213#1;14#17213#1;14#17213#1;14#17213#1;14#17213#1",
+    "desc": "6从未向他人透露过今天是自己的生日。他因此得以如同往日一般地走过沙滩，来到自己的办公室。|6早已在“启示”中见证过无数次的生日，里面满是嘈杂的声音与熙熙攘攘的人群……他因此从未期待过这一日。|6在自己房间的门口见到了一份别出心裁的礼物——一份记录了薯条烹饪方式的食谱，这恐怕是某只海鸥带来的“礼物”。|今日的海浪带来了一个小木盒。或许大海用某种方式得知了6的生日。|6在今日所做的，仅仅是坐在岸边思考关于海岛的未来。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "维持平衡的完全数，阿派朗学派的领导者，你最平静的朋友之一。",
     "mvskinId": 0,
@@ -2922,7 +2986,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3073,
@@ -2967,7 +3032,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.5"
   },
   {
     "id": 3074,
@@ -3012,7 +3078,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.5"
   },
   {
     "id": 3075,
@@ -3057,7 +3124,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.5"
   },
   {
     "id": 3076,
@@ -3102,7 +3170,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.5"
   },
   {
     "id": 3082,
@@ -3138,8 +3207,8 @@
     "actor": "——",
     "roleBirthday": "3/4",
     "trust": 0,
-    "birthdayBonus": "14#31177#1;14#31177#1;14#31177#1",
-    "desc": "为防止家人们在“筹备惊喜”上造成过多意外支出，小叶尼塞总是提前安排妥当——宴请、佣金，以及一件赠予妹妹的新衣。|“第一次在陌生的城市度过了生日。不需要交际话术，不需要身份顾虑，只需独自享受夜晚。这很好。”此句摘录自某旅行手记，某页。|在诸多河流交汇之处，小叶尼塞从中读出了共通的方向。道路，未来，以及往后的今日。",
+    "birthdayBonus": "14#31177#1;14#31177#1;14#31177#1;14#31177#1;14#31177#1",
+    "desc": "为防止家人们在“筹备惊喜”上造成过多意外支出，小叶尼塞总是提前安排妥当——宴请、佣金，以及一件赠予妹妹的新衣。|“第一次在陌生的城市度过了生日。不需要交际话术，不需要身份顾虑，只需独自享受夜晚。这很好。”此句摘录自某旅行手记，某页。|在诸多河流交汇之处，小叶尼塞从中读出了共通的方向。道路，未来，以及往后的今日。|小叶尼塞如往常一般沿着荒原的河流散步，在河水的尽头，她收到了来自朋友们的“生日祝福”：许多堆在一起的漂流瓶，还有栖身于漂流瓶中的、祝福的话语。|维拉送给小叶尼塞一幅画着河流与石滩的蜡笔画，小叶尼塞望着画中的河流，指尖仿佛又感受到故乡河水冰冷的温度。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "背离家族的少女，看似淡薄的保护者，你最果决的朋友之一。",
     "mvskinId": 0,
@@ -3147,7 +3216,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3083,
@@ -3183,8 +3253,8 @@
     "actor": "——",
     "roleBirthday": "2/10",
     "trust": 0,
-    "birthdayBonus": "14#31176#1;14#31176#1;14#31176#1",
-    "desc": "面对司辰的询问，曲娘毫无根据，却如此笃定：一年之伊始，理应是身为“祥瑞”的自己诞生的日子才是。|为便于和伙伴们共度，曲娘将初次在箱中庆生的日子沿用了下来。因此，往日酒坊不见明火，今夜则烛火通明，楼阁敞亮。木头小人远远地躲在阴凉处，打着曾经沛城街坊给女孩子庆贺生辰的拍子。|荒原的客人们聚集于此，为酒坊敬上一盏屠苏。眼前的一幕让曲娘忆起往年今日：打烊后，许娘子总会端出为她备好的五辛盘。",
+    "birthdayBonus": "14#31176#1;14#31176#1;14#31176#1;14#31176#1;14#31176#1",
+    "desc": "面对司辰的询问，曲娘毫无根据，却如此笃定：一年之伊始，理应是身为“祥瑞”的自己诞生的日子才是。|为便于和伙伴们共度，曲娘将初次在箱中庆生的日子沿用了下来。因此，往日酒坊不见明火，今夜则烛火通明，楼阁敞亮。木头小人远远地躲在阴凉处，打着曾经沛城街坊给女孩子庆贺生辰的拍子。|荒原的客人们聚集于此，为酒坊敬上一盏屠苏。眼前的一幕让曲娘忆起往年今日：打烊后，许娘子总会端出为她备好的五辛盘。|曲娘一人坐在楼梯上，刚刚结束的生日宴上，她收到了许多祝福。她看着月亮倒映在盏中，不知道这月亮会不会也映在沛城的护城河上。|曲娘今天扬言要在宴会换上大盏，而附和她的只有红弩箭。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "热心勤勉的酒坊娘子，竭力回应期许的少女，你最纯质的朋友之一。",
     "mvskinId": 308302,
@@ -3192,7 +3262,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3084,
@@ -3237,7 +3308,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.6"
   },
   {
     "id": 3065,
@@ -3282,7 +3354,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.7"
   },
   {
     "id": 3081,
@@ -3327,7 +3400,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.7"
   },
   {
     "id": 3077,
@@ -3372,7 +3446,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.8"
   },
   {
     "id": 3078,
@@ -3417,7 +3492,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.8"
   },
   {
     "id": 3087,
@@ -3462,7 +3538,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.8"
   },
   {
     "id": 3086,
@@ -3507,7 +3584,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.9"
   },
   {
     "id": 3088,
@@ -3552,7 +3630,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.9"
   },
   {
     "id": 3080,
@@ -3597,7 +3676,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.9"
   },
   {
     "id": 3091,
@@ -3642,7 +3722,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v1.9"
   },
   {
     "id": 3094,
@@ -3687,7 +3768,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.0"
   },
   {
     "id": 3095,
@@ -3723,8 +3805,8 @@
     "actor": "——",
     "roleBirthday": "2/18",
     "trust": 0,
-    "birthdayBonus": "14#34406#1;14#34406#1;14#34406#1",
-    "desc": "环状水星不会特意记住这个日子，她并不按照日历来行动。但她也总会在各个地方看到日期，比如一页从窗户中飞出来，一直落到她脚边的日历纸。|环状水星随着溪流中的一片落叶走了很远，那片叶子顺着水流起伏回旋。在叶子沉入湖泊、她抬起头时，扎营在湖边的一家人热情地请她吃了一串烤鱼。|这天先是小雨，再是艳阳，沿着公路行走的环状水星没能及时躲雨，她只是沿着这蜿蜒的道路继续前行。在搭到车时，她已经和沥青一同晾干了自己。",
+    "birthdayBonus": "14#34406#1;14#34406#1;14#34406#1;14#34406#1;14#34406#1",
+    "desc": "环状水星不会特意记住这个日子，她并不按照日历来行动。但她也总会在各个地方看到日期，比如一页从窗户中飞出来，一直落到她脚边的日历纸。|环状水星随着溪流中的一片落叶走了很远，那片叶子顺着水流起伏回旋。在叶子沉入湖泊、她抬起头时，扎营在湖边的一家人热情地请她吃了一串烤鱼。|这天先是小雨，再是艳阳，沿着公路行走的环状水星没能及时躲雨，她只是沿着这蜿蜒的道路继续前行。在搭到车时，她已经和沥青一同晾干了自己。|环状水星沿着公路前行，一路上她遇到了许多人——他们每一位都为远行赋予了各种意义，或自由或反抗。行至夜晚，她特地找了一个路边的避风处，架起了小小篝火，看夜晚的星星。|在高速公路的尽头，环状水星从加油站买了一块曲奇和一盒火柴。毕竟礼物不必刻意用彩纸包裹，蜡烛也不必五彩斑斓。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "随心启程的流浪者，应时而停的疗愈师，你最自由的朋友之一。",
     "mvskinId": 0,
@@ -3732,7 +3814,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3096,
@@ -3777,7 +3860,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.0"
   },
   {
     "id": 3097,
@@ -3822,7 +3906,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.1"
   },
   {
     "id": 3098,
@@ -3867,7 +3952,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.1"
   },
   {
     "id": 3099,
@@ -3912,7 +3998,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.1"
   },
   {
     "id": 3100,
@@ -3957,7 +4044,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.2"
   },
   {
     "id": 3101,
@@ -4002,7 +4090,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.2"
   },
   {
     "id": 3102,
@@ -4047,7 +4136,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.2"
   },
   {
     "id": 3103,
@@ -4092,7 +4182,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.2"
   },
   {
     "id": 3104,
@@ -4137,7 +4228,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.3"
   },
   {
     "id": 3105,
@@ -4182,7 +4274,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.3"
   },
   {
     "id": 3106,
@@ -4227,7 +4320,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.3"
   },
   {
     "id": 3108,
@@ -4272,7 +4366,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.4"
   },
   {
     "id": 3109,
@@ -4317,7 +4412,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.4"
   },
   {
     "id": 3110,
@@ -4362,7 +4458,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.5"
   },
   {
     "id": 3111,
@@ -4398,8 +4495,8 @@
     "actor": "——",
     "roleBirthday": "2/14",
     "trust": 0,
-    "birthdayBonus": "14#46436#1;14#46436#1;14#46436#1",
-    "desc": "演员们偷偷为菲林士多准备了惊喜派对，但他们并不知道一切早已被她架好的摄像机拍摄了下来。而这段录像将为她新的实验电影奠定弥足珍贵的真实性。|空脑袋在送蛋糕途中，误入菲林士多的恐怖片拍摄现场，被吓晕了过去。因为这完美的一幕，当日，菲林士多郑重邀请了空脑袋作为“尖叫女王”参演。|梁月在外勤任务中，为菲林士多带回了遗留的《神秘警探C07》的初版胶片。这晚，她重温了一遍自己的作品，直到沉沉睡去。",
+    "birthdayBonus": "14#46436#1;14#46436#1;14#46436#1;14#46436#1;14#46436#1",
+    "desc": "演员们偷偷为菲林士多准备了惊喜派对，但他们并不知道一切早已被她架好的摄像机拍摄了下来。而这段录像将为她新的实验电影奠定弥足珍贵的真实性。|空脑袋在送蛋糕途中，误入菲林士多的恐怖片拍摄现场，被吓晕了过去。因为这完美的一幕，当日，菲林士多郑重邀请了空脑袋作为“尖叫女王”参演。|梁月在外勤任务中，为菲林士多带回了遗留的《神秘警探C07》的初版胶片。这晚，她重温了一遍自己的作品，直到沉沉睡去。|在今日的拍摄中，菲林士多对生日派对的镜头进行了11次补拍，补拍所使用的道具包括她刚收到的生日礼物。|菲林士多对过往生日印象最深的一次，是她们三人在街边吃清水打边炉。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "编织故事的创作者，以摄像与调度艺术俘获观众的导演，你最善于玩弄光影的朋友之一。",
     "mvskinId": 0,
@@ -4407,7 +4504,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3112,
@@ -4452,7 +4550,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.5"
   },
   {
     "id": 3114,
@@ -4497,7 +4596,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.6"
   },
   {
     "id": 3113,
@@ -4533,8 +4633,8 @@
     "actor": "——",
     "roleBirthday": "2/28",
     "trust": 0,
-    "birthdayBonus": "14#52216#1;14#52216#1;14#52216#1",
-    "desc": "阿莱夫使用独特的符号给所有日期分类，但他从未将某个日子与自己对应起来。今天的符号是“护眼罩”，或许只有他明白其中意义。|自喝下那瓶禁忌的魔药后，阿莱夫记得度过的每一分钟，数年前的记忆与今日的一样清晰，如同困在过于漫长的一日里。但在他已模糊的、不再重要的“昨日”里，他也曾享受过庆生宴上的音乐、舞蹈和食物。|阿莱夫没有“寻常”这一概念，即便如此，今日对这位顾问来说也称得上特殊——他第一次面对如此多的、关于他自身的问询。他依旧为所有问题作出了解答，虽然就结果而言，这些友善的好奇心并未全部得到满足。",
+    "birthdayBonus": "14#52216#1;14#52216#1;14#52216#1;14#52216#1;14#52216#1",
+    "desc": "阿莱夫使用独特的符号给所有日期分类，但他从未将某个日子与自己对应起来。今天的符号是“护眼罩”，或许只有他明白其中意义。|自喝下那瓶禁忌的魔药后，阿莱夫记得度过的每一分钟，数年前的记忆与今日的一样清晰，如同困在过于漫长的一日里。但在他已模糊的、不再重要的“昨日”里，他也曾享受过庆生宴上的音乐、舞蹈和食物。|阿莱夫没有“寻常”这一概念，即便如此，今日对这位顾问来说也称得上特殊——他第一次面对如此多的、关于他自身的问询。他依旧为所有问题作出了解答，虽然就结果而言，这些友善的好奇心并未全部得到满足。|一成不变的房间中，微弱的火光自寂静的纯白幽幽亮起。在阿莱夫看清楚黑色工服女子所携带的蛋糕之前，他以为对方终于要把他的房间点燃了。|理想家收到了一封秘密邮件，希望他能加入为阿莱夫庆生的演出。在阿莱夫的默许下，帕拉塞尔苏斯、扎伊尔、理想家、梅林都轮流参加了箱中乐队的排练。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此人类伙伴。",
     "desc2": "觉察万象的超忆症顾问，步入混沌的现实囚徒，你最矛盾的朋友之一。",
     "mvskinId": 0,
@@ -4542,7 +4642,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3116,
@@ -4587,7 +4688,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.7"
   },
   {
     "id": 3117,
@@ -4632,7 +4734,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.7"
   },
   {
     "id": 3118,
@@ -4677,7 +4780,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.7"
   },
   {
     "id": 3107,
@@ -4722,7 +4826,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.8"
   },
   {
     "id": 3115,
@@ -4767,7 +4872,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.8"
   },
   {
     "id": 3120,
@@ -4803,8 +4909,8 @@
     "actor": "——",
     "roleBirthday": "2/16",
     "trust": 0,
-    "birthdayBonus": "14#55011#1;14#55011#1;14#55011#1",
-    "desc": "诺谛卡颤颤巍巍地把温度计插进了浓稠的番茄罐头里，雪地反射的光点亮了金属探头。她眨眨眼，小耳朵虫便为她用家乡语言唱了一首“生日快乐”。|诺谛卡发出第一声啼哭的那天，那年长达三个月的极夜结束了。“我们的小探险家看见了地母的光。”|孩子们围坐在诺谛卡身边，试着用从诺谛卡身上垂落的长绳编织霍夫曼结。在诺谛卡也全神贯注编织的时候，一顶象征祝福的花冠落在了她的头上。",
+    "birthdayBonus": "14#55011#1;14#55011#1;14#55011#1;14#55011#1;14#55011#1",
+    "desc": "诺谛卡颤颤巍巍地把温度计插进了浓稠的番茄罐头里，雪地反射的光点亮了金属探头。她眨眨眼，小耳朵虫便为她用家乡语言唱了一首“生日快乐”。|诺谛卡发出第一声啼哭的那天，那年长达三个月的极夜结束了。“我们的小探险家看见了地母的光。”|孩子们围坐在诺谛卡身边，试着用从诺谛卡身上垂落的长绳编织霍夫曼结。在诺谛卡也全神贯注编织的时候，一顶象征祝福的花冠落在了她的头上。|今日诺谛卡收到了一份报销单，上面写着她这个月不小心碰碎的器物都以“日常损耗”的名义报销了。她险些以为这是自己的生日礼物——但很快，她就在翅膀下发现了真正的礼物。|诺谛卡再一次在自己生日的这天看到了极光，她说那是来自地母的祝福，也是她今年的礼物。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "醉心于未知的少女，脱胎于炼狱的“神话”，你最靠近神话的朋友之一。",
     "mvskinId": 312002,
@@ -4812,7 +4918,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3121,
@@ -4857,7 +4964,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v2.8"
   },
   {
     "id": 3126,
@@ -4902,7 +5010,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.0"
   },
   {
     "id": 3128,
@@ -4947,7 +5056,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.0"
   },
   {
     "id": 3122,
@@ -4992,7 +5102,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.0.5"
   },
   {
     "id": 3123,
@@ -5037,7 +5148,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.0.5"
   },
   {
     "id": 3124,
@@ -5082,7 +5194,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.0.5"
   },
   {
     "id": 3125,
@@ -5127,7 +5240,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.1"
   },
   {
     "id": 3132,
@@ -5172,7 +5286,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.1"
   },
   {
     "id": 3134,
@@ -5217,7 +5332,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.2"
   },
   {
     "id": 3135,
@@ -5262,7 +5378,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.2"
   },
   {
     "id": 3127,
@@ -5307,7 +5424,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.3"
   },
   {
     "id": 3092,
@@ -5343,8 +5461,8 @@
     "actor": "——",
     "roleBirthday": "2/23",
     "trust": 0,
-    "birthdayBonus": "14#72075#1;14#72075#1;14#72075#1",
-    "desc": "伊戈尔仍然记得那一天。他庆幸自己正身穿军装，笔直地站在第一排。与他年纪相仿的青年们纷纷走上街头，为一段象征着保卫与牺牲的历史振臂高呼。没有人记得那天是他的生日，但他很感谢那束来自民众代表的献花。|伊戈尔将莫莉德尔赠送的新手记本放入木盒，那儿静静地躺着来自战友和孩子们的信件与贺卡。他的视线最后停留在一枚画有骰子涂鸦的子弹壳挂坠上。一份时间久远的礼物，他想。|托勒密与莫莉德尔试着为父亲秘密筹划一场营地晚宴，而追随狮鹫军的骑兵们提议按他们家乡的方式来办。伊戈尔盛情难却，在恰西克刀舞的对决中赢得了老兵们的喝彩，并罕见地唱了一段富有年代感的民歌。",
+    "birthdayBonus": "14#72075#1;14#72075#1;14#72075#1;14#72075#1;14#72075#1",
+    "desc": "伊戈尔仍然记得那一天。他庆幸自己正身穿军装，笔直地站在第一排。与他年纪相仿的青年们纷纷走上街头，为一段象征着保卫与牺牲的历史振臂高呼。没有人记得那天是他的生日，但他很感谢那束来自民众代表的献花。|伊戈尔将莫莉德尔赠送的新手记本放入木盒，那儿静静地躺着来自战友和孩子们的信件与贺卡。他的视线最后停留在一枚画有骰子涂鸦的子弹壳挂坠上。一份时间久远的礼物，他想。|托勒密与莫莉德尔试着为父亲秘密筹划一场营地晚宴，而追随狮鹫军的骑兵们提议按他们家乡的方式来办。伊戈尔盛情难却，在恰西克刀舞的对决中赢得了老兵们的喝彩，并罕见地唱了一段富有年代感的民歌。|今日，伊戈尔的桌子上放着一个小盒，他以为是莫莉德尔赠送的礼物，却被告知不是。而莫莉德尔则委婉地提醒他，自己曾见过妹妹蹑手蹑脚地出没在周围。|狮鹫军的骑兵今天都没有任务，一切训练如日常，直到伊戈尔发现今天的午餐后勤班组多宰了一只羊。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "狮鹫军的总指挥官与领袖，于“暴雨”中艰难跋涉的战略家，你最具战争经验的朋友之一。",
     "mvskinId": 0,
@@ -5352,7 +5470,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3141,
@@ -5397,7 +5516,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.4"
   },
   {
     "id": 3137,
@@ -5442,7 +5562,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.4"
   },
   {
     "id": 3138,
@@ -5487,7 +5608,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.4"
   },
   {
     "id": 3139,
@@ -5532,7 +5654,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.5"
   },
   {
     "id": 3142,
@@ -5577,7 +5700,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.5"
   },
   {
     "id": 3136,
@@ -5622,7 +5746,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.5"
   },
   {
     "id": 3143,
@@ -5667,7 +5792,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.6"
   },
   {
     "id": 3146,
@@ -5703,8 +5829,8 @@
     "actor": "——",
     "roleBirthday": "3/1",
     "trust": 0,
-    "birthdayBonus": "14#83122#1;14#83122#1;14#83122#1",
-    "desc": "小瑞安侬在今天端出了一盆清水，点燃了一支熏香，换上了洁净的衣物，然后向着水面汇报了一整年的生活经历。|小瑞安侬收到了一个尘酿鹰造型的草莓果酱夹心蛋糕。她满怀欣喜地将其从中间切开并大口享用，一旁年幼的尘酿鹰因此受到了惊吓。|小瑞安侬在生日派对上意外念错神秘术，导致在场的宾客都得到了前卫发型。星锑则趁势播放起了吉米·亨德里克斯的专辑。",
+    "birthdayBonus": "14#83122#1;14#83122#1;14#83122#1;14#83122#1;14#83122#1",
+    "desc": "小瑞安侬在今天端出了一盆清水，点燃了一支熏香，换上了洁净的衣物，然后向着水面汇报了一整年的生活经历。|小瑞安侬收到了一个尘酿鹰造型的草莓果酱夹心蛋糕。她满怀欣喜地将其从中间切开并大口享用，一旁年幼的尘酿鹰因此受到了惊吓。|小瑞安侬在生日派对上意外念错神秘术，导致在场的宾客都得到了前卫发型。星锑则趁势播放起了吉米·亨德里克斯的专辑。|直到小瑞安侬的生日派对结束，纸信圈儿和野树莓也没有找到被尘酿鹰藏起来的生日蛋糕。|零点的钟声刚刚敲响，小瑞安侬就收到了第一份礼物。那是一支崭新的鸟哨，还有一张家乡的照片。她盯着照片里曾经无比熟悉的村庄看了一会儿，便将照片收了起来。",
     "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
     "desc2": "积极避世的女巫，珍兽的灵魂挚友，你在关键时刻最靠谱的朋友之一。",
     "mvskinId": 314602,
@@ -5712,7 +5838,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": ""
   },
   {
     "id": 3147,
@@ -5757,7 +5884,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.7"
   },
   {
     "id": 3154,
@@ -5802,7 +5930,8 @@
     "statShare": 3006,
     "isSP": true,
     "spName": "银装",
-    "oriHeroId": 3006
+    "oriHeroId": 3006,
+    "version": "v3.7"
   },
   {
     "id": 3144,
@@ -5847,7 +5976,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.7"
   },
   {
     "id": 3145,
@@ -5892,7 +6022,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.8"
   },
   {
     "id": 3140,
@@ -5937,7 +6068,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.8"
   },
   {
     "id": 3149,
@@ -5982,7 +6114,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.8.5"
   },
   {
     "id": 3151,
@@ -6027,7 +6160,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.8.5"
   },
   {
     "id": 3156,
@@ -6072,7 +6206,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.9"
   },
   {
     "id": 3157,
@@ -6117,7 +6252,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v3.9"
   },
   {
     "id": 3155,
@@ -6162,7 +6298,8 @@
     "statShare": 3004,
     "isSP": true,
     "spName": "狩勋女巫",
-    "oriHeroId": 3004
+    "oriHeroId": 3004,
+    "version": "v4.0"
   },
   {
     "id": 3158,
@@ -6207,7 +6344,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v4.0"
   },
   {
     "id": 3163,
@@ -6252,7 +6390,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v4.0"
   },
   {
     "id": 3999,
@@ -6297,7 +6436,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "未上线"
   },
   {
     "id": 3159,
@@ -6342,7 +6482,8 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v4.1"
   },
   {
     "id": 3160,
@@ -6387,6 +6528,145 @@
     "statShare": 0,
     "isSP": false,
     "spName": "",
-    "oriHeroId": 0
+    "oriHeroId": 0,
+    "version": "v4.1"
+  },
+  {
+    "id": 3161,
+    "name": "爱丝琳",
+    "initials": "A",
+    "skinId": 316101,
+    "career": 5,
+    "rare": 5,
+    "dmgType": 1,
+    "gender": 2,
+    "battleTag": "102#111",
+    "equipRec": "1582",
+    "rank": 1,
+    "uniqueSkill_point": "0#5",
+    "deviceId": 0,
+    "qteGroupId": 0,
+    "powerMax": "",
+    "ai": 5,
+    "firstItem": "",
+    "duplicateItem": "1#133161#1",
+    "duplicateItemSpecial": "2#11#12",
+    "duplicateItem2": "2#11#28|1#780001#10",
+    "skill": "1#31610111#31610112#31610113|2#31610121#31610122#31610123",
+    "exSkill": 31610131,
+    "resistance": 0,
+    "school": 0,
+    "characterTag": "",
+    "nameEng": "Aisling",
+    "signature": "3161",
+    "photoFrameBg": 0,
+    "isOnline": "1",
+    "heroType": 4,
+    "actor": "——",
+    "roleBirthday": "6/21",
+    "trust": 0,
+    "birthdayBonus": "14#100111#1;14#100111#1;14#100111#1",
+    "desc": "刚刚步入世界的梦魇们商量好了许多事，其中也包括“如何决定生日”。在爱丝琳的执意要求下，他们决定挑选不同的日子，这样就能庆祝两次。她选择了真正学会与人间相处的那天。|驱车二十六小时，将它随机赠送给一位路人，再变成鸟儿飞越山谷，这次生日旅行的终点是世界角落的某个安静小岛。爱丝琳坐在岛上唯一的餐馆里，在餐巾纸上歪歪扭扭地记下了眼前食物的名称：水饺。|遵循学会里的习惯，爱丝琳不会主动吹熄生日蜡烛。她决定带着其中一支开始今年的旅行，并从海水、风，以及其他更多意外中保护它。这或许是头一支与象群和企鹅都合过影的蜡烛。",
+    "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
+    "desc2": "享受自由的梦魇，双生子中更渴望触碰世界的那个，你最乐于把玩“现实”的朋友之一。",
+    "mvskinId": 0,
+    "stat": 0,
+    "statShare": 0,
+    "isSP": false,
+    "spName": "",
+    "oriHeroId": 0,
+    "version": "v4.2"
+  },
+  {
+    "id": 3162,
+    "name": "诺格青枝",
+    "initials": "N",
+    "skinId": 316201,
+    "career": 3,
+    "rare": 5,
+    "dmgType": 2,
+    "gender": 2,
+    "battleTag": "101",
+    "equipRec": "1583",
+    "rank": 1,
+    "uniqueSkill_point": "0#5",
+    "deviceId": 0,
+    "qteGroupId": 0,
+    "powerMax": "",
+    "ai": 5,
+    "firstItem": "",
+    "duplicateItem": "1#133162#1",
+    "duplicateItemSpecial": "2#11#12",
+    "duplicateItem2": "2#11#28|1#780001#10",
+    "skill": "1#31620111#31620112#31620113|2#31620121#31620122#31620123",
+    "exSkill": 31620131,
+    "resistance": 0,
+    "school": 0,
+    "characterTag": "",
+    "nameEng": "Ògail",
+    "signature": "3162",
+    "photoFrameBg": 0,
+    "isOnline": "0",
+    "heroType": 1,
+    "actor": "——",
+    "roleBirthday": "10/28",
+    "trust": 0,
+    "birthdayBonus": "14#100112#1;14#100112#1;14#100112#1",
+    "desc": "最初，小小的诺格青枝并不太在意“生日”。两位导师问起时，她随便许了一个有点荒诞的愿望。当日历翻到这页，四个人已经漫步在南开普敦的海岸边，她第一次看见了鲸鱼。|诺格青枝精心照料了整年的花园在今日正式对所有朋友开放。访客们送来的新奇植物逐渐填满了最后一小片空隙，她迅速沉浸在美好的改造规划中。|树篱迷宫，同样由植物构成的怪异雕像，以及终点处的枝叶蛋糕——诺格青枝与槲寄生一起打造了这处游戏场所。生日当然就是和大家快乐玩耍的日子！",
+    "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
+    "desc2": "摸索生命本质的学徒，尚在成长中的柔韧枝条，你最善于前行的朋友之一。",
+    "mvskinId": 0,
+    "stat": 0,
+    "statShare": 0,
+    "isSP": false,
+    "spName": "",
+    "oriHeroId": 0,
+    "version": "v4.2"
+  },
+  {
+    "id": 3167,
+    "name": "波泽蒂",
+    "initials": "B",
+    "skinId": 316701,
+    "career": 1,
+    "rare": 4,
+    "dmgType": 1,
+    "gender": 2,
+    "battleTag": "101#111",
+    "equipRec": "1453",
+    "rank": 1,
+    "uniqueSkill_point": "0#5",
+    "deviceId": 0,
+    "qteGroupId": 0,
+    "powerMax": "",
+    "ai": 5,
+    "firstItem": "",
+    "duplicateItem": "1#133167#1",
+    "duplicateItemSpecial": "2#11#3",
+    "duplicateItem2": "2#11#7",
+    "skill": "1#31670111#31670112#31670113|2#31670121#31670122#31670123",
+    "exSkill": 31670131,
+    "resistance": 0,
+    "school": 0,
+    "characterTag": "",
+    "nameEng": "Bozzetto",
+    "signature": "3167",
+    "photoFrameBg": 0,
+    "isOnline": "1",
+    "heroType": 1,
+    "actor": "——",
+    "roleBirthday": "2/2",
+    "trust": 0,
+    "birthdayBonus": "14#100113#1;14#100113#1;14#100113#1",
+    "desc": "来到白岸学会的第一年，波泽蒂并未告诉任何人自己的生日。在这一天，她的宿舍门口多了两个包裹：一个是父母寄来的滩涂特产，另一个是落款为“白岸学会”的术杖养护套组。|这一天，波泽蒂收获了蛋糕、礼物，以及整整一下午与朋友共度的愉快时光。回到宿舍后，她还没来得及记录发生的一切就沉沉入睡，直到第二天才恢复精力。|几位箱中伙伴为波泽蒂准备了生日蛋糕，蛋糕的造型模仿洞穴，滩涂部分则用顺滑的巧克力酱表现。虽然这份礼物吃起来让人不免有些狼狈，波泽蒂还是很喜欢它。",
+    "useDesc": "承载了珍贵记忆的彩色相片，可用于邀请此神秘学家。",
+    "desc2": "眷恋洞穴的泥滩人鱼，尝试躲避外界的隐匿学徒，你最羞涩的朋友之一。",
+    "mvskinId": 0,
+    "stat": 0,
+    "statShare": 0,
+    "isSP": false,
+    "spName": "",
+    "oriHeroId": 0,
+    "version": "v4.2"
   }
 ]

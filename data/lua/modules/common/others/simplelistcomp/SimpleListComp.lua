@@ -21,6 +21,11 @@ function SimpleListComp:ctor(param)
 		cellParam = self.param.cellParam
 	}
 	self.isClickAutoSelect = self.param.isClickAutoSelect
+	self.multiSelect = self.param.multiSelect
+	self.maxSelectCount = self.param.maxSelectCount
+	self.selectMap = {}
+	self.selectCount = 0
+	self._refreshAnimName = UIAnimationName.Open
 end
 
 function SimpleListComp:init(go)
@@ -102,6 +107,7 @@ function SimpleListComp:onCreate()
 			local go = self.viewContainer:getResInst(self.res, self.go, self.cellClass.__cname)
 
 			self.res = go
+			self.isResString = false
 
 			local transform = go.transform
 
@@ -172,6 +178,10 @@ function SimpleListComp:setData(datas, isResetSelect)
 
 	if isResetSelect then
 		self.select = nil
+
+		tabletool.clear(self.selectMap)
+
+		self.selectCount = 0
 	end
 
 	if self.listType == SimpleListType.ListScrollView then
@@ -215,7 +225,7 @@ function SimpleListComp:getItemByIndex(index)
 	return self.items[index]
 end
 
-function SimpleListComp:setRefreshAnimation(isPlay, interval, groupNum, startDelayS)
+function SimpleListComp:setRefreshAnimation(isPlay, interval, groupNum, startDelayS, animName)
 	self.isPlayRefreshAnim = isPlay
 
 	if isPlay then
@@ -223,6 +233,7 @@ function SimpleListComp:setRefreshAnimation(isPlay, interval, groupNum, startDel
 		self.animationStartTime = Time.time
 		self.groupNum = groupNum or 1
 		self.startDelayS = startDelayS or 0
+		self._refreshAnimName = animName or UIAnimationName.Open
 	end
 end
 
@@ -232,7 +243,9 @@ function SimpleListComp:tryPlayShowAnim(item)
 
 		if animators then
 			for i, animator in ipairs(animators) do
-				animator:Play(UIAnimationName.Open, 0, 0)
+				animator.enabled = true
+
+				animator:Play(self._refreshAnimName, 0, 0)
 				animator:Update(0)
 
 				local num = math.floor(item.itemIndex / self.groupNum)
@@ -241,7 +254,7 @@ function SimpleListComp:tryPlayShowAnim(item)
 				local length = currentAnimatorStateInfo.length
 				local nor = (Time.time - openAnimTime) / length
 
-				animator:Play(UIAnimationName.Open, 0, nor)
+				animator:Play(self._refreshAnimName, 0, nor)
 				animator:Update(0)
 			end
 		end
@@ -390,11 +403,11 @@ function SimpleListComp:onListScrollViewUpdateCell(cellGO, index)
 
 	self.items[index] = item
 
-	local isSelect = index == self.select
+	local isSelect = self:isSelected(index)
 	local isLastItem = index == #self.datas
 
 	item:showItem(self.datas[index], index, isSelect, isLastItem, self.onClickItem, self)
-	item:setSelect(self.select == index)
+	item:setSelect(isSelect)
 	self:tryPlayShowAnim(item)
 end
 
@@ -449,10 +462,10 @@ function SimpleListComp:refreshCustomMode()
 		gohelper.setActive(item.viewGO, true)
 
 		local isLastItem = index == #self.datas
-		local isSelect = index == self.select
+		local isSelect = self:isSelected(index)
 
 		item:showItem(self.datas[index], index, isSelect, isLastItem, self.onClickItem, self)
-		item:setSelect(self.select == index)
+		item:setSelect(isSelect)
 		self:tryPlayShowAnim(item)
 	end
 
@@ -483,7 +496,11 @@ function SimpleListComp:onClickItem(item)
 	end
 
 	if self.isClickAutoSelect then
-		self:setSelect(item.itemIndex)
+		if self.multiSelect then
+			self:setSelectMultiple(item.itemIndex, not self:isSelected(item.itemIndex))
+		else
+			self:setSelect(item.itemIndex)
+		end
 	end
 end
 
@@ -520,6 +537,58 @@ end
 
 function SimpleListComp:getCurSelectItem()
 	return self.items[self.select]
+end
+
+function SimpleListComp:setSelectMultiple(index, isSelect)
+	local selected = self.selectMap[index] == true
+
+	if selected == isSelect then
+		return false
+	end
+
+	if isSelect and self.maxSelectCount > 0 and self.selectCount >= self.maxSelectCount then
+		return false
+	end
+
+	self.selectMap[index] = isSelect or nil
+	self.selectCount = self.selectCount + (isSelect and 1 or -1)
+
+	local item = self.items[index]
+
+	if item then
+		item:setSelect(isSelect)
+	end
+
+	if self.onMultiSelectCallBack then
+		self.onMultiSelectCallBack(self.onMultiSelectCallBackContext, item, index, isSelect)
+	end
+
+	return true
+end
+
+function SimpleListComp:setOnMultiSelectChange(onMultiSelectCallBack, onMultiSelectCallBackContext)
+	self.onMultiSelectCallBack = onMultiSelectCallBack
+	self.onMultiSelectCallBackContext = onMultiSelectCallBackContext
+end
+
+function SimpleListComp:getSelectMultiple()
+	local selectList = {}
+
+	for index = 1, #self.datas do
+		if self.selectMap[index] then
+			table.insert(selectList, index)
+		end
+	end
+
+	return selectList
+end
+
+function SimpleListComp:isSelected(index)
+	if self.multiSelect then
+		return self.selectMap[index] == true
+	end
+
+	return self.select == index
 end
 
 function SimpleListComp:moveTo(index)

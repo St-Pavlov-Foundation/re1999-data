@@ -72,8 +72,8 @@ function AbyssStageDetailsView:removeEvents()
 	self:removeEventCb(HeroGroupController.instance, HeroGroupEvent.OnSnapshotSaveSucc, self._onSnapshotSaveSucc, self)
 	self:removeEventCb(HeroGroupController.instance, AbyssEvent.OnAbyssLastUpdateTimeChange, self._onStageInfoChanged, self)
 	self:removeEventCb(HeroGroupPresetController.instance, HeroGroupPresetEvent.UseHeroGroup, self._onUseHeroGroup, self)
-	self:addEventCb(AbyssController.instance, AbyssEvent.OnSelectPickAssist, self.onAssistChange, self)
-	self:addEventCb(AbyssController.instance, AbyssEvent.OnReleasePickAssist, self.refreshAssistInfo, self)
+	self:removeEventCb(AbyssController.instance, AbyssEvent.OnSelectPickAssist, self.onAssistChange, self)
+	self:removeEventCb(AbyssController.instance, AbyssEvent.OnReleasePickAssist, self.refreshAssistInfo, self)
 end
 
 function AbyssStageDetailsView:_onModifyHeroGroup()

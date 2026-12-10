@@ -1330,5 +1330,107 @@
     "id": 2,
     "res": "dialogue_maliya_right",
     "pos": "165#0"
+  },
+  {
+    "dialogueId": 4201,
+    "id": 1,
+    "res": "dialogue_nanxuetu_left",
+    "pos": "-165#0"
+  },
+  {
+    "dialogueId": 4201,
+    "id": 2,
+    "res": "dialogue_helilian_right",
+    "pos": "0#0"
+  },
+  {
+    "dialogueId": 4201,
+    "id": 3,
+    "res": "dialogue_bozedi_right",
+    "pos": "165#0"
+  },
+  {
+    "dialogueId": 4201,
+    "id": 4,
+    "res": "dialogue_alian_right",
+    "pos": "420#0"
+  },
+  {
+    "dialogueId": 4202,
+    "id": 1,
+    "res": "dialogue_helilian_left",
+    "pos": "-165#0"
+  },
+  {
+    "dialogueId": 4202,
+    "id": 2,
+    "res": "dialogue_bozedi_right",
+    "pos": "165#0"
+  },
+  {
+    "dialogueId": 4202,
+    "id": 3,
+    "res": "dialogue_falangyan_right",
+    "pos": "420#0"
+  },
+  {
+    "dialogueId": 4202,
+    "id": 4,
+    "res": "dialogue_alian_right",
+    "pos": "420#0"
+  },
+  {
+    "dialogueId": 4202,
+    "id": 5,
+    "res": "dialogue_nanxuetu_right",
+    "pos": "420#0"
+  },
+  {
+    "dialogueId": 4203,
+    "id": 1,
+    "res": "dialogue_helilian_left",
+    "pos": "-165#0"
+  },
+  {
+    "dialogueId": 4203,
+    "id": 2,
+    "res": "dialogue_bozedi_right",
+    "pos": "165#0"
+  },
+  {
+    "dialogueId": 4203,
+    "id": 3,
+    "res": "dialogue_alian_right",
+    "pos": "420#0"
+  },
+  {
+    "dialogueId": 4203,
+    "id": 4,
+    "res": "dialogue_falangyanegg_right",
+    "pos": "420#0"
+  },
+  {
+    "dialogueId": 4204,
+    "id": 1,
+    "res": "dialogue_kumijing_left",
+    "pos": "-165#0"
+  },
+  {
+    "dialogueId": 4204,
+    "id": 2,
+    "res": "dialogue_falangyan_right",
+    "pos": "165#0"
+  },
+  {
+    "dialogueId": 4205,
+    "id": 1,
+    "res": "dialogue_aisilin_left",
+    "pos": "-165#0"
+  },
+  {
+    "dialogueId": 4205,
+    "id": 2,
+    "res": "dialogue_helilian_right",
+    "pos": "165#0"
   }
 ]

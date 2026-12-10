@@ -54,32 +54,35 @@ function FightWorkTimelineItem:onLoadTimelineDone()
 	FightHelper.logForPCSkillEditor("播放timeline:" .. tostring(self.timelineName))
 
 	local flow = self:com_registFlowSequence()
-	local jsonArr = FightTLHelper.getTLJsonData(self.timelineAssetItem, self.timelineUrl)
 
-	for i = 1, #jsonArr, 2 do
-		local tlType = tonumber(jsonArr[i])
-		local paramList = jsonArr[i + 1]
+	if FightGameMgr.sceneLevelMgr.levelId == 35201 then
+		local jsonArr = FightTLHelper.getTLJsonData(self.timelineAssetItem, self.timelineUrl)
 
-		if tlType == 36 then
-			local param1 = paramList[1]
+		for i = 1, #jsonArr, 2 do
+			local tlType = tonumber(jsonArr[i])
+			local paramList = jsonArr[i + 1]
 
-			if not string.nilorempty(param1) then
-				local arr = string.splitToNumber(param1, ",")
+			if tlType == 36 then
+				local param1 = paramList[1]
 
-				if param1 == "0,0,0" then
-					local config = lua_fight_camera_player_turn_offset.configDict[FightGameMgr.sceneLevelMgr.levelId]
+				if not string.nilorempty(param1) then
+					local arr = string.splitToNumber(param1, ",")
 
-					if config then
-						arr[1] = config.offset[1]
-						arr[2] = config.offset[2]
-						arr[3] = config.offset[3]
+					if param1 == "0,0,0" then
+						local config = lua_fight_camera_player_turn_offset.configDict[FightGameMgr.sceneLevelMgr.levelId]
+
+						if config then
+							arr[1] = config.offset[1]
+							arr[2] = config.offset[2]
+							arr[3] = config.offset[3]
+						end
 					end
+
+					local virsualCamerasGO = CameraMgr.instance:getVirtualCameraGO()
+
+					transformhelper.setLocalPos(virsualCamerasGO.transform, arr[1], arr[2], arr[3])
+					flow:registWork(FightWorkDelayTimer, 0.1)
 				end
-
-				local virsualCamerasGO = CameraMgr.instance:getVirtualCameraGO()
-
-				transformhelper.setLocalPos(virsualCamerasGO.transform, arr[1], arr[2], arr[3])
-				flow:registWork(FightWorkDelayTimer, 0.1)
 			end
 		end
 	end

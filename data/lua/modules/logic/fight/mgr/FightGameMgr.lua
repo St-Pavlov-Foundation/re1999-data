@@ -64,6 +64,7 @@ function FightGameMgr:registMgr()
 	self.tokenReleaseEntityMgr = self:addMgr(FightTokenReleaseEntityMgr)
 	self.clueEffectMgr = self:addMgr(FightClueEffectMgr)
 	self.entityPhysicsWhenCameraShakeMgr = self:addMgr(FightEntityPhysicsWhenCameraShakeMgr)
+	self.silentAssetLoaderMgr = self:addMgr(FightSilentAssetLoaderMgr)
 end
 
 function FightGameMgr:addMgr(class)

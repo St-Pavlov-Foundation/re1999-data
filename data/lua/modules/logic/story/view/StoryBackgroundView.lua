@@ -114,6 +114,9 @@ local BG_EFFECT_CONFIG = {
 	},
 	[StoryEnum.BgEffectType.MonitorFilter] = {
 		cls = StoryBgEffsMonitorFilter
+	},
+	[StoryEnum.BgEffectType.GlassCurvedSurface] = {
+		cls = StoryBgEffsGlassCurvedSurface
 	}
 }
 
@@ -202,7 +205,11 @@ function StoryBackgroundView:_loadRes()
 		[StoryEnum.BgTransType.ShakeCameraLR] = self._shakeCameraTrans,
 		[StoryEnum.BgTransType.ShakeCameraUD] = self._shakeCameraTrans,
 		[StoryEnum.BgTransType.ScreenSplit] = self._screenSplitTrans,
-		[StoryEnum.BgTransType.ScreenSplitExit] = self._screenSplitExitTrans
+		[StoryEnum.BgTransType.ScreenSplitExit] = self._screenSplitExitTrans,
+		[StoryEnum.BgTransType.MeltOut15] = self._meltOut15Trans,
+		[StoryEnum.BgTransType.MeltIn15] = self._meltIn15Trans,
+		[StoryEnum.BgTransType.MeltOut25] = self._meltOut25Trans,
+		[StoryEnum.BgTransType.MeltIn25] = self._meltIn25Trans
 	}
 end
 
@@ -274,7 +281,18 @@ function StoryBackgroundView:_onUpdateUI(param)
 
 	self:_resetData()
 	TaskDispatcher.cancelTask(self._enterChange, self)
-	TaskDispatcher.runDelay(self._enterChange, self, self._bgCo.waitTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()])
+
+	if bgCo.transType == StoryEnum.BgTransType.TransparencyFade then
+		local time = self._bgCo.waitTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()]
+
+		if time > 0 then
+			TaskDispatcher.runDelay(self._enterChange, self, time)
+		else
+			self:_enterChange()
+		end
+	else
+		self:_enterChange()
+	end
 end
 
 function StoryBackgroundView:_checkPlayBorderFade(param)
@@ -441,6 +459,12 @@ function StoryBackgroundView:_enterChange()
 		self._bgSubGo = nil
 	end
 
+	if self._bgTrans then
+		self._bgTrans:destroy()
+
+		self._bgTrans = nil
+	end
+
 	self._matPath = nil
 	self._prefabPath = nil
 
@@ -465,6 +489,7 @@ end
 
 function StoryBackgroundView:_hardTrans()
 	self:_refreshBg()
+	self:_refreshLastBg()
 	self:_resetBgState()
 end
 
@@ -856,7 +881,7 @@ function StoryBackgroundView:_fadeTrans()
 			ZProj.TweenHelper.KillById(self._bgFadeId)
 		end
 
-		self._bgFadeId = ZProj.TweenHelper.DOFadeCanvasGroup(self._imagebg.gameObject, 0, 1, self._bgCo.fadeTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()], self._hideBg, self, nil, EaseType.Linear)
+		self._bgFadeId = ZProj.TweenHelper.DOFadeCanvasGroup(self._imagebg.gameObject, 0, 1, self._bgCo.fadeTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()], nil, nil, nil, EaseType.Linear)
 
 		self:_showBgBottom(true)
 		self:_loadTopBg()
@@ -870,7 +895,7 @@ function StoryBackgroundView:_fadeTrans()
 			ZProj.TweenHelper.KillById(self._bgFadeId)
 		end
 
-		self._bgFadeId = ZProj.TweenHelper.DOFadeCanvasGroup(self._goUpVideoRoot, 0, 1, self._bgCo.fadeTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()], self._hideBg, self, nil, EaseType.Linear)
+		self._bgFadeId = ZProj.TweenHelper.DOFadeCanvasGroup(self._goUpVideoRoot, 0, 1, self._bgCo.fadeTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()], nil, nil, nil, EaseType.Linear)
 
 		self:_refreshLastBg()
 		self:_refreshBg()
@@ -1287,6 +1312,43 @@ function StoryBackgroundView:_bloomFinished()
 
 		self._bgTrans = nil
 	end
+end
+
+function StoryBackgroundView:_meltOut15Trans(type)
+	self._curTransType = type
+
+	self:_meltTrans(0, 1, 1.5)
+end
+
+function StoryBackgroundView:_meltIn15Trans(type)
+	self._curTransType = type
+
+	self:_meltTrans(1, 0, 1.5)
+end
+
+function StoryBackgroundView:_meltOut25Trans(type)
+	self._curTransType = type
+
+	self:_meltTrans(0, 1, 2.5)
+end
+
+function StoryBackgroundView:_meltIn25Trans(type)
+	self._curTransType = type
+
+	self:_meltTrans(1, 0, 2.5)
+end
+
+function StoryBackgroundView:_meltTrans(startValue, endValue, time)
+	if self._bgTrans then
+		self._bgTrans:destroy()
+
+		self._bgTrans = nil
+	end
+
+	self._bgTrans = StoryBgTransMelt.New()
+
+	self._bgTrans:init(startValue, endValue, time)
+	self._bgTrans:start()
 end
 
 function StoryBackgroundView:loadRes(resList, callback, callbackObj)

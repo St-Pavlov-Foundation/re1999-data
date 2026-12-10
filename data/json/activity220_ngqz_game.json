@@ -1,0 +1,37 @@
+[
+  {
+    "activityId": 14220,
+    "gameId": 1,
+    "boardSize": "3#3",
+    "taskId": "",
+    "desc": "点击拨开灌木，帮助诺格青枝找到洞口、步入现实世界。"
+  },
+  {
+    "activityId": 14220,
+    "gameId": 2,
+    "boardSize": "3#3",
+    "taskId": "",
+    "desc": "点击拨开灌木，帮助诺格青枝找到洞口、步入现实世界。"
+  },
+  {
+    "activityId": 14220,
+    "gameId": 3,
+    "boardSize": "4#4",
+    "taskId": "1001",
+    "desc": "搜寻出仙境迷宫中的所有现实镜像，清除荆棘并前往目标。"
+  },
+  {
+    "activityId": 14220,
+    "gameId": 4,
+    "boardSize": "4#4",
+    "taskId": "1002",
+    "desc": "为走出仙境迷宫、去往现实世界，清除所有迷障怪并抵达洞口。"
+  },
+  {
+    "activityId": 14220,
+    "gameId": 5,
+    "boardSize": "4#4",
+    "taskId": "1002#1003",
+    "desc": "为走出仙境迷宫、去往现实世界，请将移动灌木次数控制在<#EB9B56>30次</color>内，清除所有迷障怪并抵达洞口。"
+  }
+]

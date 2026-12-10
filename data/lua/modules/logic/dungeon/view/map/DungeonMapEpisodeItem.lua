@@ -24,6 +24,7 @@ function DungeonMapEpisodeItem:onInitView()
 	self._gomaxpos = gohelper.findChild(self.viewGO, "#go_maxpos")
 	self._txttime = gohelper.findChildText(self.viewGO, "#txt_time")
 	self._txtlocktips = gohelper.findChildText(self.viewGO, "#txt_locktips")
+	self._txtsp = gohelper.findChildText(self.viewGO, "#txt_sp")
 	self._imagesuo = gohelper.findChildImage(self.viewGO, "#txt_locktips/#image_suo")
 	self._gobeselected = gohelper.findChild(self.viewGO, "#go_beselected")
 	self._golock = gohelper.findChild(self.viewGO, "#go_scale/#go_lock")
@@ -169,6 +170,20 @@ function DungeonMapEpisodeItem:onUpdateParam()
 	end
 
 	self:_refreshTraced()
+	self:_showJumpEpisodeInfo()
+end
+
+function DungeonMapEpisodeItem:_showJumpEpisodeInfo()
+	local episodeId = self._config.id
+	local jumpEpisodeId = DungeonConfig.instance:getJumpEpisode(episodeId)
+
+	if jumpEpisodeId ~= nil then
+		local episodeCo = DungeonConfig.instance:getEpisodeCO(jumpEpisodeId)
+		local chapterCo = DungeonConfig.instance:getChapterCO(episodeCo.chapterId)
+		local episodeIndex = DungeonConfig.instance:getChapterEpisodeIndexWithSP(chapterCo.id, jumpEpisodeId)
+
+		self._txtsp.text = string.format("%s-%02d %s", chapterCo.chapterIndex, episodeIndex, episodeCo.name)
+	end
 end
 
 function DungeonMapEpisodeItem:refreshLockTip()

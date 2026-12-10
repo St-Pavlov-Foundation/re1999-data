@@ -66,6 +66,7 @@ function StoryVideoItem:_playVideo()
 	StoryModel.instance:setSpecialVideoPlaying(self._videoName)
 
 	if self._videoPlayer then
+		GameGCMgr.instance:dispatchEvent(GameGCEvent.SetBanGc, "StoryVideoItem", true)
 		self._videoPlayer:play(self._videoName, self._loop, self._onVideoEvent, self)
 	end
 
@@ -185,6 +186,8 @@ function StoryVideoItem:_realDestroy()
 end
 
 function StoryVideoItem:onDestroy()
+	GameGCMgr.instance:dispatchEvent(GameGCEvent.SetBanGc, "StoryVideoItem", false)
+
 	if self._videoFadeTweenId then
 		ZProj.TweenHelper.KillById(self._videoFadeTweenId)
 

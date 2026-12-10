@@ -21,6 +21,7 @@ Activity191Enum.NodeType = {
 	MonsterBattle5 = 15,
 	playerBattle1 = 11,
 	playerBattle8 = 27,
+	Roulette = 103,
 	playerBattle7 = 20,
 	MixStore = 1,
 	playerBattle11 = 30,
@@ -41,10 +42,10 @@ Activity191Enum.NodeType = {
 	MonsterBattle9 = 23,
 	TagShop = 4
 }
-Activity191Enum.NodeType2Key = {}
+Activity191Enum.NodeType2Name = {}
 
 for k, v in pairs(Activity191Enum.NodeType) do
-	Activity191Enum.NodeType2Key[v] = k
+	Activity191Enum.NodeType2Name[v] = k
 end
 
 Activity191Enum.EffectType = {
@@ -205,6 +206,48 @@ Activity191Enum.GreenDeerSkillIds = {
 Activity191Enum.ActiveBossType = {
 	Remodeling = 1,
 	RelationPerson = 2
+}
+Activity191Enum.WheelPartType = {
+	Ball = 3,
+	Inner = 2,
+	Outer = 1
+}
+Activity191Enum.RouletteConst = {
+	WarehouseCntMax = 6,
+	LockBallGridCnt = 9,
+	RefreshCost = 1,
+	SellDsicount = 4,
+	RotateCntLimit = 3,
+	StageName = 12,
+	StageDesc = 13,
+	BallCntMax = 5,
+	RotateCost = 2
+}
+Activity191Enum.GridCount = 16
+Activity191Enum.SectorAngle = 360 / Activity191Enum.GridCount
+Activity191Enum.RouletteRewardType = {
+	Coin = 3,
+	Hero = 1,
+	Enhance = 2,
+	Hero2Coin = 4
+}
+Activity191Enum.WheelRewardType = {
+	Coin = 3,
+	Enhance2Coin = 5,
+	Hero2Coin = 4,
+	Hero = 1,
+	Enhance = 2
+}
+Activity191Enum.EnhanceType = {
+	Bless = 2,
+	Operation = 3,
+	Fetter = 1
+}
+Activity191Enum.WheelBallType = {
+	Copy = 2,
+	Triple = 3,
+	Lock = 4,
+	Normal = 1
 }
 
 return Activity191Enum

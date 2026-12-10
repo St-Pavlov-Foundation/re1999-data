@@ -80,7 +80,7 @@ function CommonDragHelper:_onBeginDrag(data, pointerEventData)
 		return
 	end
 
-	if data.checkCallBack and data.checkCallBack(data.callObj, data.params) then
+	if data.checkCallBack and data.checkCallBack(data.callObj, data.params, pointerEventData) then
 		return
 	end
 

@@ -619,5 +619,221 @@
     "duration": 0,
     "effectHangPoint": "special7",
     "audio": 0
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate1",
+    "target": 1,
+    "skinId": 312505,
+    "changedPath": "v4a2_ysm/ysm_innate1",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 431250141
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate1_01",
+    "target": 1,
+    "skinId": 312505,
+    "changedPath": "v4a2_ysm/ysm_innate1_01",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 0
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate2",
+    "target": 1,
+    "skinId": 312505,
+    "changedPath": "v4a2_ysm/ysm_innate2",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 431250142
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate1_02",
+    "target": 1,
+    "skinId": 312505,
+    "changedPath": "v4a2_ysm/ysm_innate1_02",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 0
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate1",
+    "target": 2,
+    "skinId": 312505,
+    "changedPath": "v4a2_ysm/ysm_innate1",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 431250141
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate1_01",
+    "target": 2,
+    "skinId": 312505,
+    "changedPath": "v4a2_ysm/ysm_innate1_01",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 0
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate2",
+    "target": 2,
+    "skinId": 312505,
+    "changedPath": "v4a2_ysm/ysm_innate2",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 431250142
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate1_02",
+    "target": 2,
+    "skinId": 312505,
+    "changedPath": "v4a2_ysm/ysm_innate1_02",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 0
+  },
+  {
+    "effectPath": "v3a5_lmn/lmn_innate1_max",
+    "target": 2,
+    "skinId": 314203,
+    "changedPath": "v4a2_lmn/lmn_innate1",
+    "duration": 0,
+    "effectHangPoint": "mountmiddle",
+    "audio": 431420152
+  },
+  {
+    "effectPath": "v3a5_lmn/lmn_innate2_01",
+    "target": 2,
+    "skinId": 314203,
+    "changedPath": "v4a2_lmn/lmn_innate2",
+    "duration": 0,
+    "effectHangPoint": "mountmiddle",
+    "audio": 431420153
+  },
+  {
+    "effectPath": "v3a5_lmn/lmn_innate3",
+    "target": 1,
+    "skinId": 314203,
+    "changedPath": "v4a2_lmn/lmn_innate3",
+    "duration": 0,
+    "effectHangPoint": "mountweapon",
+    "audio": 431420154
+  },
+  {
+    "effectPath": "v3a5_lmn/lmn_innate4",
+    "target": 2,
+    "skinId": 314203,
+    "changedPath": "v4a2_lmn/lmn_innate4",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 0
+  },
+  {
+    "effectPath": "v3a9_hdn/hdn_innate2_02",
+    "target": 1,
+    "skinId": 315603,
+    "changedPath": "v4a2_hdn/hdn_innate2_02",
+    "duration": 0,
+    "effectHangPoint": "special1",
+    "audio": 0
+  },
+  {
+    "effectPath": "v3a9_nxss/nxss_innate1",
+    "target": 1,
+    "skinId": 315703,
+    "changedPath": "v4a2_nxss/nxss_innate2",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 431570341
+  },
+  {
+    "effectPath": "v3a9_nxss/nxss_innate3",
+    "target": 1,
+    "skinId": 315703,
+    "changedPath": "v4a2_nxss/nxss_innate4",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 431570343
+  },
+  {
+    "effectPath": "v3a9_nxss/nxss_unique_07",
+    "target": 1,
+    "skinId": 315703,
+    "changedPath": "v4a2_nxss/nxss_unique_07",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 431570344
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate1",
+    "target": 1,
+    "skinId": 312503,
+    "changedPath": "v3a4_ysm/ysm_innate1",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 431250341
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate1_01",
+    "target": 1,
+    "skinId": 312503,
+    "changedPath": "v3a4_ysm/ysm_innate1_01",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 0
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate2",
+    "target": 1,
+    "skinId": 312503,
+    "changedPath": "v3a4_ysm/ysm_innate2",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 431250342
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate1_02",
+    "target": 1,
+    "skinId": 312503,
+    "changedPath": "v3a4_ysm/ysm_innate1_02",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 0
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate1",
+    "target": 2,
+    "skinId": 312503,
+    "changedPath": "v3a4_ysm/ysm_innate1",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 431250341
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate1_01",
+    "target": 2,
+    "skinId": 312503,
+    "changedPath": "v3a4_ysm/ysm_innate1_01",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 0
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate2",
+    "target": 2,
+    "skinId": 312503,
+    "changedPath": "v3a4_ysm/ysm_innate2",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 431250342
+  },
+  {
+    "effectPath": "v3a1_ysm/ysm_innate1_02",
+    "target": 2,
+    "skinId": 312503,
+    "changedPath": "v3a4_ysm/ysm_innate1_02",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 0
   }
 ]

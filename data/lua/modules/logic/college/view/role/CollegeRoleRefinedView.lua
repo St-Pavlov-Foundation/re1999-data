@@ -322,8 +322,4 @@ function CollegeRoleRefinedView:onClose()
 	CollegeStoryHelper.instance:setLockPlayStory(false)
 end
 
-function CollegeRoleRefinedView:onDestroyView()
-	TaskDispatcher.cancelTask(self.refreshUI, self)
-end
-
 return CollegeRoleRefinedView

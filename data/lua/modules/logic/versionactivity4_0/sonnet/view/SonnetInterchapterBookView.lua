@@ -260,7 +260,7 @@ function SonnetInterchapterBookView:_onBtnClick(data)
 end
 
 function SonnetInterchapterBookView:onClose()
-	for i, v in ipairs(self._wordItems) do
+	for _, v in pairs(self._wordItems) do
 		v.btn:RemoveClickListener()
 		CommonDragHelper.instance:unregisterDragObj(v.go)
 	end

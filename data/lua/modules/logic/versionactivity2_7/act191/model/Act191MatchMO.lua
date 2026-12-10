@@ -220,7 +220,7 @@ function Act191MatchMO:getTeamFetterCntDic()
 end
 
 function Act191MatchMO:getFetterHeroList(tag)
-	local actId = Activity191Model.instance:getCurActId()
+	local actId = Activity191Model.instance:getActId()
 	local fetterHeroList = {}
 	local roleCoList = lua_activity191_role.configList
 

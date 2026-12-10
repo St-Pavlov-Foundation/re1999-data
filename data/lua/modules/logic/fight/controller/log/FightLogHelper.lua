@@ -908,16 +908,20 @@ FightLogHelper.EffectTypeNameDict = {
 	[FightEnum.EffectType.QTEPLUGINUPDATE] = "QTE更新",
 	[FightEnum.EffectType.QTEROUNDCHANGE] = "QTE回合变化",
 	[FightEnum.EffectType.QTETOTALDAMAGEUPDATE] = "QTE回合总伤害更新",
+	[FightEnum.EffectType.ENTITYSTATUSUPDATE] = "实体状态更新",
+	[FightEnum.EffectType.CLUEADD] = "添加线索",
+	[FightEnum.EffectType.CLUEDEL] = "移除线索",
+	[FightEnum.EffectType.CLUEMAXADD] = "添加最大线索",
+	[FightEnum.EffectType.SETLIFENOEFFECT] = "设置血量(无表现)",
+	[FightEnum.EffectType.YIFULINMOVE] = "伊芙琳位置交换(特效后瞬移)",
+	[FightEnum.EffectType.RANDOMMULTISINGLEDDAMAGE] = "随机多段单体伤害",
 	[FightEnum.EffectType.TRIGGER] = "触发器",
 	[FightEnum.EffectType.EZIOBIGSKILLDAMAGE] = "EZIO大招伤害",
 	[FightEnum.EffectType.EZIOBIGSKILLORIGINDAMAGE] = "EZIO大招本源创伤",
 	[FightEnum.EffectType.UPDATEITEMPLAYERSKILL] = "更新道具主角技能",
 	[FightEnum.EffectType.EZIOBIGSKILLEXIT] = "EZIO大招意外退出",
 	[FightEnum.EffectType.TWINSPOWERUPCOUNT] = "TwinsPower双生计数",
-	[FightEnum.EffectType.TWINSUPCOUNTER] = "TwinsUpByCounter双生提升",
-	[FightEnum.EffectType.ENTITYSTATUSUPDATE] = "实体状态更新",
-	[FightEnum.EffectType.CLUEMAXADD] = "添加最大线索",
-	[FightEnum.EffectType.SETLIFENOEFFECT] = "设置血量"
+	[FightEnum.EffectType.TWINSUPCOUNTER] = "TwinsUpByCounter双生提升"
 }
 
 function FightLogHelper.getEffectTypeName(effectType)

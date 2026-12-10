@@ -163,7 +163,11 @@ function FightConfig:reqConfigNames()
 		"fight_de_lei_ke_slider_up",
 		"fight_move_clue",
 		"fight_move_const",
-		"fight_na_xi_suo_si_heal_effect"
+		"fight_na_xi_suo_si_heal_effect",
+		"fight_ai_si_lin_wings_effect",
+		"fight_ai_si_lin_dot_effect",
+		"fight_ai_si_lin_qiyue_delay",
+		"fight_ai_si_lin_bg_effect"
 	}
 
 	if SLFramework.FrameworkSettings.IsEditor then

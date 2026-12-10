@@ -137,6 +137,12 @@ function SummonLuckyBagProbabilityView:buildRareNameDict(summonPoolConfig)
 		return rareHeroNames
 	end
 
+	local luckyBagNames = {}
+
+	for _, luckyBagId in ipairs(SummonConfig.instance:sortLuckyBagIdsByOrder(self._poolId, SummonConfig.instance:getSummonLuckyBag(self._poolId))) do
+		table.insert(luckyBagNames, SummonConfig.instance:getLuckyBagDisplayName(self._poolId, luckyBagId))
+	end
+
 	for rare, summonCfg in pairs(rare2Cfg) do
 		local summonIdStr = summonCfg.summonId
 		local summonIds = string.splitToNumber(summonIdStr, "#")
@@ -148,14 +154,10 @@ function SummonLuckyBagProbabilityView:buildRareNameDict(summonPoolConfig)
 			table.insert(rareHeroNames[rare], heroName)
 		end
 
-		local luckyBagIdStr = summonCfg.luckyBagId
-		local luckyBagIds = string.splitToNumber(luckyBagIdStr, "#")
-
-		for _, luckyBagId in ipairs(luckyBagIds) do
-			local luckyBagCfg = SummonConfig.instance:getLuckyBag(summonCfg.id, luckyBagId)
-			local bagName = luckyBagCfg.name
-
-			table.insert(rareHeroNames[rare], bagName)
+		if not string.nilorempty(summonCfg.luckyBagId) then
+			for _, bagName in ipairs(luckyBagNames) do
+				table.insert(rareHeroNames[rare], bagName)
+			end
 		end
 	end
 

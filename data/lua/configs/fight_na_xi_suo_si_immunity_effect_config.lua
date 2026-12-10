@@ -7,5 +7,12 @@ return {
 		"mountroot",
 		431570142,
 		2
+	},
+	{
+		315703,
+		"v4a2_nxss/nxss_innate3",
+		"mountroot",
+		431570342,
+		2
 	}
 }

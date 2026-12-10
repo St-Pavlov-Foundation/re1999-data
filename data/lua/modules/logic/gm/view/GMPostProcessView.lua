@@ -53,6 +53,7 @@ function GMPostProcessView:removeEvents()
 end
 
 function GMPostProcessView:onOpen()
+	GMPostProcessModel.instance:reload()
 	self:_updateUI()
 end
 

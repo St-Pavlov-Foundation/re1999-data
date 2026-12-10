@@ -156,6 +156,13 @@ end
 function SkillHelper.addLink(desc)
 	desc = string.gsub(desc, "%[(.-)%]", SkillHelper._replaceDescTagFunc1)
 	desc = string.gsub(desc, "【(.-)】", SkillHelper._replaceDescTagFunc2)
+	desc = SkillHelper.checkNobrTag(desc)
+
+	return desc
+end
+
+function SkillHelper.checkNobrTag(desc)
+	desc = string.gsub(desc, "</nobr><nobr>", "</nobr> <nobr>")
 
 	return desc
 end

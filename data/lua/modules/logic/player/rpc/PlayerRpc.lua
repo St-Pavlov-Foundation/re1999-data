@@ -121,6 +121,21 @@ function PlayerRpc:onReceiveSetPortraitReply(resultCode, msg)
 	end
 end
 
+function PlayerRpc:sendSetVertinSkinRequest(vertinSkinId)
+	local req = PlayerModule_pb.SetVertinSkinRequest()
+
+	req.vertinSkinId = vertinSkinId
+
+	self:sendMsg(req)
+end
+
+function PlayerRpc:onReceiveSetVertinSkinReply(resultCode, msg)
+	if resultCode == 0 then
+		PlayerModel.instance:setVertinSkinId(msg.vertinSkinId)
+		VertinUISwitchController.instance:dispatchEvent(VertinUISwitchEvent.UseVertinStyle, msg.vertinSkinId)
+	end
+end
+
 function PlayerRpc:onReceivePlayerInfoPush(resultCode, msg)
 	if resultCode == 0 then
 		SocialModel.instance:clearSelfPlayerMO()
@@ -170,13 +185,13 @@ function PlayerRpc:onReceiveGetSimplePropertyReply(resultCode, msg)
 	HelpModel.instance:updateShowedHelpId()
 end
 
-function PlayerRpc:sendSetSimplePropertyRequest(id, property)
+function PlayerRpc:sendSetSimplePropertyRequest(id, property, callback, callbackObj)
 	local req = PlayerModule_pb.SetSimplePropertyRequest()
 
 	req.id = id
 	req.property = property
 
-	self:sendMsg(req)
+	self:sendMsg(req, callback, callbackObj)
 end
 
 function PlayerRpc:onReceiveSetSimplePropertyReply(resultCode, msg)
@@ -359,6 +374,56 @@ function PlayerRpc:onReceiveMainSceneLoadCompleteReply(resultCode, msg)
 	if resultCode ~= 0 then
 		return
 	end
+end
+
+function PlayerRpc:sendGetRandomShowboardGroupsRequest(callback, callbackObj)
+	local req = PlayerModule_pb.GetRandomShowboardGroupsRequest()
+
+	return self:sendMsg(req, callback, callbackObj)
+end
+
+function PlayerRpc:onReceiveGetRandomShowboardGroupsReply(resultCode, msg)
+	if resultCode ~= 0 then
+		return
+	end
+
+	for _, info in ipairs(msg.groups) do
+		local mo = CharacterModel.instance:getShowHeroPlanMo(info.groupId)
+
+		mo:refreshInfo(info)
+	end
+end
+
+function PlayerRpc:sendSaveRandomShowboardGroupRequest(groupId, callback, callbackObj)
+	local req = PlayerModule_pb.SaveRandomShowboardGroupRequest()
+
+	req.groupId = groupId
+
+	local planMo = CharacterModel.instance:getShowHeroPlanMo(groupId)
+
+	if planMo then
+		local heroInfo = planMo:getEditorHeroInfo()
+
+		for heroId, v in pairs(heroInfo) do
+			for skinId in pairs(v) do
+				local str = string.format("%s#%s", heroId, skinId)
+
+				req.heroCoverItems:append(str)
+			end
+		end
+
+		planMo:saveEditorHero()
+	end
+
+	return self:sendMsg(req, callback, callbackObj)
+end
+
+function PlayerRpc:onReceiveSaveRandomShowboardGroupReply(resultCode, msg)
+	if resultCode ~= 0 then
+		return
+	end
+
+	CharacterController.instance:dispatchEvent(CharacterEvent.onReceiveSaveRandomShowboardGroupReply)
 end
 
 PlayerRpc.instance = PlayerRpc.New()

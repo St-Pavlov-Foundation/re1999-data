@@ -27,7 +27,7 @@
     "id": 4010003,
     "name": "常春温室",
     "assetPath": "v4a0_m_s08_hddt_wenshi",
-    "pos": "70#-9.2",
+    "pos": "70#-10.7",
     "posOffset": "36.2#224.2",
     "rotation": "-23.54#21.72#-10.27",
     "buildingType": "produceResource",
@@ -55,7 +55,7 @@
     "posOffset": "-120.2#284.2",
     "rotation": "-22.57#-32.35#12.33",
     "buildingType": "trainCharacter",
-    "param": "4024001:550#350#100",
+    "param": "4024001:550#350#100|4224001:550#350#100",
     "tags": "refresh",
     "chessPos": "39.45#-22.73|37.9#-21.46|38.50#-22.35"
   },
@@ -69,6 +69,30 @@
     "buildingType": "openReward",
     "param": "",
     "tags": "",
+    "chessPos": ""
+  },
+  {
+    "id": 4210001,
+    "name": "蜡中船",
+    "assetPath": "m_s08_hddt_chuanwu",
+    "pos": "82.3#-9.5",
+    "posOffset": "127#239",
+    "rotation": "-22.57#-32.35#12.33",
+    "buildingType": "produceResource",
+    "param": "",
+    "tags": "b_mat4",
+    "chessPos": "83.09#-10.15|84.76#-9.92|85.88#-9.62"
+  },
+  {
+    "id": 4210002,
+    "name": "白岸集市广场",
+    "assetPath": "m_s08_hddt_jishi",
+    "pos": "22#-9.3",
+    "posOffset": "218.7#168.7",
+    "rotation": "",
+    "buildingType": "market",
+    "param": "4002001:3000",
+    "tags": "market",
     "chessPos": ""
   }
 ]

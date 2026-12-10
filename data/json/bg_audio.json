@@ -2918,5 +2918,55 @@
     "id": 3410008,
     "eventName": "play_ui_checkpoint_noise_yflhouse_loop",
     "bankName": "activtiy_atlantis_4_1_combataudio_noise"
+  },
+  {
+    "id": 3420001,
+    "eventName": "play_battle_xianjing_4_2_normalfight",
+    "bankName": "activity_xianjing_4_2_combataudio"
+  },
+  {
+    "id": 3420002,
+    "eventName": "play_battle_xianjing_4_2_bossfight",
+    "bankName": "activity_xianjing_4_2_combataudio"
+  },
+  {
+    "id": 3420003,
+    "eventName": "play_ui_checkpoint_noise_shipyard_outside",
+    "bankName": "activity_xianjing_4_2_combataudio_noise"
+  },
+  {
+    "id": 3420004,
+    "eventName": "play_ui_checkpoint_noise_room",
+    "bankName": "activtiy_wangshi_combataudio_noise"
+  },
+  {
+    "id": 3420005,
+    "eventName": "play_ui_checkpoint_noise_hallway",
+    "bankName": "activity_xianjing_4_2_combataudio_noise"
+  },
+  {
+    "id": 3420006,
+    "eventName": "play_ui_checkpoint_noise_meimeng_loop",
+    "bankName": "activity_yuanzheng_combataudio_noise"
+  },
+  {
+    "id": 3420007,
+    "eventName": "play_ui_checkpoint_noise_base",
+    "bankName": "activtiy_youyu_combataudio_noise"
+  },
+  {
+    "id": 3420008,
+    "eventName": "play_ui_checkpoint_noise_manors",
+    "bankName": "activtiy_youyu_combataudio_noise"
+  },
+  {
+    "id": 3420009,
+    "eventName": "play_activitymusic_xianjing_4_2",
+    "bankName": "activity4_2_music"
+  },
+  {
+    "id": 3420010,
+    "eventName": "play_activitymusic_xuanyi_4_1",
+    "bankName": "activity4_1_music"
   }
 ]

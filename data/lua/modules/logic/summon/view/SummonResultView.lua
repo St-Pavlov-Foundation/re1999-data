@@ -303,7 +303,7 @@ function SummonResultView:_refreshLuckyBagItem(heroItemTable, summonReward)
 
 	local co = SummonConfig.instance:getLuckyBag(self._curPool.id, luckyBagId)
 
-	heroItemTable.txtluckybagname.text = co.name
+	heroItemTable.txtluckybagname.text = SummonConfig.instance:getLuckyBagDisplayName(self._curPool.id, luckyBagId)
 	heroItemTable.txtluckybagnameen.text = co.nameEn or ""
 
 	heroItemTable.simageluckgbagicon:LoadImage(ResUrl.getSummonCoverBg(co.icon))

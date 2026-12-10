@@ -4,8 +4,11 @@ module("modules.versionactivitybase.fixed.dungeon.config.VersionActivityFixedDun
 
 local VersionActivityFixedDungeonConfig = class("VersionActivityFixedDungeonConfig", BaseConfig)
 
-local function getStoryEpisodeCo(episodeId)
-	local bigVersion, smallVersion = VersionActivityFixedDungeonController.instance:getEnterVerison()
+local function getStoryEpisodeCo(episodeId, bigVersion, smallVersion)
+	if not bigVersion or not smallVersion then
+		bigVersion, smallVersion = VersionActivityFixedDungeonController.instance:getEnterVerison()
+	end
+
 	local actDungeonEnum = VersionActivityFixedHelper.getVersionActivityDungeonEnum(bigVersion, smallVersion)
 	local episodeConfig = DungeonConfig.instance:getEpisodeCO(episodeId)
 
@@ -23,10 +26,13 @@ local function getStoryEpisodeCo(episodeId)
 	return episodeConfig
 end
 
-function VersionActivityFixedDungeonConfig:getEpisodeMapConfig(episodeId)
-	local bigVersion, smallVersion = VersionActivityFixedDungeonController.instance:getEnterVerison()
+function VersionActivityFixedDungeonConfig:getEpisodeMapConfig(episodeId, bigVersion, smallVersion)
+	if not bigVersion or not smallVersion then
+		bigVersion, smallVersion = VersionActivityFixedDungeonController.instance:getEnterVerison()
+	end
+
 	local actDungeonEnum = VersionActivityFixedHelper.getVersionActivityDungeonEnum(bigVersion, smallVersion)
-	local episodeCo = getStoryEpisodeCo(episodeId)
+	local episodeCo = getStoryEpisodeCo(episodeId, bigVersion, smallVersion)
 
 	return DungeonConfig.instance:getChapterMapCfg(actDungeonEnum.DungeonChapterId.Story, episodeCo.preEpisode)
 end
@@ -39,14 +45,14 @@ function VersionActivityFixedDungeonConfig:checkElementBelongMapId(elementCo, ma
 	return tabletool.indexOf(belongMapIdList, mapId)
 end
 
-function VersionActivityFixedDungeonConfig:getEpisodeIndex(episodeId, episodeType)
-	local episodeConfig = getStoryEpisodeCo(episodeId)
+function VersionActivityFixedDungeonConfig:getEpisodeIndex(episodeId, episodeType, bigVersion, smallVersion)
+	local episodeConfig = getStoryEpisodeCo(episodeId, bigVersion, smallVersion)
 
 	return DungeonConfig.instance:getChapterEpisodeIndexWithSPType(episodeConfig.chapterId, episodeConfig.id, episodeType)
 end
 
-function VersionActivityFixedDungeonConfig:getStoryEpisodeCo(episodeId)
-	return getStoryEpisodeCo(episodeId)
+function VersionActivityFixedDungeonConfig:getStoryEpisodeCo(episodeId, bigVersion, smallVersion)
+	return getStoryEpisodeCo(episodeId, bigVersion, smallVersion)
 end
 
 function VersionActivityFixedDungeonConfig:getEpisodeIdByElementId(elementId)

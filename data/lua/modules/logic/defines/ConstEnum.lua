@@ -160,5 +160,6 @@ ConstEnum.SP_StoryIdPrefix = 38507
 ConstEnum.V3a9_BDuckLinkageDesc = 39001
 ConstEnum.V3a9_BDuckLinkageTitle = 39002
 ConstEnum.V4a0_CandyRoomTipDesc = 84002
+ConstEnum.V4a2_NationalGiftDesc = 84202
 
 return ConstEnum

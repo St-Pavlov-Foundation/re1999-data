@@ -600,5 +600,45 @@ return {
 		"v4a1_bossrush_main_scorebg_lv2",
 		2,
 		"1#120013#2"
+	},
+	{
+		2,
+		16,
+		100,
+		"v4a1_bossrush_main_scorebg_lv2",
+		2,
+		""
+	},
+	{
+		2,
+		17,
+		100,
+		"v4a1_bossrush_main_scorebg_lv2",
+		2,
+		"1#110104#1"
+	},
+	{
+		2,
+		18,
+		100,
+		"v4a1_bossrush_main_scorebg_lv2",
+		2,
+		""
+	},
+	{
+		2,
+		19,
+		100,
+		"v4a1_bossrush_main_scorebg_lv2",
+		2,
+		""
+	},
+	{
+		2,
+		20,
+		100,
+		"v4a1_bossrush_main_scorebg_lv3",
+		3,
+		"1#111004#1"
 	}
 }

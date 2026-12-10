@@ -36,6 +36,11 @@ end
 
 function ProjModuleStart:onAbDependenciesInited()
 	logNormal("ProjModuleStart:onAbDependenciesInited()!!!")
+	GameResMgr:InitAssetsAlias(self.onAssetsAliasInited, self)
+end
+
+function ProjModuleStart:onAssetsAliasInited()
+	logNormal("ProjModuleStart:onAssetsAliasInited()!!!")
 	self:initFramework()
 	self:initModuleLogic()
 end
@@ -49,7 +54,7 @@ function ProjModuleStart:initFramework()
 end
 
 function ProjModuleStart:initModuleLogic()
-	GameBranchMgr.instance:init()
+	GameBranchMgr.instance:init(3, 10)
 
 	local moduleMvc = addGlobalModule("modules.setting.module_mvc", "module_mvc")
 
@@ -204,10 +209,53 @@ function ProjModuleStart:startLogic()
 	SDKDataTrackMgr.instance:trackResourceLoadFinishEvent(SDKDataTrackMgr.Result.success)
 	StatViewController.instance:init()
 	GameBranchMgr.instance:inject()
-	BootLoadingView.instance:playClose()
-	TaskDispatcher.runDelay(function()
-		LoginController.instance:login()
-	end, nil, 0.167)
+
+	local checkKey = PlayerPrefsKey.ProjModuleStart_Check_Clear
+	local checkValue = PlayerPrefsHelper.getNumber(checkKey, 0)
+	local checkValue_0 = PlayerPrefsHelper.getString(PlayerPrefsKey.ProjModuleStart_Check_Clear_booter, "")
+
+	if SLFramework.FrameworkSettings.IsEditor == false and (VersionUtil.isVersionLess("4.2.0") and checkValue == 0 or checkValue_0 == "") then
+		require("tolua.reflection")
+		tolua.loadassembly("SL_AS")
+
+		local fileDownloadService_type = tolua.findtype("SLFramework.GameUpdate.FileDownloadService")
+		local tempBootrePproperty = tolua.getproperty(fileDownloadService_type, "TempBootresName")
+		local tempBootresName = tempBootrePproperty:Get(nil, nil)
+		local tempBootResPath = SLFramework.FrameworkSettings.PersistentResRootDir .. "/" .. tempBootresName
+		local tempPath = SLFramework.FrameworkSettings.PersistentResRootDir .. "/tempBootres.dat"
+
+		if SLFramework.FileHelper.IsFileExists(tempBootResPath) then
+			SLFramework.FileHelper.MoveFile(tempBootResPath, tempPath)
+		end
+
+		SLFramework.ResChecker.Instance:GetUnusedResSize({})
+		SLFramework.ResChecker.Instance:DelUnusedRes(1)
+		PlayerPrefsHelper.setNumber(checkKey, 1)
+		PlayerPrefsHelper.setString(PlayerPrefsKey.ProjModuleStart_Check_Clear_booter, "1")
+		PlayerPrefsHelper.flush()
+		PlayerPrefsHelper.save()
+
+		if SLFramework.FileHelper.IsFileExists(tempPath) then
+			SLFramework.FileHelper.MoveFile(tempPath, tempBootResPath)
+		end
+
+		MessageBoxController.instance:showSystemMsgBoxByStr("冗余资源清理完成，点击确认重启游戏", MsgBoxEnum.BoxType.Yes, function()
+			if BootNativeUtil.isAndroid() then
+				if SDKMgr.restartGame ~= nil then
+					SDKMgr.instance:restartGame()
+				else
+					ProjBooter.instance:quitGame()
+				end
+			else
+				ProjBooter.instance:quitGame()
+			end
+		end)
+	else
+		BootLoadingView.instance:playClose()
+		TaskDispatcher.runDelay(function()
+			LoginController.instance:login()
+		end, nil, 0.167)
+	end
 end
 
 ProjModuleStart.instance = ProjModuleStart.New()

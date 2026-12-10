@@ -9465,7 +9465,7 @@
   },
   {
     "id": "p_versionsummonfudaihalfview_txt_2",
-    "lang": "已获取所有金纺团"
+    "lang": "已获取所有金纺锭"
   },
   {
     "id": "p_versionsummonfudaihalfview_txt_tips",
@@ -9485,7 +9485,7 @@
   },
   {
     "id": "p_versionsummonfudaigetview_txt_get",
-    "lang": "获得金纺团"
+    "lang": "获得金纺锭"
   },
   {
     "id": "p_versionsummonfudaigetview_txt_name",
@@ -9501,7 +9501,7 @@
   },
   {
     "id": "p_summonluckybagdetaildescview_tips",
-    "lang": "金纺团I、金纺团II，各占金纺团出率的50%"
+    "lang": "已选定的两个金纺锭，各占金纺锭出率的50%"
   },
   {
     "id": "p_character_detect",
@@ -25265,7 +25265,7 @@
   },
   {
     "id": "p_bpface_skinfestivalview_txt_title2",
-    "lang": "《行与思七则》之一：她如约道晚安，向叹息、哀恸与迷惘作别。"
+    "lang": "《行与思七则》之一：一点笛身与指尖的颤抖，借此，你吹出一首无惧的歌儿。"
   },
   {
     "id": "p_bpface_skinfestivalview_txt_title3",
@@ -25277,7 +25277,7 @@
   },
   {
     "id": "p_versionsummonfudaihalfview_txt_3",
-    "lang": "点击金纺团进行邀请"
+    "lang": "点击金纺锭进行邀请"
   },
   {
     "id": "p_v3a3_towerdeep_panelview_txt_new",
@@ -30101,7 +30101,7 @@
   },
   {
     "id": "p_v3a9_warmup_txt_WrongChannel",
-    "lang": "在镇中漫游后可查看"
+    "lang": "完成问答，拂去黄沙\n聆听大漠千年的回响"
   },
   {
     "id": "p_v3a9_warmup_txt_tips",
@@ -31486,5 +31486,493 @@
   {
     "id": "p_arcade_survivorshopview_secret_title",
     "lang": "秘密交易处"
+  },
+  {
+    "id": "p_tac_recordview_Text1",
+    "lang": "类型"
+  },
+  {
+    "id": "p_tac_recordview_Text2",
+    "lang": "数量"
+  },
+  {
+    "id": "p_tac_recordview_Text3",
+    "lang": "击杀"
+  },
+  {
+    "id": "p_tac_recordview_Text4",
+    "lang": "均伤"
+  },
+  {
+    "id": "p_tac_recordview_Text5",
+    "lang": "承伤"
+  },
+  {
+    "id": "p_tac_recordview_txt",
+    "lang": "最佳输出"
+  },
+  {
+    "id": "p_v4a2_versionsummonaisilinhalfview_txt_namecn",
+    "lang": "爱丝琳"
+  },
+  {
+    "id": "p_mainswitchview_#txt_itemcn1",
+    "lang": "司辰仪表"
+  },
+  {
+    "id": "p_settingssplitdownloadview_txt_Queued",
+    "lang": "排队中"
+  },
+  {
+    "id": "p_settingssplitdownloadview_txt",
+    "lang": "批量删除"
+  },
+  {
+    "id": "p_settingssplitdownloadview_txt_1",
+    "lang": "下载所有"
+  },
+  {
+    "id": "p_settingssplitdownloadview_mainview_txt_environment1",
+    "lang": "当前环境：WIFI"
+  },
+  {
+    "id": "p_settingssplitdownloadview_mainview_txt_environment2",
+    "lang": "当前环境：移动网络"
+  },
+  {
+    "id": "p_v4a1_libraryseagameview_txt",
+    "lang": "倒计时"
+  },
+  {
+    "id": "p_tac_levelview_txt_title",
+    "lang": "远征历程"
+  },
+  {
+    "id": "p_tac_rankview_txt_Title",
+    "lang": "排行榜"
+  },
+  {
+    "id": "p_tac_rankview_txt_rank",
+    "lang": "排名"
+  },
+  {
+    "id": "p_tac_rankview_txt_player",
+    "lang": "玩家"
+  },
+  {
+    "id": "p_tac_rankview_txt_winCount",
+    "lang": "胜场"
+  },
+  {
+    "id": "p_tac_rankview_txt_rankAll",
+    "lang": "全服排名"
+  },
+  {
+    "id": "p_tac_rankview_txt",
+    "lang": "暂无排行"
+  },
+  {
+    "id": "p_tac_recordpreviewview_txt_tips",
+    "lang": "明星席位未选择UP的团员"
+  },
+  {
+    "id": "p_tac_recordpreviewview_txt_name",
+    "lang": "效果"
+  },
+  {
+    "id": "p_v4a2_aisilingameview_txt_Tips",
+    "lang": "好像不太对，重置后再试试"
+  },
+  {
+    "id": "p_mailview_Text",
+    "lang": "前往预约"
+  },
+  {
+    "id": "p_mailview_Text_1",
+    "lang": "取消预约"
+  },
+  {
+    "id": "p_v4a2_vertinskinpanel_txt_Tips",
+    "lang": "活动期间，登录即可免费领取\n司辰仪表——学会致礼"
+  },
+  {
+    "id": "p_v4a2_vertinskinpanel_txt_Descr",
+    "lang": "烛火的光辉自高塔上传来，带来了知识与喜悦。"
+  },
+  {
+    "id": "p_v4a2_vertinskinpanel_txt_Tips2",
+    "lang": "在“荒野或仙境”中完成15TH-21\n即可领取司辰仪表——学会致礼"
+  },
+  {
+    "id": "p_v4a2_vertinskinfull2_txt_Descr",
+    "lang": "当前版本结束后，未获取【学会致礼】的司辰可在完成主线正篇“荒野或仙境”对应章节后获取"
+  },
+  {
+    "id": "p_college_relationshipboardpage_Text",
+    "lang": "隙中仙境"
+  },
+  {
+    "id": "p_college_relationshipboardpage_Text_1",
+    "lang": "荒野或仙境"
+  },
+  {
+    "id": "p_college_relationshipboardpage_txt_Team1",
+    "lang": "白岸学会"
+  },
+  {
+    "id": "p_college_relationshipboardpage_txt_Team4",
+    "lang": "格拉斯哥小镇"
+  },
+  {
+    "id": "p_college_relationshipboardpage_txt_Team6",
+    "lang": "鸽子屋"
+  },
+  {
+    "id": "p_college_relationshipboardpage_txt_Mark2",
+    "lang": "猜疑/中立"
+  },
+  {
+    "id": "p_v4a2_skindiscount_title",
+    "lang": "限时赠送【当季惠选·曙光之前】"
+  },
+  {
+    "id": "p_v4a2_skindiscount_text",
+    "lang": "凭该订单可使用28元/680粹雨滴售价购买衣着【曙光之前】。此道具将于2027年1月21日04:59:59（UTC+8）过期，请及时使用。"
+  },
+  {
+    "id": "p_college_mainview_txt_charactertask",
+    "lang": "漫游之泥痕"
+  },
+  {
+    "id": "p_college_orderinfo_txt_condition",
+    "lang": "派遣要求"
+  },
+  {
+    "id": "p_college_orderinfo_txt",
+    "lang": "未满足条件"
+  },
+  {
+    "id": "p_college_orderinfo_Text (TMP)",
+    "lang": "取消派遣"
+  },
+  {
+    "id": "p_v4a2_aisilingamestartview_txt_Goal",
+    "lang": "遭遇怪物"
+  },
+  {
+    "id": "p_v3a2_activitycollectfullview_txt_Go",
+    "lang": "<size=46>前</size>往体验"
+  },
+  {
+    "id": "p_v4a2_warmup_txt_Reward",
+    "lang": "聆听后领取"
+  },
+  {
+    "id": "p_tacbattletechselectview_txt_title",
+    "lang": "选择训练"
+  },
+  {
+    "id": "p_tacbattletechselectview_txt_check",
+    "lang": "查看战场"
+  },
+  {
+    "id": "p_tacbattleview_txt_check",
+    "lang": "征服时刻！！"
+  },
+  {
+    "id": "p_tacencounterselectview_txt_title",
+    "lang": "偶遇商人"
+  },
+  {
+    "id": "p_tacpveview_txt_add",
+    "lang": "升级大篷车"
+  },
+  {
+    "id": "p_tacpveview_txt_talent",
+    "lang": "突击训练"
+  },
+  {
+    "id": "p_tacpveview_txt_sell",
+    "lang": "解雇"
+  },
+  {
+    "id": "p_tacpvpview_txt_fight",
+    "lang": "战斗！"
+  },
+  {
+    "id": "p_tac_beginview_txt_enter",
+    "lang": "开始远征"
+  },
+  {
+    "id": "p_tac_beginview_txt_details",
+    "lang": "详细描述"
+  },
+  {
+    "id": "p_tactechitem_txt_armname",
+    "lang": "所有团员"
+  },
+  {
+    "id": "p_tacbattleview_txt_kphh",
+    "lang": "鼓舞"
+  },
+  {
+    "id": "p_tac_pveresultview_txt_Check",
+    "lang": "查看阵容"
+  },
+  {
+    "id": "p_tac_pveresultview_txt_tips",
+    "lang": "演出阵容已满，是否进行替换？"
+  },
+  {
+    "id": "p_tac_pvpresultview_txt_newRecord",
+    "lang": "打破自己的最高记录！"
+  },
+  {
+    "id": "p_tac_pvpresultview_txt_tips",
+    "lang": "点击任意空白位置关闭"
+  },
+  {
+    "id": "p_tac_recordloadview_txt_Title",
+    "lang": "演出阵容"
+  },
+  {
+    "id": "p_tac_recordloadview_Label",
+    "lang": "特快全览"
+  },
+  {
+    "id": "p_tac_recordloadview_txt",
+    "lang": "空阵容"
+  },
+  {
+    "id": "p_tac_recordloadview_Label_1",
+    "lang": "确认保存"
+  },
+  {
+    "id": "p_tac_talenteditview_txt_Title",
+    "lang": "群星特快"
+  },
+  {
+    "id": "p_tac_talenteditview_txt_Check",
+    "lang": "全览"
+  },
+  {
+    "id": "p_tac_talenteditview_txt",
+    "lang": "派送一次"
+  },
+  {
+    "id": "p_tac_talentitem_txt_tag",
+    "lang": "物理"
+  },
+  {
+    "id": "p_tac_talentitem_txt_tag_1",
+    "lang": "通过派送获得提升"
+  },
+  {
+    "id": "p_tac_talentview_txt",
+    "lang": "暂无效果信息"
+  },
+  {
+    "id": "p_tactechview_txt_Title",
+    "lang": "效果总览"
+  },
+  {
+    "id": "p_tactechview_txt",
+    "lang": "暂无效果信息"
+  },
+  {
+    "id": "p_v4a1_librarysearesultview_titlecn",
+    "lang": "点击空白继续"
+  },
+  {
+    "id": "p_v4a1_librarysearesultview_#txt_task",
+    "lang": "驶出次数"
+  },
+  {
+    "id": "p_v4a1_librarysearesultview_#txt_task_1",
+    "lang": "安全驾驶时长占比"
+  },
+  {
+    "id": "p_v4a2_versionsummonfudaichoiceview_txt_desc",
+    "lang": "金纺锭Ⅰ"
+  },
+  {
+    "id": "p_v4a2_versionsummonfudaichoiceview_txt_desc_1",
+    "lang": "金纺锭Ⅱ"
+  },
+  {
+    "id": "p_v4a2_versionsummonfudaichoiceview_Tips",
+    "lang": "可重复选择，确认选择后不可变更"
+  },
+  {
+    "id": "p_v4a2_versionsummonfudaichoiceview_Text",
+    "lang": "继续选择"
+  },
+  {
+    "id": "p_v4a2_versionsummonfudaihalfview_txt_tips",
+    "lang": "已选定的2个<size=37><sprite=0></size>各可获取1次，获取后可自选其中角色<#FF8D30>*1！</color>"
+  },
+  {
+    "id": "p_v4a2_versionsummonfudaihalfview_txt_tips_1",
+    "lang": "选定<#FF8D30>2</color>个<#FF8D30>金纺锭</color><size=37><sprite=0></size>后可开始征集，可重复选择相同<size=37><sprite=0></size>！\n已选定的2个<size=37><sprite=0></size>各可获取1次，获取后可自选其中角色<#FF8D30>*1！</color>"
+  },
+  {
+    "id": "p_v4a2_versionsummonfudaihalfview_txt_desc",
+    "lang": "距离下个金纺锭："
+  },
+  {
+    "id": "p_v4a2_versionsummonnuogeqingzhihalfview_txt_namecn",
+    "lang": "诺格青枝"
+  },
+  {
+    "id": "p_act191wheelcheckview_txt_title",
+    "lang": "羁绊"
+  },
+  {
+    "id": "p_act191wheelcheckview_txt_title_1",
+    "lang": "祝福"
+  },
+  {
+    "id": "p_act191wheelcheckview_txt_title_2",
+    "lang": "运营"
+  },
+  {
+    "id": "p_act191wheelfullview_txt",
+    "lang": "指定取色触发，请选择区域"
+  },
+  {
+    "id": "p_act191wheelfullview_txt_1",
+    "lang": "4支调色笔都命中同色区域，触发华彩全绽，获得调色盘上所有奖励"
+  },
+  {
+    "id": "p_act191wheelfullview_txt_2",
+    "lang": "确定"
+  },
+  {
+    "id": "p_act191wheelgetview_txt_title",
+    "lang": "恭喜获得"
+  },
+  {
+    "id": "p_act191wheelview_txt_wheelRecords",
+    "lang": "调色记录"
+  },
+  {
+    "id": "p_act191wheelview_txt_Ball",
+    "lang": "调整调色笔"
+  },
+  {
+    "id": "p_act191wheelview_txt_drag",
+    "lang": "拖动至此处卖出"
+  },
+  {
+    "id": "p_act191wheelview_txt_Fresh",
+    "lang": "刷新商店"
+  },
+  {
+    "id": "p_act191wheelview_txt_FreeFresh",
+    "lang": "免费刷新"
+  },
+  {
+    "id": "p_settingsdlcdownloadview_Background",
+    "lang": "后台下载"
+  },
+  {
+    "id": "p_college_bottominfoview_txt_Market",
+    "lang": "进入集市"
+  },
+  {
+    "id": "p_tacpveview_txt_desc",
+    "lang": "本场胜利预计"
+  },
+  {
+    "id": "p_tacpveview_txt_desc_1",
+    "lang": "失败则获得"
+  },
+  {
+    "id": "p_tac_soldieritem_#txt_desc",
+    "lang": "加成详情"
+  },
+  {
+    "id": "p_tac_pvpresultview_txt_finish",
+    "lang": "结束挑战"
+  },
+  {
+    "id": "p_vertinskinmaterialtipview_txt_tagname",
+    "lang": "司辰仪表"
+  },
+  {
+    "id": "p_v4a2_rolestoryegg_txt",
+    "lang": "并不漫长的等待"
+  },
+  {
+    "id": "p_characterswitchview_txt_tips",
+    "lang": "全部随机"
+  },
+  {
+    "id": "p_characterswitchview_txt_tips_1",
+    "lang": "请在左侧选择展示的角色衣着"
+  },
+  {
+    "id": "p_characterswitchview_txt_tab1",
+    "lang": "个人"
+  },
+  {
+    "id": "p_characterswitchview_txt_cancel",
+    "lang": "清空"
+  },
+  {
+    "id": "p_v4a2_dungeontaskview_txt_desc",
+    "lang": "十四行诗5星心相"
+  },
+  {
+    "id": "p_fightbreakthroughqteview_txt_dec",
+    "lang": "雪恨："
+  },
+  {
+    "id": "p_mainthumbnailview_txt_desc",
+    "lang": "陈列"
+  },
+  {
+    "id": "p_v3a3_eliminategameview_txt_title",
+    "lang": "经典街机厅"
+  },
+  {
+    "id": "p_v4a2_rolestorytipsview_txt_tips",
+    "lang": "还未解锁，请观看前置剧情后解锁吧！"
+  },
+  {
+    "id": "p_v3a2_bossrushenterview_txt",
+    "lang": "观幕者赛季"
+  },
+  {
+    "id": "p_college_relationshipboardpage2_Text",
+    "lang": "应门者"
+  },
+  {
+    "id": "p_college_relationshipboardpage2_Text_1",
+    "lang": "橙与白"
+  },
+  {
+    "id": "p_summonmainview_txt_canopen",
+    "lang": "可开启"
+  },
+  {
+    "id": "p_college_roleview_label",
+    "lang": "选择委托的角色："
+  },
+  {
+    "id": "p_v4a2_activitynationalgiftview_txt_tips2",
+    "lang": "*购买后<#F19348>14天</color>内累计登录可领取全部奖励"
+  },
+  {
+    "id": "p_v4a2_activitynationalgifttipsview_txt_tips",
+    "lang": "购买后14日内累计登录可领取全部奖励"
+  },
+  {
+    "id": "p_v4a2_summonpropconvertview_txt_tips",
+    "lang": "由于湖的礼遇征集次数已达到上限，以下道具将自动转化"
+  },
+  {
+    "id": "p_v4a2_activitynationalgifttipsview_txt_Title",
+    "lang": "精纺收藏箱"
   }
 ]

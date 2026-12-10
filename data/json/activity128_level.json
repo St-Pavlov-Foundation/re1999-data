@@ -598,5 +598,45 @@
     "levelBg": "v4a1_bossrush_main_scorebg_lv2",
     "spLevelBg": 2,
     "bonus": "1#120013#2"
+  },
+  {
+    "season": 2,
+    "playerLevel": 16,
+    "needExp": 100,
+    "levelBg": "v4a1_bossrush_main_scorebg_lv2",
+    "spLevelBg": 2,
+    "bonus": ""
+  },
+  {
+    "season": 2,
+    "playerLevel": 17,
+    "needExp": 100,
+    "levelBg": "v4a1_bossrush_main_scorebg_lv2",
+    "spLevelBg": 2,
+    "bonus": "1#110104#1"
+  },
+  {
+    "season": 2,
+    "playerLevel": 18,
+    "needExp": 100,
+    "levelBg": "v4a1_bossrush_main_scorebg_lv2",
+    "spLevelBg": 2,
+    "bonus": ""
+  },
+  {
+    "season": 2,
+    "playerLevel": 19,
+    "needExp": 100,
+    "levelBg": "v4a1_bossrush_main_scorebg_lv2",
+    "spLevelBg": 2,
+    "bonus": ""
+  },
+  {
+    "season": 2,
+    "playerLevel": 20,
+    "needExp": 100,
+    "levelBg": "v4a1_bossrush_main_scorebg_lv3",
+    "spLevelBg": 3,
+    "bonus": "1#111004#1"
   }
 ]

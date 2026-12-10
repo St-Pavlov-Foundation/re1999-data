@@ -46,5 +46,53 @@
     "dialogId": 40006,
     "coordinates": "320.1#328.6",
     "noteCoordinates": "639#-133.5"
+  },
+  {
+    "id": 7,
+    "elementId": 3140301,
+    "words": "使<size=45>命</size>",
+    "dialogId": 40007,
+    "coordinates": "-738.9#349.2",
+    "noteCoordinates": "-503#218.9"
+  },
+  {
+    "id": 8,
+    "elementId": 3140301,
+    "words": "<size=70>缺</size>失",
+    "dialogId": 40008,
+    "coordinates": "-405.4#-91.9",
+    "noteCoordinates": "580.9#450.3"
+  },
+  {
+    "id": 9,
+    "elementId": 3140301,
+    "words": "规则",
+    "dialogId": 40009,
+    "coordinates": "483.3#322.7",
+    "noteCoordinates": "-654#-437.7"
+  },
+  {
+    "id": 10,
+    "elementId": 3140401,
+    "words": "<size=70>司</size>辰",
+    "dialogId": 40010,
+    "coordinates": "670.8#-181",
+    "noteCoordinates": "738.9#47.5"
+  },
+  {
+    "id": 11,
+    "elementId": 3140401,
+    "words": "感<size=45>性</size>",
+    "dialogId": 40011,
+    "coordinates": "-479.3#-291",
+    "noteCoordinates": "-839.6#-150.9"
+  },
+  {
+    "id": 12,
+    "elementId": 3140401,
+    "words": "助<size=60>手</size>",
+    "dialogId": 40012,
+    "coordinates": "320.1#328.6",
+    "noteCoordinates": "424.6#-346.7"
   }
 ]

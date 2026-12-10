@@ -595,10 +595,20 @@ function Act248Model:isAct248StoryId(storyId)
 	return self._canShowStoryBtn[storyId]
 end
 
+function Act248Model:getEpisodeIndex(episodeId)
+	local episodeConfig = DungeonConfig.instance:getEpisodeCO(episodeId)
+
+	return DungeonConfig.instance:getChapterEpisodeIndexWithSPType(episodeConfig.chapterId, episodeConfig.id)
+end
+
 function Act248Model:isCanShowAct248(episodeId)
 	local normalEpisodeId = self:getNormalEpisodeId()
-	local episodeIndex = VersionActivityFixedDungeonConfig.instance:getEpisodeIndex(normalEpisodeId)
-	local index = VersionActivityFixedDungeonConfig.instance:getEpisodeIndex(episodeId)
+	local episodeIndex = self:getEpisodeIndex(normalEpisodeId)
+	local index = self:getEpisodeIndex(episodeId)
+
+	if not episodeIndex or not index then
+		return
+	end
 
 	return episodeIndex <= index
 end

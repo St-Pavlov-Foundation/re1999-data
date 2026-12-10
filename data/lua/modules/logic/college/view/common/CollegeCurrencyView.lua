@@ -4,11 +4,12 @@ module("modules.logic.college.view.common.CollegeCurrencyView", package.seeall)
 
 local CollegeCurrencyView = class("CollegeCurrencyView", BaseView)
 
-function CollegeCurrencyView:ctor(rootPath, types)
+function CollegeCurrencyView:ctor(rootPath, types, itemIdList)
 	self:__onInit()
 
 	self._rootPath = rootPath
 	self._types = types or CollegeEnum.CurrencyItemTypeList
+	self._itemIdList = itemIdList
 end
 
 function CollegeCurrencyView:onInitView()
@@ -20,7 +21,7 @@ function CollegeCurrencyView:onInitView()
 		return
 	end
 
-	if not self._types or #self._types <= 0 then
+	if (not self._types or #self._types <= 0) and (not self._itemIdList or #self._itemIdList <= 0) then
 		logError(string.format("指挥所货币栏显示道具类型不可为空 viewName = %s", self.viewName))
 
 		return
@@ -55,17 +56,37 @@ function CollegeCurrencyView:initData()
 end
 
 function CollegeCurrencyView:buildItemList()
-	self._itemList = {}
+	self._itemList = self._itemList or {}
 
 	if not self._types then
 		return
 	end
 
-	for _, type in ipairs(self._types) do
-		local typeItemList = CollegeConfig.instance:getItemListByType(type)
+	if self._types then
+		for _, type in ipairs(self._types) do
+			local typeItemList = CollegeConfig.instance:getItemListByType(type)
 
-		tabletool.addValues(self._itemList, typeItemList)
+			tabletool.addValues(self._itemList, typeItemList)
+		end
 	end
+
+	if self._itemIdList then
+		for _, itemId in ipairs(self._itemIdList) do
+			self:_addItemId(itemId)
+		end
+	end
+end
+
+function CollegeCurrencyView:_addItemId(itemId)
+	local itemCo = itemId and lua_college_item.configDict[itemId]
+
+	if not itemCo then
+		return
+	end
+
+	self._itemList = self._itemList or {}
+
+	table.insert(self._itemList, itemCo)
 end
 
 function CollegeCurrencyView:refreshUI()

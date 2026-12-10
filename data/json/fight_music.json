@@ -5534,5 +5534,45 @@
     "invokeType": 8,
     "param": "630413_change",
     "switch": "Fightboos_Second"
+  },
+  {
+    "id": 1516,
+    "battleId": 119421100,
+    "monster": 0,
+    "invokeType": 4,
+    "param": "0",
+    "switch": "Fightboos_First"
+  },
+  {
+    "id": 11516,
+    "battleId": 119422100,
+    "monster": 0,
+    "invokeType": 4,
+    "param": "0",
+    "switch": "Fightboos_First"
+  },
+  {
+    "id": 21510,
+    "battleId": 119423100,
+    "monster": 0,
+    "invokeType": 4,
+    "param": "0",
+    "switch": "Fightboos_First"
+  },
+  {
+    "id": 1516,
+    "battleId": 119424100,
+    "monster": 0,
+    "invokeType": 4,
+    "param": "0",
+    "switch": "Fightboos_First"
+  },
+  {
+    "id": 11516,
+    "battleId": 119424100,
+    "monster": 0,
+    "invokeType": 4,
+    "param": "0",
+    "switch": "Fightboos_First"
   }
 ]

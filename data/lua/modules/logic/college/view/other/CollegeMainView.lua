@@ -21,12 +21,21 @@ function CollegeMainView:onInitView()
 	self._btnMilestone = gohelper.findChildButtonWithAudio(self.viewGO, "Left/Btns/#btn_progress")
 	self._goMilestoneRedDot = gohelper.findChild(self.viewGO, "Left/Btns/#btn_progress/go_reddot")
 	self._goUnlockMilestone = gohelper.findChild(self.viewGO, "Left/Btns/#btn_progress/go_canFix")
+	self._btnCharacterTask = gohelper.findChildButtonWithAudio(self.viewGO, "Left/Btns/#btn_charactertask")
+	self._goCharacterTaskNew = gohelper.findChild(self.viewGO, "Left/Btns/#btn_charactertask/go_new")
+	self._goCharacterTaskRed = gohelper.findChild(self.viewGO, "Left/Btns/#btn_charactertask/go_reddot")
 	self._viewAnim = gohelper.findComponentAnim(self.viewGO)
 
 	gohelper.setActive(self._goNewBuff, false)
 	gohelper.setActive(self._goUnlockMilestone, false)
 	gohelper.setActive(self._goTips, false)
 	gohelper.setActive(self._gocloud, false)
+
+	local isShowNew = GameUtil.playerPrefsGetNumberByUserId(PlayerPrefsKey.CollegeClickCharacterTask, 0) == 0
+
+	gohelper.setActive(self._goCharacterTaskNew, isShowNew)
+	gohelper.setActive(self._goCharacterTaskRed, not isShowNew)
+	RedDotController.instance:addRedDot(self._goCharacterTaskRed, RedDotEnum.DotNode.CollegeCharacterTask)
 	RedDotController.instance:addRedDot(self._goMilestoneRedDot, RedDotEnum.DotNode.CollegeMileStone)
 	RedDotController.instance:addRedDotTag(self._goUnlockMilestone, RedDotEnum.DotNode.CollegeMileStoneStoryEntry)
 end
@@ -40,6 +49,7 @@ function CollegeMainView:addEvents()
 	self._btnPerson:AddClickListener(self._btnPersonOnClick, self)
 	self._btnBuff:AddClickListener(self._btnBuffOnClick, self)
 	self._btnMilestone:AddClickListener(self._btnMilestoneOnClick, self)
+	self._btnCharacterTask:AddClickListener(self._btnCharacterTaskOnClick, self)
 	CollegeController.instance:registerCallback(CollegeEvent.OnMapClick, self._onMapClick, self)
 	CollegeController.instance:registerCallback(CollegeEvent.UpdateState, self._onUpdateState, self)
 	CollegeController.instance:registerCallback(CollegeEvent.OnGetNewState, self._onGetNewState, self)
@@ -62,6 +72,7 @@ function CollegeMainView:removeEvents()
 	self._btnPerson:RemoveClickListener()
 	self._btnBuff:RemoveClickListener()
 	self._btnMilestone:RemoveClickListener()
+	self._btnCharacterTask:RemoveClickListener()
 	CollegeController.instance:unregisterCallback(CollegeEvent.OnMapClick, self._onMapClick, self)
 	CollegeController.instance:unregisterCallback(CollegeEvent.UpdateState, self._onUpdateState, self)
 	CollegeController.instance:unregisterCallback(CollegeEvent.OnGetNewState, self._onGetNewState, self)
@@ -218,7 +229,9 @@ end
 
 function CollegeMainView:_onViewClose(viewName)
 	if viewName == ViewName.CollegeRoundEndAnimView then
-		CollegeModel.instance:setMsgLock(false)
+		if not CollegeModel.instance:tryDoMsgByType(CollegeEnum.MsgPushType.OrderComplete) then
+			CollegeModel.instance:setMsgLock(false)
+		end
 	elseif viewName == ViewName.CollegeEnterAnimView then
 		if CollegeStoryHelper.instance:isPlayingStory() then
 			CollegeController.instance:registerCallback(CollegeEvent.OnStoryPlayEnd, self.playOpenAnim, self)
@@ -260,6 +273,18 @@ end
 function CollegeMainView:_btnMilestoneOnClick()
 	CollegeStatHelper.instance:statBtnClick(CollegeStatEnum.ViewName.Main, CollegeStatEnum.BtnName.Milestone)
 	ViewMgr.instance:openView(ViewName.CollegeMilestoneView)
+end
+
+function CollegeMainView:_btnCharacterTaskOnClick()
+	local isShowNew = GameUtil.playerPrefsGetNumberByUserId(PlayerPrefsKey.CollegeClickCharacterTask, 0) == 0
+
+	if isShowNew then
+		GameUtil.playerPrefsSetNumberByUserId(PlayerPrefsKey.CollegeClickCharacterTask, 1)
+		gohelper.setActive(self._goCharacterTaskNew, false)
+		gohelper.setActive(self._goCharacterTaskRed, true)
+	end
+
+	ViewMgr.instance:openView(ViewName.CollegeCharacterTaskView)
 end
 
 function CollegeMainView:_onUpdateState()

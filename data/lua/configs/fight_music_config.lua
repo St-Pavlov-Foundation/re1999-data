@@ -5536,5 +5536,45 @@ return {
 		8,
 		"630413_change",
 		"Fightboos_Second"
+	},
+	{
+		1516,
+		119421100,
+		0,
+		4,
+		"0",
+		"Fightboos_First"
+	},
+	{
+		11516,
+		119422100,
+		0,
+		4,
+		"0",
+		"Fightboos_First"
+	},
+	{
+		21510,
+		119423100,
+		0,
+		4,
+		"0",
+		"Fightboos_First"
+	},
+	{
+		1516,
+		119424100,
+		0,
+		4,
+		"0",
+		"Fightboos_First"
+	},
+	{
+		11516,
+		119424100,
+		0,
+		4,
+		"0",
+		"Fightboos_First"
 	}
 }

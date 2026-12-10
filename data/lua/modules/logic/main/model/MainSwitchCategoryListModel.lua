@@ -32,6 +32,9 @@ function MainSwitchCategoryListModel:initCategoryList(id)
 		})
 	end
 
+	table.insert(list, {
+		id = MainEnum.SwitchType.VertinUI
+	})
 	self:setList(list)
 end
 

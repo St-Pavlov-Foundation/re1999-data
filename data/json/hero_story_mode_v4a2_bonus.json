@@ -1,0 +1,100 @@
+[
+  {
+    "id": 101,
+    "picRes": "rolestory_3118_egg_01",
+    "picName": "“野兔”",
+    "picDesc": "一只相当坚强的兔子。它或许能比同伴熬过更多风雪。",
+    "baseId": 1
+  },
+  {
+    "id": 201,
+    "picRes": "rolestory_3118_egg_02",
+    "picName": "床铺",
+    "picDesc": "不必担心，孩子们掌握了分享狭窄空间的技巧。",
+    "baseId": 2
+  },
+  {
+    "id": 202,
+    "picRes": "rolestory_3118_egg_03",
+    "picName": "套娃",
+    "picDesc": "传统的玩具，一只可爱的半成品，仍在等待被完成的机会。或许就在下一次日光洒向窗台时。",
+    "baseId": 2
+  },
+  {
+    "id": 203,
+    "picRes": "rolestory_3118_egg_04",
+    "picName": "家人",
+    "picDesc": "长兄。费奥多尔老爹教会了他如何追踪林木中、雪地间的动物足迹。在耐心等待这点上，他比那位老猎手做得更好。",
+    "baseId": 2
+  },
+  {
+    "id": 301,
+    "picRes": "rolestory_3118_egg_05",
+    "picName": "行李",
+    "picDesc": "为了令自己与他们相信，总有回来的一日，你不能两手空空地出走。",
+    "baseId": 3
+  },
+  {
+    "id": 302,
+    "picRes": "rolestory_3118_egg_06",
+    "picName": "耳坠",
+    "picDesc": "最小的，最后的。实质化的誓言。",
+    "baseId": 3
+  },
+  {
+    "id": 303,
+    "picRes": "rolestory_3118_egg_04",
+    "picName": "家人",
+    "picDesc": "我们会在别处相逢。",
+    "baseId": 3
+  },
+  {
+    "id": 401,
+    "picRes": "rolestory_3118_egg_07",
+    "picName": "火",
+    "picDesc": "凝视它的燃烧，一切都变得缓慢而漫长。",
+    "baseId": 4
+  },
+  {
+    "id": 501,
+    "picRes": "rolestory_3118_egg_08",
+    "picName": "█ █ █ █ █ █",
+    "picDesc": "█ █ █ █ █ █ █ █ █ █ █ █",
+    "baseId": 5
+  },
+  {
+    "id": 502,
+    "picRes": "rolestory_3118_egg_09",
+    "picName": "冰块",
+    "picDesc": "曾为生命，而后汇入融冰的河流。",
+    "baseId": 5
+  },
+  {
+    "id": 503,
+    "picRes": "rolestory_3118_egg_10",
+    "picName": "匕首（1）",
+    "picDesc": "锋利的，冰冷的。在此刻是温暖的。",
+    "baseId": 5
+  },
+  {
+    "id": 504,
+    "picRes": "rolestory_3118_egg_11",
+    "picName": "匕首",
+    "picDesc": "真希望它只被用于雕刻。",
+    "baseId": 5
+  },
+  {
+    "id": 601,
+    "picRes": "rolestory_3118_egg_12",
+    "picName": "人工梦游",
+    "picDesc": "太贴近自己的心灵也许并非好事。",
+    "baseId": 6
+  },
+  {
+    "id": 701,
+    "picRes": "rolestory_3118_egg_13",
+    "picName": "笔记本",
+    "picDesc": "伟大作家的必备之物。当然，那些思想偶尔也会出现在收据上、帽檐上。文字无处不在。",
+    "baseId": 7
+  }
+]

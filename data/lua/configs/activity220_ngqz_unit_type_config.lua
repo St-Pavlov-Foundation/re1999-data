@@ -1,0 +1,39 @@
+﻿-- chunkname: @configs/activity220_ngqz_unit_type_config.lua
+
+return {
+	{
+		1,
+		1,
+		"v4a2_ngqz_game_icon3"
+	},
+	{
+		2,
+		1,
+		"v4a2_ngqz_game_icon3"
+	},
+	{
+		3,
+		1,
+		"v4a2_ngqz_game_icon3"
+	},
+	{
+		4,
+		2,
+		"v4a2_ngqz_game_icon5"
+	},
+	{
+		5,
+		3,
+		"v4a2_ngqz_game_icon2"
+	},
+	{
+		6,
+		4,
+		"v4a2_ngqz_game_icon1"
+	},
+	{
+		7,
+		5,
+		"v4a2_ngqz_game_icon4"
+	}
+}

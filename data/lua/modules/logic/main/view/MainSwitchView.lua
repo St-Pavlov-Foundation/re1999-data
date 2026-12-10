@@ -11,6 +11,7 @@ function MainSwitchView:onInitView()
 	self._gocategoryitem1 = gohelper.findChild(self.viewGO, "Tab/#scroll_category/categorycontent/#go_categoryitem1")
 	self._gocategoryitem2 = gohelper.findChild(self.viewGO, "Tab/#scroll_category/categorycontent/#go_categoryitem2")
 	self._gocategoryitem3 = gohelper.findChild(self.viewGO, "Tab/#scroll_category/categorycontent/#go_categoryitem3")
+	self._gocategoryitem4 = gohelper.findChild(self.viewGO, "Tab/#scroll_category/categorycontent/#go_categoryitem4")
 
 	if self._editableInitView then
 		self:_editableInitView()
@@ -36,8 +37,10 @@ function MainSwitchView:_editableInitView()
 	local contentcategory = gohelper.findChild(self.viewGO, "Tab/#scroll_category/categorycontent")
 
 	self._gridLayout = contentcategory:GetComponent(typeof(UnityEngine.UI.GridLayoutGroup))
+	self._gocategoryitem4 = gohelper.findChild(self.viewGO, "Tab/#scroll_category/categorycontent/#go_categoryitem4")
 	self._goreddot2 = gohelper.findChild(self._gocategoryitem2, "reddot")
 	self._goreddot3 = gohelper.findChild(self._gocategoryitem3, "reddot")
+	self._goreddot4 = gohelper.findChild(self._gocategoryitem4, "reddot")
 	self._goMask = gohelper.findChild(self.viewGO, "Mask")
 end
 
@@ -73,11 +76,17 @@ function MainSwitchView:onOpen()
 		gohelper.setActive(go, true)
 	end
 
-	if #list > 2 then
-		self._gridLayout.cellSize = Vector2(600, 90)
+	local cellSize
+
+	if #list > 3 then
+		cellSize = MainEnum.CategoryCellSize.Compact
+	elseif #list > 2 then
+		cellSize = MainEnum.CategoryCellSize.Narrow
 	else
-		self._gridLayout.cellSize = Vector2(780, 90)
+		cellSize = MainEnum.CategoryCellSize.Wide
 	end
+
+	self._gridLayout.cellSize = Vector2(cellSize.width, cellSize.height)
 
 	gohelper.setActive(self._goMask, true)
 	self:refreshReddot()
@@ -90,7 +99,9 @@ function MainSwitchView:onOpen()
 	self:addEventCb(MainSceneSwitchController.instance, MainSceneSwitchEvent.CloseSwitchSceneLoading, self._onCloseSwitchSceneLoading, self)
 	self:addEventCb(FightUISwitchController.instance, FightUISwitchEvent.cancelClassifyReddot, self.checkFightUIReddot, self)
 	self:addEventCb(ClickUISwitchController.instance, ClickUISwitchEvent.CancelReddot, self.checkSceneUIReddot, self)
+	self:addEventCb(VertinUISwitchController.instance, VertinUISwitchEvent.cancelReddot, self.checkVertinUIReddot, self)
 	self:addEventCb(BackpackController.instance, BackpackEvent.UpdateItemList, self.refreshReddot, self)
+	self:addEventCb(CharacterController.instance, CharacterEvent.onEditCharacterPlane, self._onEditCharacterPlane, self)
 end
 
 function MainSwitchView:_onStartSwitchScene()
@@ -110,6 +121,10 @@ function MainSwitchView:_onSceneSwitchUIVisible(visible)
 	gohelper.setActive(self._goMask, visible)
 end
 
+function MainSwitchView:_onEditCharacterPlane(groupIndex)
+	self:_onSceneSwitchUIVisible(groupIndex == nil)
+end
+
 function MainSwitchView:_itemClick(id)
 	self.viewContainer:playCloseAnim(id, 2)
 
@@ -122,6 +137,14 @@ function MainSwitchView:checkFightUIReddot()
 	local isShow = FightUISwitchModel.instance:isNewUnlockStyle()
 
 	gohelper.setActive(self._goreddot3, isShow)
+end
+
+function MainSwitchView:checkVertinUIReddot()
+	if gohelper.isNil(self._goreddot4) then
+		return
+	end
+
+	gohelper.setActive(self._goreddot4, VertinUISwitchModel.instance:isNewUnlockStyle())
 end
 
 function MainSwitchView:checkSceneUIReddot()
@@ -137,6 +160,7 @@ end
 function MainSwitchView:refreshReddot()
 	self:checkFightUIReddot()
 	self:checkSceneUIReddot()
+	self:checkVertinUIReddot()
 end
 
 function MainSwitchView:onClose()

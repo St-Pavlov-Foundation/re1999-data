@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "type": 1,
+    "winNum": 0,
+    "winstreakNum": 0,
+    "attackPower": 300,
+    "defensePower": 150
+  },
+  {
+    "id": 2,
+    "type": 1,
+    "winNum": 5,
+    "winstreakNum": 0,
+    "attackPower": 300,
+    "defensePower": 150
+  },
+  {
+    "id": 3,
+    "type": 1,
+    "winNum": 10,
+    "winstreakNum": 0,
+    "attackPower": 200,
+    "defensePower": 100
+  },
+  {
+    "id": 4,
+    "type": 1,
+    "winNum": 15,
+    "winstreakNum": 0,
+    "attackPower": 200,
+    "defensePower": 100
+  },
+  {
+    "id": 5,
+    "type": 1,
+    "winNum": 20,
+    "winstreakNum": 0,
+    "attackPower": 100,
+    "defensePower": 50
+  },
+  {
+    "id": 6,
+    "type": 1,
+    "winNum": 25,
+    "winstreakNum": 0,
+    "attackPower": 0,
+    "defensePower": 0
+  },
+  {
+    "id": 7,
+    "type": 1,
+    "winNum": 30,
+    "winstreakNum": 0,
+    "attackPower": 0,
+    "defensePower": 0
+  },
+  {
+    "id": 8,
+    "type": 1,
+    "winNum": 35,
+    "winstreakNum": 0,
+    "attackPower": 0,
+    "defensePower": 0
+  },
+  {
+    "id": 9,
+    "type": 1,
+    "winNum": 40,
+    "winstreakNum": 0,
+    "attackPower": 0,
+    "defensePower": 0
+  },
+  {
+    "id": 10,
+    "type": 1,
+    "winNum": 45,
+    "winstreakNum": 0,
+    "attackPower": 0,
+    "defensePower": 0
+  },
+  {
+    "id": 11,
+    "type": 1,
+    "winNum": 50,
+    "winstreakNum": 0,
+    "attackPower": -50,
+    "defensePower": -50
+  },
+  {
+    "id": 12,
+    "type": 1,
+    "winNum": 75,
+    "winstreakNum": 0,
+    "attackPower": -100,
+    "defensePower": -100
+  },
+  {
+    "id": 13,
+    "type": 1,
+    "winNum": 100,
+    "winstreakNum": 0,
+    "attackPower": -150,
+    "defensePower": -150
+  },
+  {
+    "id": 14,
+    "type": 1,
+    "winNum": 200,
+    "winstreakNum": 0,
+    "attackPower": -200,
+    "defensePower": -200
+  },
+  {
+    "id": 15,
+    "type": 1,
+    "winNum": 300,
+    "winstreakNum": 0,
+    "attackPower": -300,
+    "defensePower": -300
+  },
+  {
+    "id": 51,
+    "type": 2,
+    "winNum": 0,
+    "winstreakNum": 0,
+    "attackPower": 200,
+    "defensePower": 100
+  },
+  {
+    "id": 52,
+    "type": 2,
+    "winNum": 0,
+    "winstreakNum": 5,
+    "attackPower": 100,
+    "defensePower": 50
+  },
+  {
+    "id": 53,
+    "type": 2,
+    "winNum": 0,
+    "winstreakNum": 10,
+    "attackPower": 0,
+    "defensePower": 0
+  }
+]

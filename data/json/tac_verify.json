@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "node": "5",
+    "type": 1,
+    "minNum": "0",
+    "maxNum": "20000",
+    "attrRange": ""
+  },
+  {
+    "id": 2,
+    "node": "5",
+    "type": 2,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": "20001#0#20001|20002#0#1000|20003#0#1000"
+  },
+  {
+    "id": 3,
+    "node": "5",
+    "type": 3,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": ""
+  },
+  {
+    "id": 4,
+    "node": "6",
+    "type": 1,
+    "minNum": "0",
+    "maxNum": "20000",
+    "attrRange": ""
+  },
+  {
+    "id": 5,
+    "node": "6",
+    "type": 2,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": "20001#0#20001|20002#0#1000|20003#0#1000"
+  },
+  {
+    "id": 6,
+    "node": "6",
+    "type": 3,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": ""
+  },
+  {
+    "id": 7,
+    "node": "5#6",
+    "type": 1,
+    "minNum": "0",
+    "maxNum": "2500",
+    "attrRange": ""
+  },
+  {
+    "id": 8,
+    "node": "5#6",
+    "type": 2,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": "20001#0#12000|20002#0#300|20003#0#300"
+  },
+  {
+    "id": 9,
+    "node": "5#6",
+    "type": 3,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": ""
+  },
+  {
+    "id": 10,
+    "node": "5#12",
+    "type": 1,
+    "minNum": "0",
+    "maxNum": "20000",
+    "attrRange": ""
+  },
+  {
+    "id": 11,
+    "node": "5#12",
+    "type": 2,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": "20001#0#20001|20002#0#1000|20003#0#1000"
+  },
+  {
+    "id": 12,
+    "node": "5#12",
+    "type": 3,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": ""
+  },
+  {
+    "id": 13,
+    "node": "6#6",
+    "type": 1,
+    "minNum": "0",
+    "maxNum": "2500",
+    "attrRange": ""
+  },
+  {
+    "id": 14,
+    "node": "6#6",
+    "type": 2,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": "20001#0#12000|20002#0#300|20003#0#300"
+  },
+  {
+    "id": 15,
+    "node": "6#6",
+    "type": 3,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": ""
+  },
+  {
+    "id": 16,
+    "node": "6#12",
+    "type": 1,
+    "minNum": "0",
+    "maxNum": "20000",
+    "attrRange": ""
+  },
+  {
+    "id": 17,
+    "node": "6#12",
+    "type": 2,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": "20001#0#20001|20002#0#1000|20003#0#1000"
+  },
+  {
+    "id": 18,
+    "node": "6#12",
+    "type": 3,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": ""
+  },
+  {
+    "id": 101,
+    "node": "pvp",
+    "type": 2,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": "20001#0#20001|20002#0#1000|20003#0#1000"
+  },
+  {
+    "id": 102,
+    "node": "pvp",
+    "type": 3,
+    "minNum": "0",
+    "maxNum": "",
+    "attrRange": ""
+  }
+]

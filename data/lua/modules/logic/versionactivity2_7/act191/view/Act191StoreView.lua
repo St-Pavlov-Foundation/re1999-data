@@ -46,7 +46,7 @@ function Act191StoreView:onOpen()
 end
 
 function Act191StoreView:refreshCurrency()
-	local currencyMo = CurrencyModel.instance:getCurrency(CurrencyEnum.CurrencyType.V3a8DouQuQu)
+	local currencyMo = CurrencyModel.instance:getCurrency(CurrencyEnum.CurrencyType.V4a2DouQuQu)
 
 	self._txtCoin.text = currencyMo.quantity
 end

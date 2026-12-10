@@ -71,7 +71,6 @@ function DungeonMapActDropView:onOpen()
 	self.chapterId = self.viewParam.chapterId
 	self.chapterCo = DungeonConfig.instance:getChapterCO(self.chapterId)
 
-	RedDotController.instance:addRedDot(self._gotaskreddot, VersionActivityMainFixedHelper.getDungeonTaskReddot())
 	self:_showActNode(self:checkCanShowAct())
 end
 
@@ -92,6 +91,13 @@ function DungeonMapActDropView:_showActNode(canShow)
 		self:refreshLayout()
 		self:refreshStoreCurrency()
 		self:refreshRemainTime()
+
+		if not self._setReddot then
+			self._setReddot = true
+
+			RedDotController.instance:addRedDot(self._gotaskreddot, VersionActivityMainFixedHelper.getDungeonTaskReddot())
+		end
+
 		TaskDispatcher.runRepeat(self._frameHandler, self, 0)
 	end
 end

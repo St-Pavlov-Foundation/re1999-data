@@ -1,0 +1,44 @@
+[
+  {
+    "skinId": 0,
+    "type": 1,
+    "effect": "v4a2_ngqz/ngqz_innate1_01",
+    "hangPoint": "mounttop",
+    "audio": 431620181
+  },
+  {
+    "skinId": 0,
+    "type": 2,
+    "effect": "v4a2_ngqz/ngqz_innate1_02",
+    "hangPoint": "mounttop",
+    "audio": 0
+  },
+  {
+    "skinId": 0,
+    "type": 3,
+    "effect": "v4a2_ngqz/ngqz_innate2",
+    "hangPoint": "mounttop",
+    "audio": 431620182
+  },
+  {
+    "skinId": 0,
+    "type": 4,
+    "effect": "v4a2_ngqz/ngqzzmb_innate1_01",
+    "hangPoint": "mounttop",
+    "audio": 431620183
+  },
+  {
+    "skinId": 0,
+    "type": 5,
+    "effect": "v4a2_ngqz/ngqzzmb_innate1_02",
+    "hangPoint": "mounttop",
+    "audio": 0
+  },
+  {
+    "skinId": 0,
+    "type": 6,
+    "effect": "v4a2_ngqz/ngqzzmb_innate2",
+    "hangPoint": "mounttop",
+    "audio": 431620184
+  }
+]

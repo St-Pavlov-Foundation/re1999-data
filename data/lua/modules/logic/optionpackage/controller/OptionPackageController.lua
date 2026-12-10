@@ -8,11 +8,6 @@ function OptionPackageController:onInit()
 	self._optionalUpdate = SLFramework.GameUpdate.OptionalUpdate
 	self._optionalUpdateInst = self._optionalUpdate.Instance
 	self._initialized = false
-
-	if not HotUpdateVoiceMgr then
-		return
-	end
-
 	self._initialized = true
 	self._downloader = OptionPackageDownloader.New()
 	self._httpWorker = OptionPackageHttpWorker.New()
@@ -252,6 +247,8 @@ function OptionPackageController:stopDownload()
 
 	self:_updateLocalVersion()
 	ViewMgr.instance:closeView(ViewName.OptionPackageDownloadView)
+	ViewMgr.instance:closeView(ViewName.OptionPackageDownloadView_TOP)
+	DLCController.instance:resumeQueueDownload()
 end
 
 function OptionPackageController._downloaderNo()
@@ -259,7 +256,8 @@ function OptionPackageController._downloaderNo()
 end
 
 function OptionPackageController._downloaderYes()
-	OptionPackageController.instance:_onStartDownload()
+	DLCController.instance:pauseQueueDownload()
+	TaskDispatcher.runDelay(OptionPackageController.instance._onStartDownload, OptionPackageController.instance, 0.5)
 end
 
 function OptionPackageController:_onStartDownload()

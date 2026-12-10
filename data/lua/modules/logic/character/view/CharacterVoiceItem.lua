@@ -22,6 +22,7 @@ end
 function CharacterVoiceItem:addEvents()
 	self._itemclick:AddClickListener(self._itemOnClick, self)
 	self:addEventCb(CharacterController.instance, CharacterEvent.ChangeVoiceLang, self._onChangeCharVoiceLang, self)
+	self:addEventCb(CharacterController.instance, CharacterEvent.VoicePlayStateChanged, self._onVoicePlayStateChanged, self)
 end
 
 function CharacterVoiceItem:removeEvents()
@@ -117,6 +118,16 @@ function CharacterVoiceItem:_onChangeCharVoiceLang()
 	self._itemAnimator.enabled = CharacterVoiceModel.instance:isNeedItemAni()
 
 	self._itemAnimator:Play(itemShowAniName, 0, 0)
+end
+
+function CharacterVoiceItem:_onVoicePlayStateChanged(audioId)
+	local isSelfPlayingAudio = self._audioId == audioId
+
+	if not isSelfPlayingAudio then
+		return
+	end
+
+	self:_refreshItem()
 end
 
 function CharacterVoiceItem:onDestroyView()

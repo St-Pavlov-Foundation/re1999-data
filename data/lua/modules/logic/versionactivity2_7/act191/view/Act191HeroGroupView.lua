@@ -82,7 +82,7 @@ end
 function Act191HeroGroupView:_editableInitView()
 	self.anim = self.viewGO:GetComponent(gohelper.Type_Animator)
 	self._monsterGroupItemList = {}
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 	self.gameInfo = Activity191Model.instance:getActInfo():getGameInfo()
 
 	local teamInfo = self.gameInfo:getTeamInfo()
@@ -240,7 +240,7 @@ function Act191HeroGroupView:refreshReward()
 	local rewardList
 
 	if self.isPvp then
-		local typeKey = Activity191Enum.NodeType2Key[self.nodeDetailMo.type]
+		local typeKey = Activity191Enum.NodeType2Name[self.nodeDetailMo.type]
 		local matchCo = lua_activity191_pvp_match.configDict[typeKey]
 
 		rewardList = GameUtil.splitString2(matchCo[rewardKey], true)

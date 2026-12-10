@@ -238,7 +238,7 @@ function Act191AssistantView:refreshAssistantInfo()
 	self._txtTag.text = relationCo.name
 
 	Activity191Helper.setFetterIcon(self._imageTag, relationCo.icon)
-	self._simageBoss:LoadImage(ResUrl.getAct191SingleBg(string.format("boss/%s", config.icon)))
+	self._simageBoss:LoadImage(ResUrl.getAct191SingleBg(config.icon, "boss"))
 	UISpriteSetMgr.instance:setCommonSprite(self._imageCareer, "lssx_" .. config.career)
 
 	if config.summonType == Activity191Enum.SummonType.Boss then

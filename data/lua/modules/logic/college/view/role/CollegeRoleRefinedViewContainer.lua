@@ -10,7 +10,7 @@ function CollegeRoleRefinedViewContainer:buildViews()
 	table.insert(views, CollegeStatIdleTimeView.New(CollegeStatEnum.ViewName.Refined))
 	table.insert(views, CollegeRoleRefinedView.New())
 	table.insert(views, CollegeVisibleBaseView.New())
-	table.insert(views, CollegeCurrencyView.New("#go_righttop"))
+	table.insert(views, CollegeCurrencyView.New("#go_righttop", {}, CollegeEnum.RefineCurrencyItemIdList))
 	table.insert(views, TabViewGroup.New(1, "#go_lefttop"))
 
 	return views

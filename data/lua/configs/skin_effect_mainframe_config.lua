@@ -48,5 +48,17 @@ return {
 	{
 		314404,
 		"Drawables/bone3/effect-Bone/roleeffect_fly_lb3|Drawables/bone14/effect-Bone/roleeffect_fly_lb14|Drawables/bone15/effect-Bone/roleeffect_fly_lb15|Drawables/bone17/effect-Bone/roleeffect_fly_lb17"
+	},
+	{
+		316702,
+		"Drawables/bone3/effect-Bone/roleeffect_bzd_idle3"
+	},
+	{
+		316101,
+		"Drawables/bone/effect-Bone/roleeffect_asl_idle0"
+	},
+	{
+		316102,
+		"Drawables/bone24/effect-Bone/roleeffect_asl_idle24"
 	}
 }

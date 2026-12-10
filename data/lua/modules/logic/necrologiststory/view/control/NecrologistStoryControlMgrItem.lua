@@ -18,6 +18,11 @@ end
 function NecrologistStoryControlMgrItem:setParam(controlParam, controlDelay, isSkip, fromItem)
 	self.controlParam = controlParam
 	self.controlDelay = controlDelay
+
+	if self.itemCls then
+		isSkip = false
+	end
+
 	self.isSkip = isSkip
 	self.fromItem = fromItem
 	self._isFinish = false

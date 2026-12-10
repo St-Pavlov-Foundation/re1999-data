@@ -20,8 +20,9 @@ local primaryKey = {
 	"id"
 }
 local mlStringKey = {
-	desc = 2,
-	name = 1
+	param = 1,
+	name = 2,
+	desc = 3
 }
 local _configList, _configDict
 local configPath = "configs.hero_story_plot_config"

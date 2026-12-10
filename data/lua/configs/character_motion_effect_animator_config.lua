@@ -273,5 +273,33 @@ return {
 		"roleeffect_311304_alf_anim_0",
 		"roleeffect_311304_alf_anim_1#b_yingbi1|roleeffect_311304_alf_anim_2#b_yingbi2|roleeffect_311304_alf_anim_3#b_yingbi3|roleeffect_311304_alf_anim_4#b_yingbi",
 		0
+	},
+	{
+		"316702_bzd",
+		"Drawables/bone3/effect-Bone/roleeffect_bzd_idle3",
+		"roleeffect_bzd_idle3_1",
+		"roleeffect_bzd_idle3_2#b_shuazi|roleeffect_bzd_idle3_3#b_biji1#b_biji2|roleeffect_bzd_idle3_4#b_biji3|roleeffect_bzd_idle3_5#b_biji",
+		0
+	},
+	{
+		"314203_lmn",
+		"Drawables/roleeffect_anim",
+		"roleeffect_lmn_anim_0",
+		"roleeffect_lmn_anim_1#b_chuling#b_chuling1#b_chuling2#b_chuling3",
+		0
+	},
+	{
+		"315603_hdn",
+		"Drawables/bone5/effect-Bone/roleeffect_hdn_idle05",
+		"roleeffect_hdn_idle05_1",
+		"roleeffect_hdn_idle05_2#b_liancheng|roleeffect_hdn_idle05_3#b_yanhuo|roleeffect_hdn_idle05_4#b_yan#b_yan1#b_yan2#b_yan3|roleeffect_hdn_idle05_5#b_huo#b_huo1#b_huo2#b_huo3|roleeffect_hdn_idle05_6#b_chayao#b_wanjia|roleeffect_hdn_idle05_7#b_baobi1|roleeffect_hdn_idle05_9#b_baobi2|roleeffect_hdn_idle05_8#b_baobi3|roleeffect_hdn_idle05_10#b_baobi",
+		0
+	},
+	{
+		"315603_hdn",
+		"Drawables/bone2/effect-Bone/roleeffect_hdn_idle02",
+		"roleeffect_hdn_idle02_1",
+		"roleeffect_hdn_idle02_3#b_baobi1|roleeffect_hdn_idle02_2#b_chayao#b_wanjia|roleeffect_hdn_idle02_4#b_baobi2|roleeffect_hdn_idle02_5#b_baobi3|roleeffect_hdn_idle02_6#b_baobi|roleeffect_hdn_idle02_7#b_yanhuo",
+		0
 	}
 }

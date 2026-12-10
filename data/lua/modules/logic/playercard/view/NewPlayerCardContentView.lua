@@ -31,6 +31,7 @@ function NewPlayerCardContentView:addEvents()
 	self._btnsettingskin:AddClickListener(self._btnsettingOnClick, self)
 	self:addEventCb(PlayerCardController.instance, PlayerCardEvent.SwitchTheme, self.SwitchTheme, self)
 	self:addEventCb(PlayerCardController.instance, PlayerCardEvent.ChangeSkin, self.ChangeSkin, self)
+	self:addEventCb(PlayerCardController.instance, PlayerCardEvent.OnPlaySwitchAni, self._onOnPlaySwitchAni, self)
 end
 
 function NewPlayerCardContentView:removeEvents()
@@ -39,6 +40,11 @@ function NewPlayerCardContentView:removeEvents()
 	self._btnsettingskin:RemoveClickListener()
 	self:removeEventCb(PlayerCardController.instance, PlayerCardEvent.SwitchTheme, self.SwitchTheme, self)
 	self:removeEventCb(PlayerCardController.instance, PlayerCardEvent.ChangeSkin, self.ChangeSkin, self)
+	self:removeEventCb(PlayerCardController.instance, PlayerCardEvent.OnPlaySwitchAni, self._onOnPlaySwitchAni, self)
+end
+
+function NewPlayerCardContentView:_onOnPlaySwitchAni(isPlay)
+	gohelper.setActive(self._btnswitchskin.gameObject, not isPlay)
 end
 
 function NewPlayerCardContentView:_btnsettingOnClick()

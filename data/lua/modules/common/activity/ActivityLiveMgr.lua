@@ -19,7 +19,7 @@ end
 
 function ActivityLiveMgr:initActivityMgrList()
 	self.actMgrInstanceList = {
-		ActivityLiveMgr4_1.instance
+		ActivityLiveMgr4_2.instance
 	}
 	self.actId2ViewList = {}
 	self.actIdCloseCheckList = {}

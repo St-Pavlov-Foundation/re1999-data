@@ -1,0 +1,20 @@
+[
+  {
+    "taskId": 1001,
+    "type": 1,
+    "maxprogress": 3,
+    "desc": "待清除的荆棘  ▩1%s/▩2%s"
+  },
+  {
+    "taskId": 1002,
+    "type": 2,
+    "maxprogress": 4,
+    "desc": "迷障怪 ▩1%s/▩2%s"
+  },
+  {
+    "taskId": 1003,
+    "type": 3,
+    "maxprogress": 30,
+    "desc": "移动灌木次数  ▩1%s/▩2%s"
+  }
+]

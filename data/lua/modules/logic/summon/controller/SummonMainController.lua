@@ -73,12 +73,15 @@ function SummonMainController:openSummonView(param, fromEnterScene, callback, ca
 	SummonModel.instance:clearCacheReward()
 
 	local convertParam = SummonMainModel.instance:getItemConvertTag()
+	local isLuckyBagConvert = convertParam and convertParam.needShowConvert and convertParam.poolId ~= nil
 
-	if convertParam and convertParam.needShowConvert then
+	if not isLuckyBagConvert and convertParam and convertParam.needShowConvert then
 		MaterialRpc.instance:showItemConvertView(convertParam)
 	end
 
-	SummonMainModel.instance:setItemConvertTag(nil)
+	if not isLuckyBagConvert then
+		SummonMainModel.instance:setItemConvertTag(nil, true)
+	end
 end
 
 function SummonMainController:trySetDefaultPoolId(param)
@@ -113,7 +116,21 @@ function SummonMainController:onViewOpened(viewName)
 	end
 end
 
+function SummonMainController:checkNeedChooseLuckyBag(poolId)
+	if not SummonLuckyBagModel.instance:needChooseLuckyBag(poolId) then
+		return false
+	end
+
+	SummonLuckyBagSelectController.instance:openView(poolId)
+
+	return true
+end
+
 function SummonMainController:sendStartSummon(poolId, count, isFreeEquip, needGetInfo)
+	if self:checkNeedChooseLuckyBag(poolId) then
+		return
+	end
+
 	SummonController.instance:setSendPoolId(poolId)
 
 	self._needGetInfo = false
@@ -368,45 +385,66 @@ function SummonMainController:setDiamondEnoughTipCb(params)
 end
 
 function SummonMainController:checkItemConvert(items)
-	if SummonMainModel.instance:getNewbiePoolExist() then
-		local itemConvertParam = SummonMainModel.instance:getItemConvertTag()
+	self:checkNewbieItemConvert(items)
+	self:checkLuckyBagItemConvert(items)
+end
 
-		if itemConvertParam then
-			local itemConfig = ItemConfig.instance:getItemConfig(itemConvertParam[1], itemConvertParam[2])
-			local convertParam = string.splitToNumber(itemConfig.effect, "#")
+function SummonMainController:checkNewbieItemConvert(items)
+	local newbiePoolExist = SummonMainModel.instance:getNewbiePoolExist()
 
-			for _, item in ipairs(items) do
-				if item.quantity > 0 and item.itemId == convertParam[2] then
-					local beforeConvertMo = {}
+	if not newbiePoolExist then
+		return
+	end
 
-					beforeConvertMo.materilType = itemConvertParam[1]
-					beforeConvertMo.materilId = itemConvertParam[2]
+	local itemConvertParam = SummonMainModel.instance:getItemConvertTag()
 
-					local beforeQuantity = ItemModel.instance:getItemCount(item.itemId)
-					local showNum = item.quantity - beforeQuantity
+	if not itemConvertParam or not itemConvertParam[1] or itemConvertParam.needShowConvert then
+		return
+	end
 
-					beforeConvertMo.quantity = tonumber(showNum)
-					beforeConvertMo.needShowConvert = true
+	local itemConfig = ItemConfig.instance:getItemConfig(itemConvertParam[1], itemConvertParam[2])
+	local convertParam = string.splitToNumber(itemConfig.effect, "#")
 
-					SummonMainModel.instance:setItemConvertTag(beforeConvertMo)
+	for _, item in ipairs(items) do
+		if item.quantity > 0 and item.itemId == convertParam[2] then
+			local beforeConvertMo = {}
 
-					return
-				end
-			end
+			beforeConvertMo.materilType = itemConvertParam[1]
+			beforeConvertMo.materilId = itemConvertParam[2]
+
+			local beforeQuantity = ItemModel.instance:getItemCount(item.itemId)
+			local showNum = item.quantity - beforeQuantity
+
+			beforeConvertMo.quantity = tonumber(showNum)
+			beforeConvertMo.needShowConvert = true
+
+			SummonMainModel.instance:setItemConvertTag(beforeConvertMo)
+
+			return
 		end
-	else
-		for _, item in ipairs(items) do
-			if item.quantity > 0 then
-				local itemConfig = ItemConfig.instance:getItemCo(item.itemId)
+	end
+end
 
-				if itemConfig and itemConfig.subType == ItemEnum.SubType.ItemConvert and ItemConvertHelper.isItemConvert(item.itemId) then
-					local mo = {}
+function SummonMainController:checkLuckyBagItemConvert(items)
+	for _, item in ipairs(items) do
+		if item.quantity > 0 then
+			local itemConfig = ItemConfig.instance:getItemCo(item.itemId)
+			local isConvertTicket = itemConfig and SummonEnum.ConvertTicketSubType[itemConfig.subType]
+			local needConvert = isConvertTicket and ItemConvertHelper.isItemConvert(item.itemId) and true or false
 
-					mo.materilType = MaterialEnum.MaterialType.Item
-					mo.materilId = item.itemId
-					mo.quantity = item.quantity
+			if isConvertTicket and needConvert then
+				local mo = {}
 
-					MaterialRpc.instance:showItemConvertView(mo)
+				mo.materilType = MaterialEnum.MaterialType.Item
+				mo.materilId = item.itemId
+				mo.quantity = item.quantity
+
+				MaterialRpc.instance:showItemConvertView(mo)
+
+				local convertTag = SummonMainModel.instance:getItemConvertTag()
+
+				if convertTag and convertTag.needShowConvert and convertTag.materilId == item.itemId then
+					SummonMainModel.instance:setItemConvertTag(nil, true)
 				end
 			end
 		end

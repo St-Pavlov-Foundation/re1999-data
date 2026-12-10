@@ -17,6 +17,13 @@ local clickPos = {
 		y = -241.5,
 		x = 60.8,
 		rotation = Vector3(60.9, -17.7, 1.8)
+	},
+	[4210002] = {
+		width = 847,
+		height = 430.8,
+		y = -217.5,
+		x = -215.5,
+		rotation = Vector3(25.541, -45.2, 1.285)
 	}
 }
 
@@ -41,6 +48,7 @@ end
 
 function CollegeSceneBuildingItem:addEventListeners()
 	CollegeSceneBuildingItem.super.addEventListeners(self)
+	CollegeController.instance:registerCallback(CollegeEvent.UpdateProp, self.updateData, self)
 	CollegeController.instance:registerCallback(CollegeEvent.UpdateBuilding, self.updateData, self)
 	CollegeController.instance:registerCallback(CollegeEvent.UpdateBag, self.updateBag, self)
 	CollegeController.instance:registerCallback(CollegeEvent.OnFocusEnd, self.onFocusEnd, self)
@@ -50,6 +58,7 @@ end
 
 function CollegeSceneBuildingItem:removeEventListeners()
 	CollegeSceneBuildingItem.super.removeEventListeners(self)
+	CollegeController.instance:unregisterCallback(CollegeEvent.UpdateProp, self.updateData, self)
 	CollegeController.instance:unregisterCallback(CollegeEvent.UpdateBuilding, self.updateData, self)
 	CollegeController.instance:unregisterCallback(CollegeEvent.UpdateBag, self.updateBag, self)
 	CollegeController.instance:unregisterCallback(CollegeEvent.OnFocusEnd, self.onFocusEnd, self)
@@ -202,9 +211,7 @@ function CollegeSceneBuildingItem:playBuildingUpgradeAnim(buildingId)
 end
 
 function CollegeSceneBuildingItem:refreshJobShow()
-	local haveSlot = self.data.slotCharacterUid and #self.data.slotCharacterUid > 0 or false
-
-	gohelper.setActive(self._gojob, haveSlot)
+	gohelper.setActive(self._gojob, self._showJob)
 end
 
 function CollegeSceneBuildingItem:playAnim(animName, time)
@@ -253,19 +260,55 @@ end
 function CollegeSceneBuildingItem:_refreshHero()
 	local datas = {}
 	local sceneMo = CollegeModel.instance:getSceneMo()
-	local maxSlotNum = CollegeConfig.instance:getBuildingSlotInfo(self.data.id).maxSlotNum
+	local maxSlotNum = 0
 
-	if self.data.level <= 0 then
-		maxSlotNum = 0
-	end
+	self._showJob = false
 
-	local slotNum = self.data.slotNum
+	if self.data.co.buildingType == CollegeEnum.BuildingType.Market then
+		maxSlotNum = #self.data.orderProp.orders
 
-	for i = 1, maxSlotNum do
-		if i <= slotNum then
-			datas[i] = sceneMo.characterBox:getCharacterMo(self.data.slotCharacterUid[i]) or 1
-		else
-			datas[i] = 2
+		local curRound = CollegeModel.instance:getSceneMo().prop.round
+
+		for i = 1, maxSlotNum do
+			local orderMo = self.data.orderProp.orders[i]
+			local heroMo = sceneMo.characterBox:getCharacterMo(orderMo.slotCharacterUid[1])
+
+			datas[i] = {
+				unlock = true,
+				heroMo = heroMo,
+				time = orderMo.finishRound - curRound
+			}
+
+			if heroMo then
+				self._showJob = true
+			end
+		end
+	else
+		maxSlotNum = CollegeConfig.instance:getBuildingSlotInfo(self.data.id).maxSlotNum
+
+		if self.data.level <= 0 then
+			maxSlotNum = 0
+		end
+
+		local slotNum = self.data.slotNum
+
+		for i = 1, maxSlotNum do
+			if i <= slotNum then
+				local heroMo = sceneMo.characterBox:getCharacterMo(self.data.slotCharacterUid[i])
+
+				datas[i] = {
+					unlock = true,
+					heroMo = heroMo
+				}
+
+				if heroMo then
+					self._showJob = true
+				end
+			else
+				datas[i] = {
+					unlock = false
+				}
+			end
 		end
 	end
 
@@ -278,13 +321,20 @@ function CollegeSceneBuildingItem:_createHero(obj, data, index)
 	local simageHero = gohelper.findChildSingleImage(obj, "#simage_hero")
 	local goadd = gohelper.findChild(obj, "#go_add")
 	local golock = gohelper.findChild(obj, "#go_lock")
+	local gomask = gohelper.findChild(obj, "#go_mask")
+	local txttime = gohelper.findChildTextMesh(obj, "#go_mask/txt")
 
-	gohelper.setActive(simageHero, type(data) == "table")
-	gohelper.setActive(goadd, data == 1)
-	gohelper.setActive(golock, data == 2)
+	gohelper.setActive(simageHero, data.heroMo)
+	gohelper.setActive(goadd, not data.heroMo and data.unlock)
+	gohelper.setActive(golock, not data.heroMo and not data.unlock)
+	gohelper.setActive(gomask, data.heroMo and data.time)
 
-	if type(data) == "table" then
-		simageHero:LoadImage(ResUrl.getCollegeSingleBg(data.co.avatar, "headicon_small"))
+	if data.heroMo then
+		simageHero:LoadImage(ResUrl.getCollegeSingleBg(data.heroMo.co.avatar, "headicon_small"))
+	end
+
+	if data.time then
+		txttime.text = data.time
 	end
 end
 

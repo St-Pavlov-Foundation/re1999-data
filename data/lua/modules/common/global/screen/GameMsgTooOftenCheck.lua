@@ -64,6 +64,14 @@ function GameMsgTooOftenCheck:blockSendProto(cmd, proto, socketId, isGM)
 	end
 
 	if #self._sendProtoList > TooOftenThreshold then
+		local msgNameList = {}
+
+		for _, protoToSend in ipairs(self._toSendProtoList) do
+			table.insert(msgNameList, protoToSend.__cname)
+		end
+
+		logWarn(string.format("发包过于频繁，协议列表：%s", table.concat(msgNameList, ",")))
+
 		protoStr = protoStr or tostring(proto)
 
 		local msg = proto.__cname .. "{\n" .. protoStr .. "}"

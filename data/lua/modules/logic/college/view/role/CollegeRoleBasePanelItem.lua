@@ -134,8 +134,9 @@ function CollegeRoleBasePanelItem:updateData(mo)
 	self._cost = mo.cost
 	self._isMaxLv = mo.isMaxLv
 	self._locationMo = mo.inLocationStatus
+	self._inOrder = mo.inOrder
 	self._isDispatch = self._locationMo ~= nil
-	self._costRate = 1 + mo.attributeContainer:getAttrVal(CollegeEnum.AttrId.RoleUpgradeCostRate) / 1000
+	self._costRate = (1000 + mo.attributeContainer:getAttrVal(CollegeEnum.AttrId.RoleUpgradeCostRate)) / 1000
 end
 
 function CollegeRoleBasePanelItem:refreshUI()

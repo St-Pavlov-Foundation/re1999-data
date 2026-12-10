@@ -21,6 +21,7 @@ function Act191TeamComp:init(go)
 	self.scrollFetter = gohelper.findChildScrollRect(go, "#scroll_Fetter")
 	self.goFetterContent = gohelper.findChild(go, "#scroll_Fetter/Viewport/#go_FetterContent")
 	self.btnEnhance = gohelper.findChildButtonWithAudio(go, "#btn_Enhance")
+	self.effNew = gohelper.findChild(go, "#btn_Enhance/#eff_New")
 
 	self:addClickCb(self.btnEnhance, self._btnEnhanceOnClick, self)
 
@@ -258,10 +259,12 @@ end
 
 function Act191TeamComp:_btnEnhanceOnClick()
 	Act191StatController.instance:statButtonClick(self.handleViewName, "_btnEnhanceOnClick")
-	ViewMgr.instance:openView(ViewName.Act191EnhanceView, {
-		isDown = true,
-		pos = Vector2(380, -735)
-	})
+	ViewMgr.instance:openView(ViewName.Act191WheelCheckView)
+	gohelper.setActive(self.effNew, false)
+end
+
+function Act191TeamComp:setNewEnhance()
+	gohelper.setActive(self.effNew, true)
 end
 
 return Act191TeamComp

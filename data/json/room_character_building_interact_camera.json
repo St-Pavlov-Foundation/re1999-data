@@ -1519,5 +1519,41 @@
     "focusXYZ": "2.279#0#-0.330",
     "nodesXYZ": "-0.623#0.11#-0.452",
     "nextCameraParams": ""
+  },
+  {
+    "id": 4201,
+    "angle": "10#10",
+    "distance": "2.8392#2.8392",
+    "rotate": "169.7",
+    "focusXYZ": "0.785#0.1#-2.280",
+    "nodesXYZ": "0.657#0.11#0.366",
+    "nextCameraParams": ""
+  },
+  {
+    "id": 4202,
+    "angle": "10#10",
+    "distance": "2.8392#2.8392",
+    "rotate": "174.2",
+    "focusXYZ": "0.678#0.1#-2.374",
+    "nodesXYZ": "0.059#0.11#-1.583",
+    "nextCameraParams": ""
+  },
+  {
+    "id": 4211,
+    "angle": "10#10",
+    "distance": "2.8392#2.8392",
+    "rotate": "249.7",
+    "focusXYZ": "-0.970#0#-1.340",
+    "nodesXYZ": "1.366#0.11#-1.566",
+    "nextCameraParams": ""
+  },
+  {
+    "id": 4212,
+    "angle": "10#10",
+    "distance": "2.8392#2.8392",
+    "rotate": "247.9",
+    "focusXYZ": "-0.934#0#-1.367",
+    "nodesXYZ": "0.626#0.11#0.188",
+    "nextCameraParams": ""
   }
 ]

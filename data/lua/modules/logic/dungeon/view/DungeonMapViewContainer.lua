@@ -31,6 +31,8 @@ function DungeonMapViewContainer:buildViews()
 	table.insert(views, CommandStationDungeonMapView.New())
 	table.insert(views, TowerV3a7DungeonMapView.New())
 	table.insert(views, SonnetInterchapterDungeonMapView.New())
+	table.insert(views, OrangeWhiteDungeonMapView.New())
+	table.insert(views, V4a2_VertinSkinDungeonMapView.New())
 
 	return views
 end
@@ -118,6 +120,10 @@ function DungeonMapViewContainer:setVisibleInternal(isVisible)
 	if self._mapScene then
 		self._mapScene:setSceneVisible(isVisible)
 	end
+end
+
+function DungeonMapViewContainer:onContainerUpdateParam()
+	self:initChapterRecheck()
 end
 
 function DungeonMapViewContainer:getNavigateButtonView()

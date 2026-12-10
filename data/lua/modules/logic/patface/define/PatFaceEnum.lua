@@ -83,6 +83,7 @@ PatFaceEnum.patFace = {
 	V2a7_Role_PanelSignView_Part2 = 20701,
 	LinkageActivity_Panelview = 20303,
 	v3a2_Role_SummonNewCustom = 30202,
+	V4a2_VertinSkinPanel = 42001,
 	Activity2ndMailView = 20804,
 	V2a9_LoginSign_PanelView = 20903,
 	V1a7_Role_PanelSignView_Part2 = 11,
@@ -214,7 +215,8 @@ PatFaceEnum.patFaceCustomWork = {
 	[PatFaceEnum.patFace.CasualSkinGiftPanel] = CasualSkinGiftPatWork,
 	[PatFaceEnum.patFace.V4a0_StoneGift] = Activity101SignPatFaceWork,
 	[PatFaceEnum.patFace.VersionSummonStory] = VersionSummonStoryPatFaceWork,
-	[PatFaceEnum.patFace.LinkGiftPanel] = LinkGiftPanelPatWork
+	[PatFaceEnum.patFace.LinkGiftPanel] = LinkGiftPanelPatWork,
+	[PatFaceEnum.patFace.V4a2_VertinSkinPanel] = V4a2_VertinSkinPatFaceWork
 }
 
 return PatFaceEnum

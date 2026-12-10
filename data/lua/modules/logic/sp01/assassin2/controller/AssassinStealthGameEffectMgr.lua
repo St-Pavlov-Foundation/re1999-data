@@ -13,6 +13,9 @@ end
 
 function AssassinStealthGameEffectMgr:getEffectRes(resName, pointObj)
 	local path = AssassinStealthGameHelper.getEffectUrl(resName)
+
+	path = getAssetCanonicalPath(path)
+
 	local assetItem = self.path2AssetItemDic[path]
 
 	if assetItem then

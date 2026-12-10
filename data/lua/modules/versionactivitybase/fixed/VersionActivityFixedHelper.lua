@@ -5,7 +5,7 @@ module("modules.versionactivitybase.fixed.VersionActivityFixedHelper", package.s
 local VersionActivityFixedHelper = class("VersionActivityFixedHelper")
 local _version = {
 	big = 4,
-	small = 1
+	small = 2
 }
 local _versionTable
 local foramt1 = "%s_%s"
@@ -40,6 +40,10 @@ local function _getVersionTable(big, small)
 	end
 
 	return _versionTable[big][small]
+end
+
+function VersionActivityFixedHelper.getVersion()
+	return _version.big, _version.small
 end
 
 function VersionActivityFixedHelper.setMainActivitySprite(image, name, setNativeSize, big, small)

@@ -122,6 +122,10 @@ function CharacterSpName:getOriCnAndEn()
 	return oriName, oriNameEng
 end
 
+function CharacterSpName:getCnEn()
+	return self:_calcNameAndEnStr()
+end
+
 function CharacterSpName:setData(mo)
 	CharacterSpName.super.setData(self, mo)
 

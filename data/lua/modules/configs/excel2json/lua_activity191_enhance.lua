@@ -4,14 +4,15 @@ module("modules.configs.excel2json.lua_activity191_enhance", package.seeall)
 
 local lua_activity191_enhance = {}
 local fields = {
-	relate = 8,
-	name = 4,
-	relateItem = 7,
-	icon = 9,
-	weight = 11,
-	desc = 5,
-	effects = 10,
-	relateHero = 6,
+	relate = 9,
+	name = 5,
+	relateItem = 8,
+	type = 4,
+	icon = 10,
+	weight = 12,
+	desc = 6,
+	effects = 11,
+	relateHero = 7,
 	id = 1,
 	stage = 3,
 	activityId = 2

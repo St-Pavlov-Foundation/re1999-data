@@ -39,9 +39,7 @@ end
 
 function Act191HeroGroupListView:_btnEnhanceOnClick()
 	Act191StatController.instance:statButtonClick(self.viewName, "_btnEnhanceOnClick")
-	ViewMgr.instance:openView(ViewName.Act191EnhanceView, {
-		pos = Vector2(310, -80)
-	})
+	ViewMgr.instance:openView(ViewName.Act191WheelCheckView)
 end
 
 function Act191HeroGroupListView:onOpen()
@@ -167,8 +165,6 @@ function Act191HeroGroupListView:refreshTeam()
 		else
 			logError("Act191召唤物表不存在ID：" .. tostring(self.summonIdList[1]))
 		end
-
-		Activity191Controller.instance:dispatchEvent(Activity191Event.ZTrigger31503)
 	end
 
 	gohelper.setActive(self.goBoss, next(self.summonIdList))

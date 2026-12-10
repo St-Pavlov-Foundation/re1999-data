@@ -27,7 +27,12 @@ local SSR_RARE_LV = 5
 function SummonLuckyBagDescProbUpView:_editableInitView()
 	self._scrollroot = gohelper.findChildScrollRect(self.viewGO, "infoScroll")
 	self._goscrollcontent = gohelper.findChild(self.viewGO, "infoScroll/Viewport/#go_Content")
-	self._rectscrollcontent = self._goscrollcontent.transform
+	self._rectscrollroot = self._scrollroot.transform:GetComponent(gohelper.Type_RectTransform)
+	self._rectscrollcontent = self._scrollroot.content or self._goscrollcontent.transform:GetComponent(gohelper.Type_RectTransform)
+
+	local viewportGo = gohelper.findChild(self.viewGO, "infoScroll/Viewport")
+
+	self._rectviewport = viewportGo and viewportGo.transform:GetComponent(gohelper.Type_RectTransform) or self._rectscrollroot
 	self._probUpItemMap = {}
 end
 
@@ -77,29 +82,73 @@ function SummonLuckyBagDescProbUpView:checkJumpToTarget()
 	end
 end
 
+function SummonLuckyBagDescProbUpView:getJumpTargetItem(luckyBagId)
+	if not luckyBagId then
+		return nil
+	end
+
+	local item = self._probUpItemMap[luckyBagId]
+
+	if item then
+		return item
+	end
+
+	local co = SummonConfig.instance:getLuckyBag(self._poolId, luckyBagId)
+
+	if not co or co.showGroupId == nil then
+		return nil
+	end
+
+	local showGroupId = tostring(co.showGroupId)
+
+	for _, showLuckyBagId in ipairs(self._resultIds or {}) do
+		local showCo = SummonConfig.instance:getLuckyBag(self._poolId, showLuckyBagId)
+
+		if showCo and showCo.showGroupId ~= nil and tostring(showCo.showGroupId) == showGroupId then
+			local showItem = self._probUpItemMap[showLuckyBagId]
+
+			if showItem then
+				return showItem
+			end
+		end
+	end
+
+	return nil
+end
+
 function SummonLuckyBagDescProbUpView:delayJumpToLuckyBag()
 	if not self._probUpItemMap then
 		return
 	end
 
 	local targetLuckyBagId = SummonPoolDetailCategoryListModel.instance:getJumpLuckyBag()
-	local itemUI = self._probUpItemMap[targetLuckyBagId]
 
-	if itemUI then
-		local rectTarget = itemUI.go.transform
-		local totalHeight = recthelper.getHeight(self._rectscrollcontent)
-		local x, y = recthelper.getAnchor(rectTarget)
-		local height = recthelper.getHeight(rectTarget)
+	SummonPoolDetailCategoryListModel.instance:setJumpLuckyBag(nil)
 
-		y = y + height * 0.5
+	local itemUI = self:getJumpTargetItem(targetLuckyBagId)
 
-		recthelper.setAnchorY(self._rectscrollcontent, y)
-
-		local targetPosY = self._scrollroot.verticalNormalizedPosition - 1
-
-		self._scrollroot.verticalNormalizedPosition = 1 - targetPosY
-		SummonLuckyBagDescProbUpView._test = self._scrollroot
+	if not itemUI then
+		return
 	end
+
+	local contentRect = self._rectscrollcontent
+
+	ZProj.UGUIHelper.RebuildLayout(contentRect)
+
+	local contentHeight = recthelper.getHeight(contentRect)
+	local scrollableHeight = contentHeight - recthelper.getHeight(self._rectviewport)
+
+	if scrollableHeight <= 0 then
+		return
+	end
+
+	local itemRect = itemUI.go.transform:GetComponent(gohelper.Type_RectTransform)
+	local itemCenter = itemRect.rect.center
+	local itemCenterY = contentRect:InverseTransformPoint(itemRect:TransformPoint(Vector3(itemCenter.x, itemCenter.y, 0))).y
+	local itemTopOffset = contentHeight * (1 - contentRect.pivot.y) - itemCenterY - recthelper.getHeight(itemRect) * 0.5
+	local normalized = 1 - math.max(itemTopOffset, 0) / scrollableHeight
+
+	self._scrollroot.verticalNormalizedPosition = math.max(0, math.min(1, normalized))
 end
 
 function SummonLuckyBagDescProbUpView:refreshUI()
@@ -128,19 +177,16 @@ function SummonLuckyBagDescProbUpView:addProbUpItemByLuckyBagId(index, luckBagId
 		return
 	end
 
-	for _, id in ipairs(idList) do
-		local item = self:getProbUpItem(luckBagId)
+	local item = self:getProbUpItem(luckBagId)
 
-		gohelper.setActive(item.go, true)
-		self:applyRareStar(item, -1)
-		self:refreshProbIcons(item, idList)
+	gohelper.setActive(item.go, true)
+	self:applyRareStar(item, -1)
+	self:refreshProbIcons(item, idList)
 
-		local luckyBagCfg = SummonConfig.instance:getLuckyBag(self._poolId, luckBagId)
-		local constKey = ConstEnum.SummonSSRUpProb
+	local constKey = ConstEnum.SummonSSRUpProb
 
-		item.txtProbabilityLabel.text = string.format(luaLang("summonpooldetail_luckybag_prop"), luckyBagCfg.name)
-		item.txtProbability.text = luaLang("summonpooldetail_luckybag_prop2")
-	end
+	item.txtProbabilityLabel.text = string.format(luaLang("summonpooldetail_luckybag_prop"), SummonConfig.instance:getLuckyBagDisplayName(self._poolId, luckBagId))
+	item.txtProbability.text = luaLang("summonpooldetail_luckybag_prop2")
 end
 
 function SummonLuckyBagDescProbUpView:getProbUpItem(luckyBagId)

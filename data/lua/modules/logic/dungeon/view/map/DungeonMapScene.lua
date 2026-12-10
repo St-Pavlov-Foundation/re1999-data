@@ -443,6 +443,10 @@ function DungeonMapScene.getInteractiveItemPath(chapterId)
 		return "ui/viewres/dungeon/chaptermap/dungeonmapinteractiveitem_112.prefab"
 	end
 
+	if chapterId == DungeonEnum.ChapterId.Main1_15 then
+		return "ui/viewres/dungeon/chaptermap/dungeonmapinteractiveitem_115.prefab"
+	end
+
 	return "ui/viewres/dungeon/chaptermap/dungeonmapinteractiveitem.prefab"
 end
 

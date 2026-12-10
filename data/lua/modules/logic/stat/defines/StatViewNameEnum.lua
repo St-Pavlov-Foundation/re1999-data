@@ -304,7 +304,14 @@ StatViewNameEnum.ChineseViewName = {
 	[ViewName.PeiShiTaLevelView] = "佩施塔角色活动",
 	[ViewName.EvelynLevelView] = "伊芙琳角色活动",
 	[ViewName.V4A1_RoleStoryGameView] = "轶事玩法",
-	[ViewName.ArcadeSurvivorHallView] = "8-bit街机秀"
+	[ViewName.ArcadeSurvivorHallView] = "8-bit街机秀",
+	[ViewName.VersionActivity4_2EnterView] = "4.2版本活动页",
+	[ViewName.AislingLevelView] = "爱丝琳角色活动",
+	[ViewName.NgqzLevelView] = "诺格青枝角色活动",
+	[ViewName.CollegeCharacterTaskView] = "漫游之泥痕",
+	[ViewName.V4A2_RoleStoryGameView] = "轶事玩法",
+	[ViewName.TacOuterMainView] = "团战自走棋",
+	[ViewName.V4a2_DoubleFestival_FullSignView] = "4.2版本运营活动-寻找七角雪"
 }
 StatViewNameEnum.NeedTrackViewDict = {
 	[ViewName.VersionActivity1_8EnterView] = true,
@@ -579,7 +586,14 @@ StatViewNameEnum.NeedTrackViewDict = {
 	[ViewName.PeiShiTaLevelView] = true,
 	[ViewName.EvelynLevelView] = true,
 	[ViewName.V4A1_RoleStoryGameView] = true,
-	[ViewName.ArcadeSurvivorHallView] = true
+	[ViewName.ArcadeSurvivorHallView] = true,
+	[ViewName.VersionActivity4_2EnterView] = true,
+	[ViewName.AislingLevelView] = true,
+	[ViewName.NgqzLevelView] = true,
+	[ViewName.CollegeCharacterTaskView] = true,
+	[ViewName.V4A2_RoleStoryGameView] = true,
+	[ViewName.TacOuterMainView] = true,
+	[ViewName.V4a2_DoubleFestival_FullSignView] = true
 }
 StatViewNameEnum.NeedViewOpenTimeDict = {
 	[ViewName.SceneUIPackagePanelView] = true,
@@ -610,7 +624,8 @@ StatViewNameEnum.NeedListenTabSwitchList = {
 	ViewName.VersionActivity3_8EnterView,
 	ViewName.VersionActivity3_9EnterView,
 	ViewName.VersionActivity4_0EnterView,
-	ViewName.VersionActivity4_1EnterView
+	ViewName.VersionActivity4_1EnterView,
+	ViewName.VersionActivity4_2EnterView
 }
 StatViewNameEnum.TabViewContainerID = {
 	[ViewName.VersionActivity1_8EnterView] = 2,
@@ -636,11 +651,12 @@ StatViewNameEnum.TabViewContainerID = {
 	[ViewName.VersionActivity3_8EnterView] = 2,
 	[ViewName.VersionActivity3_9EnterView] = 2,
 	[ViewName.VersionActivity4_0EnterView] = 2,
-	[ViewName.VersionActivity4_1EnterView] = 2
+	[ViewName.VersionActivity4_1EnterView] = 2,
+	[ViewName.VersionActivity4_2EnterView] = 2
 }
 StatViewNameEnum.TabViewName = {
 	VersionActivity2_6DungeonEnterView = "疯癫与文明",
-	V2a2_Season166EnterView = "赛季",
+	VersionActivity4_2CollegeTaskEnterView = "漫游之泥痕",
 	VersionActivity2_3Act174EnterView = "和平角斗场",
 	V3a1_GaoSiNiao_EnterView = "告死鸟",
 	VersionActivity2_7DungeonEnterView = "1987宇宙组曲",
@@ -709,18 +725,22 @@ StatViewNameEnum.TabViewName = {
 	VersionActivity4_0DeleikeEnterView = "德雷克",
 	VersionActivity4_1DungeonEnterView = "亚特兰蒂斯谋杀案",
 	VersionActivity4_1EvelynEnterView = "伊芙琳",
+	VersionActivity4_2DungeonEnterView = "荒野或仙境",
 	V2a3_ReactivityEnterview = "2.3活动复刻",
 	VersionActivity3_5LamonaEnterView = "拉莫纳",
 	VersionActivity3_4PartyGameEnterView = "联机玩法",
 	SurvivalEnterView = "雨前漫游指南",
+	VersionActivity4_2TacEnterView = "团战自走棋",
 	V4a1_BossRush_EnterView = "鬃毛邮报",
 	V2a2_LoperaEnterView = "洛佩拉",
 	V3a1_Act191EnterView = "拓片杂技赛",
 	VersionActivity2_5FeiLinShiDuoEnterView = "菲林士多",
 	V2a7_Act191EnterView = "匣中交流赛",
+	VersionActivity4_2AislingEnterView = "爱丝琳",
 	VersionActivity2_4MusicEnterView = "芭卡洛儿",
 	LuSiJianEnterView = "鹭鸶剪",
 	V2a2_DungeonEnterView = "忧郁的热带",
+	V2a2_Season166EnterView = "赛季",
 	V3a9_BossRush_EnterRootView = "鬃毛邮报",
 	V1a6_BossRush_EnterView = "鬃毛邮报",
 	VersionActivity3_3MarshaEnterView = "玛尔纱",
@@ -730,6 +750,7 @@ StatViewNameEnum.TabViewName = {
 	VersionActivity2_4WuErLiXiEnterView = "乌尔里希",
 	VersionActivity3_9DungeonEnterView = "重燃！流金之海",
 	TowerMainEntryView = "爬塔玩法",
+	VersionActivity4_2NgqzEnterView = "诺格青枝",
 	RoleStoryEnterView = "轶事",
 	VersionActivity4_1PeiShiTaEnterView = "佩施塔",
 	ArcadeEnterView = "8-bit街机秀",

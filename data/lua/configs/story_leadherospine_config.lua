@@ -66,5 +66,17 @@ return {
 		"655501",
 		0,
 		"rolesprefab/v3a9_655501_yzwet_p/655501_yzwet_p.prefab"
+	},
+	{
+		12,
+		"652902",
+		0,
+		"rolesprefab/s02_652902_wetbdg/652902_wetbdg.prefab"
+	},
+	{
+		13,
+		"543103",
+		0,
+		"rolesprefab/v4a2_543103_wetxytx_p/543103_wetxytx_p.prefab"
 	}
 }

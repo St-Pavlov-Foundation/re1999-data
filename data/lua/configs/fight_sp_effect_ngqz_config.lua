@@ -1,0 +1,46 @@
+﻿-- chunkname: @configs/fight_sp_effect_ngqz_config.lua
+
+return {
+	{
+		0,
+		1,
+		"v4a2_ngqz/ngqz_innate1_01",
+		"mounttop",
+		431620181
+	},
+	{
+		0,
+		2,
+		"v4a2_ngqz/ngqz_innate1_02",
+		"mounttop",
+		0
+	},
+	{
+		0,
+		3,
+		"v4a2_ngqz/ngqz_innate2",
+		"mounttop",
+		431620182
+	},
+	{
+		0,
+		4,
+		"v4a2_ngqz/ngqzzmb_innate1_01",
+		"mounttop",
+		431620183
+	},
+	{
+		0,
+		5,
+		"v4a2_ngqz/ngqzzmb_innate1_02",
+		"mounttop",
+		0
+	},
+	{
+		0,
+		6,
+		"v4a2_ngqz/ngqzzmb_innate2",
+		"mounttop",
+		431620184
+	}
+}

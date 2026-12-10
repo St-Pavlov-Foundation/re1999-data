@@ -32,7 +32,7 @@ function HeroGroupPresetTeamViewContainer:_addTabList(views)
 
 	local animationDelayTimes = {}
 
-	for i = 1, 10 do
+	for i = 1, HeroGroupPresetEnum.MaxNum do
 		local delayTime = (i - 1) * 0.03
 
 		animationDelayTimes[i] = delayTime
@@ -57,7 +57,7 @@ function HeroGroupPresetTeamViewContainer:_addItemList(views)
 
 	local animationDelayTimes = {}
 
-	for i = 1, 10 do
+	for i = 1, HeroGroupPresetEnum.MaxNum do
 		local delayTime = (i - 1) * 0.03
 
 		animationDelayTimes[i] = delayTime

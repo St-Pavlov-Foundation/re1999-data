@@ -239,16 +239,15 @@ function MainThumbnailHeroView:_updateHero(heroId, skinId)
 	self._heroSkinConfig = skinCo
 	self._heroSkinTriggerArea = {}
 
+	self:_ensureShareLightSpine()
+
+	if gohelper.isNil(self._golightspine) then
+		logError("_updateHero share lightspine missing:" .. tostring(heroId))
+
+		return
+	end
+
 	if not self._lightSpine then
-		local mainLightSpineGo = UnityEngine.GameObject.Find("UIRoot/HUD/MainView/#go_spine_scale/lightspine/#go_lightspine")
-
-		if not gohelper.isNil(mainLightSpineGo) then
-			gohelper.addChildPosStay(self._golightspine.transform.parent.gameObject, mainLightSpineGo)
-			gohelper.destroy(self._golightspine)
-
-			self._golightspine = mainLightSpineGo
-		end
-
 		self._lightSpine = LightModelAgent.Create(self._golightspine, true)
 	end
 
@@ -264,9 +263,77 @@ function MainThumbnailHeroView:_updateHero(heroId, skinId)
 	self._lightSpine:setInMainView()
 end
 
+function MainThumbnailHeroView:_ensureShareLightSpine()
+	if gohelper.isNil(self._gospinescale) then
+		return
+	end
+
+	local lightspineGo = gohelper.findChild(self._gospinescale, "lightspine")
+
+	if gohelper.isNil(lightspineGo) then
+		return
+	end
+
+	if self._lightSpine and not gohelper.isNil(self._golightspine) and self._golightspine.transform.parent == lightspineGo.transform then
+		return
+	end
+
+	local hadShareGo = self._lightSpine ~= nil
+
+	if hadShareGo and gohelper.isNil(self._golightspine) then
+		self._lightSpine = nil
+	end
+
+	local shareGo
+
+	if self._lightSpine and not gohelper.isNil(self._golightspine) then
+		shareGo = self._golightspine
+	else
+		shareGo = UnityEngine.GameObject.Find("UIRoot/HUD/MainView/#go_spine_scale/lightspine/#go_lightspine")
+	end
+
+	if gohelper.isNil(shareGo) then
+		if hadShareGo then
+			logError("_ensureShareLightSpine share go lost")
+		end
+
+		return
+	end
+
+	if not gohelper.isNil(self._golightspine) and self._golightspine ~= shareGo then
+		gohelper.destroy(self._golightspine)
+	end
+
+	gohelper.addChildPosStay(lightspineGo, shareGo)
+
+	self._golightspine = shareGo
+end
+
+function MainThumbnailHeroView:_isShareLightSpineDetached()
+	if not self._lightSpine or gohelper.isNil(self._golightspine) or gohelper.isNil(self._lightSpine:getSpineGo()) then
+		return true
+	end
+
+	if gohelper.isNil(self._gospinescale) then
+		return true
+	end
+
+	local lightspineGo = gohelper.findChild(self._gospinescale, "lightspine")
+
+	if gohelper.isNil(lightspineGo) then
+		return true
+	end
+
+	return self._golightspine.transform.parent ~= lightspineGo.transform
+end
+
 function MainThumbnailHeroView:setSpineAnchorTween()
 	if self.tweenId then
 		csTweenHelper.KillById(self.tweenId)
+	end
+
+	if gohelper.isNil(self._golightspine) or not self._heroSkinConfig then
+		return
 	end
 
 	local mainThumbnailViewOffset = self._heroSkinConfig.mainThumbnailViewOffset
@@ -422,7 +489,7 @@ function MainThumbnailHeroView:_showRedDot()
 end
 
 function MainThumbnailHeroView:_checkShowRedDot()
-	self._characterShowRedDot = self:_checkCharacterShowRedDot() or self:_checkFightUiShowRedDot() or self:_isShowSceneUIReddot()
+	self._characterShowRedDot = self:_checkCharacterShowRedDot() or self:_checkFightUiShowRedDot() or self:_checkVertinShowRedDot() or self:_isShowSceneUIReddot()
 
 	return self._characterShowRedDot or RedDotModel.instance:isDotShow(RedDotEnum.DotNode.MainSceneSwitch, 0)
 end
@@ -436,6 +503,10 @@ end
 
 function MainThumbnailHeroView:_checkFightUiShowRedDot()
 	return FightUISwitchModel.instance:isNewUnlockStyle()
+end
+
+function MainThumbnailHeroView:_checkVertinShowRedDot()
+	return VertinUISwitchModel.instance:isNewUnlockStyle()
 end
 
 function MainThumbnailHeroView:_isShowSceneUIReddot()
@@ -839,7 +910,7 @@ function MainThumbnailHeroView:_onCloseViewFinish(viewName)
 
 		local heroId, skinId = CharacterSwitchListModel.instance:getMainHero()
 
-		if self._curHeroId ~= heroId and heroId or self._curSkinId ~= skinId and skinId or gohelper.isNil(self._lightSpine:getSpineGo()) then
+		if self._curHeroId ~= heroId and heroId or self._curSkinId ~= skinId and skinId or self:_isShareLightSpineDetached() then
 			self._curHeroId = heroId
 			self._curSkinId = skinId
 

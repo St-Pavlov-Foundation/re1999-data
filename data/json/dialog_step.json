@@ -11959,5 +11959,779 @@
     "name": "",
     "avatar": "",
     "chessId": 0
+  },
+  {
+    "groupId": 4201,
+    "id": 4201001,
+    "type": 1,
+    "content": "阿里安被埃德蒙导师叫去做实验了。",
+    "name": "好奇的学徒",
+    "avatar": "540801",
+    "chessId": 1
+  },
+  {
+    "groupId": 4201,
+    "id": 4201002,
+    "type": 1,
+    "content": "这次终于轮到竞技学的导师了。",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 2
+  },
+  {
+    "groupId": 4201,
+    "id": 4201003,
+    "type": 1,
+    "content": "“终于”？阿里安经常被邀请去做实验吗？",
+    "name": "波泽蒂",
+    "avatar": "316701",
+    "chessId": 3
+  },
+  {
+    "groupId": 4201,
+    "id": 4201004,
+    "type": 1,
+    "content": "是啊，这可不是第一次了。之前再生学、交流学，还有灵智学的导师都找过他。",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 2
+  },
+  {
+    "groupId": 4201,
+    "id": 4201005,
+    "type": 1,
+    "content": "毕竟谁不想知道，自己学科的最新研究会和阿里安的神秘术产生怎样的奇妙碰撞呢？",
+    "name": "好奇的学徒",
+    "avatar": "540801",
+    "chessId": 1
+  },
+  {
+    "groupId": 4201,
+    "id": 4201006,
+    "type": 1,
+    "content": "呃，听起来好像很危险？",
+    "name": "波泽蒂",
+    "avatar": "316701",
+    "chessId": 3
+  },
+  {
+    "groupId": 4201,
+    "id": 4201007,
+    "type": 1,
+    "content": "放心啦，波泽蒂，阿里安每次都能完好无损地走出反射工坊。",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 2
+  },
+  {
+    "groupId": 4201,
+    "id": 4201008,
+    "type": 1,
+    "content": "完、完好无损吗？",
+    "name": "波泽蒂",
+    "avatar": "316701",
+    "chessId": 3
+  },
+  {
+    "groupId": 4201,
+    "id": 4201009,
+    "type": 1,
+    "content": "对阿里安来说，的确如此。",
+    "name": "好奇的学徒",
+    "avatar": "540801",
+    "chessId": 1
+  },
+  {
+    "groupId": 4201,
+    "id": 4201010,
+    "type": 1,
+    "content": "上次再生学的实验结束后，他还好端端地出来问我们，爆炸的声音是不是比预想中小了一点。",
+    "name": "好奇的学徒",
+    "avatar": "540801",
+    "chessId": 1
+  },
+  {
+    "groupId": 4201,
+    "id": 4201011,
+    "type": 1,
+    "content": "爆炸？",
+    "name": "波泽蒂",
+    "avatar": "316701",
+    "chessId": 3
+  },
+  {
+    "groupId": 4201,
+    "id": 4201012,
+    "type": 1,
+    "content": "嗯，据说爆炸本来就是实验的重要环节。",
+    "name": "好奇的学徒",
+    "avatar": "540801",
+    "chessId": 1
+  },
+  {
+    "groupId": 4201,
+    "id": 4201013,
+    "type": 1,
+    "content": "只不过，实验台、烛台、烧瓶、炼金工具，还有借来的观象镜，可都迎来了它们的悲惨结局。",
+    "name": "好奇的学徒",
+    "avatar": "540801",
+    "chessId": 1
+  },
+  {
+    "groupId": 4201,
+    "id": 4201014,
+    "type": 1,
+    "content": "我觉得你们说得有点夸张了，而且爆炸也不是目的，我的神秘术只是作为变量参与实验。",
+    "name": "阿里安",
+    "avatar": "536502",
+    "chessId": 4
+  },
+  {
+    "groupId": 4201,
+    "id": 4201015,
+    "type": 1,
+    "content": "话虽如此，反射工坊的墙上不还是多了一个缺口？",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 2
+  },
+  {
+    "groupId": 4201,
+    "id": 4201016,
+    "type": 1,
+    "content": "……那个真和我们的实验无关，它本来就是个通风口。",
+    "name": "阿里安",
+    "avatar": "536502",
+    "chessId": 4
+  },
+  {
+    "groupId": 4201,
+    "id": 4201017,
+    "type": 3,
+    "content": "对话结束",
+    "name": "",
+    "avatar": "",
+    "chessId": 0
+  },
+  {
+    "groupId": 4202,
+    "id": 4202001,
+    "type": 1,
+    "content": "大家都听说过吧！只要在应塔前诚心许愿，它就会回应你的愿望。",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4202,
+    "id": 4202002,
+    "type": 1,
+    "content": "我听说过……不过我没试过。",
+    "name": "波泽蒂",
+    "avatar": "316701",
+    "chessId": 2
+  },
+  {
+    "groupId": 4202,
+    "id": 4202003,
+    "type": 1,
+    "content": "我不止一次看到过其他学徒来这里许愿。还会有人偷偷把愿望写下来藏在附近！",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4202,
+    "id": 4202004,
+    "type": 1,
+    "content": "愿望真的会实现吗？",
+    "name": "珐琅眼",
+    "avatar": "314401",
+    "chessId": 3
+  },
+  {
+    "groupId": 4202,
+    "id": 4202005,
+    "type": 1,
+    "content": "没有任何记录证明这是真的。",
+    "name": "阿里安",
+    "avatar": "536502",
+    "chessId": 4
+  },
+  {
+    "groupId": 4202,
+    "id": 4202006,
+    "type": 1,
+    "content": "当然，也没有记录证明它是假的。",
+    "name": "阿里安",
+    "avatar": "536502",
+    "chessId": 4
+  },
+  {
+    "groupId": 4202,
+    "id": 4202007,
+    "type": 1,
+    "content": "大蜡烛！我许愿！明天少凿十块石板，多吃三块司康饼！",
+    "name": "珐琅眼",
+    "avatar": "314401",
+    "chessId": 3
+  },
+  {
+    "groupId": 4202,
+    "id": 4202008,
+    "type": 1,
+    "content": "等等！珐琅眼，哪有把愿望直接说出来的！这样就不灵了！",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4202,
+    "id": 4202009,
+    "type": 1,
+    "content": "谁告诉你的？我可从没听过这种说法。",
+    "name": "阿里安",
+    "avatar": "536502",
+    "chessId": 4
+  },
+  {
+    "groupId": 4202,
+    "id": 4202010,
+    "type": 1,
+    "content": "你怎么这么确定。",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4202,
+    "id": 4202011,
+    "type": 1,
+    "content": "我倒是听说过另一种说法。",
+    "name": "博学的学徒",
+    "avatar": "540801",
+    "chessId": 5
+  },
+  {
+    "groupId": 4202,
+    "id": 4202012,
+    "type": 1,
+    "content": "每个学徒的愿望，其实都是颠倒梦导师的饭后甜点！",
+    "name": "博学的学徒",
+    "avatar": "540801",
+    "chessId": 5
+  },
+  {
+    "groupId": 4202,
+    "id": 4202013,
+    "type": 1,
+    "content": "诶？饭后甜点？",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4202,
+    "id": 4202014,
+    "type": 1,
+    "content": "如果颠倒梦导师吃饱了，会不会变得很开心！",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4202,
+    "id": 4202015,
+    "type": 1,
+    "content": "然后替换掉我们万年不变的食堂菜单？",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4202,
+    "id": 4202016,
+    "type": 1,
+    "content": "……那种好事根本不会发生。",
+    "name": "阿里安",
+    "avatar": "536502",
+    "chessId": 4
+  },
+  {
+    "groupId": 4202,
+    "id": 4202017,
+    "type": 3,
+    "content": "对话结束",
+    "name": "",
+    "avatar": "",
+    "chessId": 0
+  },
+  {
+    "groupId": 4203,
+    "id": 4203001,
+    "type": 1,
+    "content": "你们有没有想过，如果能骑着仙境渡渡在天上飞……",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4203,
+    "id": 4203002,
+    "type": 1,
+    "content": "会是怎样的一种感觉？",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4203,
+    "id": 4203003,
+    "type": 1,
+    "content": "应该会看到许多平时看不到的景色？",
+    "name": "波泽蒂",
+    "avatar": "316701",
+    "chessId": 2
+  },
+  {
+    "groupId": 4203,
+    "id": 4203004,
+    "type": 1,
+    "content": "也可能什么都看不见，毕竟风一吹，连眼睛都很难睁开。",
+    "name": "阿里安",
+    "avatar": "536502",
+    "chessId": 3
+  },
+  {
+    "groupId": 4203,
+    "id": 4203005,
+    "type": 1,
+    "content": "……嗯？珐琅眼，你把蛋抱起来……顶在头上干什么？",
+    "name": "波泽蒂",
+    "avatar": "316701",
+    "chessId": 2
+  },
+  {
+    "groupId": 4203,
+    "id": 4203006,
+    "type": 1,
+    "content": "珐琅眼，你居然能抱起一个仙境渡渡的蛋？",
+    "name": "阿里安",
+    "avatar": "536502",
+    "chessId": 3
+  },
+  {
+    "groupId": 4203,
+    "id": 4203007,
+    "type": 1,
+    "content": "只是试试。你也要试试吗？",
+    "name": "珐琅眼",
+    "avatar": "314401",
+    "chessId": 4
+  },
+  {
+    "groupId": 4203,
+    "id": 4203008,
+    "type": 1,
+    "content": "我就不了。这么有力气，果然你该考虑一下竞技学科？",
+    "name": "阿里安",
+    "avatar": "536502",
+    "chessId": 3
+  },
+  {
+    "groupId": 4203,
+    "id": 4203009,
+    "type": 1,
+    "content": "让我来！",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4203,
+    "id": 4203010,
+    "type": 1,
+    "content": "……呃，安琪，小心！",
+    "name": "波泽蒂",
+    "avatar": "316701",
+    "chessId": 2
+  },
+  {
+    "groupId": 4203,
+    "id": 4203011,
+    "type": 1,
+    "content": "奇怪……明明看起来不大，怎么抱起来却这么重？",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4203,
+    "id": 4203012,
+    "type": 1,
+    "content": "毕竟里面的小生物之后要载你在天上飞行。现在你就先多花点力气，让它们熟悉“飞行”的感觉吧。",
+    "name": "阿里安",
+    "avatar": "536502",
+    "chessId": 3
+  },
+  {
+    "groupId": 4203,
+    "id": 4203013,
+    "type": 3,
+    "content": "对话结束",
+    "name": "",
+    "avatar": "",
+    "chessId": 0
+  },
+  {
+    "groupId": 68,
+    "id": 68011,
+    "type": 3,
+    "content": "对话结束",
+    "name": "",
+    "avatar": "",
+    "chessId": 0
+  },
+  {
+    "groupId": 69,
+    "id": 69015,
+    "type": 3,
+    "content": "对话结束",
+    "name": "",
+    "avatar": "",
+    "chessId": 0
+  },
+  {
+    "groupId": 4204,
+    "id": 420401,
+    "type": 2,
+    "content": "苦蜜井大人……我想抗议！替波泽蒂抗议！",
+    "name": "珐琅眼",
+    "avatar": "314413",
+    "chessId": 2
+  },
+  {
+    "groupId": 4204,
+    "id": 420402,
+    "type": 2,
+    "content": "她要上课、刻石板，她已经很累了，还要听老骨头的话，出去挖土……",
+    "name": "珐琅眼",
+    "avatar": "314413",
+    "chessId": 2
+  },
+  {
+    "groupId": 4204,
+    "id": 420403,
+    "type": 1,
+    "content": "成长带来的变化令人难以预料，你甚至学会了气哼哼地找我告状。",
+    "name": "苦蜜井",
+    "avatar": "535201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4204,
+    "id": 420404,
+    "type": 1,
+    "content": "不过，能看到你成长得如此全面，我很欣慰。",
+    "name": "苦蜜井",
+    "avatar": "535201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4204,
+    "id": 420405,
+    "type": 2,
+    "content": "……？我不是……我没有想说这个。",
+    "name": "珐琅眼",
+    "avatar": "314401",
+    "chessId": 2
+  },
+  {
+    "groupId": 4204,
+    "id": 420406,
+    "type": 2,
+    "content": "波泽蒂不愿意去“渡渡鸟”挖土，没有人该做自己不愿意的事。",
+    "name": "珐琅眼",
+    "avatar": "314401",
+    "chessId": 2
+  },
+  {
+    "groupId": 4204,
+    "id": 420407,
+    "type": 1,
+    "content": "懂得为朋友考虑是好事。",
+    "name": "苦蜜井",
+    "avatar": "535201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4204,
+    "id": 420408,
+    "type": 1,
+    "content": "我相信，你的朋友也是这样想的。波泽蒂是为了帮助我们，才去承担了她本可以逃避的责任。",
+    "name": "苦蜜井",
+    "avatar": "535201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4204,
+    "id": 420409,
+    "type": 2,
+    "content": "但是，波泽蒂没有这么说。",
+    "name": "珐琅眼",
+    "avatar": "314401",
+    "chessId": 2
+  },
+  {
+    "groupId": 4204,
+    "id": 420410,
+    "type": 1,
+    "content": "保守秘密也是责任的一部分，泥滩人鱼们向来擅长此事。",
+    "name": "苦蜜井",
+    "avatar": "535201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4204,
+    "id": 420411,
+    "type": 2,
+    "content": "……ㄨㄛˇ是不是问了不该问的……？",
+    "name": "珐琅眼",
+    "avatar": "314401",
+    "chessId": 2
+  },
+  {
+    "groupId": 4204,
+    "id": 420412,
+    "type": 1,
+    "content": "呵呵……一份愿意为朋友付出努力的决心，当然可以得到回应。",
+    "name": "苦蜜井",
+    "avatar": "535201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4204,
+    "id": 420413,
+    "type": 1,
+    "content": "在带你来到学会前，我也曾有所犹豫。仙境固然适合你成长，它的边缘却正在崩解……",
+    "name": "苦蜜井",
+    "avatar": "535201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4204,
+    "id": 420414,
+    "type": 1,
+    "content": "“暴雨”之下，我既然未能取得“最初的圆”，那么，要用什么来修复一道蜡质的屋檐？",
+    "name": "苦蜜井",
+    "avatar": "535201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4204,
+    "id": 420415,
+    "type": 1,
+    "content": "我们必须与倒退的时间竞速。渡渡鸟协会的工作，正是其中很重要的一环。",
+    "name": "苦蜜井",
+    "avatar": "535201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4204,
+    "id": 420416,
+    "type": 2,
+    "content": "波泽蒂做的事，竟然这么重要！",
+    "name": "珐琅眼",
+    "avatar": "314415",
+    "chessId": 2
+  },
+  {
+    "groupId": 4204,
+    "id": 420417,
+    "type": 1,
+    "content": "当然。她也成长得非常快，或许在不久之后，她会去更远的地方。",
+    "name": "苦蜜井",
+    "avatar": "535201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4204,
+    "id": 420418,
+    "type": 1,
+    "content": "好孩子，替我们俩祈祷吧。希望未来我们会在传说中重逢，那里应当如我母亲一样芬芳美丽。",
+    "name": "苦蜜井",
+    "avatar": "535201",
+    "chessId": 1
+  },
+  {
+    "groupId": 4204,
+    "id": 420419,
+    "type": 3,
+    "content": "对话结束",
+    "name": "",
+    "avatar": "",
+    "chessId": 0
+  },
+  {
+    "groupId": 4205,
+    "id": 420501,
+    "type": 1,
+    "content": "你年纪不小了，也能够控制神秘术了，我想，可以让你一个人外出了。",
+    "name": "爱丝琳",
+    "avatar": "316101",
+    "chessId": 1
+  },
+  {
+    "groupId": 4205,
+    "id": 420502,
+    "type": 2,
+    "content": "太好了！",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 2
+  },
+  {
+    "groupId": 4205,
+    "id": 420503,
+    "type": 1,
+    "content": "不过在这之前，你得给自己想个名字。",
+    "name": "爱丝琳",
+    "avatar": "316101",
+    "chessId": 1
+  },
+  {
+    "groupId": 4205,
+    "id": 420504,
+    "type": 2,
+    "content": "我已经有一个名字了，就叫安琪蕾特。",
+    "name": "安琪蕾特",
+    "avatar": "316210",
+    "chessId": 2
+  },
+  {
+    "groupId": 4205,
+    "id": 420505,
+    "type": 1,
+    "content": "不是外人称呼你的名字，而是你自己对自己的认知。",
+    "name": "爱丝琳",
+    "avatar": "316101",
+    "chessId": 1
+  },
+  {
+    "groupId": 4205,
+    "id": 420506,
+    "type": 1,
+    "content": "神秘学家都会有这么个名字，用来展示个性和自我。",
+    "name": "爱丝琳",
+    "avatar": "316101",
+    "chessId": 1
+  },
+  {
+    "groupId": 4205,
+    "id": 420507,
+    "type": 2,
+    "content": "嗯……这好像有点难想，有什么提示吗？",
+    "name": "安琪蕾特",
+    "avatar": "316212",
+    "chessId": 2
+  },
+  {
+    "groupId": 4205,
+    "id": 420508,
+    "type": 1,
+    "content": "试着形容你自己，得到的第一印象就是你的名字。",
+    "name": "爱丝琳",
+    "avatar": "316101",
+    "chessId": 1
+  },
+  {
+    "groupId": 4205,
+    "id": 420509,
+    "type": 2,
+    "content": "绿箭！",
+    "name": "安琪蕾特",
+    "avatar": "316211",
+    "chessId": 2
+  },
+  {
+    "groupId": 4205,
+    "id": 420510,
+    "type": 1,
+    "content": "……已经有人用了。",
+    "name": "爱丝琳",
+    "avatar": "316101",
+    "chessId": 1
+  },
+  {
+    "groupId": 4205,
+    "id": 420511,
+    "type": 2,
+    "content": "谁抢走了这么好的名字？",
+    "name": "安琪蕾特",
+    "avatar": "316213",
+    "chessId": 2
+  },
+  {
+    "groupId": 4205,
+    "id": 420512,
+    "type": 2,
+    "content": "那就……诺格青枝！",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 2
+  },
+  {
+    "groupId": 4205,
+    "id": 420513,
+    "type": 1,
+    "content": "青春的树枝……出自《布伦丹游记》吗？",
+    "name": "爱丝琳",
+    "avatar": "316110",
+    "chessId": 1
+  },
+  {
+    "groupId": 4205,
+    "id": 420514,
+    "type": 2,
+    "content": "是的！我就是这片永恒之地的一根树枝！怎么样？",
+    "name": "安琪蕾特",
+    "avatar": "316201",
+    "chessId": 2
+  },
+  {
+    "groupId": 4205,
+    "id": 420515,
+    "type": 1,
+    "content": "我觉得很好，这是个很有寓意的名字，希望它能朝好的方向应验。",
+    "name": "爱丝琳",
+    "avatar": "316101",
+    "chessId": 1
+  },
+  {
+    "groupId": 4205,
+    "id": 420516,
+    "type": 2,
+    "content": "爱丝琳，你称呼自己的名字是什么？",
+    "name": "安琪蕾特",
+    "avatar": "316211",
+    "chessId": 2
+  },
+  {
+    "groupId": 4205,
+    "id": 420517,
+    "type": 1,
+    "content": "就是爱丝琳。",
+    "name": "爱丝琳",
+    "avatar": "316101",
+    "chessId": 1
+  },
+  {
+    "groupId": 4205,
+    "id": 420518,
+    "type": 3,
+    "content": "对话结束",
+    "name": "",
+    "avatar": "",
+    "chessId": 0
   }
 ]

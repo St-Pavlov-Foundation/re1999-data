@@ -32,6 +32,41 @@
   {
     "id": 4030007,
     "title": "阶段7",
+    "nextStageId": 4030008
+  },
+  {
+    "id": 4030008,
+    "title": "阶段8",
+    "nextStageId": 4030009
+  },
+  {
+    "id": 4030009,
+    "title": "阶段9",
+    "nextStageId": 4030010
+  },
+  {
+    "id": 4030010,
+    "title": "阶段10",
+    "nextStageId": 4030011
+  },
+  {
+    "id": 4030011,
+    "title": "阶段11",
+    "nextStageId": 4030012
+  },
+  {
+    "id": 4030012,
+    "title": "阶段12",
+    "nextStageId": 4030013
+  },
+  {
+    "id": 4030013,
+    "title": "阶段13",
+    "nextStageId": 4030014
+  },
+  {
+    "id": 4030014,
+    "title": "阶段14",
     "nextStageId": 0
   }
 ]

@@ -81,7 +81,11 @@ function CharacterDecoratorBase:spName()
 end
 
 function CharacterDecoratorBase:bEmptySpName()
-	return string.nilorempty(self:spName())
+	local str = self:spName()
+
+	str = str and string.trim(str)
+
+	return string.nilorempty(str)
 end
 
 return CharacterDecoratorBase

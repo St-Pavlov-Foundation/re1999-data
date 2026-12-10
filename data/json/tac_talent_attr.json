@@ -1,0 +1,1442 @@
+[
+  {
+    "id": 1,
+    "attrIndex": 20002,
+    "level": 1,
+    "attrRange": "1000#2000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 2,
+    "attrIndex": 20002,
+    "level": 2,
+    "attrRange": "2000#3000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 3,
+    "attrIndex": 20002,
+    "level": 3,
+    "attrRange": "2500#3500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 4,
+    "attrIndex": 20002,
+    "level": 4,
+    "attrRange": "3000#4000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 5,
+    "attrIndex": 20002,
+    "level": 5,
+    "attrRange": "3500#5000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 6,
+    "attrIndex": 20002,
+    "level": 6,
+    "attrRange": "4000#6000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 7,
+    "attrIndex": 20002,
+    "level": 7,
+    "attrRange": "4500#6500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 8,
+    "attrIndex": 20002,
+    "level": 8,
+    "attrRange": "5000#7000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 9,
+    "attrIndex": 20002,
+    "level": 9,
+    "attrRange": "5500#8000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 10,
+    "attrIndex": 20002,
+    "level": 10,
+    "attrRange": "6000#8500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 11,
+    "attrIndex": 20002,
+    "level": 11,
+    "attrRange": "6500#9000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 12,
+    "attrIndex": 20002,
+    "level": 12,
+    "attrRange": "7000#9500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 13,
+    "attrIndex": 20002,
+    "level": 13,
+    "attrRange": "7500#10000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 14,
+    "attrIndex": 20002,
+    "level": 14,
+    "attrRange": "8000#11000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 15,
+    "attrIndex": 20002,
+    "level": 15,
+    "attrRange": "8500#11500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 16,
+    "attrIndex": 20002,
+    "level": 16,
+    "attrRange": "9000#12000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 17,
+    "attrIndex": 20002,
+    "level": 17,
+    "attrRange": "9500#12500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 18,
+    "attrIndex": 20002,
+    "level": 18,
+    "attrRange": "10000#13000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 19,
+    "attrIndex": 20002,
+    "level": 19,
+    "attrRange": "10500#14000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 20,
+    "attrIndex": 20002,
+    "level": 20,
+    "attrRange": "11000#14500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 1021,
+    "attrIndex": 20002,
+    "level": 21,
+    "attrRange": "11500#15000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1022,
+    "attrIndex": 20002,
+    "level": 22,
+    "attrRange": "12000#15500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1023,
+    "attrIndex": 20002,
+    "level": 23,
+    "attrRange": "12500#16000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1024,
+    "attrIndex": 20002,
+    "level": 24,
+    "attrRange": "13000#16500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1025,
+    "attrIndex": 20002,
+    "level": 25,
+    "attrRange": "13500#17000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1026,
+    "attrIndex": 20002,
+    "level": 26,
+    "attrRange": "14000#17500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1027,
+    "attrIndex": 20002,
+    "level": 27,
+    "attrRange": "14500#18000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1028,
+    "attrIndex": 20002,
+    "level": 28,
+    "attrRange": "15000#18500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1029,
+    "attrIndex": 20002,
+    "level": 29,
+    "attrRange": "15500#19000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1030,
+    "attrIndex": 20002,
+    "level": 30,
+    "attrRange": "16000#20000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 21,
+    "attrIndex": 20003,
+    "level": 1,
+    "attrRange": "1000#2000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 22,
+    "attrIndex": 20003,
+    "level": 2,
+    "attrRange": "2000#3000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 23,
+    "attrIndex": 20003,
+    "level": 3,
+    "attrRange": "2500#3500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 24,
+    "attrIndex": 20003,
+    "level": 4,
+    "attrRange": "3000#4000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 25,
+    "attrIndex": 20003,
+    "level": 5,
+    "attrRange": "3500#5000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 26,
+    "attrIndex": 20003,
+    "level": 6,
+    "attrRange": "4000#6000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 27,
+    "attrIndex": 20003,
+    "level": 7,
+    "attrRange": "4500#6500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 28,
+    "attrIndex": 20003,
+    "level": 8,
+    "attrRange": "5000#7000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 29,
+    "attrIndex": 20003,
+    "level": 9,
+    "attrRange": "5500#8000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 30,
+    "attrIndex": 20003,
+    "level": 10,
+    "attrRange": "6000#8500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 31,
+    "attrIndex": 20003,
+    "level": 11,
+    "attrRange": "6500#9000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 32,
+    "attrIndex": 20003,
+    "level": 12,
+    "attrRange": "7000#9500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 33,
+    "attrIndex": 20003,
+    "level": 13,
+    "attrRange": "7500#10000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 34,
+    "attrIndex": 20003,
+    "level": 14,
+    "attrRange": "8000#11000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 35,
+    "attrIndex": 20003,
+    "level": 15,
+    "attrRange": "8500#11500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 36,
+    "attrIndex": 20003,
+    "level": 16,
+    "attrRange": "9000#12000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 37,
+    "attrIndex": 20003,
+    "level": 17,
+    "attrRange": "9500#12500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 38,
+    "attrIndex": 20003,
+    "level": 18,
+    "attrRange": "10000#13000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 39,
+    "attrIndex": 20003,
+    "level": 19,
+    "attrRange": "10500#14000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 40,
+    "attrIndex": 20003,
+    "level": 20,
+    "attrRange": "11000#14500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 1041,
+    "attrIndex": 20003,
+    "level": 21,
+    "attrRange": "11500#15000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1042,
+    "attrIndex": 20003,
+    "level": 22,
+    "attrRange": "12000#15500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1043,
+    "attrIndex": 20003,
+    "level": 23,
+    "attrRange": "12500#16000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1044,
+    "attrIndex": 20003,
+    "level": 24,
+    "attrRange": "13000#16500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1045,
+    "attrIndex": 20003,
+    "level": 25,
+    "attrRange": "13500#17000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1046,
+    "attrIndex": 20003,
+    "level": 26,
+    "attrRange": "14000#17500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1047,
+    "attrIndex": 20003,
+    "level": 27,
+    "attrRange": "14500#18000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1048,
+    "attrIndex": 20003,
+    "level": 28,
+    "attrRange": "15000#18500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1049,
+    "attrIndex": 20003,
+    "level": 29,
+    "attrRange": "15500#19000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1050,
+    "attrIndex": 20003,
+    "level": 30,
+    "attrRange": "16000#20000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 41,
+    "attrIndex": 20001,
+    "level": 1,
+    "attrRange": "1000#2000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 42,
+    "attrIndex": 20001,
+    "level": 2,
+    "attrRange": "2000#3000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 43,
+    "attrIndex": 20001,
+    "level": 3,
+    "attrRange": "2500#3500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 44,
+    "attrIndex": 20001,
+    "level": 4,
+    "attrRange": "3000#4000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 45,
+    "attrIndex": 20001,
+    "level": 5,
+    "attrRange": "3500#5000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 46,
+    "attrIndex": 20001,
+    "level": 6,
+    "attrRange": "4000#6000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 47,
+    "attrIndex": 20001,
+    "level": 7,
+    "attrRange": "4500#6500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 48,
+    "attrIndex": 20001,
+    "level": 8,
+    "attrRange": "5000#7000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 49,
+    "attrIndex": 20001,
+    "level": 9,
+    "attrRange": "5500#8000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 50,
+    "attrIndex": 20001,
+    "level": 10,
+    "attrRange": "6000#8500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 51,
+    "attrIndex": 20001,
+    "level": 11,
+    "attrRange": "6500#9000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 52,
+    "attrIndex": 20001,
+    "level": 12,
+    "attrRange": "7000#9500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 53,
+    "attrIndex": 20001,
+    "level": 13,
+    "attrRange": "7500#10000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 54,
+    "attrIndex": 20001,
+    "level": 14,
+    "attrRange": "8000#11000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 55,
+    "attrIndex": 20001,
+    "level": 15,
+    "attrRange": "8500#11500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 56,
+    "attrIndex": 20001,
+    "level": 16,
+    "attrRange": "9000#12000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 57,
+    "attrIndex": 20001,
+    "level": 17,
+    "attrRange": "9500#12500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 58,
+    "attrIndex": 20001,
+    "level": 18,
+    "attrRange": "10000#13000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 59,
+    "attrIndex": 20001,
+    "level": 19,
+    "attrRange": "10500#14000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 60,
+    "attrIndex": 20001,
+    "level": 20,
+    "attrRange": "11000#14500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 1061,
+    "attrIndex": 20001,
+    "level": 21,
+    "attrRange": "11500#15000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1062,
+    "attrIndex": 20001,
+    "level": 22,
+    "attrRange": "12000#15500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1063,
+    "attrIndex": 20001,
+    "level": 23,
+    "attrRange": "12500#16000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1064,
+    "attrIndex": 20001,
+    "level": 24,
+    "attrRange": "13000#16500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1065,
+    "attrIndex": 20001,
+    "level": 25,
+    "attrRange": "13500#17000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1066,
+    "attrIndex": 20001,
+    "level": 26,
+    "attrRange": "14000#17500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1067,
+    "attrIndex": 20001,
+    "level": 27,
+    "attrRange": "14500#18000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1068,
+    "attrIndex": 20001,
+    "level": 28,
+    "attrRange": "15000#18500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1069,
+    "attrIndex": 20001,
+    "level": 29,
+    "attrRange": "15500#19000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1070,
+    "attrIndex": 20001,
+    "level": 30,
+    "attrRange": "16000#20000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 61,
+    "attrIndex": 20005,
+    "level": 1,
+    "attrRange": "1000#2000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 62,
+    "attrIndex": 20005,
+    "level": 2,
+    "attrRange": "2000#3000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 63,
+    "attrIndex": 20005,
+    "level": 3,
+    "attrRange": "2500#3500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 64,
+    "attrIndex": 20005,
+    "level": 4,
+    "attrRange": "3000#4000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 65,
+    "attrIndex": 20005,
+    "level": 5,
+    "attrRange": "3500#5000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 66,
+    "attrIndex": 20005,
+    "level": 6,
+    "attrRange": "4000#6000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 67,
+    "attrIndex": 20005,
+    "level": 7,
+    "attrRange": "4500#6500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 68,
+    "attrIndex": 20005,
+    "level": 8,
+    "attrRange": "5000#7000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 69,
+    "attrIndex": 20005,
+    "level": 9,
+    "attrRange": "5500#8000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 70,
+    "attrIndex": 20005,
+    "level": 10,
+    "attrRange": "6000#8500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 71,
+    "attrIndex": 20005,
+    "level": 11,
+    "attrRange": "6500#9000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 72,
+    "attrIndex": 20005,
+    "level": 12,
+    "attrRange": "7000#9500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 73,
+    "attrIndex": 20005,
+    "level": 13,
+    "attrRange": "7500#10000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 74,
+    "attrIndex": 20005,
+    "level": 14,
+    "attrRange": "8000#11000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 75,
+    "attrIndex": 20005,
+    "level": 15,
+    "attrRange": "8500#11500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 76,
+    "attrIndex": 20005,
+    "level": 16,
+    "attrRange": "9000#12000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 77,
+    "attrIndex": 20005,
+    "level": 17,
+    "attrRange": "9500#12500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 78,
+    "attrIndex": 20005,
+    "level": 18,
+    "attrRange": "10000#13000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 79,
+    "attrIndex": 20005,
+    "level": 19,
+    "attrRange": "10500#14000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 80,
+    "attrIndex": 20005,
+    "level": 20,
+    "attrRange": "11000#14500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 1081,
+    "attrIndex": 20005,
+    "level": 21,
+    "attrRange": "11500#15000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1082,
+    "attrIndex": 20005,
+    "level": 22,
+    "attrRange": "12000#15500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1083,
+    "attrIndex": 20005,
+    "level": 23,
+    "attrRange": "12500#16000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1084,
+    "attrIndex": 20005,
+    "level": 24,
+    "attrRange": "13000#16500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1085,
+    "attrIndex": 20005,
+    "level": 25,
+    "attrRange": "13500#17000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1086,
+    "attrIndex": 20005,
+    "level": 26,
+    "attrRange": "14000#17500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1087,
+    "attrIndex": 20005,
+    "level": 27,
+    "attrRange": "14500#18000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1088,
+    "attrIndex": 20005,
+    "level": 28,
+    "attrRange": "15000#18500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1089,
+    "attrIndex": 20005,
+    "level": 29,
+    "attrRange": "15500#19000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1090,
+    "attrIndex": 20005,
+    "level": 30,
+    "attrRange": "16000#20000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 81,
+    "attrIndex": 20008,
+    "level": 1,
+    "attrRange": "1000#2000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 82,
+    "attrIndex": 20008,
+    "level": 2,
+    "attrRange": "2000#3000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 83,
+    "attrIndex": 20008,
+    "level": 3,
+    "attrRange": "2500#3500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 84,
+    "attrIndex": 20008,
+    "level": 4,
+    "attrRange": "3000#4000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 85,
+    "attrIndex": 20008,
+    "level": 5,
+    "attrRange": "3500#5000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 86,
+    "attrIndex": 20008,
+    "level": 6,
+    "attrRange": "4000#6000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 87,
+    "attrIndex": 20008,
+    "level": 7,
+    "attrRange": "4500#6500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 88,
+    "attrIndex": 20008,
+    "level": 8,
+    "attrRange": "5000#7000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 89,
+    "attrIndex": 20008,
+    "level": 9,
+    "attrRange": "5500#8000",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 90,
+    "attrIndex": 20008,
+    "level": 10,
+    "attrRange": "6000#8500",
+    "attrStep": 100,
+    "rarity": 1
+  },
+  {
+    "id": 91,
+    "attrIndex": 20008,
+    "level": 11,
+    "attrRange": "6500#9000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 92,
+    "attrIndex": 20008,
+    "level": 12,
+    "attrRange": "7000#9500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 93,
+    "attrIndex": 20008,
+    "level": 13,
+    "attrRange": "7500#10000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 94,
+    "attrIndex": 20008,
+    "level": 14,
+    "attrRange": "8000#11000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 95,
+    "attrIndex": 20008,
+    "level": 15,
+    "attrRange": "8500#11500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 96,
+    "attrIndex": 20008,
+    "level": 16,
+    "attrRange": "9000#12000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 97,
+    "attrIndex": 20008,
+    "level": 17,
+    "attrRange": "9500#12500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 98,
+    "attrIndex": 20008,
+    "level": 18,
+    "attrRange": "10000#13000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 99,
+    "attrIndex": 20008,
+    "level": 19,
+    "attrRange": "10500#14000",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 100,
+    "attrIndex": 20008,
+    "level": 20,
+    "attrRange": "11000#14500",
+    "attrStep": 100,
+    "rarity": 2
+  },
+  {
+    "id": 1101,
+    "attrIndex": 20008,
+    "level": 21,
+    "attrRange": "11500#15000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1102,
+    "attrIndex": 20008,
+    "level": 22,
+    "attrRange": "12000#15500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1103,
+    "attrIndex": 20008,
+    "level": 23,
+    "attrRange": "12500#16000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1104,
+    "attrIndex": 20008,
+    "level": 24,
+    "attrRange": "13000#16500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1105,
+    "attrIndex": 20008,
+    "level": 25,
+    "attrRange": "13500#17000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1106,
+    "attrIndex": 20008,
+    "level": 26,
+    "attrRange": "14000#17500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1107,
+    "attrIndex": 20008,
+    "level": 27,
+    "attrRange": "14500#18000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1108,
+    "attrIndex": 20008,
+    "level": 28,
+    "attrRange": "15000#18500",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1109,
+    "attrIndex": 20008,
+    "level": 29,
+    "attrRange": "15500#19000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 1110,
+    "attrIndex": 20008,
+    "level": 30,
+    "attrRange": "16000#20000",
+    "attrStep": 100,
+    "rarity": 3
+  },
+  {
+    "id": 101,
+    "attrIndex": 20018,
+    "level": 1,
+    "attrRange": "500#1000",
+    "attrStep": 50,
+    "rarity": 1
+  },
+  {
+    "id": 102,
+    "attrIndex": 20018,
+    "level": 2,
+    "attrRange": "1000#1500",
+    "attrStep": 50,
+    "rarity": 1
+  },
+  {
+    "id": 103,
+    "attrIndex": 20018,
+    "level": 3,
+    "attrRange": "1250#1750",
+    "attrStep": 50,
+    "rarity": 1
+  },
+  {
+    "id": 104,
+    "attrIndex": 20018,
+    "level": 4,
+    "attrRange": "1500#2000",
+    "attrStep": 50,
+    "rarity": 1
+  },
+  {
+    "id": 105,
+    "attrIndex": 20018,
+    "level": 5,
+    "attrRange": "1750#2500",
+    "attrStep": 50,
+    "rarity": 1
+  },
+  {
+    "id": 106,
+    "attrIndex": 20018,
+    "level": 6,
+    "attrRange": "2000#3000",
+    "attrStep": 50,
+    "rarity": 1
+  },
+  {
+    "id": 107,
+    "attrIndex": 20018,
+    "level": 7,
+    "attrRange": "2250#3250",
+    "attrStep": 50,
+    "rarity": 1
+  },
+  {
+    "id": 108,
+    "attrIndex": 20018,
+    "level": 8,
+    "attrRange": "2500#3500",
+    "attrStep": 50,
+    "rarity": 1
+  },
+  {
+    "id": 109,
+    "attrIndex": 20018,
+    "level": 9,
+    "attrRange": "2750#4000",
+    "attrStep": 50,
+    "rarity": 1
+  },
+  {
+    "id": 110,
+    "attrIndex": 20018,
+    "level": 10,
+    "attrRange": "3000#4250",
+    "attrStep": 50,
+    "rarity": 1
+  },
+  {
+    "id": 111,
+    "attrIndex": 20018,
+    "level": 11,
+    "attrRange": "3250#4500",
+    "attrStep": 50,
+    "rarity": 2
+  },
+  {
+    "id": 112,
+    "attrIndex": 20018,
+    "level": 12,
+    "attrRange": "3500#4750",
+    "attrStep": 50,
+    "rarity": 2
+  },
+  {
+    "id": 113,
+    "attrIndex": 20018,
+    "level": 13,
+    "attrRange": "3750#5000",
+    "attrStep": 50,
+    "rarity": 2
+  },
+  {
+    "id": 114,
+    "attrIndex": 20018,
+    "level": 14,
+    "attrRange": "4000#5500",
+    "attrStep": 50,
+    "rarity": 2
+  },
+  {
+    "id": 115,
+    "attrIndex": 20018,
+    "level": 15,
+    "attrRange": "4250#5750",
+    "attrStep": 50,
+    "rarity": 2
+  },
+  {
+    "id": 116,
+    "attrIndex": 20018,
+    "level": 16,
+    "attrRange": "4500#6000",
+    "attrStep": 50,
+    "rarity": 2
+  },
+  {
+    "id": 117,
+    "attrIndex": 20018,
+    "level": 17,
+    "attrRange": "4750#6250",
+    "attrStep": 50,
+    "rarity": 2
+  },
+  {
+    "id": 118,
+    "attrIndex": 20018,
+    "level": 18,
+    "attrRange": "5000#6500",
+    "attrStep": 50,
+    "rarity": 2
+  },
+  {
+    "id": 119,
+    "attrIndex": 20018,
+    "level": 19,
+    "attrRange": "5250#7000",
+    "attrStep": 50,
+    "rarity": 2
+  },
+  {
+    "id": 120,
+    "attrIndex": 20018,
+    "level": 20,
+    "attrRange": "5500#7250",
+    "attrStep": 50,
+    "rarity": 2
+  },
+  {
+    "id": 1121,
+    "attrIndex": 20018,
+    "level": 21,
+    "attrRange": "5750#7500",
+    "attrStep": 50,
+    "rarity": 3
+  },
+  {
+    "id": 1122,
+    "attrIndex": 20018,
+    "level": 22,
+    "attrRange": "6000#7750",
+    "attrStep": 50,
+    "rarity": 3
+  },
+  {
+    "id": 1123,
+    "attrIndex": 20018,
+    "level": 23,
+    "attrRange": "6250#8000",
+    "attrStep": 50,
+    "rarity": 3
+  },
+  {
+    "id": 1124,
+    "attrIndex": 20018,
+    "level": 24,
+    "attrRange": "6500#8250",
+    "attrStep": 50,
+    "rarity": 3
+  },
+  {
+    "id": 1125,
+    "attrIndex": 20018,
+    "level": 25,
+    "attrRange": "6750#8500",
+    "attrStep": 50,
+    "rarity": 3
+  },
+  {
+    "id": 1126,
+    "attrIndex": 20018,
+    "level": 26,
+    "attrRange": "7000#8750",
+    "attrStep": 50,
+    "rarity": 3
+  },
+  {
+    "id": 1127,
+    "attrIndex": 20018,
+    "level": 27,
+    "attrRange": "7250#9000",
+    "attrStep": 50,
+    "rarity": 3
+  },
+  {
+    "id": 1128,
+    "attrIndex": 20018,
+    "level": 28,
+    "attrRange": "7500#9250",
+    "attrStep": 50,
+    "rarity": 3
+  },
+  {
+    "id": 1129,
+    "attrIndex": 20018,
+    "level": 29,
+    "attrRange": "7750#9500",
+    "attrStep": 50,
+    "rarity": 3
+  },
+  {
+    "id": 1130,
+    "attrIndex": 20018,
+    "level": 30,
+    "attrRange": "8000#10000",
+    "attrStep": 50,
+    "rarity": 3
+  }
+]

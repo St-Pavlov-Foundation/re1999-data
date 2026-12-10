@@ -268,5 +268,14 @@
     "desc": "是否立即前往使用【▩1%s】",
     "descParam": "1",
     "checkParam": ""
+  },
+  {
+    "id": 794201,
+    "priority": 1,
+    "type": 1,
+    "jumpId": 906,
+    "desc": "是否立即前往使用",
+    "descParam": "",
+    "checkParam": "2"
   }
 ]

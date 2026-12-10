@@ -1,0 +1,28 @@
+[
+  {
+    "id": 101,
+    "defaultUnlock": true,
+    "itemId": 400001,
+    "skinName": "初见印象",
+    "skinDesc": "独属于司辰的装束，它并非独一无二，但胜在亲切无比。愿每次相见，皆以礼帽轻点致意。",
+    "tabImage": "mainsceneswitch_virtin_01",
+    "skinImage": "mainsceneswitch_virtin_pic01",
+    "tunePreviewPic": "",
+    "tunePreviewRoll": "",
+    "skillPreviewPic": "",
+    "skillPreviewRoll": ""
+  },
+  {
+    "id": 102,
+    "defaultUnlock": false,
+    "itemId": 400002,
+    "skinName": "学会致礼",
+    "skinDesc": "烛火的光辉自高塔上传来，带来了知识与喜悦。",
+    "tabImage": "mainsceneswitch_virtin_02",
+    "skinImage": "mainsceneswitch_virtin_pic02",
+    "tunePreviewPic": "",
+    "tunePreviewRoll": "",
+    "skillPreviewPic": "",
+    "skillPreviewRoll": ""
+  }
+]

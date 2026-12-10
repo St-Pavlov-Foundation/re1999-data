@@ -71,6 +71,7 @@ function FightCalculateDataMgr:processHurtInfo(actEffectData)
 		self:com_sendMsg(FightMsgId.ToughnessBreakEffect)
 	end
 
+	self:com_sendFightEvent(FightEvent.OnProcessHurtInfo, actEffectData)
 	entityMO:setHp(entityMO.currentHp + hurtInfo.reduceHp)
 
 	hurtInfo.reduceShield = 0
@@ -2971,6 +2972,10 @@ function FightCalculateDataMgr:playEffect394(actEffectData)
 			end
 		end
 	end
+end
+
+function FightCalculateDataMgr:playEffect395(actEffectData)
+	return
 end
 
 return FightCalculateDataMgr

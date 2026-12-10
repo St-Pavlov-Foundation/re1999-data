@@ -340,6 +340,49 @@ function NecologistStoryViewDefine.init(module_views)
 		layer = "POPUP_TOP",
 		viewType = ViewType.Normal
 	}
+	module_views.V4A2_RoleStoryGameView = {
+		destroy = 0,
+		container = "V4A2_RoleStoryGameViewContainer",
+		mainRes = "ui/viewres/dungeon/rolestory/v4a2/v4a2_rolestorygameview.prefab",
+		layer = "POPUP_TOP",
+		viewType = ViewType.Full,
+		tabRes = {
+			{
+				{
+					NavigateButtonsView.prefabPath
+				}
+			}
+		},
+		otherRes = {
+			levelItemRes = "ui/viewres/dungeon/rolestory/v4a2/v4a2_rolestorylevelitem.prefab"
+		}
+	}
+	module_views.V4A2_RoleStoryLevelView = {
+		destroy = 0,
+		container = "V4A2_RoleStoryLevelViewContainer",
+		mainRes = "ui/viewres/dungeon/rolestory/v4a2/v4a2_rolestorylevelview.prefab",
+		layer = "POPUP_TOP",
+		viewType = ViewType.Normal,
+		anim = ViewAnim.Internal,
+		otherRes = {
+			levelItemRes = "ui/viewres/dungeon/rolestory/v4a2/v4a2_rolestorylevelitem.prefab"
+		}
+	}
+	module_views.V4A2_RoleStoryEggView = {
+		destroy = 0,
+		container = "V4A2_RoleStoryEggViewContainer",
+		mainRes = "ui/viewres/dungeon/rolestory/v4a2/v4a2_rolestoryeggview.prefab",
+		layer = "POPUP_TOP",
+		viewType = ViewType.Normal,
+		anim = ViewAnim.Internal
+	}
+	module_views.V4A2_RoleStoryTipView = {
+		destroy = 0,
+		container = "V4A2_RoleStoryTipViewContainer",
+		mainRes = "ui/viewres/dungeon/rolestory/v4a2/v4a2_rolestorytipsview.prefab",
+		layer = "POPUP_TOP",
+		viewType = ViewType.Normal
+	}
 end
 
 return NecologistStoryViewDefine

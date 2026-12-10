@@ -68,7 +68,18 @@ function DungeonChapterItem:_openDungeonChapterView()
 
 	param.chapterId = self._mo.id
 
-	DungeonController.instance:openDungeonChapterView(param)
+	local dlcType = DLCConfig.instance:getDLCTypeByChapterId(self._mo.id)
+
+	if dlcType then
+		DLCController.instance:checkDLCTypeRes_enter(dlcType, function()
+			DungeonController.instance:openDungeonChapterView(param)
+		end, nil, nil, function()
+			DungeonController.instance:openDungeonChapterView(param)
+		end, nil)
+	else
+		DungeonController.instance:openDungeonChapterView(param)
+	end
+
 	self:_setDotState(false)
 end
 
@@ -134,8 +145,20 @@ end
 
 function DungeonChapterItem:_onCloseViewFinish(viewName, viewParam)
 	if viewName == ViewName.DungeonMapView then
+		self:_refreshLockStatus()
 		self:_updateMapTip()
-		self:_doShowUnlockAnim()
+	end
+end
+
+function DungeonChapterItem:_refreshLockStatus()
+	if not self._mo then
+		return
+	end
+
+	self._isLock, self._lockCode, self._lockToast, self._lockToastParam = DungeonModel.instance:chapterIsLock(self._mo.id)
+
+	if not self:_doShowUnlockAnim() then
+		self:_setLockStatus(self._isLock)
 	end
 end
 
@@ -330,7 +353,9 @@ end
 
 function DungeonChapterItem:showUnlockAnim()
 	if ViewMgr.instance:isOpen(ViewName.DungeonMapView) then
-		self:_setLockStatus(self:IsLock())
+		self._isLock, self._lockCode, self._lockToast, self._lockToastParam = DungeonModel.instance:chapterIsLock(self._mo.id)
+
+		self:_setLockStatus(self._isLock)
 
 		return
 	end

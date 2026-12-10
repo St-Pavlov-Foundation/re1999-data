@@ -29,6 +29,7 @@ end
 
 function CommonPropConvertView:_editableInitView()
 	self._titleAni = self.viewGO:GetComponent(typeof(UnityEngine.Animation))
+	self._txtTitleCn = gohelper.findChildText(self.viewGO, "titlebg/titlecn_1")
 
 	local parentGO = gohelper.findChild(self.viewGO, "#go_video")
 
@@ -79,6 +80,7 @@ function CommonPropConvertView:onOpen()
 	CommonPropListItem.hasOpen = false
 
 	self:_setConvertItems()
+	self:_refreshTitleTips()
 	NavigateMgr.instance:addEscape(ViewName.CommonPropConvertView, self._onClickBG, self)
 
 	self._cantClose = true
@@ -139,6 +141,22 @@ function CommonPropConvertView:_setConvertItems()
 	self._itemRight._index = 1
 
 	self._itemRight:onUpdateMO(self._afterConvertMaterialMo)
+end
+
+function CommonPropConvertView:_refreshTitleTips()
+	if not self._txtTitleCn then
+		return
+	end
+
+	local materilId = self._convertMaterialMo and tonumber(self._convertMaterialMo.materilId)
+	local langKey = materilId and CommonPropConvertEnum.TipsLangKeyByMaterilId[materilId] or CommonPropConvertEnum.DefaultTipsLangKey
+	local tips = luaLang(langKey)
+
+	if langKey ~= CommonPropConvertEnum.DefaultTipsLangKey and (string.nilorempty(tips) or tips == langKey) then
+		tips = luaLang(CommonPropConvertEnum.DefaultTipsLangKey)
+	end
+
+	self._txtTitleCn.text = tips
 end
 
 function CommonPropConvertView:onDestroyView()

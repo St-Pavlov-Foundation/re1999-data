@@ -101,7 +101,13 @@ function StoryViewMgr:setStoryViewLayer(layer)
 		return
 	end
 
-	gohelper.setLayer(viewGo, layer, true)
+	local contentGo = gohelper.findChild(viewGo, "#go_contentroot")
+
+	if not contentGo then
+		return
+	end
+
+	gohelper.setLayer(contentGo, layer, true)
 end
 
 function StoryViewMgr:getStoryLeadRoleSpineView()
@@ -266,6 +272,35 @@ function StoryViewMgr:getStoryScreenTxtComp()
 	local txtComp = frontItem:getCurScreenText()
 
 	return txtComp
+end
+
+function StoryViewMgr:setFrontBtnCrtfilterVisible(isVisible)
+	local viewContainer = ViewMgr.instance:getContainer(ViewName.StoryFrontView)
+
+	if not viewContainer then
+		return
+	end
+
+	local frontView = viewContainer:getFrontView()
+
+	if not frontView then
+		return
+	end
+
+	local graphicRaycastType = self:getGraphicRaycastType()
+
+	frontView:setCrtfilterVisible(isVisible, graphicRaycastType)
+end
+
+function StoryViewMgr:getGraphicRaycastType()
+	if not self._graphicRaycastType then
+		require("tolua.reflection")
+		tolua.loadassembly("UnityEngine.UI")
+
+		self._graphicRaycastType = System.Type.GetType("UnityEngine.UI.GraphicRaycaster, UnityEngine.UI")
+	end
+
+	return self._graphicRaycastType
 end
 
 StoryViewMgr.instance = StoryViewMgr.New()

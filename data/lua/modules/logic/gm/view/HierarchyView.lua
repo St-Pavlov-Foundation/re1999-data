@@ -6,12 +6,19 @@ local HierarchyView = class("HierarchyView", BaseView)
 local StateShow = 1
 local StateHide = 2
 local StateTweening = 3
+local DefaultPanelWidth = 800
 
 function HierarchyView:onInitView()
 	self._btnClose = gohelper.findChildButtonWithAudio(self.viewGO, "go/btnClose")
 	self._btnShow = gohelper.findChildButtonWithAudio(self.viewGO, "go/btnShow")
 	self._btnHide = gohelper.findChildButtonWithAudio(self.viewGO, "go/btnHide")
 	self._rect = gohelper.findChild(self.viewGO, "go").transform
+
+	local hierarchyGO = gohelper.findChild(self.viewGO, "go/RuntimeHierarchy")
+	local inspectorGO = gohelper.findChild(self.viewGO, "go/RuntimeInspector")
+
+	self._hierarchyRect = hierarchyGO and hierarchyGO.transform or nil
+	self._inspectorRect = inspectorGO and inspectorGO.transform or nil
 end
 
 function HierarchyView:addEvents()
@@ -46,6 +53,24 @@ function HierarchyView:_onTouch()
 	gohelper.setLayer(self.viewGO, UnityLayer.UITop, true)
 end
 
+function HierarchyView:_getPanelWidth()
+	local width = 0
+
+	if self._hierarchyRect then
+		width = width + self._hierarchyRect.rect.width
+	end
+
+	if self._inspectorRect then
+		width = width + self._inspectorRect.rect.width
+	end
+
+	if width <= 0 then
+		width = DefaultPanelWidth
+	end
+
+	return width
+end
+
 function HierarchyView:_onClickShow()
 	if self._state == StateHide then
 		self._state = StateTweening
@@ -63,7 +88,7 @@ end
 function HierarchyView:_onClickHide()
 	if self._state == StateShow then
 		self._state = StateTweening
-		self._tweenId = ZProj.TweenHelper.DOAnchorPosX(self._rect, 800, 0.2, self._onHide, self)
+		self._tweenId = ZProj.TweenHelper.DOAnchorPosX(self._rect, self:_getPanelWidth(), 0.2, self._onHide, self)
 	end
 end
 

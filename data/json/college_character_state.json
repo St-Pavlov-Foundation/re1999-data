@@ -1033,5 +1033,999 @@
     "chaTxt": [
       80016
     ]
+  },
+  {
+    "stateId": 10027,
+    "chaId": 32,
+    "otherId": 0,
+    "positionId": 16,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      9,
+      10
+    ],
+    "relationshipTxt": [
+      106,
+      106
+    ],
+    "relationshipType": [
+      1,
+      1
+    ],
+    "chaTxt": [
+      80035
+    ]
+  },
+  {
+    "stateId": 10028,
+    "chaId": 12,
+    "otherId": 0,
+    "positionId": 12,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      11
+    ],
+    "relationshipTxt": [
+      100
+    ],
+    "relationshipType": [
+      1
+    ],
+    "chaTxt": [
+      80038
+    ]
+  },
+  {
+    "stateId": 10033,
+    "chaId": 9,
+    "otherId": 0,
+    "positionId": 8,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      3,
+      10,
+      11,
+      32
+    ],
+    "relationshipTxt": [
+      105,
+      106,
+      100,
+      106
+    ],
+    "relationshipType": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "chaTxt": [
+      80020
+    ]
+  },
+  {
+    "stateId": 10034,
+    "chaId": 10,
+    "otherId": 0,
+    "positionId": 9,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      2,
+      7,
+      9,
+      32
+    ],
+    "relationshipTxt": [
+      107,
+      108,
+      106,
+      106
+    ],
+    "relationshipType": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "chaTxt": [
+      80018
+    ]
+  },
+  {
+    "stateId": 10035,
+    "chaId": 11,
+    "otherId": 0,
+    "positionId": 10,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      3,
+      9,
+      12
+    ],
+    "relationshipTxt": [
+      110,
+      110,
+      100
+    ],
+    "relationshipType": [
+      1,
+      1,
+      1
+    ],
+    "chaTxt": [
+      80026
+    ]
+  },
+  {
+    "stateId": 11000,
+    "chaId": 33,
+    "otherId": 0,
+    "positionId": 15,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      34,
+      9
+    ],
+    "relationshipTxt": [
+      118,
+      110
+    ],
+    "relationshipType": [
+      1,
+      1
+    ],
+    "chaTxt": [
+      80054
+    ]
+  },
+  {
+    "stateId": 11001,
+    "chaId": 34,
+    "otherId": 0,
+    "positionId": 16,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      33
+    ],
+    "relationshipTxt": [
+      118
+    ],
+    "relationshipType": [
+      1
+    ],
+    "chaTxt": [
+      80053
+    ]
+  },
+  {
+    "stateId": 11002,
+    "chaId": 32,
+    "otherId": 0,
+    "positionId": 14,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      9,
+      10
+    ],
+    "relationshipTxt": [
+      106,
+      106
+    ],
+    "relationshipType": [
+      1,
+      1
+    ],
+    "chaTxt": [
+      80044
+    ]
+  },
+  {
+    "stateId": 11003,
+    "chaId": 9,
+    "otherId": 0,
+    "positionId": 12,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      32,
+      10,
+      3,
+      16,
+      33
+    ],
+    "relationshipTxt": [
+      106,
+      106,
+      105,
+      100,
+      100
+    ],
+    "relationshipType": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "chaTxt": [
+      80020,
+      80049
+    ]
+  },
+  {
+    "stateId": 11004,
+    "chaId": 10,
+    "otherId": 0,
+    "positionId": 13,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      32,
+      9
+    ],
+    "relationshipTxt": [
+      106,
+      106
+    ],
+    "relationshipType": [
+      1,
+      1
+    ],
+    "chaTxt": [
+      80058
+    ]
+  },
+  {
+    "stateId": 11005,
+    "chaId": 16,
+    "otherId": 0,
+    "positionId": 3,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      9,
+      3,
+      12,
+      8,
+      31
+    ],
+    "relationshipTxt": [
+      110,
+      110,
+      100,
+      109,
+      100
+    ],
+    "relationshipType": [
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "chaTxt": [
+      80026,
+      80055
+    ]
+  },
+  {
+    "stateId": 11006,
+    "chaId": 8,
+    "otherId": 0,
+    "positionId": 4,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      16
+    ],
+    "relationshipTxt": [
+      109
+    ],
+    "relationshipType": [
+      1
+    ],
+    "chaTxt": [
+      80040
+    ]
+  },
+  {
+    "stateId": 11007,
+    "chaId": 31,
+    "otherId": 0,
+    "positionId": 7,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      16
+    ],
+    "relationshipTxt": [
+      100
+    ],
+    "relationshipType": [
+      2
+    ],
+    "chaTxt": [
+      80047
+    ]
+  },
+  {
+    "stateId": 11008,
+    "chaId": 12,
+    "otherId": 0,
+    "positionId": 5,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      16
+    ],
+    "relationshipTxt": [
+      100
+    ],
+    "relationshipType": [
+      1
+    ],
+    "chaTxt": [
+      80056
+    ]
+  },
+  {
+    "stateId": 11009,
+    "chaId": 3,
+    "otherId": 0,
+    "positionId": 1,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      9,
+      16,
+      15,
+      4,
+      6
+    ],
+    "relationshipTxt": [
+      105,
+      100,
+      100,
+      102,
+      101
+    ],
+    "relationshipType": [
+      1,
+      1,
+      2,
+      1,
+      1
+    ],
+    "chaTxt": [
+      80016,
+      80045
+    ]
+  },
+  {
+    "stateId": 11010,
+    "chaId": 15,
+    "otherId": 0,
+    "positionId": 6,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      3
+    ],
+    "relationshipTxt": [
+      113
+    ],
+    "relationshipType": [
+      2
+    ],
+    "chaTxt": [
+      80023,
+      80052
+    ]
+  },
+  {
+    "stateId": 11011,
+    "chaId": 5,
+    "otherId": 0,
+    "positionId": 17,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      4
+    ],
+    "relationshipTxt": [
+      101
+    ],
+    "relationshipType": [
+      1
+    ],
+    "chaTxt": [
+      80021,
+      80057
+    ]
+  },
+  {
+    "stateId": 11012,
+    "chaId": 4,
+    "otherId": 0,
+    "positionId": 2,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      3,
+      5
+    ],
+    "relationshipTxt": [
+      102,
+      101
+    ],
+    "relationshipType": [
+      1,
+      1
+    ],
+    "chaTxt": [
+      80017,
+      80046
+    ]
+  },
+  {
+    "stateId": 11013,
+    "chaId": 6,
+    "otherId": 0,
+    "positionId": 10,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      3,
+      1,
+      35
+    ],
+    "relationshipTxt": [
+      101,
+      103,
+      100
+    ],
+    "relationshipType": [
+      1,
+      1,
+      1
+    ],
+    "chaTxt": [
+      80014,
+      80043
+    ]
+  },
+  {
+    "stateId": 11014,
+    "chaId": 1,
+    "otherId": 0,
+    "positionId": 11,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      6
+    ],
+    "relationshipTxt": [
+      103
+    ],
+    "relationshipType": [
+      1
+    ],
+    "chaTxt": [
+      80019,
+      80048
+    ]
+  },
+  {
+    "stateId": 11015,
+    "chaId": 35,
+    "otherId": 0,
+    "positionId": 8,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      6,
+      36
+    ],
+    "relationshipTxt": [
+      100,
+      119
+    ],
+    "relationshipType": [
+      1,
+      1
+    ],
+    "chaTxt": [
+      80050
+    ]
+  },
+  {
+    "stateId": 11016,
+    "chaId": 36,
+    "otherId": 0,
+    "positionId": 9,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      35
+    ],
+    "relationshipTxt": [
+      119
+    ],
+    "relationshipType": [
+      1
+    ],
+    "chaTxt": [
+      80051
+    ]
+  },
+  {
+    "stateId": 21000,
+    "chaId": 27,
+    "otherId": 0,
+    "positionId": 5,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      24
+    ],
+    "relationshipTxt": [
+      100
+    ],
+    "relationshipType": [
+      1
+    ],
+    "chaTxt": [
+      80027
+    ]
+  },
+  {
+    "stateId": 21001,
+    "chaId": 28,
+    "otherId": 0,
+    "positionId": 4,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      22
+    ],
+    "relationshipTxt": [
+      120
+    ],
+    "relationshipType": [
+      1
+    ],
+    "chaTxt": [
+      80028
+    ]
+  },
+  {
+    "stateId": 21002,
+    "chaId": 29,
+    "otherId": 0,
+    "positionId": 9,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      23,
+      37
+    ],
+    "relationshipTxt": [
+      100,
+      100
+    ],
+    "relationshipType": [
+      1,
+      2
+    ],
+    "chaTxt": [
+      80029
+    ]
+  },
+  {
+    "stateId": 21003,
+    "chaId": 21,
+    "otherId": 0,
+    "positionId": 11,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      37,
+      16,
+      38
+    ],
+    "relationshipTxt": [
+      100,
+      100,
+      100
+    ],
+    "relationshipType": [
+      1,
+      1,
+      2
+    ],
+    "chaTxt": [
+      80030
+    ]
+  },
+  {
+    "stateId": 21004,
+    "chaId": 24,
+    "otherId": 0,
+    "positionId": 2,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      22,
+      23,
+      27,
+      25,
+      30
+    ],
+    "relationshipTxt": [
+      117,
+      100,
+      100,
+      117,
+      100
+    ],
+    "relationshipType": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "chaTxt": [
+      80031
+    ]
+  },
+  {
+    "stateId": 21005,
+    "chaId": 23,
+    "otherId": 0,
+    "positionId": 3,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      24,
+      29
+    ],
+    "relationshipTxt": [
+      100,
+      100
+    ],
+    "relationshipType": [
+      1,
+      1
+    ],
+    "chaTxt": [
+      80032
+    ]
+  },
+  {
+    "stateId": 21006,
+    "chaId": 30,
+    "otherId": 0,
+    "positionId": 6,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      24,
+      16
+    ],
+    "relationshipTxt": [
+      100,
+      100
+    ],
+    "relationshipType": [
+      1,
+      1
+    ],
+    "chaTxt": [
+      80033
+    ]
+  },
+  {
+    "stateId": 21007,
+    "chaId": 38,
+    "otherId": 0,
+    "positionId": 12,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      21
+    ],
+    "relationshipTxt": [
+      100
+    ],
+    "relationshipType": [
+      2
+    ],
+    "chaTxt": [
+      80034
+    ]
+  },
+  {
+    "stateId": 21008,
+    "chaId": 22,
+    "otherId": 0,
+    "positionId": 8,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      28,
+      24
+    ],
+    "relationshipTxt": [
+      120,
+      117
+    ],
+    "relationshipType": [
+      1,
+      1
+    ],
+    "chaTxt": [
+      80009
+    ]
+  },
+  {
+    "stateId": 21009,
+    "chaId": 25,
+    "otherId": 0,
+    "positionId": 7,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      24
+    ],
+    "relationshipTxt": [
+      117
+    ],
+    "relationshipType": [
+      1
+    ],
+    "chaTxt": [
+      80008
+    ]
+  },
+  {
+    "stateId": 21010,
+    "chaId": 16,
+    "otherId": 0,
+    "positionId": 1,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      21,
+      30
+    ],
+    "relationshipTxt": [
+      100,
+      100
+    ],
+    "relationshipType": [
+      1,
+      1
+    ],
+    "chaTxt": [
+      80010
+    ]
+  },
+  {
+    "stateId": 21011,
+    "chaId": 37,
+    "otherId": 0,
+    "positionId": 10,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      29,
+      21
+    ],
+    "relationshipTxt": [
+      100,
+      100
+    ],
+    "relationshipType": [
+      2,
+      1
+    ],
+    "chaTxt": [
+      80059
+    ]
+  },
+  {
+    "stateId": 10036,
+    "chaId": 1,
+    "otherId": 0,
+    "positionId": 2,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      2,
+      6,
+      7,
+      13,
+      14
+    ],
+    "relationshipTxt": [
+      101,
+      103,
+      103,
+      112,
+      111
+    ],
+    "relationshipType": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "chaTxt": [
+      80019,
+      80036
+    ]
+  },
+  {
+    "stateId": 10037,
+    "chaId": 2,
+    "otherId": 0,
+    "positionId": 1,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      1,
+      7,
+      10
+    ],
+    "relationshipTxt": [
+      101,
+      104,
+      107
+    ],
+    "relationshipType": [
+      1,
+      1,
+      1
+    ],
+    "chaTxt": [
+      80022,
+      80037
+    ]
+  },
+  {
+    "stateId": 10038,
+    "chaId": 7,
+    "otherId": 0,
+    "positionId": 5,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      1,
+      2,
+      6,
+      10
+    ],
+    "relationshipTxt": [
+      103,
+      100,
+      103,
+      100
+    ],
+    "relationshipType": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "chaTxt": [
+      80015,
+      80039
+    ]
+  },
+  {
+    "stateId": 10039,
+    "chaId": 10,
+    "otherId": 0,
+    "positionId": 9,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      2,
+      7,
+      9,
+      32
+    ],
+    "relationshipTxt": [
+      107,
+      108,
+      106,
+      106
+    ],
+    "relationshipType": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "chaTxt": [
+      80018,
+      80041
+    ]
+  },
+  {
+    "stateId": 10040,
+    "chaId": 11,
+    "otherId": 0,
+    "positionId": 10,
+    "state": 1,
+    "isClick": 0,
+    "chaChange": [],
+    "relationshipCha": [
+      3,
+      9,
+      12
+    ],
+    "relationshipTxt": [
+      110,
+      110,
+      100
+    ],
+    "relationshipType": [
+      1,
+      1,
+      1
+    ],
+    "chaTxt": [
+      80026,
+      80042
+    ]
   }
 ]

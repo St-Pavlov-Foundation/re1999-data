@@ -1,0 +1,53 @@
+﻿-- chunkname: @modules/configs/excel2json/lua_tac_attr.lua
+
+module("modules.configs.excel2json.lua_tac_attr", package.seeall)
+
+local lua_tac_attr = {}
+local fields = {
+	name = 2,
+	min = 4,
+	isDirect = 7,
+	isFixed = 6,
+	id = 1,
+	icon = 3,
+	max = 5
+}
+local primaryKey = {
+	"id"
+}
+local mlStringKey = {
+	name = 1
+}
+local _configList, _configDict
+local configPath = "configs.tac_attr_config"
+
+local function onConfigLoad()
+	if _configList then
+		return
+	end
+
+	local config = LuaUtil.requireConfig(configPath)
+
+	_configList, _configDict = JsonToLuaParser.parse(config, fields, primaryKey, mlStringKey)
+
+	rawset(lua_tac_attr, "configList", _configList)
+	rawset(lua_tac_attr, "configDict", _configDict)
+end
+
+setmetatable(lua_tac_attr, {
+	__index = function(t, k)
+		onConfigLoad()
+
+		return rawget(t, k)
+	end
+})
+
+function lua_tac_attr.clearConfig()
+	_configList, _configDict = nil
+
+	LuaUtil.clearTable(configPath)
+	rawset(lua_tac_attr, "configList", nil)
+	rawset(lua_tac_attr, "configDict", nil)
+end
+
+return lua_tac_attr

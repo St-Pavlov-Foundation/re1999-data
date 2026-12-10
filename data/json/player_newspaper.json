@@ -61,5 +61,12 @@
     "name": "鬃毛邮报",
     "nameEn": "Witness Level",
     "displayPriority": 9
+  },
+  {
+    "id": 10,
+    "type": 1,
+    "name": "鬃毛邮报",
+    "nameEn": "Connoisseur Level",
+    "displayPriority": 10
   }
 ]

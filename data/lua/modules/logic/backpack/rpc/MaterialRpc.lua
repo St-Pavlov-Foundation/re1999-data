@@ -148,6 +148,17 @@ function MaterialRpc:_onReceiveMaterialChangePush(msg, materialDataMOList, faith
 			return
 		end
 
+		for _, mo in ipairs(materialDataMOList) do
+			local vertinStyleMo = VertinUISwitchModel.instance:getStyleMoByItemId(mo.materilId)
+
+			if vertinStyleMo then
+				TaskController.instance:getRewardByLine(getApproach, ViewName.VertinUISwitchInfoView, {
+					isAcquisition = true,
+					styleId = vertinStyleMo.id
+				})
+			end
+		end
+
 		TaskController.instance:getRewardByLine(getApproach, ViewName.CommonPropView, materialDataMOList)
 
 		if #equip_cards > 0 then
@@ -273,6 +284,15 @@ function MaterialRpc:_onReceiveMaterialChangePush_default(msg, materialDataMOLis
 		if summonConfig then
 			PopupController.instance:addPopupView(PopupEnum.PriorityType.CommonPropView, ViewName.SummonUISwitchInfoView, {
 				sceneSkinId = summonConfig.id
+			})
+		end
+
+		local vertinStyleMo = VertinUISwitchModel.instance:getStyleMoByItemId(mo.materilId)
+
+		if vertinStyleMo then
+			PopupController.instance:addPopupView(PopupEnum.PriorityType.CommonPropView, ViewName.VertinUISwitchInfoView, {
+				isAcquisition = true,
+				styleId = vertinStyleMo.id
 			})
 		end
 	end

@@ -4,7 +4,7 @@ return {
 	{
 		4001001,
 		"“余光”",
-		"-副本关卡每消耗<#FFEA73>30</color><sprite=19>细胞活性\n获得<sprite=3><#FFEA73>“余光”</color>×1\n-最多可积累<sprite=3><#FFEA73>“余光”</color>×<#FFEA73>25</color>\n-推进回合消耗<sprite=3><#FFEA73>“余光”</color>×<#FFEA73>1</color>",
+		"-副本关卡每消耗<#FFEA73>30</color><sprite=5>细胞活性\n获得<sprite=3><#FFEA73>“余光”</color>×1\n-最多可积累<sprite=3><#FFEA73>“余光”</color>×<#FFEA73>25</color>\n-推进回合消耗<sprite=3><#FFEA73>“余光”</color>×<#FFEA73>1</color>",
 		"college_currencyicon_4",
 		25,
 		1
@@ -40,5 +40,13 @@ return {
 		"college_currencyicon_5",
 		999,
 		3
+	},
+	{
+		4002004,
+		"蜡封标本",
+		"由<#FFEA73>蜡中船</color>生产\n用于强化建筑与同伴",
+		"college_currencyicon_6",
+		5000,
+		2
 	}
 }

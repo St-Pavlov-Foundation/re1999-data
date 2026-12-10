@@ -220,6 +220,10 @@ SpLilyaEnum.PowerPress = {
 }
 SpLilyaEnum.JoystickSpeed = 180
 SpLilyaEnum.isHPMove = false
+SpLilyaEnum.DisableKeyboardGuide = 40021
+SpLilyaEnum.DisableKeyboardGuideStep = 2
+SpLilyaEnum.BeforeDisableKeyboardGuide = 40021
+SpLilyaEnum.BeforeDisableKeyboardGuideStep = 1
 SpLilyaEnum.PowerChargeDelay = 0.1
 SpLilyaEnum.ExplodeReason = {
 	OutOfBounds = "OutOfBounds",

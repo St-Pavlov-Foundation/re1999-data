@@ -35,13 +35,13 @@ function Act191HeroGroupViewContainer:buildTabViews(tabContainerId)
 end
 
 function Act191HeroGroupViewContainer:_closeCallback()
-	local actId = Activity191Controller.instance:getActId()
-
 	DungeonModel.instance:resetSendChapterEpisodeId()
 	MainController.instance:enterMainScene(true)
 	SceneHelper.instance:waitSceneDone(SceneType.Main, function()
-		GameSceneMgr.instance:dispatchEvent(SceneEventName.WaitViewOpenCloseLoading, ViewName.Act191MainView)
-		VersionActivityFixedHelper.getVersionActivityEnterController().instance:openVersionActivityEnterViewIfNotOpened(function()
+		local ctrInst = VersionActivityFixedHelper.getVersionActivityEnterController().instance
+		local actId = Activity191Model.instance:getActId()
+
+		ctrInst:openVersionActivityEnterViewIfNotOpened(function()
 			Activity191Controller.instance:openMainView()
 		end, nil, actId)
 	end)

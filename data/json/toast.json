@@ -5025,7 +5025,7 @@
   },
   {
     "id": 51003,
-    "tips": "征集次数不足10次，请单次征集",
+    "tips": "剩余征集次数不足10次，请单次征集",
     "icon": 11,
     "audioId": 1,
     "notMerge": 0,
@@ -5033,7 +5033,7 @@
   },
   {
     "id": 51004,
-    "tips": "需前往“湖的许诺”征集界面开启金纺团",
+    "tips": "需前往“湖的礼遇”征集界面开启金纺锭",
     "icon": 11,
     "audioId": 1,
     "notMerge": 0,
@@ -12378,6 +12378,318 @@
   {
     "id": 412001,
     "tips": "通关上个难度后解锁",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421001,
+    "tips": "同伴在白岸集市广场进行交易中，无法无法派遣至其他建筑或地点",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421002,
+    "tips": "同伴在白岸集市广场进行交易中，无法与同伴分别",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421003,
+    "tips": "功能未解锁",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421004,
+    "tips": "白岸集市广场▩1%s级解锁",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421100,
+    "tips": "通关指定星域解锁",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421101,
+    "tips": "远征经理尚未解锁",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421102,
+    "tips": "团员未解锁",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421103,
+    "tips": "团员出战数量不足",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421104,
+    "tips": "请先选择进行巡演的阵容",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421105,
+    "tips": "通关▩1%s解锁星际巡演",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421106,
+    "tips": "团员出战小队数量已达上限",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421107,
+    "tips": "演出阵容保存成功",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421108,
+    "tips": "大篷车空间已满，无法招募新团员",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421109,
+    "tips": "通关近邻星系I解锁",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421110,
+    "tips": "无法解雇王牌演员",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421111,
+    "tips": "“征服”之证不足",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421112,
+    "tips": "挑战失败，可前往【群星特快】提升团员实力",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421201,
+    "tips": "仓库超出上限，无法卸下",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421202,
+    "tips": "仓库超出上限，无法卸下",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421203,
+    "tips": "仓库超出上限，无法卸下",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421204,
+    "tips": "仓库已达上限",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421205,
+    "tips": "该位置已被占用",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421206,
+    "tips": "至少保留一支调色笔",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421207,
+    "tips": "调色笔已达上限",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421208,
+    "tips": "无合适的装配空位",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421209,
+    "tips": "转动次数已达上限",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421210,
+    "tips": "调色笔·顺序调色无法放置在第一位",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421211,
+    "tips": "所有祝福均已获得，自动转化为年轮切片",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421301,
+    "tips": "同伴已委托至其他建筑或地点中",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421401,
+    "tips": "完成前置关卡后解锁",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421402,
+    "tips": "关卡未解锁",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421501,
+    "tips": "新增预约成功",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421502,
+    "tips": "预约更新成功",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421503,
+    "tips": "取消预约成功",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421504,
+    "tips": "预约已经结束",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421601,
+    "tips": "当前仍有迷障怪未被清除",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421602,
+    "tips": "当前荆棘已锁定路线，请寻找镜像清除",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421701,
+    "tips": "请先选择当前金纺锭",
+    "icon": 11,
+    "audioId": 1,
+    "notMerge": 0,
+    "notShow": 0
+  },
+  {
+    "id": 421801,
+    "tips": "磁盘空间不足，已停止下载",
     "icon": 11,
     "audioId": 1,
     "notMerge": 0,

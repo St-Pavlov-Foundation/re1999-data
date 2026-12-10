@@ -47,15 +47,15 @@ function Act191HeroHeadItem:addEventListeners()
 	self:addClickCb(self.btnClick, self.onClick, self)
 end
 
-function Act191HeroHeadItem:setData(heroId, id)
+function Act191HeroHeadItem:setData(roleId, id)
 	if id then
 		self.config = Activity191Config.instance:getRoleCo(id)
 	else
 		local gameInfo = Activity191Model.instance:getActInfo():getGameInfo()
-		local heroInfo = gameInfo:getHeroInfoInWarehouse(heroId)
+		local heroInfo = gameInfo:getHeroInfoInWarehouse(roleId)
 
 		if heroInfo then
-			self.config = Activity191Config.instance:getRoleCoByNativeId(heroId, heroInfo.star)
+			self.config = Activity191Config.instance:getRoleCoByNativeId(roleId, heroInfo.star)
 		end
 	end
 
@@ -154,6 +154,17 @@ end
 
 function Act191HeroHeadItem:setExtraEffect(bool)
 	gohelper.setActive(self.extraEffect, bool)
+end
+
+function Act191HeroHeadItem:setExchange(coin)
+	local goExchange = gohelper.findChild(self.go, "go_exchange")
+	local txtCoin = gohelper.findChildText(self.go, "go_exchange/txt_Coin")
+	local anim = gohelper.findComponentAnim(self.go)
+
+	txtCoin.text = coin
+
+	anim:Play("exchange", 0, 0)
+	gohelper.setActive(goExchange, true)
 end
 
 return Act191HeroHeadItem

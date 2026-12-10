@@ -21,8 +21,6 @@ function CommonRoleEffectContinue:isShowEverEffect()
 end
 
 function CommonRoleEffectContinue:showBodyEffect(bodyName, callback, callbackTarget)
-	CommonRoleEffectContinue.super.showBodyEffect(self, bodyName, callback, callbackTarget)
-
 	self._effectVisible = false
 
 	local nextIndex = tabletool.indexOf(self._motionList, bodyName)
@@ -32,6 +30,7 @@ function CommonRoleEffectContinue:showBodyEffect(bodyName, callback, callbackTar
 	self._index = nextIndex
 
 	self:_setNodeVisible(self._index, true)
+	CommonRoleEffectContinue.super.showBodyEffect(self, bodyName, callback, callbackTarget)
 
 	if not self._firstShow then
 		self._firstShow = true
@@ -56,10 +55,11 @@ end
 
 function CommonRoleEffectContinue:_delayShowEverNodes()
 	self:showEverNodes(true)
+	self:replayBodyEffect()
 end
 
 function CommonRoleEffectContinue:showEverNodes(value)
-	if string.nilorempty(self._roleEffectConfig.everNode) or not self._spineGo then
+	if string.nilorempty(self._roleEffectConfig.everNode) or gohelper.isNil(self._spineGo) then
 		return
 	end
 

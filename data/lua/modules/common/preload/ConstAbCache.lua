@@ -24,6 +24,8 @@ function ConstAbCache:ctor()
 end
 
 function ConstAbCache:getRes(path)
+	path = getAssetCanonicalPath(path)
+
 	return self._pathResTab[path]
 end
 

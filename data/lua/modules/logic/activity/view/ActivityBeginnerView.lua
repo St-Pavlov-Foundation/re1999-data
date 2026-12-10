@@ -137,11 +137,13 @@ local activitySubViewDict = {
 	[ActivityEnum.Activity.V3a5_SchoolStart] = ViewName.V3a5_SchoolStartView,
 	[ActivityEnum.Activity.V3a7_SelfSelect] = ViewName.V3a7SelfSelectFullView,
 	[ActivityEnum.Activity.V3a7_SkinGift] = ViewName.V3a7_SkinGiftFullView,
-	[ActivityEnum.Activity.SP02_LinkGift] = ViewName.SP02_LinkGiftFullView,
 	[ActivityEnum.Activity.V3a8_DragonBoatActivity_FullView] = ViewName.V3a8_DragonBoatActivity_FullView,
 	[ActivityEnum.Activity.SP02_WarmUp] = ViewName.WarmUp,
 	[ActivityEnum.Activity.V3a9_BDuckLinkage] = ViewName.V3a9_BDuckLinkageFullView,
-	[ActivityEnum.Activity.V4a0_StoneGift] = ViewName.VersionActivity4_0StoneGiftFullView
+	[ActivityEnum.Activity.V4a0_StoneGift] = ViewName.VersionActivity4_0StoneGiftFullView,
+	[SP02_LinkGiftConfig.instance:getConstActivityId()] = ViewName.SP02_LinkGiftFullView,
+	[ActivityEnum.Activity.DoubleFestivalSign_4_2] = ViewName.V4a2_DoubleFestival_FullSignView,
+	[ActivityEnum.Activity.VertinSkinGift] = ViewName.V4a2_VertinSkinFullView
 }
 local actTypeSubViewDict = {
 	[ActivityEnum.ActivityTypeID.OpenTestWarmUp] = ViewName.ActivityWarmUpView,
@@ -441,6 +443,14 @@ function ActivityBeginnerView:_initWarmUp()
 	if not activitySubViewDict[key1] then
 		activitySubViewDict[key1] = val1
 	end
+
+	local actId2 = WarmUpModel.instance:getActId()
+	local key2 = GameBranchMgr.instance:Vxax_ActId("WarmUp2", actId2)
+	local val2 = GameBranchMgr.instance:Vxax_ViewName("WarmUp2", ViewName.WarmUp2)
+
+	if not activitySubViewDict[key2] then
+		activitySubViewDict[key2] = val2
+	end
 end
 
 function ActivityBeginnerView:_initSceneUIPackageAct()
@@ -552,7 +562,7 @@ function ActivityBeginnerView:_initNationalGift()
 	local actId = NationalGiftModel.instance:getCurVersionActId()
 
 	if actId then
-		local viewName = GameBranchMgr.instance:Vxax_ViewName("NationalGiftFullView", ViewName.NationalGiftFullView)
+		local viewName = NationalGiftModel.instance:getViewNameByActId("full", ViewName.NationalGiftFullView)
 
 		activitySubViewDict[actId] = viewName
 	end

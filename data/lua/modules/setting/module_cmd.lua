@@ -2022,6 +2022,41 @@ local module_cmd = {
 		"Select191UseHeroFacetsIdRequest",
 		"Select191UseHeroFacetsIdReply"
 	},
+	[-5570] = {
+		"Activity191",
+		"Set191RoulettePartsRequest",
+		"Set191RoulettePartsReply"
+	},
+	[13434] = {
+		"Activity191",
+		"Fresh191RouletteShopRequest",
+		"Fresh191RouletteShopReply"
+	},
+	[-21502] = {
+		"Activity191",
+		"Buy191RoulettePartsRequest",
+		"Buy191RoulettePartsReply"
+	},
+	[26178] = {
+		"Activity191",
+		"Sell191RoulettePartsRequest",
+		"Sell191RoulettePartsReply"
+	},
+	[-20936] = {
+		"Activity191",
+		"Set191RouletteRegionRequest",
+		"Set191RouletteRegionReply"
+	},
+	[12374] = {
+		"Activity191",
+		"Start191RouletteRequest",
+		"Start191RouletteReply"
+	},
+	[26165] = {
+		"Activity191",
+		"Leave191RouletteRequest",
+		"Leave191RouletteReply"
+	},
 	[26889] = {
 		"Activity191",
 		"Act191GameInfoUpdatePush"
@@ -2890,6 +2925,85 @@ local module_cmd = {
 		"Activity248",
 		"Act248InfoPush"
 	},
+	[-12416] = {
+		"Activity249",
+		"GetAct249InfoRequest",
+		"GetAct249InfoReply"
+	},
+	[-11433] = {
+		"Activity249",
+		"GetAct249SnapshotsRequest",
+		"GetAct249SnapshotsReply"
+	},
+	[-8284] = {
+		"Activity249",
+		"Act249SetTalentLocksRequest",
+		"Act249SetTalentLocksReply"
+	},
+	[2411] = {
+		"Activity249",
+		"Act249RefreshTalentRequest",
+		"Act249RefreshTalentReply"
+	},
+	[-9244] = {
+		"Activity249",
+		"Act249SaveSnapshotSlotRequest",
+		"Act249SaveSnapshotSlotReply"
+	},
+	[-29194] = {
+		"Activity249",
+		"GetAct249PvpInfoRequest",
+		"GetAct249PvpInfoReply"
+	},
+	[4709] = {
+		"Activity249",
+		"Act249PvpStartMatchRequest",
+		"Act249PvpStartMatchReply"
+	},
+	[-9024] = {
+		"Activity249",
+		"Act249PvpAdjustLineupRequest",
+		"Act249PvpAdjustLineupReply"
+	},
+	[-8667] = {
+		"Activity249",
+		"Act249PvpSettleDuelRequest",
+		"Act249PvpSettleDuelReply"
+	},
+	[-902] = {
+		"Activity249",
+		"GiveUpAct249PvpRequest",
+		"GiveUpAct249PvpReply"
+	},
+	[18198] = {
+		"Activity249",
+		"GetAct249PvpRankRequest",
+		"GetAct249PvpRankReply"
+	},
+	[-23958] = {
+		"Activity249",
+		"GetAct249PvpPlayerDetailRequest",
+		"GetAct249PvpPlayerDetailReply"
+	},
+	[14458] = {
+		"Activity255",
+		"GetAct255InfoRequest",
+		"GetAct255InfoReply"
+	},
+	[14235] = {
+		"Activity255",
+		"Act255SaveEpisodeProgressRequest",
+		"Act255SaveEpisodeProgressReply"
+	},
+	[18328] = {
+		"Activity255",
+		"Act255FinishEpisodeRequest",
+		"Act255FinishEpisodeReply"
+	},
+	[-28565] = {
+		"Activity255",
+		"Act255EpisodePush"
+	},
 	[-14582] = {
 		"Activity",
 		"GetActivityInfosRequest",
@@ -3573,6 +3687,26 @@ local module_cmd = {
 		"College",
 		"CollegeBuildingConfirmEntryRequest",
 		"CollegeBuildingConfirmEntryReply"
+	},
+	[-13152] = {
+		"College",
+		"CollegeBuildingRefreshOrderRequest",
+		"CollegeBuildingRefreshOrderReply"
+	},
+	[16808] = {
+		"College",
+		"CollegeBuildingOrderReviewRewardRequest",
+		"CollegeBuildingOrderReviewRewardReply"
+	},
+	[-21633] = {
+		"College",
+		"CollegeBuildingStartOrderRequest",
+		"CollegeBuildingStartOrderReply"
+	},
+	[-24873] = {
+		"College",
+		"CollegeBuildingCancelOrderRequest",
+		"CollegeBuildingCancelOrderReply"
 	},
 	[-26779] = {
 		"College",
@@ -5485,6 +5619,16 @@ local module_cmd = {
 		"SetShowHeroUniqueIdsRequest",
 		"SetShowHeroUniqueIdsReply"
 	},
+	[2536] = {
+		"Player",
+		"GetRandomShowboardGroupsRequest",
+		"GetRandomShowboardGroupsReply"
+	},
+	[29764] = {
+		"Player",
+		"SaveRandomShowboardGroupRequest",
+		"SaveRandomShowboardGroupReply"
+	},
 	[-13331] = {
 		"Player",
 		"GetSimplePropertyRequest",
@@ -5561,6 +5705,11 @@ local module_cmd = {
 		"Player",
 		"MainSceneLoadCompleteRequest",
 		"MainSceneLoadCompleteReply"
+	},
+	[-24858] = {
+		"Player",
+		"SetVertinSkinRequest",
+		"SetVertinSkinReply"
 	},
 	[26644] = {
 		"RedDot",
@@ -7105,6 +7254,11 @@ local module_cmd = {
 		"InfallibleSummonRequest",
 		"InfallibleSummonReply"
 	},
+	[12931] = {
+		"Summon",
+		"ChooseLuckyBagRequest",
+		"ChooseLuckyBagReply"
+	},
 	[-14893] = {
 		"SurvivalInterior",
 		"EnterSurvivalRequest",
@@ -7595,6 +7749,55 @@ local module_cmd = {
 	[20515] = {
 		"Teaching",
 		"TeachingUpdateInfoPush"
+	},
+	[-2954] = {
+		"TeamAutoChess",
+		"TeamAutoChessStartPveRequest",
+		"TeamAutoChessStartPveReply"
+	},
+	[-10101] = {
+		"TeamAutoChess",
+		"GetTeamAutoChessSceneRequest",
+		"GetTeamAutoChessSceneReply"
+	},
+	[-14725] = {
+		"TeamAutoChess",
+		"TeamAutoChessSavePrepareRequest",
+		"TeamAutoChessSavePrepareReply"
+	},
+	[22046] = {
+		"TeamAutoChess",
+		"TeamAutoChessBeginBattleRequest",
+		"TeamAutoChessBeginBattleReply"
+	},
+	[-4198] = {
+		"TeamAutoChess",
+		"TeamAutoChessFinishBattleRequest",
+		"TeamAutoChessFinishBattleReply"
+	},
+	[6679] = {
+		"TeamAutoChess",
+		"TeamAutoChessSaveEnemyLineupRequest",
+		"TeamAutoChessSaveEnemyLineupReply"
+	},
+	[383] = {
+		"TeamAutoChess",
+		"TeamAutoChessSaveEventChoicesRequest",
+		"TeamAutoChessSaveEventChoicesReply"
+	},
+	[-24392] = {
+		"TeamAutoChess",
+		"TeamAutoChessCompleteEventRequest",
+		"TeamAutoChessCompleteEventReply"
+	},
+	[-28325] = {
+		"TeamAutoChess",
+		"TeamAutoChessAbandonPveRequest",
+		"TeamAutoChessAbandonPveReply"
+	},
+	[25691] = {
+		"TeamAutoChess",
+		"TeamAutoChessLineupNOPush"
 	},
 	[13540] = {
 		"TowerCompose",

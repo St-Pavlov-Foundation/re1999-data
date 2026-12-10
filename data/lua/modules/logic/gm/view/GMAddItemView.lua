@@ -13,6 +13,7 @@ function GMAddItemView:ctor()
 	self._allItems = nil
 	self._itemListView = nil
 	self._rootType = nil
+	self._sortDesc = false
 	self.RootTypes = {
 		{
 			name = "物品",
@@ -145,19 +146,42 @@ function GMAddItemView:onInitView()
 	self._inpItem = gohelper.findChildTextMeshInputField(self.viewGO, "viewport/content/item2/inpItem")
 	self._txtNumPlaceholder = gohelper.findChildText(self.viewGO, "viewport/content/item2/inpNum/Placeholder")
 
+	self:_buildSortBtn()
 	self:_hideScroll()
+end
+
+function GMAddItemView:_buildSortBtn()
+	if self._btnSort then
+		return
+	end
+
+	local btnSource = gohelper.findChild(self.viewGO, "viewport/content/item2/btnOK")
+
+	self._btnSort = gohelper.getClick(gohelper.cloneInPlace(btnSource))
+	self._btnSort.gameObject.name = "btnSort"
+
+	gohelper.setParent(self._btnSort.gameObject, self._maskGO, false)
+
+	self._txtSort = gohelper.findChildText(self._btnSort.gameObject, "Text")
+	self._txtSort.text = "↓"
+
+	recthelper.setSize(self._btnSort.transform, 80, 60)
+	recthelper.setAnchor(self._btnSort.transform, 679, 301)
+	gohelper.setActive(self._btnSort.gameObject, false)
 end
 
 function GMAddItemView:addEvents()
 	SLFramework.UGUI.UIClickListener.Get(self._inpItem.gameObject):AddClickListener(self._onClickInpItem, self, nil)
 	SLFramework.UGUI.UIClickListener.Get(self._maskGO):AddClickListener(self._onClickMask, self, nil)
 	self._inpItem:AddOnValueChanged(self._onInpValueChanged, self)
+	self._btnSort:AddClickListener(self._onClickSort, self)
 end
 
 function GMAddItemView:removeEvents()
 	SLFramework.UGUI.UIClickListener.Get(self._inpItem.gameObject):RemoveClickListener()
 	SLFramework.UGUI.UIClickListener.Get(self._maskGO):RemoveClickListener()
 	self._inpItem:RemoveOnValueChanged()
+	self._btnSort:RemoveClickListener()
 end
 
 function GMAddItemView:onOpen()
@@ -188,6 +212,7 @@ function GMAddItemView:_showScroll()
 end
 
 function GMAddItemView:_hideScroll()
+	self:_setSortBtnVisible(false)
 	gohelper.setActive(self._maskGO, false)
 
 	self._rootType = nil
@@ -229,6 +254,7 @@ function GMAddItemView:_onInpValueChanged(inputStr)
 end
 
 function GMAddItemView:_showDefaultItems()
+	self:_setSortBtnVisible(false)
 	GMAddItemModel.instance:setList(self.RootTypes)
 end
 
@@ -238,50 +264,90 @@ function GMAddItemView:_showTargetItems()
 	end
 
 	if self._rootType then
-		local idCounter = 2
 		local toShowItems = {}
-
-		table.insert(toShowItems, {
-			id = 1,
-			name = "返回",
-			type = 0
-		})
 
 		for i = 1, #self._allItems do
 			local item = self._allItems[i]
 
 			if item.type == self._rootType then
-				item.id = idCounter
-				idCounter = idCounter + 1
-
 				table.insert(toShowItems, item)
 			end
 		end
 
+		self:_sortItems(toShowItems)
+		table.insert(toShowItems, 1, {
+			id = 1,
+			name = "返回",
+			type = 0
+		})
+
+		for i = 1, #toShowItems do
+			toShowItems[i].id = i
+		end
+
+		self:_setSortBtnVisible(#toShowItems > 1)
 		GMAddItemModel.instance:setList(toShowItems)
 	else
 		local itemIdStr = self._inpItem:GetText()
 
 		if not string.nilorempty(itemIdStr) then
-			local idCounter = 1
 			local toShowItems = {}
 
 			for i = 1, #self._allItems do
 				local item = self._allItems[i]
 
 				if string.find(item.name, itemIdStr) or string.find(item.itemIdStr, itemIdStr) then
-					item.id = idCounter
-					idCounter = idCounter + 1
-
 					table.insert(toShowItems, item)
 				end
 			end
 
+			self:_sortItems(toShowItems)
+
+			for i = 1, #toShowItems do
+				toShowItems[i].id = i
+			end
+
+			self:_setSortBtnVisible(#toShowItems > 0)
 			GMAddItemModel.instance:setList(toShowItems)
 		else
-			GMAddItemModel.instance:setList(self.RootTypes)
+			self:_showDefaultItems()
 		end
 	end
+end
+
+function GMAddItemView:_sortItems(items)
+	local sortDesc = self._sortDesc
+
+	table.sort(items, function(a, b)
+		local idA = tonumber(a.itemId) or 0
+		local idB = tonumber(b.itemId) or 0
+
+		if idA == idB then
+			return (a.name or "") < (b.name or "")
+		end
+
+		if sortDesc then
+			return idB < idA
+		end
+
+		return idA < idB
+	end)
+end
+
+function GMAddItemView:_setSortBtnVisible(visible)
+	if not self._btnSort then
+		return
+	end
+
+	self._txtSort.text = self._sortDesc and "↑" or "↓"
+
+	gohelper.setActive(self._btnSort.gameObject, visible)
+end
+
+function GMAddItemView:_onClickSort()
+	self._sortDesc = not self._sortDesc
+
+	self:_showTargetItems()
 end
 
 return GMAddItemView

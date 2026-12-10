@@ -50,7 +50,7 @@
   {
     "id": 400109,
     "name": "",
-    "desc": "委托到宿舍时，结识<#FFEA73>同伴</color>的消耗降低5%",
+    "desc": "委托到宿舍时，结识<#FFEA73>同伴</color>的消耗降低5%（最高降低90%）",
     "icon": ""
   },
   {
@@ -62,7 +62,7 @@
   {
     "id": 400111,
     "name": "",
-    "desc": "委托到学院主楼时，重置<#FFEA73>专长</color>消耗降低5%",
+    "desc": "委托到学院主楼时，重置<#FFEA73>专长</color>消耗降低5%（最高降低90%）",
     "icon": ""
   },
   {
@@ -116,7 +116,7 @@
   {
     "id": 400209,
     "name": "",
-    "desc": "委托到宿舍时，结识<#FFEA73>同伴</color>消耗降低8%",
+    "desc": "委托到宿舍时，结识<#FFEA73>同伴</color>消耗降低8%（最高降低90%）",
     "icon": ""
   },
   {
@@ -128,7 +128,7 @@
   {
     "id": 400211,
     "name": "",
-    "desc": "委托到学院主楼时，重置<#FFEA73>专长</color>消耗降低8%",
+    "desc": "委托到学院主楼时，重置<#FFEA73>专长</color>消耗降低8%（最高降低90%）",
     "icon": ""
   },
   {
@@ -182,7 +182,7 @@
   {
     "id": 400309,
     "name": "",
-    "desc": "委托到宿舍时，结识<#FFEA73>同伴</color>的消耗降低10%",
+    "desc": "委托到宿舍时，结识<#FFEA73>同伴</color>的消耗降低10%（最高降低90%）",
     "icon": ""
   },
   {
@@ -194,7 +194,7 @@
   {
     "id": 400311,
     "name": "",
-    "desc": "委托到学院主楼时，重置<#FFEA73>专长</color>消耗降低10%",
+    "desc": "委托到学院主楼时，重置<#FFEA73>专长</color>消耗降低10%（最高降低90%）",
     "icon": ""
   },
   {
@@ -434,13 +434,439 @@
   {
     "id": 403004,
     "name": "结识<#FFEA73>同伴</color>消耗降低",
-    "desc": "结识<#FFEA73>同伴</color>的消耗降低10%",
+    "desc": "结识<#FFEA73>同伴</color>的消耗降低10%（最高降低90%）",
     "icon": "5012"
   },
   {
     "id": 403005,
     "name": "重置<#FFEA73>专长</color>消耗降低",
-    "desc": "重置<#FFEA73>专长</color>消耗降低10%",
+    "desc": "重置<#FFEA73>专长</color>消耗降低10%（最高降低90%）",
+    "icon": "5012"
+  },
+  {
+    "id": 420101,
+    "name": "",
+    "desc": "委托到<#FFEA73>建筑</color>中时，<sprite=6><#FFEA73>蜡封标本</color>产出提升<#FFEA73>20%</color>",
+    "icon": ""
+  },
+  {
+    "id": 420102,
+    "name": "",
+    "desc": "委托到<#FFEA73>据点</color>中时，<sprite=6><#FFEA73>蜡封标本</color>产出提升<#FFEA73>20%</color>",
+    "icon": ""
+  },
+  {
+    "id": 420103,
+    "name": "",
+    "desc": "订单的资源类奖励提升20%",
+    "icon": ""
+  },
+  {
+    "id": 420104,
+    "name": "",
+    "desc": "完成订单时额外获得<sprite=0><#FFEA73>观象镜</color>×1000",
+    "icon": ""
+  },
+  {
+    "id": 420105,
+    "name": "",
+    "desc": "完成订单时额外获得<sprite=1><#FFEA73>无眠烛台</color>×500",
+    "icon": ""
+  },
+  {
+    "id": 420106,
+    "name": "",
+    "desc": "完成订单时额外获得<sprite=2><#FFEA73>银枝的新芽</color>×50",
+    "icon": ""
+  },
+  {
+    "id": 420107,
+    "name": "",
+    "desc": "完成订单时额外获得<sprite=6><#FFEA73>蜡封标本</color>×50",
+    "icon": ""
+  },
+  {
+    "id": 420201,
+    "name": "",
+    "desc": "委托到<#FFEA73>建筑</color>中时，<sprite=6><#FFEA73>蜡封标本</color>产出提升<#FFEA73>40%</color>",
+    "icon": ""
+  },
+  {
+    "id": 420202,
+    "name": "",
+    "desc": "委托到<#FFEA73>据点</color>中时，<sprite=6><#FFEA73>蜡封标本</color>产出提升<#FFEA73>40%</color>",
+    "icon": ""
+  },
+  {
+    "id": 420203,
+    "name": "",
+    "desc": "订单的资源类奖励提升40%",
+    "icon": ""
+  },
+  {
+    "id": 420204,
+    "name": "",
+    "desc": "完成订单时额外获得<sprite=0><#FFEA73>观象镜</color>×2000",
+    "icon": ""
+  },
+  {
+    "id": 420205,
+    "name": "",
+    "desc": "完成订单时额外获得<sprite=1><#FFEA73>无眠烛台</color>×1000",
+    "icon": ""
+  },
+  {
+    "id": 420206,
+    "name": "",
+    "desc": "完成订单时额外获得<sprite=2><#FFEA73>银枝的新芽</color>×100",
+    "icon": ""
+  },
+  {
+    "id": 420207,
+    "name": "",
+    "desc": "完成订单时额外获得<sprite=6><#FFEA73>蜡封标本</color>×100",
+    "icon": ""
+  },
+  {
+    "id": 420301,
+    "name": "",
+    "desc": "委托到<#FFEA73>建筑</color>中时，<sprite=6><#FFEA73>蜡封标本</color>产出提升<#FFEA73>50%</color>",
+    "icon": ""
+  },
+  {
+    "id": 420302,
+    "name": "",
+    "desc": "委托到<#FFEA73>据点</color>中时，<sprite=6><#FFEA73>蜡封标本</color>产出提升<#FFEA73>50%</color>",
+    "icon": ""
+  },
+  {
+    "id": 420303,
+    "name": "",
+    "desc": "订单的资源类奖励提升50%",
+    "icon": ""
+  },
+  {
+    "id": 420304,
+    "name": "",
+    "desc": "完成订单时额外获得<sprite=0><#FFEA73>观象镜</color>×2500",
+    "icon": ""
+  },
+  {
+    "id": 420305,
+    "name": "",
+    "desc": "完成订单时额外获得<sprite=1><#FFEA73>无眠烛台</color>×1250",
+    "icon": ""
+  },
+  {
+    "id": 420306,
+    "name": "",
+    "desc": "完成订单时额外获得<sprite=2><#FFEA73>银枝的新芽</color>×125",
+    "icon": ""
+  },
+  {
+    "id": 420307,
+    "name": "",
+    "desc": "完成订单时额外获得<sprite=6><#FFEA73>蜡封标本</color>×125",
+    "icon": ""
+  },
+  {
+    "id": 421001,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=6><#FFEA73>蜡封标本</color>基础产量+<#FFEA73>1</color>",
+    "icon": ""
+  },
+  {
+    "id": 421002,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=6><#FFEA73>蜡封标本</color>基础产量+<#FFEA73>2</color>",
+    "icon": ""
+  },
+  {
+    "id": 421003,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=6><#FFEA73>蜡封标本</color>基础产量+<#FFEA73>5</color>",
+    "icon": ""
+  },
+  {
+    "id": 421004,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=6><#FFEA73>蜡封标本</color>基础产量+<#FFEA73>8</color>",
+    "icon": ""
+  },
+  {
+    "id": 421005,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=6><#FFEA73>蜡封标本</color>基础产量+<#FFEA73>12</color>",
+    "icon": ""
+  },
+  {
+    "id": 421006,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=0><#FFEA73>观象镜</color>基础产量+<#FFEA73>160</color>",
+    "icon": ""
+  },
+  {
+    "id": 421007,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=0><#FFEA73>观象镜</color>基础产量+<#FFEA73>200</color>",
+    "icon": ""
+  },
+  {
+    "id": 421008,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=1><#FFEA73>无眠烛台</color>基础产量+<#FFEA73>80</color>",
+    "icon": ""
+  },
+  {
+    "id": 421009,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=1><#FFEA73>无眠烛台</color>基础产量+<#FFEA73>120</color>",
+    "icon": ""
+  },
+  {
+    "id": 421010,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=2><#FFEA73>银枝的新芽</color>基础产量+<#FFEA73>8</color>",
+    "icon": ""
+  },
+  {
+    "id": 421011,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=2><#FFEA73>银枝的新芽</color>基础产量+<#FFEA73>12</color>",
+    "icon": ""
+  },
+  {
+    "id": 421101,
+    "name": "",
+    "desc": "每回合生产<sprite=6><#FFEA73>蜡封标本</color>×7",
+    "icon": ""
+  },
+  {
+    "id": 421102,
+    "name": "",
+    "desc": "每回合生产<sprite=6><#FFEA73>蜡封标本</color>×14",
+    "icon": ""
+  },
+  {
+    "id": 421103,
+    "name": "",
+    "desc": "每回合生产<sprite=6><#FFEA73>蜡封标本</color>×35",
+    "icon": ""
+  },
+  {
+    "id": 421104,
+    "name": "",
+    "desc": "每回合生产<sprite=6><#FFEA73>蜡封标本</color>×48",
+    "icon": ""
+  },
+  {
+    "id": 421105,
+    "name": "",
+    "desc": "每回合生产<sprite=6><#FFEA73>蜡封标本</color>×60",
+    "icon": ""
+  },
+  {
+    "id": 421106,
+    "name": "",
+    "desc": "每回合生产<sprite=0><#FFEA73>观象镜</color>×960",
+    "icon": ""
+  },
+  {
+    "id": 421107,
+    "name": "",
+    "desc": "每回合生产<sprite=0><#FFEA73>观象镜</color>×1200",
+    "icon": ""
+  },
+  {
+    "id": 421108,
+    "name": "",
+    "desc": "每回合生产<sprite=1><#FFEA73>无眠烛台</color>×480",
+    "icon": ""
+  },
+  {
+    "id": 421109,
+    "name": "",
+    "desc": "每回合生产<sprite=1><#FFEA73>无眠烛台</color>×600",
+    "icon": ""
+  },
+  {
+    "id": 421110,
+    "name": "",
+    "desc": "每回合生产<sprite=2><#FFEA73>银枝的新芽</color>×48",
+    "icon": ""
+  },
+  {
+    "id": 421111,
+    "name": "",
+    "desc": "每回合生产<sprite=2><#FFEA73>银枝的新芽</color>×60",
+    "icon": ""
+  },
+  {
+    "id": 422001,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=6><#FFEA73>蜡封标本</color>基础产量+<#FFEA73>1</color>",
+    "icon": ""
+  },
+  {
+    "id": 422002,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=6><#FFEA73>蜡封标本</color>基础产量+<#FFEA73>2</color>",
+    "icon": ""
+  },
+  {
+    "id": 422003,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=6><#FFEA73>蜡封标本</color>基础产量+<#FFEA73>3</color>",
+    "icon": ""
+  },
+  {
+    "id": 422004,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=6><#FFEA73>蜡封标本</color>基础产量+<#FFEA73>4</color>",
+    "icon": ""
+  },
+  {
+    "id": 422005,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=6><#FFEA73>蜡封标本</color>基础产量+<#FFEA73>6</color>",
+    "icon": ""
+  },
+  {
+    "id": 422006,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=0><#FFEA73>观象镜</color>基础产量+<#FFEA73>80</color>",
+    "icon": ""
+  },
+  {
+    "id": 422007,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=0><#FFEA73>观象镜</color>基础产量+<#FFEA73>120</color>",
+    "icon": ""
+  },
+  {
+    "id": 422008,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=1><#FFEA73>无眠烛台</color>基础产量+<#FFEA73>40</color>",
+    "icon": ""
+  },
+  {
+    "id": 422009,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=1><#FFEA73>无眠烛台</color>基础产量+<#FFEA73>60</color>",
+    "icon": ""
+  },
+  {
+    "id": 422010,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=2><#FFEA73>银枝的新芽</color>基础产量+<#FFEA73>4</color>",
+    "icon": ""
+  },
+  {
+    "id": 422011,
+    "name": "",
+    "desc": "每委托一个<#FFEA73>同伴</color>，<sprite=2><#FFEA73>银枝的新芽</color>基础产量+<#FFEA73>6</color>",
+    "icon": ""
+  },
+  {
+    "id": 422101,
+    "name": "",
+    "desc": "每回合生产<sprite=6><#FFEA73>蜡封标本</color>×7",
+    "icon": ""
+  },
+  {
+    "id": 422102,
+    "name": "",
+    "desc": "每回合生产<sprite=6><#FFEA73>蜡封标本</color>×10",
+    "icon": ""
+  },
+  {
+    "id": 422103,
+    "name": "",
+    "desc": "每回合生产<sprite=6><#FFEA73>蜡封标本</color>×21",
+    "icon": ""
+  },
+  {
+    "id": 422104,
+    "name": "",
+    "desc": "每回合生产<sprite=6><#FFEA73>蜡封标本</color>×28",
+    "icon": ""
+  },
+  {
+    "id": 422105,
+    "name": "",
+    "desc": "每回合生产<sprite=6><#FFEA73>蜡封标本</color>×42",
+    "icon": ""
+  },
+  {
+    "id": 422106,
+    "name": "",
+    "desc": "每回合生产<sprite=0><#FFEA73>观象镜</color>×560",
+    "icon": ""
+  },
+  {
+    "id": 422107,
+    "name": "",
+    "desc": "每回合生产<sprite=0><#FFEA73>观象镜</color>×840",
+    "icon": ""
+  },
+  {
+    "id": 422108,
+    "name": "",
+    "desc": "每回合生产<sprite=1><#FFEA73>无眠烛台</color>×280",
+    "icon": ""
+  },
+  {
+    "id": 422109,
+    "name": "",
+    "desc": "每回合生产<sprite=1><#FFEA73>无眠烛台</color>×420",
+    "icon": ""
+  },
+  {
+    "id": 422110,
+    "name": "",
+    "desc": "每回合生产<sprite=2><#FFEA73>银枝的新芽</color>×28",
+    "icon": ""
+  },
+  {
+    "id": 422111,
+    "name": "",
+    "desc": "每回合生产<sprite=2><#FFEA73>银枝的新芽</color>×42",
+    "icon": ""
+  },
+  {
+    "id": 423001,
+    "name": "<#FFEA73>观象镜</color>产量提升",
+    "desc": "<sprite=0><#FFEA73>观象镜</color>产量提升<#FFEA73>50%</color>",
+    "icon": "7001"
+  },
+  {
+    "id": 423002,
+    "name": "<#FFEA73>无眠烛台</color>产量提升",
+    "desc": "<sprite=1><#FFEA73>无眠烛台</color>产量提升<#FFEA73>50%</color>",
+    "icon": "7001"
+  },
+  {
+    "id": 423003,
+    "name": "<#FFEA73>银枝的新芽</color>产量提升",
+    "desc": "<sprite=2><#FFEA73>银枝的新芽</color>产量提升<#FFEA73>50%</color>",
+    "icon": "7001"
+  },
+  {
+    "id": 423004,
+    "name": "<#FFEA73>蜡封标本</color>产量提升",
+    "desc": "<sprite=6><#FFEA73>蜡封标本</color>产量提升<#FFEA73>50%</color>",
+    "icon": "7001"
+  },
+  {
+    "id": 423005,
+    "name": "结识<#FFEA73>同伴</color>消耗降低",
+    "desc": "结识<#FFEA73>同伴</color>的消耗降低10%（最高降低90%）",
+    "icon": "5012"
+  },
+  {
+    "id": 423006,
+    "name": "重置<#FFEA73>专长</color>消耗降低",
+    "desc": "重置<#FFEA73>专长</color>消耗降低10%（最高降低90%）",
     "icon": "5012"
   }
 ]

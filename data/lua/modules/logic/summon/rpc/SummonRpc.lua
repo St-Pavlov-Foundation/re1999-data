@@ -23,6 +23,8 @@ function SummonRpc:onReceiveSummonReply(resultCode, msg)
 	SummonController.instance.isWaitingSummonResult = false
 
 	if resultCode ~= 0 then
+		SummonMainModel.instance:setItemConvertTag(nil)
+		SummonController.instance:clearLuckyBagTicketSnapshot()
 		SummonController.instance:dispatchEvent(SummonEvent.onSummonFailed)
 		self:sendGetSummonInfoRequest()
 
@@ -64,6 +66,8 @@ function SummonRpc:onReceiveSummonQueryTokenReply(resultCode, msg)
 end
 
 function SummonRpc:sendOpenLuckyBagRequest(luckyBagId, heroId, callback, callbackObj)
+	SummonController.instance:cacheLuckyBagPreGainState(heroId)
+
 	local req = SummonModule_pb.OpenLuckyBagRequest()
 
 	req.luckyBagId = luckyBagId
@@ -75,6 +79,26 @@ end
 function SummonRpc:onReceiveOpenLuckyBagReply(resultCode, msg)
 	if resultCode == 0 then
 		SummonController.instance:dispatchEvent(SummonEvent.onLuckyBagOpened)
+		SummonController.instance:showLuckyBagGainPropView(msg)
+		self:sendGetSummonInfoRequest()
+	end
+end
+
+function SummonRpc:sendChooseLuckyBagRequest(poolId, luckyBagIds, callback, callbackObj)
+	local req = SummonModule_pb.ChooseLuckyBagRequest()
+
+	req.poolId = poolId
+
+	for _, luckyBagId in ipairs(luckyBagIds or {}) do
+		req.luckyBagIds:append(luckyBagId)
+	end
+
+	return self:sendMsg(req, callback, callbackObj)
+end
+
+function SummonRpc:onReceiveChooseLuckyBagReply(resultCode, msg)
+	if resultCode == 0 then
+		SummonController.instance:dispatchEvent(SummonEvent.onLuckyBagChosen, msg.poolId, msg.luckyBagIds)
 		self:sendGetSummonInfoRequest()
 	end
 end
@@ -165,6 +189,8 @@ function SummonRpc:onReceiveInfallibleSummonReply(resultCode, msg)
 	SummonController.instance.isWaitingSummonResult = false
 
 	if resultCode ~= 0 then
+		SummonMainModel.instance:setItemConvertTag(nil)
+		SummonController.instance:clearLuckyBagTicketSnapshot()
 		SummonController.instance:dispatchEvent(SummonEvent.onSummonFailed)
 		self:sendGetSummonInfoRequest()
 

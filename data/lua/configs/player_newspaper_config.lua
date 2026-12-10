@@ -63,5 +63,12 @@ return {
 		"鬃毛邮报",
 		"Witness Level",
 		9
+	},
+	{
+		10,
+		1,
+		"鬃毛邮报",
+		"Connoisseur Level",
+		10
 	}
 }

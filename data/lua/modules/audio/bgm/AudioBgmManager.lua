@@ -64,6 +64,10 @@ function AudioBgmManager:checkBgm()
 	self:_startCheckBgm()
 end
 
+function AudioBgmManager:setKeepBgmWhenEmpty(keep)
+	self._keepBgmWhenEmpty = keep
+end
+
 function AudioBgmManager:_startCheckBgm()
 	self._startFromat = 0
 
@@ -87,10 +91,18 @@ function AudioBgmManager:_checkBgm()
 
 		if layer then
 			TaskDispatcher.cancelTask(self._checkBgm, self)
+
+			self._keepBgmWhenEmpty = false
+
 			self:playBgm(layer)
 		end
 	else
 		TaskDispatcher.cancelTask(self._checkBgm, self)
+
+		if self._keepBgmWhenEmpty then
+			return
+		end
+
 		self:_setBgmData(nil)
 	end
 end

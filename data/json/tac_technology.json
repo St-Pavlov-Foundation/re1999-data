@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "cost": 3,
+    "singleExp": 3,
+    "totalExp": 6,
+    "copperWeight": 100,
+    "sliverWeight": 0,
+    "goldWeight": 0,
+    "colorWeight": 0
+  },
+  {
+    "id": 2,
+    "cost": 5,
+    "singleExp": 5,
+    "totalExp": 10,
+    "copperWeight": 70,
+    "sliverWeight": 30,
+    "goldWeight": 0,
+    "colorWeight": 0
+  },
+  {
+    "id": 3,
+    "cost": 7,
+    "singleExp": 7,
+    "totalExp": 14,
+    "copperWeight": 40,
+    "sliverWeight": 50,
+    "goldWeight": 10,
+    "colorWeight": 0
+  },
+  {
+    "id": 4,
+    "cost": 9,
+    "singleExp": 9,
+    "totalExp": 18,
+    "copperWeight": 35,
+    "sliverWeight": 50,
+    "goldWeight": 15,
+    "colorWeight": 0
+  },
+  {
+    "id": 5,
+    "cost": 11,
+    "singleExp": 11,
+    "totalExp": 33,
+    "copperWeight": 25,
+    "sliverWeight": 50,
+    "goldWeight": 25,
+    "colorWeight": 0
+  },
+  {
+    "id": 6,
+    "cost": 13,
+    "singleExp": 13,
+    "totalExp": 39,
+    "copperWeight": 15,
+    "sliverWeight": 50,
+    "goldWeight": 35,
+    "colorWeight": 0
+  },
+  {
+    "id": 7,
+    "cost": 14,
+    "singleExp": 14,
+    "totalExp": 42,
+    "copperWeight": 0,
+    "sliverWeight": 50,
+    "goldWeight": 44,
+    "colorWeight": 6
+  },
+  {
+    "id": 8,
+    "cost": 16,
+    "singleExp": 16,
+    "totalExp": 48,
+    "copperWeight": 0,
+    "sliverWeight": 38,
+    "goldWeight": 50,
+    "colorWeight": 12
+  },
+  {
+    "id": 9,
+    "cost": 18,
+    "singleExp": 18,
+    "totalExp": 54,
+    "copperWeight": 0,
+    "sliverWeight": 20,
+    "goldWeight": 60,
+    "colorWeight": 20
+  },
+  {
+    "id": 10,
+    "cost": 20,
+    "singleExp": 0,
+    "totalExp": 0,
+    "copperWeight": 0,
+    "sliverWeight": 0,
+    "goldWeight": 65,
+    "colorWeight": 35
+  }
+]

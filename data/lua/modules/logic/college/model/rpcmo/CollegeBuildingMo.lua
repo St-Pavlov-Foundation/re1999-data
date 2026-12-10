@@ -11,6 +11,7 @@ function CollegeBuildingMo:init(data)
 	self.characterUidIndex = GameUtil.listToDict(self.slotCharacterUid)
 	self.refinedProp = GameUtil.rpcInfoToMo(data.refinedProp, CollegeBuildingRefinedPropMo, self.refinedProp)
 	self.recruitmentProp = GameUtil.rpcInfoToMo(data.recruitmentProp, CollegeBuildingRecruitmentPropMo, self.recruitmentProp)
+	self.orderProp = GameUtil.rpcInfoToMo(data.orderProp, CollegeBuildingOrderPropMo, self.orderProp)
 	self.attributeContainer = GameUtil.rpcInfoToMo(data.attributeContainer, CollegeAttributeContainerMo, self.attributeContainer)
 
 	self:initCo()
@@ -184,6 +185,12 @@ function CollegeBuildingMo:compareWith(otherMo)
 		isSame = false
 
 		logError("CollegeBuildingMo compareWith attributeContainer not same")
+	end
+
+	if not self.orderProp:compareWith(otherMo.orderProp) then
+		isSame = false
+
+		logError("CollegeBuildingMo compareWith orderProp not same")
 	end
 
 	return isSame

@@ -77,7 +77,7 @@ function CollegeController.getCollegeRelationChain(pageIndex)
 end
 
 function CollegeController.getRelationShipBoardReddot()
-	for _, pageIndex in pairs(CollegeEnum.RelationShipBoardPage) do
+	for _, pageIndex in pairs(CollegeEnum.RelationShipBoardPageTypeAll) do
 		local config = CollegeController.getCollegeRelationChain(pageIndex)
 		local stateList = config and config.stateId
 
@@ -94,29 +94,14 @@ function CollegeController.getRelationShipBoardReddot()
 		end
 	end
 
-	for i = 1, CollegeEnum.MaxCampLocationIndex do
-		local camp = CollegeConfig.instance:getCampByLocation(i)
-		local showNew = not CollegeController.hasOnceActionKey(CollegeEnum.PrefsKey.CampNewFlag, camp)
-		local config = lua_college_character_camp.configDict[camp]
-		local visible = config and DungeonModel.instance:hasPassLevelAndStory(config.unlockId)
-
-		if showNew and visible then
-			return true
-		end
-	end
-
-	return false
-end
-
-function CollegeController.noCharacterCamp(camp)
 	return false
 end
 
 function CollegeController:openCollegeRelationShipBoard(param, isImmediate)
-	local index = CollegeEnum.RelationShipBoardPage.Default
+	local index = CollegeEnum.RelationShipBoardPage.College
 
 	if CollegeController.showNewChapterPage() then
-		index = CollegeEnum.RelationShipBoardPage.Chapter13
+		index = CollegeEnum.RelationShipBoardPage.Dungeon
 	end
 
 	param = param or {}
@@ -129,10 +114,6 @@ end
 
 function CollegeController:openCollegeRelationShipDetail(param, isImmediate)
 	ViewMgr.instance:openView(ViewName.CollegeRelationShipDetail, param, isImmediate)
-end
-
-function CollegeController:openCollegeTeamDetailView(param, isImmediate)
-	ViewMgr.instance:openView(ViewName.CollegeTeamDetailView, param, isImmediate)
 end
 
 function CollegeController.hasOnceActionKey(type, id)
@@ -152,9 +133,16 @@ function CollegeController._getOnceAnimKey(type, id)
 end
 
 function CollegeController.showNewChapterPage()
-	local lastChainId = CollegeModel.instance:getSceneMo().milestoneBox.lastChainId[CollegeEnum.RelationShipBoardPage.Chapter13]
+	local milestoneBoxMo = CollegeModel.instance:getSceneMo().milestoneBox
+	local lastChainId = milestoneBoxMo.lastChainId
 
-	return lastChainId and true or false
+	for i, v in ipairs(CollegeEnum.RelationShipBoardPageType[CollegeEnum.RelationShipBoardPage.Dungeon]) do
+		if lastChainId[v] then
+			return true
+		end
+	end
+
+	return false
 end
 
 CollegeController.instance = CollegeController.New()

@@ -139,6 +139,7 @@ StoryEnum.BgEffectType = {
 	Starburst = 18,
 	BlindFilter = 10,
 	Penetration = 22,
+	GlassCurvedSurface = 39,
 	RgbSplit = 12,
 	None = 0,
 	BgGray = 5,

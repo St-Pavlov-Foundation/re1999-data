@@ -45,6 +45,7 @@ function OptionPackageDownloadView:_editableInitView()
 	self._txtNo = gohelper.findChildText(self._goNo, "#txt_cancel")
 	self._txtYesen = gohelper.findChildText(self._goYes, "#txt_seitchen")
 	self._txtNoen = gohelper.findChildText(self._goNo, "#txt_cancelen")
+	self._imageprogress.fillAmount = 0
 
 	self:_showMessgeBoxGo(false)
 end
@@ -53,6 +54,10 @@ function OptionPackageDownloadView:onOpen()
 	self:addEventCb(OptionPackageController.instance, OptionPackageEvent.DownloadProgressRefresh, self._onDownloadProgress, self)
 	self:addEventCb(OptionPackageController.instance, OptionPackageEvent.UnZipProgressRefresh, self._onUnZipProgress, self)
 	self:addEventCb(OptionPackageController.instance, OptionPackageEvent.DownladErrorMsg, self._onDownladErrorMsg, self)
+end
+
+function OptionPackageDownloadView:onClose()
+	DLCController.instance:resumeQueueDownload()
 end
 
 function OptionPackageDownloadView:_show(percent, progressMsg)

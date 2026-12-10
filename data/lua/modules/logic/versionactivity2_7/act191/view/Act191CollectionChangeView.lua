@@ -99,7 +99,7 @@ function Act191CollectionChangeView:_editableInitView()
 	SkillHelper.addHyperLinkClick(self._txtCDesc)
 
 	self.anim = self.viewGO:GetComponent(gohelper.Type_Animator)
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 	self.quickAdd = false
 	self.selectItemUidList = {}
 	self.selectItemIdList = {}
@@ -120,16 +120,10 @@ function Act191CollectionChangeView:onOpen()
 	if self.nodeDetailMo.type == Activity191Enum.NodeType.ReplaceEvent then
 		self._txtTitle.text = luaLang("191collectionchangeview_title1")
 		maxCntStr = lua_activity191_const.configDict[Activity191Enum.ConstKey.ReplaceMaxCnt].value
-
-		Activity191Controller.instance:dispatchEvent(Activity191Event.ZTrigger31502)
-
 		self._txtAdd.text = luaLang("191collectiontipview_addchange")
 	else
 		self._txtTitle.text = luaLang("191collectionchangeview_title2")
 		maxCntStr = lua_activity191_const.configDict[Activity191Enum.ConstKey.UpgradeMaxCnt].value
-
-		Activity191Controller.instance:dispatchEvent(Activity191Event.ZTrigger31501)
-
 		self._txtAdd.text = luaLang("191collectiontipview_addupgrade")
 	end
 

@@ -2931,5 +2931,89 @@
     "skillPassive": 31600143,
     "uiFilterSkill": "",
     "skillGroup": 3
+  },
+  {
+    "heroId": 3161,
+    "skillLevel": 0,
+    "skillPassive": 31610140,
+    "uiFilterSkill": "",
+    "skillGroup": 0
+  },
+  {
+    "heroId": 3161,
+    "skillLevel": 1,
+    "skillPassive": 31610141,
+    "uiFilterSkill": "",
+    "skillGroup": 1
+  },
+  {
+    "heroId": 3161,
+    "skillLevel": 2,
+    "skillPassive": 31610142,
+    "uiFilterSkill": "",
+    "skillGroup": 2
+  },
+  {
+    "heroId": 3161,
+    "skillLevel": 3,
+    "skillPassive": 31610143,
+    "uiFilterSkill": "",
+    "skillGroup": 3
+  },
+  {
+    "heroId": 3162,
+    "skillLevel": 0,
+    "skillPassive": 31620140,
+    "uiFilterSkill": "",
+    "skillGroup": 0
+  },
+  {
+    "heroId": 3162,
+    "skillLevel": 1,
+    "skillPassive": 31620141,
+    "uiFilterSkill": "",
+    "skillGroup": 1
+  },
+  {
+    "heroId": 3162,
+    "skillLevel": 2,
+    "skillPassive": 31620142,
+    "uiFilterSkill": "",
+    "skillGroup": 2
+  },
+  {
+    "heroId": 3162,
+    "skillLevel": 3,
+    "skillPassive": 31620143,
+    "uiFilterSkill": "",
+    "skillGroup": 3
+  },
+  {
+    "heroId": 3167,
+    "skillLevel": 0,
+    "skillPassive": 31670140,
+    "uiFilterSkill": "",
+    "skillGroup": 0
+  },
+  {
+    "heroId": 3167,
+    "skillLevel": 1,
+    "skillPassive": 31670141,
+    "uiFilterSkill": "",
+    "skillGroup": 1
+  },
+  {
+    "heroId": 3167,
+    "skillLevel": 2,
+    "skillPassive": 31670142,
+    "uiFilterSkill": "",
+    "skillGroup": 2
+  },
+  {
+    "heroId": 3167,
+    "skillLevel": 3,
+    "skillPassive": 31670143,
+    "uiFilterSkill": "",
+    "skillGroup": 3
   }
 ]

@@ -53,7 +53,7 @@ function V3a1_Act191EnterView:everySecondCall()
 end
 
 function V3a1_Act191EnterView:refreshCurrency()
-	local currencyMo = CurrencyModel.instance:getCurrency(CurrencyEnum.CurrencyType.V3a8DouQuQu)
+	local currencyMo = CurrencyModel.instance:getCurrency(CurrencyEnum.CurrencyType.V4a2DouQuQu)
 
 	self._txtnum.text = currencyMo.quantity
 end

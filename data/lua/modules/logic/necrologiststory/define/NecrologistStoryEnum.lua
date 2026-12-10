@@ -6,6 +6,7 @@ local NecrologistStoryEnum = _M
 
 NecrologistStoryEnum.RoleStoryId = {
 	V3A4 = 29,
+	V4A2 = 36,
 	V3A9 = 33,
 	V4A0 = 34,
 	V3A3 = 28,
@@ -25,7 +26,8 @@ NecrologistStoryEnum.RoleStoryId2MOCls = {
 	[NecrologistStoryEnum.RoleStoryId.V3A7] = "NecrologistV3A7MO",
 	[NecrologistStoryEnum.RoleStoryId.V3A9] = "NecrologistV3A9MO",
 	[NecrologistStoryEnum.RoleStoryId.V4A0] = "NecrologistV4A0MO",
-	[NecrologistStoryEnum.RoleStoryId.V4A1] = "NecrologistV4A1MO"
+	[NecrologistStoryEnum.RoleStoryId.V4A1] = "NecrologistV4A1MO",
+	[NecrologistStoryEnum.RoleStoryId.V4A2] = "NecrologistV4A2MO"
 }
 NecrologistStoryEnum.StoryId2GameView = {
 	[NecrologistStoryEnum.RoleStoryId.V3A1] = ViewName.V3A1_RoleStoryGameView,
@@ -37,7 +39,8 @@ NecrologistStoryEnum.StoryId2GameView = {
 	[NecrologistStoryEnum.RoleStoryId.V3A8] = ViewName.V3A8_RoleStoryGameView,
 	[NecrologistStoryEnum.RoleStoryId.V3A9] = ViewName.V3A9_RoleStoryGameView,
 	[NecrologistStoryEnum.RoleStoryId.V4A0] = ViewName.V4A0_RoleStoryGameView,
-	[NecrologistStoryEnum.RoleStoryId.V4A1] = ViewName.V4A1_RoleStoryGameView
+	[NecrologistStoryEnum.RoleStoryId.V4A1] = ViewName.V4A1_RoleStoryGameView,
+	[NecrologistStoryEnum.RoleStoryId.V4A2] = ViewName.V4A2_RoleStoryGameView
 }
 NecrologistStoryEnum.TaskParam = {
 	V3A9ItemUnlockCount = 3301,
@@ -165,6 +168,7 @@ NecrologistStoryEnum.PrefsKey = {
 	V3A9ItemHasPlayUnlockTag = "NecrologistV3A9ItemHasPlayUnlockTag",
 	V4A1EndUnlockAnim = "NecrologistV4A1EndUnlockAnim",
 	V4A0PlayFnishedAnim = "NecrologistV4A0PlayFnishedAnim",
+	V4A2FirstOpen = "NecrologistV4A2FirstOpen",
 	V4A0EnterLevel = "NecrologistV4A0EnterLevel",
 	V3A9ItemOldTag = "NecrologistV3A9ItemOldTag"
 }
@@ -179,7 +183,13 @@ NecrologistStoryEnum.PrefsKey2Type = {
 	[NecrologistStoryEnum.PrefsKey.V3A9ItemOldTag] = NecrologistStoryEnum.PrefsKeyType.NumberList,
 	[NecrologistStoryEnum.PrefsKey.V4A0EnterLevel] = NecrologistStoryEnum.PrefsKeyType.String,
 	[NecrologistStoryEnum.PrefsKey.V4A0PlayFnishedAnim] = NecrologistStoryEnum.PrefsKeyType.Bool,
-	[NecrologistStoryEnum.PrefsKey.V4A1EndUnlockAnim] = NecrologistStoryEnum.PrefsKeyType.Bool
+	[NecrologistStoryEnum.PrefsKey.V4A1EndUnlockAnim] = NecrologistStoryEnum.PrefsKeyType.Bool,
+	[NecrologistStoryEnum.PrefsKey.V4A2FirstOpen] = NecrologistStoryEnum.PrefsKeyType.Bool
+}
+NecrologistStoryEnum.V4A2ItemType = {
+	Bonus = 3,
+	Story = 1,
+	Episode = 2
 }
 
 return NecrologistStoryEnum

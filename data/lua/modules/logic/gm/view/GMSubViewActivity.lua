@@ -31,7 +31,7 @@ function GMSubViewActivity:initViewContent()
 	self:addTitleSplitLine("活动状态")
 	self:addButton("L1", "活动状态列表", self._onClickActivityStatusList, self)
 
-	self._dropActivity = self:addDropDown("L1", "活动ID：", nil, self._onActivityDropValueChange, self)
+	self._actIdInputText = self:addInputText("L1", nil, "活动id")
 	self._dropActivityStatus = self:addDropDown("L1", "活动状态：", nil, self._onActivityStatusDropValueChange, self)
 
 	self:addButton("L1", "修改活动状态", self._onClickChangeActivityBtn, self, {
@@ -111,6 +111,8 @@ function GMSubViewActivity:initViewContent()
 	self:_initActivityCenter()
 	self:initActivityDrop()
 	self:addButton("L12", "重置活动版本页入场kv视频", self._resetVersionActivityKVOpenVideo, self)
+	self:addTitleSplitLine("4.2")
+	self:addButton("L13", "深海探险-清除本地缓存", self._clearV4a2SeaPlayerPrefs, self)
 
 	self._inited = true
 end
@@ -242,19 +244,12 @@ function GMSubViewActivity:initActivityDrop()
 		"活动未解锁",
 		"活动已下线"
 	}
-	self.selectActivityIndex = 1
 	self.selectStatusIndex = 1
 
-	if self._dropActivity then
-		self._dropActivity:ClearOptions()
+	if self._dropActivityStatus then
 		self._dropActivityStatus:ClearOptions()
-		self._dropActivity:AddOptions(self.activityShowStrList)
 		self._dropActivityStatus:AddOptions(self.statusShowStrList)
 	end
-end
-
-function GMSubViewActivity:_onActivityDropValueChange(index)
-	self.selectActivityIndex = index + 1
 end
 
 function GMSubViewActivity:_onActivityStatusDropValueChange(index)
@@ -262,7 +257,7 @@ function GMSubViewActivity:_onActivityStatusDropValueChange(index)
 end
 
 function GMSubViewActivity:_onClickChangeActivityBtn()
-	local activityId = self.activityIdList[self.selectActivityIndex or 1]
+	local activityId = tonumber(self._actIdInputText:GetText())
 
 	if self.activityAll[activityId] then
 		for k, v in pairs(self.activityAll[activityId]) do
@@ -455,6 +450,10 @@ function GMSubViewActivity:_resetVersionActivityKVOpenVideo()
 	key = string.format("%s_%s_%s", userId, PlayerPrefsKey.FirstLoginTodayRed, enum.EnterVideoDayKey)
 
 	PlayerPrefsHelper.setString(key, "")
+end
+
+function GMSubViewActivity:_clearV4a2SeaPlayerPrefs()
+	V4a2_LibrarySeaModel.instance:clearAllPlayerPrefs()
 end
 
 return GMSubViewActivity

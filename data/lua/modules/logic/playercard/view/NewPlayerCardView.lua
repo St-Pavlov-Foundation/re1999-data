@@ -30,6 +30,7 @@ function NewPlayerCardView:onInitView()
 	self._goTopEffect = gohelper.findChild(self.viewGO, "#top_effect")
 	self._gocritterroot = gohelper.findChild(self.viewGO, "root/main/critter")
 	self._gobadgeroot = gohelper.findChild(self.viewGO, "root/main/badge")
+	self._goswitch = gohelper.findChild(self.viewGO, "root/main/#btn_switch")
 	self._openswitchskin = false
 	self._progressItemList = {}
 	self._baseInfoItemList = {}
@@ -226,6 +227,7 @@ function NewPlayerCardView:_btnroleOnClick()
 		ViewMgr.instance:openView(ViewName.PlayerCardCharacterSwitchView)
 		self._animator:Update(0)
 		self._animator:Play("to_role")
+		self:_onStartAni()
 	end
 end
 
@@ -237,6 +239,7 @@ function NewPlayerCardView:_btnleftcontentOnClick()
 
 		self._animator:Update(0)
 		self._animator:Play("to_left")
+		self:_onStartAni()
 	end
 end
 
@@ -248,6 +251,7 @@ function NewPlayerCardView:_btnrightcontentOnClick()
 
 		self._animator:Update(0)
 		self._animator:Play("to_right")
+		self:_onStartAni()
 	end
 end
 
@@ -256,31 +260,46 @@ function NewPlayerCardView:_btncritterOnClick()
 		self._animator:Update(0)
 		self._animator:Play("to_critter")
 		ViewMgr.instance:openView(ViewName.PlayerCardCritterPlaceView)
+		self:_onStartAni()
 	end
+end
+
+function NewPlayerCardView:_onStartAni()
+	PlayerCardController.instance:dispatchEvent(PlayerCardEvent.OnPlaySwitchAni, true)
+	gohelper.setActive(self._goswitch, true)
+end
+
+function NewPlayerCardView:_onFinishAni()
+	PlayerCardController.instance:dispatchEvent(PlayerCardEvent.OnPlaySwitchAni, false)
+	gohelper.setActive(self._goswitch, false)
 end
 
 function NewPlayerCardView:_onCloseHeroView()
 	self._animator:Update(0)
 	self._animator:Play("back_role")
 	AudioMgr.instance:trigger(AudioEnum.PlayerCard.play_ui_diqiu_card_open_2)
+	TaskDispatcher.runDelay(self._onFinishAni, self, 0.33)
 end
 
 function NewPlayerCardView:_onCloseProgressView()
 	self._animator:Update(0)
 	self._animator:Play("back_left")
 	AudioMgr.instance:trigger(AudioEnum.PlayerCard.play_ui_diqiu_card_open_2)
+	TaskDispatcher.runDelay(self._onFinishAni, self, 0.33)
 end
 
 function NewPlayerCardView:_onCloseBaseInfoView()
 	self._animator:Update(0)
 	self._animator:Play("back_right")
 	AudioMgr.instance:trigger(AudioEnum.PlayerCard.play_ui_diqiu_card_open_2)
+	TaskDispatcher.runDelay(self._onFinishAni, self, 0.33)
 end
 
 function NewPlayerCardView:_onCloseCritterView()
 	self._animator:Update(0)
 	self._animator:Play("back_critter")
 	AudioMgr.instance:trigger(AudioEnum.PlayerCard.play_ui_diqiu_card_open_2)
+	TaskDispatcher.runDelay(self._onFinishAni, self, 0.33)
 end
 
 function NewPlayerCardView:_onCutEquipType()
@@ -348,25 +367,31 @@ function NewPlayerCardView:_refreshProgress(tempselectList)
 				gohelper.setActive(progressnode.gotype, true)
 				self:setProgressType(progressnode.gotype, type, index)
 
+				local picName = "playercard_main_img_" .. index
+				local iconName = "playercard_main_icon_" .. index
+				local specialColor = 0
+
 				if skintypeList then
 					local icon = skintypeList[1]
 					local pic = skintypeList[2]
 
 					if not string.nilorempty(icon) then
-						UISpriteSetMgr.instance:setPlayerCardSprite(progressnode.imgicon, "playercard_progress_icon_" .. index .. "_" .. icon)
-					else
-						UISpriteSetMgr.instance:setPlayerCardSprite(progressnode.imgicon, "playercard_main_icon_" .. index)
+						iconName = "playercard_progress_icon_" .. index .. "_" .. icon
 					end
 
 					if not string.nilorempty(pic) then
-						UISpriteSetMgr.instance:setPlayerCardSprite(progressnode.imgpic, "playercard_main_img_" .. index .. "_" .. pic)
-					else
-						UISpriteSetMgr.instance:setPlayerCardSprite(progressnode.imgpic, "playercard_main_img_" .. index)
+						specialColor = tonumber(pic)
 					end
-				else
-					UISpriteSetMgr.instance:setPlayerCardSprite(progressnode.imgpic, "playercard_main_img_" .. index)
-					UISpriteSetMgr.instance:setPlayerCardSprite(progressnode.imgicon, "playercard_main_icon_" .. index)
 				end
+
+				if index == PlayerCardEnum.LeftContent.Act128Level2 then
+					picName = picName .. "_" .. specialColor .. "_" .. pos
+				elseif specialColor and specialColor > 0 then
+					picName = picName .. "_" .. specialColor
+				end
+
+				UISpriteSetMgr.instance:setPlayerCardSprite(progressnode.imgpic, picName)
+				UISpriteSetMgr.instance:setPlayerCardSprite(progressnode.imgicon, iconName)
 			end
 		end
 	end
@@ -708,7 +733,7 @@ function NewPlayerCardView:_initBadge()
 end
 
 function NewPlayerCardView:onDestroy()
-	return
+	TaskDispatcher.cancelTask(self._onFinishAni, self)
 end
 
 return NewPlayerCardView

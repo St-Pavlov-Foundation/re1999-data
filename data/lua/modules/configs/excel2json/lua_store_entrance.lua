@@ -4,22 +4,23 @@ module("modules.configs.excel2json.lua_store_entrance", package.seeall)
 
 local lua_store_entrance = {}
 local fields = {
-	name = 4,
-	prefab = 6,
-	nameEn = 5,
-	toprecommend = 16,
-	activityId = 11,
-	openTime = 12,
-	belongFirstTab = 2,
-	belongSecondTab = 3,
-	storeId = 14,
 	openHideId = 15,
+	openTime = 12,
+	belongSecondTab = 3,
+	nameEn = 5,
+	prefab = 6,
+	name = 4,
+	belongFirstTab = 2,
 	openId = 10,
 	endTime = 13,
-	id = 1,
 	icon = 7,
+	activityId = 11,
+	order = 8,
+	toprecommend = 16,
+	skindiscount = 17,
+	id = 1,
 	showCost = 9,
-	order = 8
+	storeId = 14
 }
 local primaryKey = {
 	"id"

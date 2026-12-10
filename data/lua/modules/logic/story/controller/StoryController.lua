@@ -14,6 +14,12 @@ function StoryController:reInit()
 end
 
 function StoryController:playStories(storyIds, storyParams, callback, callbackObj, callbackParam)
+	DLCController.instance:checkplayStoriesRes(storyIds, function()
+		self:_playStories(storyIds, storyParams, callback, callbackObj, callbackParam)
+	end)
+end
+
+function StoryController:_playStories(storyIds, storyParams, callback, callbackObj, callbackParam)
 	local nextParam = {}
 
 	nextParam.storyIds = tabletool.copy(storyIds)
@@ -41,7 +47,7 @@ function StoryController:_playNextStory(nextParam, isSkip)
 	table.remove(nextParam.storyIds, 1)
 
 	if storyId and not isSkip then
-		self:playStory(storyId, nextParam, self._playNextStory, self, nextParam)
+		self:_playStory(storyId, nextParam, self._playNextStory, self, nextParam)
 	elseif nextParam.callback then
 		nextParam.callback(nextParam.target, nextParam.param)
 	end
@@ -52,6 +58,7 @@ function StoryController:playStoryByStartStep(storyId, stepId)
 	self._curStoryId = storyId
 
 	StoryModel.instance:setCurStoryId(storyId)
+	StoryModel.instance:setVersionActivityPV(false)
 	self:initStoryData(storyId, function()
 		StoryModel.instance:setStoryFirstStep(stepId)
 		self:dispatchEvent(StoryEvent.Start, storyId)
@@ -60,6 +67,14 @@ function StoryController:playStoryByStartStep(storyId, stepId)
 end
 
 function StoryController:playStory(storyId, storyParams, callback, target, param)
+	DLCController.instance:checkplayStoriesRes({
+		storyId
+	}, function()
+		self:_playStory(storyId, storyParams, callback, target, param)
+	end)
+end
+
+function StoryController:_playStory(storyId, storyParams, callback, target, param)
 	if SettingsModel.instance:isOverseas() then
 		PostProcessingMgr.instance:setUIActive(true, true)
 	end

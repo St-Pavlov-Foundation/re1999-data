@@ -4,7 +4,7 @@ module("modules.logic.herogrouppreset.define.HeroGroupPresetEnum", package.seeal
 
 local HeroGroupPresetEnum = _M
 
-HeroGroupPresetEnum.MaxNum = 10
+HeroGroupPresetEnum.MaxNum = 20
 HeroGroupPresetEnum.MinNum = 1
 HeroGroupPresetEnum.ShowType = {
 	Fight = 2,

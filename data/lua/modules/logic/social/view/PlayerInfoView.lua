@@ -162,12 +162,12 @@ function PlayerInfoView:_refreshUI()
 
 	if not string.nilorempty(self._mo.desc) then
 		if self._isSelectInFriend then
-			name = "<color=#c66030>" .. name .. "<color=#6d6c6b>(" .. self._mo.desc .. ")"
+			name = "<color=#F27941>" .. name .. "<color=#ccc9c2>(" .. self._mo.desc .. ")"
 		else
-			name = name .. "<color=#6d6c6b>(" .. self._mo.desc .. ")"
+			name = name .. "<color=#ccc9c2>(" .. self._mo.desc .. ")"
 		end
 	elseif self._isSelectInFriend then
-		name = "<color=#c66030>" .. name
+		name = "<color=#F27941>" .. name
 	end
 
 	self._txtname.text = name

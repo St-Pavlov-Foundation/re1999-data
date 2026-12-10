@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "armsType": 10000,
+    "slotId": 1,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20003#20001"
+  },
+  {
+    "id": 2,
+    "armsType": 10000,
+    "slotId": 2,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20003#20001"
+  },
+  {
+    "id": 3,
+    "armsType": 10000,
+    "slotId": 3,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20003#20001"
+  },
+  {
+    "id": 4,
+    "armsType": 10001,
+    "slotId": 1,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20003#20001#20008"
+  },
+  {
+    "id": 5,
+    "armsType": 10001,
+    "slotId": 2,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20003#20001#20008"
+  },
+  {
+    "id": 6,
+    "armsType": 10001,
+    "slotId": 3,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20003#20001#20008"
+  },
+  {
+    "id": 7,
+    "armsType": 10002,
+    "slotId": 1,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20002#20001#20005"
+  },
+  {
+    "id": 8,
+    "armsType": 10002,
+    "slotId": 2,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20002#20001#20005"
+  },
+  {
+    "id": 9,
+    "armsType": 10002,
+    "slotId": 3,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20002#20001#20005"
+  },
+  {
+    "id": 10,
+    "armsType": 10003,
+    "slotId": 1,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20001#20018"
+  },
+  {
+    "id": 11,
+    "armsType": 10003,
+    "slotId": 2,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20001#20018"
+  },
+  {
+    "id": 12,
+    "armsType": 10003,
+    "slotId": 3,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20001#20018"
+  },
+  {
+    "id": 13,
+    "armsType": 10004,
+    "slotId": 1,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20003#20001#20018"
+  },
+  {
+    "id": 14,
+    "armsType": 10004,
+    "slotId": 2,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20003#20001#20018"
+  },
+  {
+    "id": 15,
+    "armsType": 10004,
+    "slotId": 3,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20003#20001#20018"
+  },
+  {
+    "id": 16,
+    "armsType": 10005,
+    "slotId": 1,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20002#20005#20018"
+  },
+  {
+    "id": 17,
+    "armsType": 10005,
+    "slotId": 2,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20002#20005#20018"
+  },
+  {
+    "id": 18,
+    "armsType": 10005,
+    "slotId": 3,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20002#20005#20018"
+  },
+  {
+    "id": 19,
+    "armsType": 10006,
+    "slotId": 1,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20002#20018"
+  },
+  {
+    "id": 20,
+    "armsType": 10006,
+    "slotId": 2,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20002#20018"
+  },
+  {
+    "id": 21,
+    "armsType": 10006,
+    "slotId": 3,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20002#20018"
+  },
+  {
+    "id": 22,
+    "armsType": 10007,
+    "slotId": 1,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20002#20018"
+  },
+  {
+    "id": 23,
+    "armsType": 10007,
+    "slotId": 2,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20002#20018"
+  },
+  {
+    "id": 24,
+    "armsType": 10007,
+    "slotId": 3,
+    "attrType": "20002#20003#20001#20005#20008#20018",
+    "attrWeights": "1#1#1#1#1#1",
+    "attrRecommend": "20002#20018"
+  }
+]

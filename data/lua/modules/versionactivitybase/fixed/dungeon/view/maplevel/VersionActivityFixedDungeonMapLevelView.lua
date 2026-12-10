@@ -150,6 +150,10 @@ function VersionActivityFixedDungeonMapLevelView:_btnhardStartOnClick()
 end
 
 function VersionActivityFixedDungeonMapLevelView:startBattle()
+	DLCController.instance:checkEpisodeRes(self.showEpisodeCo.id, self.startBattle_2, self)
+end
+
+function VersionActivityFixedDungeonMapLevelView:startBattle_2()
 	if self.showEpisodeCo.type == DungeonEnum.EpisodeType.Story then
 		local skipStory = OpenModel.instance:isFuncBtnShow(OpenEnum.UnlockFunc.SkipStroy) or self.showEpisodeCo.beforeStory == 0
 

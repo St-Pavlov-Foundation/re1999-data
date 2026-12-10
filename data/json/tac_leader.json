@@ -1,0 +1,62 @@
+[
+  {
+    "id": 20001,
+    "name": "库珀花环",
+    "abilityId": "40001",
+    "skillshowType": "",
+    "userDefine": "",
+    "desc": "能够提升所有团员战斗力，战斗胜利将带来额外奖励，适合初期难度选择。",
+    "icon": "modules/tac/singlebg/tac/tac_hero_6.png",
+    "headIcon": "tac_hero_6_head"
+  },
+  {
+    "id": 20002,
+    "name": "阿尔古斯",
+    "abilityId": "40002",
+    "skillshowType": "",
+    "userDefine": "1#10008",
+    "desc": "自带强力的王牌演员，通过提升大篷车等级和突击训练持续养成王牌演员。",
+    "icon": "modules/tac/singlebg/tac/tac_hero_3.png",
+    "headIcon": "tac_hero_3_head"
+  },
+  {
+    "id": 20003,
+    "name": "芭卡洛儿",
+    "abilityId": "40003",
+    "skillshowType": "",
+    "userDefine": "",
+    "desc": "拥有特殊重生能力，能在劣势情况极限翻盘。",
+    "icon": "modules/tac/singlebg/tac/tac_hero_5.png",
+    "headIcon": "tac_hero_5_head"
+  },
+  {
+    "id": 20004,
+    "name": "星锑",
+    "abilityId": "40004",
+    "skillshowType": "",
+    "userDefine": "",
+    "desc": "擅长运营积累大量经济，拥有较高上限。",
+    "icon": "modules/tac/singlebg/tac/tac_hero_1.png",
+    "headIcon": "tac_hero_1_head"
+  },
+  {
+    "id": 20005,
+    "name": "乌尔里希",
+    "abilityId": "40005",
+    "skillshowType": "1",
+    "userDefine": "2#1",
+    "desc": "可定向获取团员，并对定向团员施加强化。",
+    "icon": "modules/tac/singlebg/tac/tac_hero_4.png",
+    "headIcon": "tac_hero_4_head"
+  },
+  {
+    "id": 20006,
+    "name": "远旅",
+    "abilityId": "40006",
+    "skillshowType": "",
+    "userDefine": "",
+    "desc": "获取突击训练将额外奖励经济和战力。优先提升突击训练将获取额外增益。",
+    "icon": "modules/tac/singlebg/tac/tac_hero_2.png",
+    "headIcon": "tac_hero_2_head"
+  }
+]

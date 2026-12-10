@@ -157,7 +157,9 @@ function V3a5PuzzleController:playNextStoryByPreStoryId(preStoryId, episodeId, a
 end
 
 function V3a5PuzzleController:getStoryExtraBtnInfo(storyId)
-	if Act248Model.instance:isAct248StoryId(storyId) then
+	local actId = Act248Model.instance:getActId()
+
+	if ActivityHelper.isOpen(actId) and Act248Model.instance:isAct248StoryId(storyId) then
 		return Act248Model.instance:getAct248StoryBtnInfo()
 	end
 end

@@ -11,48 +11,59 @@ SettingsEnum.ShowType = {
 	RecordVideo = 1,
 	KeyMap = 3
 }
+SettingsEnum.CategoryId = {
+	Game = 7,
+	Language = 6,
+	DLC = 9,
+	Sound = 4,
+	Graphic = 3,
+	KeyMap = 1,
+	Fight = 8,
+	Push = 5,
+	Account = 2
+}
 SettingsEnum.CategoryList = {
 	{
 		name = "key_binding",
 		subname = "KEYMAP",
-		id = 1,
+		id = SettingsEnum.CategoryId.KeyMap,
 		openIds = {},
 		showIds = {
 			SettingsEnum.ShowType.KeyMap
 		}
 	},
 	{
-		id = 2,
 		name = "account",
 		subname = "ACCOUNT",
+		id = SettingsEnum.CategoryId.Account,
 		openIds = {}
 	},
 	{
 		name = "graphic",
 		subname = "GRAPHIC",
-		id = 3,
 		hideOnGamepadModle = true,
+		id = SettingsEnum.CategoryId.Graphic,
 		openIds = {}
 	},
 	{
-		id = 4,
 		name = "sound",
 		subname = "SOUND",
+		id = SettingsEnum.CategoryId.Sound,
 		openIds = {}
 	},
 	{
 		name = "settings_push",
 		subname = "PUSH",
-		id = 5,
+		id = SettingsEnum.CategoryId.Push,
 		openIds = {},
 		showIds = {
 			SettingsEnum.ShowType.Push
 		}
 	},
 	{
-		id = 6,
 		name = "language",
 		subname = "LANGUAGE",
+		id = SettingsEnum.CategoryId.Language,
 		openIds = {
 			OpenEnum.UnlockFunc.SettingsVoiceLang,
 			OpenEnum.UnlockFunc.SettingsTxtLang,
@@ -62,7 +73,7 @@ SettingsEnum.CategoryList = {
 	{
 		name = "settings_game",
 		subname = "GAME",
-		id = 7,
+		id = SettingsEnum.CategoryId.Game,
 		openIds = {},
 		showIds = {
 			SettingsEnum.ShowType.RecordVideo,
@@ -71,9 +82,15 @@ SettingsEnum.CategoryList = {
 		}
 	},
 	{
-		id = 8,
 		name = "settings_fight",
 		subname = "FIGHT",
+		id = SettingsEnum.CategoryId.Fight,
+		openIds = {}
+	},
+	{
+		name = "settings_dlc",
+		subname = "DOWNLOAD",
+		id = SettingsEnum.CategoryId.DLC,
 		openIds = {}
 	}
 }

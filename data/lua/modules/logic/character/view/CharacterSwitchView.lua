@@ -5,11 +5,11 @@ module("modules.logic.character.view.CharacterSwitchView", package.seeall)
 local CharacterSwitchView = class("CharacterSwitchView", BaseView)
 
 function CharacterSwitchView:onInitView()
-	self._btnchange = gohelper.findChildButtonWithAudio(self.viewGO, "right/start/#btn_change")
-	self._goshowing = gohelper.findChild(self.viewGO, "right/start/#go_showing")
+	self._btnchange = gohelper.findChildButtonWithAudio(self.viewGO, "right/start/normal/#btn_change")
+	self._goshowing = gohelper.findChild(self.viewGO, "right/start/normal/#go_showing")
 	self._scrollcard = gohelper.findChildScrollRect(self.viewGO, "right/mask/#scroll_card")
-	self._btntimerank = gohelper.findChildButtonWithAudio(self.viewGO, "right/#btn_timerank")
-	self._btnrarerank = gohelper.findChildButtonWithAudio(self.viewGO, "right/#btn_rarerank")
+	self._btntimerank = gohelper.findChildButtonWithAudio(self.viewGO, "right/sort/#btn_timerank")
+	self._btnrarerank = gohelper.findChildButtonWithAudio(self.viewGO, "right/sort/#btn_rarerank")
 	self._gobtns = gohelper.findChild(self.viewGO, "#go_btns")
 	self._gospinescale = gohelper.findChild(self.viewGO, "#go_spine_scale")
 	self._golightspine = gohelper.findChild(self.viewGO, "#go_spine_scale/lightspine/#go_lightspine")
@@ -138,6 +138,7 @@ function CharacterSwitchView:_editableInitView()
 	self:_refreshSelect()
 	self:_refreshBtnIcon()
 	MainHeroView.setSpineScale(self._gospinescale)
+	gohelper.setActive(self._goheroskinItem, false)
 end
 
 function CharacterSwitchView:_onScreenResize()
@@ -145,7 +146,7 @@ function CharacterSwitchView:_onScreenResize()
 end
 
 function CharacterSwitchView:_showMainHero(updateSelect)
-	self._curHeroId, self._curSkinId, self._curRandom = CharacterSwitchListModel.instance:getMainHero()
+	self._curHeroId, self._curSkinId, self._curRandom, self._randomGroupId = CharacterSwitchListModel.instance:getMainHero()
 
 	self:changeHero(self._curHeroId)
 
@@ -288,14 +289,11 @@ function CharacterSwitchView:_getLightSpine()
 end
 
 function CharacterSwitchView:showTip()
-	local showCurHero = self._curHeroId == self._heroId and self._curSkinId == self._skinId and self._curRandom == self._isRandom
+	local showCurHero = self._curHeroId == self._heroId and self._curSkinId == self._skinId
+	local isUseRandom = self._curRandom or false
 
-	if self._isRandom and self._curRandom then
-		showCurHero = true
-	end
-
-	gohelper.setActive(self._btnchange.gameObject, not showCurHero)
-	gohelper.setActive(self._goshowing.gameObject, showCurHero)
+	gohelper.setActive(self._btnchange.gameObject, not showCurHero or isUseRandom)
+	gohelper.setActive(self._goshowing.gameObject, showCurHero and not isUseRandom)
 end
 
 function CharacterSwitchView:_needDelay()
@@ -350,9 +348,20 @@ end
 
 function CharacterSwitchView:onOpen()
 	self:addEventCb(CharacterController.instance, CharacterEvent.SwitchHero, self._onSwitchHero, self)
+	self:addEventCb(CharacterController.instance, CharacterEvent.onSwitchPlanHero, self._onSwitchPlanHeroSkin, self)
+	self:addEventCb(CharacterController.instance, CharacterEvent.onSwitchPlanHeroSkin, self._onSwitchPlanHeroSkin, self)
 	self:addEventCb(CharacterController.instance, CharacterEvent.SwitchHeroSkin, self._switchHeroSkin, self)
 	self:addEventCb(GameGlobalMgr.instance, GameStateEvent.OnScreenResize, self._onScreenResize, self)
 	self:addEventCb(MainSceneSwitchController.instance, MainSceneSwitchEvent.SwitchSceneFinishStory, self._onSwitchSceneFinishStory, self)
+	self:addEventCb(CharacterController.instance, CharacterEvent.RandomMainHero, self._onRandomMainHero, self)
+end
+
+function CharacterSwitchView:_onRandomMainHero(heroId, skinId)
+	self._heroId = heroId
+	self._skinId = skinId
+	self._isRandom = true
+
+	self:_btnchangeOnClick()
 end
 
 function CharacterSwitchView:onOpenFinish()
@@ -406,8 +415,12 @@ function CharacterSwitchView:_switchHeroSkin(heroId, skinId)
 	self:_updateHero(heroId, skinId, false)
 end
 
+function CharacterSwitchView:_onSwitchPlanHeroSkin(heroId, skinId)
+	self:_switchHero(heroId, skinId)
+end
+
 function CharacterSwitchView:_onSwitchHero(param)
-	self:_switchHero(param[1], param[2], param[3])
+	self:_switchHero(param[1], param[2], param[3], param[4])
 end
 
 function CharacterSwitchView:_modifySkinState(heroId, skinId)
@@ -431,14 +444,13 @@ function CharacterSwitchView:_modifySkinState(heroId, skinId)
 	PlayerRpc.instance:sendSetSimplePropertyRequest(PlayerEnum.SimpleProperty.SkinState, propertyStr)
 end
 
-function CharacterSwitchView:_switchHero(heroId, skinId, isRandom)
-	if isRandom then
+function CharacterSwitchView:_switchHero(heroId, skinId, isRandom, randomGroupId)
+	if isRandom and randomGroupId == nil then
 		self:_updateHero(self._curHeroId, self._curSkinId, isRandom)
 	else
 		self:_updateHero(heroId, skinId, isRandom)
 	end
 
-	gohelper.setActive(self._goheroskin, not isRandom)
 	self:_showSkinList(heroId, skinId)
 
 	if heroId then
@@ -514,7 +526,7 @@ function CharacterSwitchView:_showSkinList(heroId, showSkinId)
 
 	local offsetIndex = math.min(#skinInfoList, #yOffset)
 
-	recthelper.setAnchorY(self._gobgbottom.transform, yOffset[offsetIndex])
+	recthelper.setAnchorY(self._gobgbottom.transform, yOffset[offsetIndex] or 0)
 
 	self._curSkinVNP = 1 - (curSkinIndex - 1) / (#skinInfoList - 1)
 end

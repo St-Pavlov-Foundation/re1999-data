@@ -27,6 +27,7 @@ function SummonMainModel:releaseServerData()
 	self._useInfallibleItemTipDic = nil
 	self._useInfallibleItemTriggerDic = nil
 	self._itemConvertParam = nil
+	self._summonSuccessPoolId = nil
 end
 
 function SummonMainModel:releaseViewData()
@@ -314,6 +315,18 @@ end
 
 function SummonMainModel:getFirstTimeSwitch()
 	return self._isFirstTimeSwitch
+end
+
+function SummonMainModel:setSummonSuccessPoolId(poolId)
+	self._summonSuccessPoolId = poolId
+end
+
+function SummonMainModel:getSummonSuccessPoolId()
+	return self._summonSuccessPoolId
+end
+
+function SummonMainModel:clearSummonSuccessPoolId()
+	self._summonSuccessPoolId = nil
 end
 
 function SummonMainModel:getCurPool()
@@ -655,6 +668,98 @@ function SummonMainModel:entryHasCanget()
 	return false
 end
 
+function SummonMainModel:getEntryTipState()
+	local state = {
+		showCanOpen = false,
+		showTag = false,
+		showTen = false,
+		showRabbit = false,
+		unlock = false,
+		showSingle = false,
+		showReddot = false,
+		showNew = false,
+		showCanget = false
+	}
+
+	if not OpenModel.instance:isFuncBtnShow(OpenEnum.UnlockFunc.Summon) then
+		return state
+	end
+
+	state.unlock = true
+
+	if Act101VersionSummonController.instance:entryNeedTuziRed() then
+		state.showRabbit = true
+
+		return state
+	end
+
+	local hasFree, freeSinglePoolId = false
+	local hasFree10, freeTenPoolId = false
+	local hasCanget = false
+	local hasCanOpen = false
+	local result = SummonMainModel.getValidPools()
+
+	for i, co in ipairs(result) do
+		local summonMO = self:getPoolServerMO(co.id)
+
+		if summonMO then
+			if not hasFree and summonMO.haveFree then
+				hasFree, freeSinglePoolId = true, co.id
+			end
+
+			if not hasFree10 and summonMO.havefree10Count > 0 then
+				hasFree10, freeTenPoolId = true, co.id
+			end
+
+			if not hasCanOpen and SummonMainModel.poolNeedCanOpen(summonMO) then
+				hasCanOpen = true
+			end
+		end
+
+		if not hasCanget then
+			if summonMO and (summonMO:isHasProgressReward() or summonMO:isHasOptionalProgressReward()) then
+				hasCanget = true
+			elseif self:isHasCanFinishTaskByPoolId(co.id) then
+				hasCanget = true
+			end
+		end
+	end
+
+	state.showTag = hasFree or hasFree10 or hasCanget or hasCanOpen
+	state.showTen = hasFree10
+	state.showSingle = hasFree and not hasFree10
+	state.showCanget = hasCanget and not hasFree and not hasFree10
+	state.showCanOpen = hasCanOpen and not hasFree and not hasFree10 and not hasCanget
+
+	if state.showTag then
+		if state.showTen or state.showSingle then
+			local poolId = state.showSingle and freeSinglePoolId or freeTenPoolId
+			local tagStyleParam = SummonConfig.instance:getFreeTagStyleParams(poolId)
+			local styleId = state.showSingle and tagStyleParam[1] or tagStyleParam[2]
+
+			state.tagStyleId = styleId or SummonEnum.DefaultTagStyle
+		end
+
+		return state
+	end
+
+	local serverMap = self:getServerMOMap()
+
+	if serverMap then
+		for _, summonMO in pairs(serverMap) do
+			if SummonMainModel.needShowReddot(summonMO, true) then
+				state.showReddot = true
+
+				break
+			end
+		end
+	end
+
+	state.showNew = not state.showReddot and self:entryHasNew()
+
+	return state
+end
+
 function SummonMainModel:isHasCanFinishTaskByPoolId(poolId)
 	local goodsCfgList = StoreConfig.instance:getCharageGoodsCfgListByPoolId(poolId)
 
@@ -805,6 +910,10 @@ function SummonMainModel:getCost10ById(poolId, isGetFirstCost, isGetCostItemList
 		return
 	end
 
+	if self:checkHaveFree10Count(poolId) then
+		return SummonMainModel.getFreeCost()
+	end
+
 	local discount = self:getDiscountTime10Server(poolId)
 
 	if discount > 0 then
@@ -834,6 +943,17 @@ function SummonMainModel._getCostToDict(costs)
 	end
 
 	return dict
+end
+
+function SummonMainModel.getFreeCost(isOne)
+	local itemType = MaterialEnum.MaterialType.Item
+	local itemId = SummonEnum.DefaultOneSummonItemId
+	local costNum = 0
+	local ownNum = ItemModel.instance:getItemQuantity(itemType, itemId) or 0
+	local config_costNum = isOne == true and 1 or 10
+	local costList
+
+	return itemType, itemId, costNum, ownNum, config_costNum, costList
 end
 
 function SummonMainModel.getCostByConfig(costs, isGetFirstCost, discountCost, isGetCostItemList)
@@ -972,14 +1092,14 @@ function SummonMainModel.getCostCurrencyParam(pool)
 		SummonMainModel.addCurrencyByCostStr(result, pool.cost1, costSet)
 	else
 		table.insert(result, {
-			id = 140001,
 			isIcon = true,
+			id = SummonEnum.DefaultOneSummonItemId,
 			type = MaterialEnum.MaterialType.Item,
 			jumpFunc = SummonMainModel.jumpToSummonCostShop
 		})
 		table.insert(result, {
-			id = 140002,
 			isIcon = true,
+			id = SummonEnum.DefaultTenSummonItemId,
 			type = MaterialEnum.MaterialType.Item,
 			jumpFunc = SummonMainModel.jumpToSummonCostShop
 		})
@@ -1055,6 +1175,14 @@ function SummonMainModel.getCurrencyByCost(cost_type, cost_id)
 	return data
 end
 
+function SummonMainModel.poolNeedCanOpen(summonMO)
+	if not summonMO or not summonMO.luckyBagMO then
+		return false
+	end
+
+	return summonMO.luckyBagMO:isGot() and not summonMO.luckyBagMO:isOpened()
+end
+
 function SummonMainModel:entryNeedReddot()
 	local serverMap = self:getServerMOMap()
 
@@ -1074,10 +1202,6 @@ end
 function SummonMainModel.needShowReddot(summonMO, isMainView)
 	if not summonMO:isOpening() then
 		return false
-	end
-
-	if summonMO.luckyBagMO and summonMO.luckyBagMO:isGot() and not summonMO.luckyBagMO:isOpened() then
-		return true
 	end
 
 	if summonMO.haveFree then
@@ -1268,7 +1392,15 @@ function SummonMainModel:clearShowUseInfallibleItemTipRecord()
 	PlayerPrefsHelper.setString(userKey, "")
 end
 
-function SummonMainModel:setItemConvertTag(param)
+function SummonMainModel:setItemConvertTag(param, force)
+	if not param and not force then
+		local oldTag = self._itemConvertParam
+
+		if oldTag and oldTag.needShowConvert then
+			return
+		end
+	end
+
 	self._itemConvertParam = param
 end
 

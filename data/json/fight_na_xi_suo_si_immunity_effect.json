@@ -5,5 +5,12 @@
     "effectHang": "mountroot",
     "audio": 431570142,
     "duration": 2
+  },
+  {
+    "id": 315703,
+    "effect": "v4a2_nxss/nxss_innate3",
+    "effectHang": "mountroot",
+    "audio": 431570342,
+    "duration": 2
   }
 ]

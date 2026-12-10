@@ -174,5 +174,115 @@
     "headIcon": 610406,
     "icon": "act191_boss_2",
     "relation": "counter"
+  },
+  {
+    "id": 11,
+    "priority": 120,
+    "summonType": 1,
+    "name": "重塑之卵",
+    "career": 5,
+    "monsterId": 0,
+    "headIcon": 610406,
+    "icon": "act191_boss_1",
+    "relation": "remodeling"
+  },
+  {
+    "id": 12,
+    "priority": 121,
+    "summonType": 1,
+    "name": "重塑之触",
+    "career": 5,
+    "monsterId": 0,
+    "headIcon": 610407,
+    "icon": "act191_boss_2",
+    "relation": "remodeling"
+  },
+  {
+    "id": 13,
+    "priority": 122,
+    "summonType": 1,
+    "name": "重塑造物",
+    "career": 5,
+    "monsterId": 0,
+    "headIcon": 413401,
+    "icon": "act191_boss_5",
+    "relation": "remodeling"
+  },
+  {
+    "id": 14,
+    "priority": 120,
+    "summonType": 1,
+    "name": "木魅山鬼",
+    "career": 3,
+    "monsterId": 0,
+    "headIcon": 670404,
+    "icon": "act191_boss_6",
+    "relation": "greenDeer"
+  },
+  {
+    "id": 15,
+    "priority": 121,
+    "summonType": 1,
+    "name": "木魅山鬼",
+    "career": 3,
+    "monsterId": 0,
+    "headIcon": 670404,
+    "icon": "act191_boss_6",
+    "relation": "greenDeer"
+  },
+  {
+    "id": 16,
+    "priority": 122,
+    "summonType": 1,
+    "name": "木魅山鬼",
+    "career": 3,
+    "monsterId": 0,
+    "headIcon": 670404,
+    "icon": "act191_boss_6",
+    "relation": "greenDeer"
+  },
+  {
+    "id": 17,
+    "priority": 123,
+    "summonType": 1,
+    "name": "木魅山鬼",
+    "career": 3,
+    "monsterId": 0,
+    "headIcon": 670404,
+    "icon": "act191_boss_6",
+    "relation": "greenDeer"
+  },
+  {
+    "id": 18,
+    "priority": 120,
+    "summonType": 1,
+    "name": "茧化无名者",
+    "career": 4,
+    "monsterId": 0,
+    "headIcon": 610406,
+    "icon": "act191_boss_2",
+    "relation": "counter"
+  },
+  {
+    "id": 19,
+    "priority": 121,
+    "summonType": 1,
+    "name": "茧化无名者",
+    "career": 4,
+    "monsterId": 0,
+    "headIcon": 610406,
+    "icon": "act191_boss_2",
+    "relation": "counter"
+  },
+  {
+    "id": 20,
+    "priority": 122,
+    "summonType": 1,
+    "name": "茧化无名者",
+    "career": 4,
+    "monsterId": 0,
+    "headIcon": 610406,
+    "icon": "act191_boss_2",
+    "relation": "counter"
   }
 ]

@@ -68,6 +68,12 @@ function MaterialTipController:showMaterialInfoWithData(type, id, data)
 			return
 		end
 
+		if config.subType == ItemEnum.SubType.VertinUISkin then
+			ViewMgr.instance:openView(ViewName.VertinUISkinMaterialTipView, data)
+
+			return
+		end
+
 		if inpack ~= true and MaterialEnum.SubTypePackages[config.subType] then
 			ViewMgr.instance:openView(ViewName.MaterialPackageTipView, data)
 		elseif ItemEnum.RoomBackpackPropSubType[config.subType] then

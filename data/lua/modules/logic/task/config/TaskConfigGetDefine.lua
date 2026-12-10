@@ -35,7 +35,12 @@ function TaskConfigGetDefine:ctor()
 		[TaskEnum.TaskType.Activity220] = TaskConfigGetDefine._getAct220Task,
 		[TaskEnum.TaskType.Turnback] = TaskConfigGetDefine._getTurnBackTask,
 		[TaskEnum.TaskType.SonnetInterchapter] = TaskConfigGetDefine._getSonnetInterchapterTask,
-		[TaskEnum.TaskType.ConcerActFlip] = TaskConfigGetDefine._getConcerActFlipTask
+		[TaskEnum.TaskType.ConcerActFlip] = TaskConfigGetDefine._getConcerActFlipTask,
+		[TaskEnum.TaskType.TacTask] = TaskConfigGetDefine._getTacTask,
+		[TaskEnum.TaskType.TacLevel] = TaskConfigGetDefine._getTacTask,
+		[TaskEnum.TaskType.VertinSkin] = function(id)
+			return lua_activity251_task.configDict[id]
+		end
 	}
 end
 
@@ -151,6 +156,10 @@ end
 
 function TaskConfigGetDefine._getConcerActFlipTask(id)
 	return ActFlipConfig.instance:getTaskCo(id)
+end
+
+function TaskConfigGetDefine._getTacTask(id)
+	return TacOuterConfig.instance:getTaskConfig(id)
 end
 
 TaskConfigGetDefine.instance = TaskConfigGetDefine.New()

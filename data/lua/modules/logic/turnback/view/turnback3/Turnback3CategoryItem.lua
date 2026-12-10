@@ -37,6 +37,17 @@ function Turnback3CategoryItem:_onItemClick()
 	end
 
 	AudioMgr.instance:trigger(AudioEnum.UI.UI_Activity_switch)
+
+	if self._mo.id == TurnbackEnum.ActivityId.Turnback4ReviewView then
+		local resList = HandbookCGResModel.instance:getResList()
+
+		DLCController.instance:checkRes(resList, self._enterCategoryId, self, MsgBoxEnum.BoxType.Yes_No)
+	else
+		self:_enterCategoryId()
+	end
+end
+
+function Turnback3CategoryItem:_enterCategoryId()
 	self:_setLoginReddOtData(self._mo.id)
 	TurnbackModel.instance:setTargetCategoryId(self._mo.id)
 	TurnbackController.instance:dispatchEvent(TurnbackEvent.RefreshBeginner)

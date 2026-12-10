@@ -66,6 +66,4 @@ function CollegeRoleListModel:selectCell(index, isSelect)
 	CollegeRoleListModel.super.selectCell(self, index, isSelect)
 end
 
-CollegeRoleListModel.instance = CollegeRoleListModel.New()
-
 return CollegeRoleListModel

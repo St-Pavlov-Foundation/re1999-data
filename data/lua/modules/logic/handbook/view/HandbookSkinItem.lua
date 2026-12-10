@@ -123,7 +123,10 @@ function HandbookSkinItem:refreshItem(skinId)
 	else
 		gohelper.setActive(self._goUniqueSkinsImage, false)
 		gohelper.setActive(self._goUniqueImageicon2, false)
-		self._roleImage:LoadImage(ResUrl.getHeadIconImg(skinId), self._onLoadRoleImageDone, self)
+
+		if not HandbookEnum.ReplaceSkinBg[skinId] then
+			self._roleImage:LoadImage(ResUrl.getHeadIconImg(skinId), self._onLoadRoleImageDone, self)
+		end
 
 		self._width = self._roleImage.transform.parent.sizeDelta.x
 		self._needRefreshUnlockVx = true

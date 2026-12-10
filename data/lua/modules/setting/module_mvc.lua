@@ -1,6 +1,20 @@
 ﻿-- chunkname: @modules/setting/module_mvc.lua
 
 local module_mvc = {
+	Activity255 = {
+		model = {
+			"V4a2_LibrarySeaModel"
+		},
+		controller = {
+			"V4a2_LibraryController"
+		},
+		rpc = {
+			"V4a2_LibraryRpc"
+		},
+		config = {
+			"V4a2_LibraryConfig"
+		}
+	},
 	V3a7_SkinGift = {
 		config = {
 			"V3a7_SkinGiftConfig"
@@ -162,6 +176,11 @@ local module_mvc = {
 		},
 		config = {
 			"SonnetInterchapterConfig"
+		}
+	},
+	OrangeWhite = {
+		controller = {
+			"OrangeWhiteController"
 		}
 	},
 	CurrencyExchange = {
@@ -514,6 +533,18 @@ local module_mvc = {
 		},
 		config = {
 			"FightUISwitchConfig"
+		}
+	},
+	VertinUISwitch = {
+		model = {
+			"VertinUISwitchModel",
+			"VertinUISwitchListModel"
+		},
+		controller = {
+			"VertinUISwitchController"
+		},
+		config = {
+			"VertinUISwitchConfig"
 		}
 	},
 	Activity191 = {
@@ -4191,6 +4222,91 @@ local module_mvc = {
 		},
 		controller = {
 			"V4a1_LibraryController"
+		}
+	},
+	QGameplay = {
+		controller = {
+			"QGameplayController"
+		}
+	},
+	Tac = {
+		model = {
+			"TacModel",
+			"TacOuterModel",
+			"TacOuterTaskModel",
+			"TacOuterTechModel",
+			"TacOuterRankModel"
+		},
+		config = {
+			"TacPveConfig",
+			"TacOuterConfig"
+		},
+		controller = {
+			"TacController",
+			"TacGMController"
+		},
+		rpc = {
+			"Activity249Rpc",
+			"TeamAutoChessRpc"
+		}
+	},
+	TacBattle = {
+		config = {
+			"TacBattleConfig"
+		}
+	},
+	NuoGeQingZhi = {
+		model = {
+			"NgqzModel"
+		},
+		config = {
+			"NgqzConfig"
+		},
+		controller = {
+			"NgqzController"
+		}
+	},
+	Aisling = {
+		model = {
+			"AislingModel"
+		},
+		config = {
+			"AislingConfig"
+		},
+		controller = {
+			"AislingController"
+		}
+	},
+	VertinSkin = {
+		model = {
+			"V4a2_VertinSkinModel"
+		},
+		config = {
+			"V4a2_VertinSkinConfig"
+		},
+		controller = {
+			"V4a2_VertinSkinController"
+		}
+	},
+	Act251 = {
+		model = {
+			"Act251Model"
+		},
+		config = {
+			"Act251Config"
+		}
+	},
+	DLC = {
+		config = {
+			"DLCConfig"
+		},
+		controller = {
+			"DLCController"
+		}
+	},
+	ReserveSchedule = {
+		controller = {
+			"ReserveScheduleController"
 		}
 	}
 }

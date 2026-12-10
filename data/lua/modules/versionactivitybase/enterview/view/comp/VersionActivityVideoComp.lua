@@ -63,6 +63,18 @@ function VersionActivityVideoComp:play(videoPath, isLoop)
 	self:_playByPath(videoPath, isLoop)
 end
 
+function VersionActivityVideoComp:pause()
+	if self._videoPlayer then
+		self._videoPlayer:pause()
+	end
+end
+
+function VersionActivityVideoComp:continue()
+	if self._videoPlayer then
+		self._videoPlayer:continue()
+	end
+end
+
 function VersionActivityVideoComp:resetStart()
 	self:_playByPath(self._curPlayVideoPath, self._curLoop, true)
 end

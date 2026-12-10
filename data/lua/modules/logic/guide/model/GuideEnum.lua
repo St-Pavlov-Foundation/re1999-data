@@ -64,6 +64,7 @@ GuideEnum.EventTrigger = {
 	MusicFreeView = 1,
 	FightItemPlayerSkillGroup = 3,
 	Act178FoodNotEnough = 2,
+	AislingGuideStart = 6,
 	PlayerViewAssist = 4
 }
 

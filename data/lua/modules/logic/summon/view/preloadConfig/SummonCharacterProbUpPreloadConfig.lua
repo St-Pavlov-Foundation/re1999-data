@@ -15,6 +15,24 @@ function SummonCharacterProbUpPreloadConfig.getCharacterItemCountByName(name)
 	return SummonCharacterProbUpPreloadConfig.characterItemCounts[name] or 1
 end
 
+SummonCharacterProbUpPreloadConfig.preloadLists.SummonCharacterProbUpVer425 = {
+	"singlebg/summon/heroversion_3_5/v3a5_lamona/v3a5_lamona_fullbg.png"
+}
+SummonCharacterProbUpPreloadConfig.preloadLists.SummonCharacterProbUpVer424 = {
+	"singlebg/summon/heroversion_3_9/v3a9_naxisuosi/v3a9_naxisuosi_role.png",
+	"singlebg/summon/heroversion_3_9/v3a9_naxisuosi/v3a9_naxisuosi_fullbg.png"
+}
+SummonCharacterProbUpPreloadConfig.preloadLists.SummonCharacterProbUpVer423 = {
+	"singlebg/summon/heroversion_3_9/v3a9_heduonie/v3a9_heduonie_role.png",
+	"singlebg/summon/heroversion_3_9/v3a9_heduonie/v3a9_heduonie_fullbg.png"
+}
+SummonCharacterProbUpPreloadConfig.preloadLists.SummonCharacterProbUpVer421 = {
+	"singlebg/summon/heroversion_4_2/aisilin/v4a2_summon_aisilin_fulldec.png",
+	"singlebg/summon/heroversion_4_2/aisilin/v4a2_summon_aisilin_fullmask.png",
+	"singlebg/summon/heroversion_4_2/aisilin/v4a2_summon_aisilin_dec.png",
+	"singlebg/summon/heroversion_4_2/aisilin/v4a2_summon_aisilin_rolebg.png",
+	"singlebg/summon/heroversion_4_2/aisilin/v4a2_summon_aisilin_fullbg.png"
+}
 SummonCharacterProbUpPreloadConfig.preloadLists.SummonCharacterProbUpVer411 = {
 	"singlebg/summon/heroversion_4_1/v4a1_peishita/v4a1_peishita_light_2.png",
 	"singlebg/summon/heroversion_4_1/v4a1_peishita/v4a1_peishita_light_1.png",

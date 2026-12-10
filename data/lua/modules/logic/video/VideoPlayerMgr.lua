@@ -50,6 +50,8 @@ function VideoPlayerMgr:createGo(prefabUrl, parent, name)
 end
 
 function VideoPlayerMgr:_createGoByPrefab(prefabUrl, parent, name)
+	prefabUrl = getAssetCanonicalPath(prefabUrl)
+
 	local prefabAssetItem = self._resDict[prefabUrl]
 
 	if prefabAssetItem then

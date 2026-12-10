@@ -192,14 +192,6 @@ function CollegeMilestoneView:_getDataList()
 	return self._dataList
 end
 
-function CollegeMilestoneView:_getItemList()
-	if not self._itemList then
-		self:_refreshList()
-	end
-
-	return self._itemList
-end
-
 function CollegeMilestoneView:_getDataListCount()
 	return #self:_getDataList()
 end
@@ -364,16 +356,6 @@ function CollegeMilestoneView:_onSelectIndex(index, callback, callbackObj)
 	self._lastSelectedIndex = index
 
 	self:_animFocusIndex(index, callback, callbackObj)
-end
-
-function CollegeMilestoneView:_setActiveBlock(isActive)
-	gohelper.setActive(self._goblock, isActive)
-
-	if not isActive then
-		self:_setActiveOverviewTips(false)
-		self:_setActiveBalanceTips(false)
-		AudioMgr.instance:trigger(AudioEnum.UI.play_ui_common_click_20190316)
-	end
 end
 
 function CollegeMilestoneView:_calcLeftRightOffset()

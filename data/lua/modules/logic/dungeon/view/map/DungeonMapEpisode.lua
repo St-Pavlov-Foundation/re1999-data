@@ -515,6 +515,7 @@ function DungeonMapEpisode:onOpen()
 	self:addEventCb(DungeonController.instance, DungeonEvent.OnUnlockNewChapter, self._startUnlockNewChapter, self)
 	self:addEventCb(DungeonController.instance, DungeonEvent.OnSetEpisodeListVisible, self._setEpisodeListVisible, self)
 	self:addEventCb(DungeonController.instance, DungeonEvent.OnJumpEpisodeItemAndElement, self._OnJumpEpisodeItemAndElement, self)
+	self:addEventCb(DungeonController.instance, DungeonEvent.FocusMoveEpisodeItemPos, self._onFocusMoveEpisodeItemPos, self)
 	self:addEventCb(DungeonController.instance, DungeonEvent.OnChangeMap, self._OnChangeMap, self)
 	self:addEventCb(DungeonController.instance, DungeonMapElementEvent.OnNormalDungeonInitElements, self._initElements, self, LuaEventSystem.Low)
 	self:addEventCb(ViewMgr.instance, ViewEvent.OnOpenView, self._onOpenView, self)
@@ -597,6 +598,12 @@ function DungeonMapEpisode:_OnJumpEpisodeItemAndElement(episodeId, elementId)
 	TaskDispatcher.cancelTask(self._delayClickElement, self)
 	TaskDispatcher.runDelay(self._delayClickElement, self, 0.1)
 	self:_OnJumpChangeFocusEpisodeItem(episodeId)
+end
+
+function DungeonMapEpisode:_onFocusMoveEpisodeItemPos(episodeId)
+	if self._chapterLayout then
+		self._chapterLayout:setFocusEpisodeItemById(tonumber(episodeId), true)
+	end
 end
 
 function DungeonMapEpisode:_delayClickElement()

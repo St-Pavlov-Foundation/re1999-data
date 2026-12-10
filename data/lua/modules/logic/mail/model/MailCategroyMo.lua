@@ -3,6 +3,8 @@
 module("modules.logic.mail.model.MailCategroyMo", package.seeall)
 
 local MailCategroyMo = class("MailCategroyMo")
+local _xpcall = xpcall
+local __G__TRACKBACK__ = __G__TRACKBACK__
 
 function MailCategroyMo:ctor()
 	self.id = 0
@@ -27,6 +29,7 @@ function MailCategroyMo:ctor()
 	self.needShowToast = 0
 	self.specialTag = nil
 	self.isLock = nil
+	self.jumpParamObjDict = nil
 end
 
 function MailCategroyMo:init(info)
@@ -37,11 +40,43 @@ function MailCategroyMo:init(info)
 	self.addressee = info.addressee
 	self.copy = info.copy
 	self.jumpTitle = self:getTemplateJumpTitle()
-	self.jump = info.jump
+	self.jump, self.jumpParamObjDict = self:_decodeJumpParam(info.jump)
 	self.image = info.image
 	self.specialTag = info.specialTag
 	self.senderType = info.senderType
 	self.isLock = info.isLock
+end
+
+function MailCategroyMo:_decodeJumpParam(jumpStr)
+	if string.nilorempty(jumpStr) then
+		return nil, nil
+	end
+
+	local jump, jumpParamObjDict
+
+	if string.sub(jumpStr, 1, 9) == "jumpJson|" then
+		local jsonStr = string.match(jumpStr, "^jumpJson|(.+)$")
+
+		if not string.nilorempty(jsonStr) then
+			jumpParamObjDict = self:_cjsonDecode(jsonStr)
+		end
+
+		if jumpParamObjDict then
+			jump = jumpParamObjDict[MailEnum.JumpKey.JumpUrl]
+		end
+	else
+		jump = jumpStr
+	end
+
+	return jump, jumpParamObjDict
+end
+
+function MailCategroyMo:_cjsonDecode(jsonStr)
+	local isOk, result = _xpcall(cjson.decode, __G__TRACKBACK__, jsonStr)
+
+	if isOk then
+		return result
+	end
 end
 
 function MailCategroyMo:getItem(iteminfo, configInfo)
@@ -104,8 +139,29 @@ function MailCategroyMo:getMailType1(info)
 	self.expireTime = info.expireTime
 	self.senderType = info.senderType or 1
 	self.jumpTitle = not string.nilorempty(info.jumpTitle) and cjson.decode(info.jumpTitle) or nil
-	self.jump = not string.nilorempty(info.jump) and cjson.decode(info.jump) or nil
 	self.isLock = info.isLock
+	self.jumpParamObjDict = nil
+	self.jump = nil
+
+	if not string.nilorempty(info.jump) then
+		local jumpTempDict = self:_cjsonDecode(info.jump)
+
+		if jumpTempDict then
+			for lang, jumpStr in pairs(jumpTempDict) do
+				local jump, jumpObj = self:_decodeJumpParam(jumpStr)
+
+				if jump then
+					self.jump = self.jump or {}
+					self.jump[lang] = jump
+				end
+
+				if jumpObj then
+					self.jumpParamObjDict = self.jumpParamObjDict or {}
+					self.jumpParamObjDict[lang] = jumpObj
+				end
+			end
+		end
+	end
 end
 
 function MailCategroyMo:getLangTitle()
@@ -125,6 +181,21 @@ function MailCategroyMo:getJumpLink()
 	end
 
 	return self.jump
+end
+
+function MailCategroyMo:getJumpParamObjByKey(jumpKey)
+	if self.jumpParamObjDict then
+		if self.mailId == 0 then
+			local curLang = LangSettings.instance:getCurLangShortcut()
+			local langObjDict = self.jumpParamObjDict[curLang]
+
+			return langObjDict and langObjDict[jumpKey]
+		end
+
+		return self.jumpParamObjDict[jumpKey]
+	end
+
+	return nil
 end
 
 function MailCategroyMo:getSenderType()

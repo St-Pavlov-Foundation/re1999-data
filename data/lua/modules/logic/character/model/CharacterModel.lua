@@ -20,6 +20,7 @@ function CharacterModel:reInit()
 	self._heroList = nil
 	self._hideGainHeroView = false
 	self._twinssychubeEquipMos = nil
+	self._showHeroPlans = nil
 end
 
 function CharacterModel:getBtnTag(type)
@@ -1681,6 +1682,34 @@ function CharacterModel:getReplaceSkillRankBySkinId(skinId)
 	end
 
 	return self._heroReplaceSkillRankDict[skin] or 1
+end
+
+function CharacterModel:_initShowHeroPlanMo()
+	self._showHeroPlans = {}
+
+	for i = 1, CharacterSwitchEnum.MaxPlanCount do
+		local mo = CharacterShowPlanMO.New()
+
+		mo:initMo(i)
+
+		self._showHeroPlans[i] = mo
+	end
+end
+
+function CharacterModel:getShowHeroPlanMo(index)
+	if not self._showHeroPlans then
+		self:_initShowHeroPlanMo()
+	end
+
+	return self._showHeroPlans[index]
+end
+
+function CharacterModel:getShowHeroPlanMos()
+	if not self._showHeroPlans then
+		self:_initShowHeroPlanMo()
+	end
+
+	return self._showHeroPlans
 end
 
 CharacterModel.instance = CharacterModel.New()

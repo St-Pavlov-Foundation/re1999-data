@@ -224,6 +224,34 @@ function StoreSkinPreviewRightView:_editableInitView()
 	gohelper.setActive(self._goSkinTipContainer, false)
 	gohelper.setActive(self._goSkinStoreContainer, true)
 	gohelper.setActive(self._dragGo, true)
+	self:_addSelfEvents()
+end
+
+function StoreSkinPreviewRightView:_addSelfEvents()
+	self:addEventCb(PayController.instance, PayEvent.PayFinished, self._onPayFinished, self)
+	self:addEventCb(BackpackController.instance, BackpackEvent.UpdateItemList, self._onUpdateItemList, self)
+end
+
+function StoreSkinPreviewRightView:_removeSelfEvents()
+	self:removeEventCb(PayController.instance, PayEvent.PayFinished, self._onPayFinished, self)
+	self:removeEventCb(BackpackController.instance, BackpackEvent.UpdateItemList, self._onUpdateItemList, self)
+end
+
+function StoreSkinPreviewRightView:_onUpdateItemList()
+	local goodsMo = self:_goodsMo()
+	local skinId = self._skinCo and self._skinCo.id
+
+	self._goodsPriceInfo = StoreHelper.getSkinGoodsPriceInfo(goodsMo.config, skinId)
+
+	local hasDeductionItem = self._goodsPriceInfo.hasDeductionItem
+
+	if hasDeductionItem then
+		-- block empty
+	end
+
+	local bSelectRmb
+
+	self:_setIsChargeBuy(bSelectRmb)
 end
 
 function StoreSkinPreviewRightView:_createPayItemUserDataTb(go, bRmbBuy)
@@ -261,7 +289,6 @@ function StoreSkinPreviewRightView:onOpen()
 	self._allSkinList = StoreClothesGoodsItemListModel.instance:getList()
 
 	self:onUpdateParam()
-	PayController.instance:registerCallback(PayEvent.PayFinished, self._onPayFinished, self)
 end
 
 function StoreSkinPreviewRightView:_refreshView()
@@ -403,10 +430,10 @@ function StoreSkinPreviewRightView:onClose()
 	self._drag:RemoveDragListener()
 	self._costItem._btnpay:RemoveClickListener()
 	self._chargeItem._btnpay:RemoveClickListener()
-	PayController.instance:unregisterCallback(PayEvent.PayFinished, self._onPayFinished, self)
 end
 
 function StoreSkinPreviewRightView:onDestroyView()
+	self:_removeSelfEvents()
 	self._simageshowbg:UnLoadImage()
 	self._cardImage:UnLoadImage()
 end

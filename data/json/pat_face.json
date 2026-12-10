@@ -582,7 +582,7 @@
   },
   {
     "id": 30201,
-    "patFaceActivityId": 0,
+    "patFaceActivityId": 14222,
     "patFaceViewName": "",
     "patFaceStoryId": 0,
     "patFaceOrder": 50000
@@ -677,5 +677,12 @@
     "patFaceViewName": "",
     "patFaceStoryId": 0,
     "patFaceOrder": 40100
+  },
+  {
+    "id": 42001,
+    "patFaceActivityId": 14234,
+    "patFaceViewName": "V4a2_VertinSkinPanelView",
+    "patFaceStoryId": 0,
+    "patFaceOrder": 30000
   }
 ]

@@ -106,7 +106,12 @@ function NecrologistStoryView_PlayStory:playStory_time(storyConfig, isSkip)
 	local storyView = self:getStoryView()
 	local mo = NecrologistStoryModel.instance:getCurStoryMO()
 
-	mo:setTime(storyConfig.param)
+	if string.nilorempty(storyConfig.desc) then
+		mo:setTime(storyConfig.param)
+	else
+		mo:setTime(storyConfig.desc)
+	end
+
 	storyView:runNextStep(isSkip)
 end
 
@@ -169,6 +174,10 @@ end
 
 function NecrologistStoryView_PlayStory:playStory_v4a1Result(storyConfig, isSkip)
 	self:createStoryItemAsync(V4A1NecrologistStoryResultItem, storyConfig, isSkip)
+end
+
+function NecrologistStoryView_PlayStory:playStory_v4a2Connection(storyConfig, isSkip)
+	self:createStoryItemAsync(V4A2NecrologistStoryConnectionItem, storyConfig, isSkip)
 end
 
 return NecrologistStoryView_PlayStory

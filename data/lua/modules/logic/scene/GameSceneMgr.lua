@@ -48,6 +48,8 @@ function GameSceneMgr:_addScenes()
 	self:_addSceneObj(SceneType.RacingCar, V3a9RacingCarScene)
 	self:_addSceneObj(SceneType.ChatRoom, ChatRoomScene)
 	self:_addSceneObj(SceneType.Library, V4a1_LibraryScene)
+	self:_addSceneObj(SceneType.TacPve, TacPveScene)
+	self:_addSceneObj(SceneType.TacPvp, TacPvpScene)
 end
 
 function GameSceneMgr:_addSceneObj(sceneType, sceneDefine)
@@ -167,7 +169,7 @@ function GameSceneMgr:startScene(sceneType, sceneId, levelId, forceStarting, for
 	self:showLoading(sceneType)
 	self:closeScene(sceneType, sceneId, levelId)
 
-	if sceneType == SceneType.Main or sceneType == SceneType.Room or sceneType == SceneType.Explore or sceneType == SceneType.SurvivalShelter or sceneType == SceneType.SurvivalSummaryAct or sceneType == SceneType.SurvivalCollectionRoom or sceneType == SceneType.Survival or sceneType == SceneType.PartyGameLobby or sceneType == SceneType.Cachot then
+	if sceneType == SceneType.Main or sceneType == SceneType.Room or sceneType == SceneType.Explore or sceneType == SceneType.SurvivalShelter or sceneType == SceneType.SurvivalSummaryAct or sceneType == SceneType.SurvivalCollectionRoom or sceneType == SceneType.Survival or sceneType == SceneType.PartyGameLobby or sceneType == SceneType.TacPve or sceneType == SceneType.TacPvp or sceneType == SceneType.Cachot then
 		TaskDispatcher.runDelay(self._onDelayStartScene, self, 1.467)
 	else
 		self._isStarting = true

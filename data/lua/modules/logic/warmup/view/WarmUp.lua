@@ -1085,9 +1085,9 @@ function WarmUp:_getVisibleTextHeight(tmpcmp)
 
 	local visibleCount = tmpcmp.maxVisibleCharacters
 	local charCount = textInfo.characterCount
-	local endIndex = math.min(visibleCount, charCount - 1)
+	local endIndex = math.min(visibleCount, charCount) - 1
 
-	if endIndex <= 0 then
+	if endIndex < 0 then
 		return 0
 	end
 
@@ -1097,14 +1097,14 @@ function WarmUp:_getVisibleTextHeight(tmpcmp)
 		return 0
 	end
 
-	local lineNum = lastChar.lineNumber + 1
+	local lineNum = lastChar.lineNumber
 	local lineInfo = textInfo.lineInfo[lineNum]
 
 	if not lineInfo then
 		return 0
 	end
 
-	local firstLine = textInfo.lineInfo[1]
+	local firstLine = textInfo.lineInfo[0]
 	local topY = firstLine.ascender
 	local bottomY = lineInfo.descender
 

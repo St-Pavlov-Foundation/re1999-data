@@ -494,5 +494,37 @@
     "reward": "2#2#200|2#3#10000|2#5#10000",
     "unlockChapter": 0,
     "display": 1
+  },
+  {
+    "id": 63,
+    "chapterId": 115,
+    "rewardPointNum": 1475,
+    "reward": "2#2#50|2#3#3000",
+    "unlockChapter": 0,
+    "display": 0
+  },
+  {
+    "id": 64,
+    "chapterId": 115,
+    "rewardPointNum": 1500,
+    "reward": "2#2#100|2#5#3000",
+    "unlockChapter": 0,
+    "display": 0
+  },
+  {
+    "id": 65,
+    "chapterId": 115,
+    "rewardPointNum": 1525,
+    "reward": "2#2#100|2#5#3000",
+    "unlockChapter": 0,
+    "display": 0
+  },
+  {
+    "id": 66,
+    "chapterId": 115,
+    "rewardPointNum": 1550,
+    "reward": "2#2#200|2#3#10000|2#5#10000",
+    "unlockChapter": 0,
+    "display": 1
   }
 ]

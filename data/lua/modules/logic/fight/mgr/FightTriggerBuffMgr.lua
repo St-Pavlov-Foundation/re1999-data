@@ -126,6 +126,8 @@ function FightTriggerBuffMgr:playAnim(buffCo, targetEntity)
 	animationName = FightHelper.processEntityActionName(targetEntity, animationName)
 
 	if targetEntity.spine and targetEntity.spine:hasAnimation(animationName) then
+		self.entityIdPlayingAniNameDict[targetEntity.id] = animationName
+
 		targetEntity.spine:addAnimEventCallback(self.onAnimEvent, self, targetEntity.id)
 		targetEntity.spine:play(animationName, false, true, true)
 	end
@@ -148,6 +150,8 @@ function FightTriggerBuffMgr:onAnimEvent(actionName, eventName, eventArgs, entit
 				targetEntity:resetAnimState()
 			end
 		end
+
+		self.entityIdPlayingAniNameDict[entityUid] = nil
 	end
 end
 

@@ -64,6 +64,9 @@ function PostProcessingMgr:init(mainCameraGo, unitCameraGo, uiCameraGo)
 	self._fullViewCanBlur = {
 		[ViewName.DungeonMapView] = true
 	}
+	self._notChangeChildCanvasLayerDict = {
+		[ViewName.StoryFrontView] = true
+	}
 
 	self:initUIFourthLayer()
 end
@@ -398,7 +401,10 @@ function PostProcessingMgr:_refreshPopUpBlurIsBlur(viewName, isOpen, blurViewNam
 				end
 
 				gohelper.addChild(parentGO, oneViewGO)
-				self:_setChildCanvasLayer(oneViewGO, parentGO == popUpTopGO and UnityLayer.UITop or UnityLayer.UIThird, false)
+
+				if not self:_isNotChangeChildCanvasLayer(one) then
+					self:_setChildCanvasLayer(oneViewGO, parentGO == popUpTopGO and UnityLayer.UITop or UnityLayer.UIThird, false)
+				end
 
 				if parentGO == popUpTopGO then
 					lastViewGO = oneViewGO
@@ -438,6 +444,10 @@ function PostProcessingMgr:_isKeepTop(index, viewNameList, blurViewName)
 	return false
 end
 
+function PostProcessingMgr:_isNotChangeChildCanvasLayer(viewName)
+	return self._notChangeChildCanvasLayerDict[viewName]
+end
+
 function PostProcessingMgr:_refreshPopUpBlurNotBlur(viewName, isOpen)
 	local viewNameList = ViewMgr.instance:getOpenViewNameList()
 	local popUpBlurGO = gohelper.findChild(ViewMgr.instance:getUIRoot(), "POPUPBlur")
@@ -455,7 +465,10 @@ function PostProcessingMgr:_refreshPopUpBlurNotBlur(viewName, isOpen)
 
 			if oneViewParentTr == popUpTopGO.transform or oneViewParentTr == popUpBlurGO.transform then
 				gohelper.addChild(popUpTopGO, oneViewGO)
-				self:_setChildCanvasLayer(oneViewGO, UnityLayer.UITop, false)
+
+				if not self:_isNotChangeChildCanvasLayer(one) then
+					self:_setChildCanvasLayer(oneViewGO, UnityLayer.UITop, false)
+				end
 
 				lastViewGO = oneViewGO
 
@@ -744,6 +757,18 @@ end
 
 function PostProcessingMgr:getUnitPPVolumeWrap()
 	return self._unitPPVolume
+end
+
+function PostProcessingMgr:getUnitCamData()
+	return self._unitCamData
+end
+
+function PostProcessingMgr:getUICamData()
+	return self._uiCamData
+end
+
+function PostProcessingMgr:getMainCamData()
+	return self._mainCamData
 end
 
 function PostProcessingMgr:setPPRefresh(wrap, value)

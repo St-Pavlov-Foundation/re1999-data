@@ -30990,5 +30990,213 @@
   {
     "id": 504203,
     "type": "HasTypeIdBuffEqual"
+  },
+  {
+    "id": 96103,
+    "type": "HasExskill"
+  },
+  {
+    "id": 820000,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820201,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820202,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820203,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820204,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820205,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820206,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820207,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820208,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820209,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820210,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820211,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820212,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820213,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 820039,
+    "type": "MagicCircleFromSelf"
+  },
+  {
+    "id": 19039,
+    "type": "HasBuffId"
+  },
+  {
+    "id": 821000,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821005,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821021,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821100,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821101,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821102,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821103,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821104,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821105,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821106,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821201,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821202,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821203,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821204,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821205,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821206,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821207,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821208,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821209,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821210,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821211,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821212,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821213,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821301,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821302,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821303,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821304,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821305,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821306,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821307,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821401,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 821402,
+    "type": "DevicePowerCount"
+  },
+  {
+    "id": 61105,
+    "type": "PerBuffIdCount"
+  },
+  {
+    "id": 504212,
+    "type": "HasTypeIdBuffEqual"
+  },
+  {
+    "id": 42005,
+    "type": "HasTypeBuffMoreThan"
   }
 ]

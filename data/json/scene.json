@@ -4997,5 +4997,77 @@
     "levels": [
       41001
     ]
+  },
+  {
+    "id": 15403,
+    "name": "郊外森林",
+    "nameen": "Countryside Woods",
+    "levels": [
+      15403
+    ]
+  },
+  {
+    "id": 26302,
+    "name": "格拉斯哥·街道",
+    "nameen": "Street, Glasgow",
+    "levels": [
+      26302
+    ]
+  },
+  {
+    "id": 30802,
+    "name": "寻常的村落",
+    "nameen": "An Ordinary Village",
+    "levels": [
+      30802
+    ]
+  },
+  {
+    "id": 404,
+    "name": "废弃船厂·外部",
+    "nameen": "Outside the Factory",
+    "levels": [
+      40401
+    ]
+  },
+  {
+    "id": 405,
+    "name": "废弃船厂·房间",
+    "nameen": "Room, the Factory",
+    "levels": [
+      40501
+    ]
+  },
+  {
+    "id": 406,
+    "name": "白岸学会·走廊",
+    "nameen": "Hallway, Ashmere Society",
+    "levels": [
+      40601
+    ]
+  },
+  {
+    "id": 407,
+    "name": "仙境交界地",
+    "nameen": "Border of the Faerie",
+    "levels": [
+      40701
+    ]
+  },
+  {
+    "id": 408,
+    "name": "白岸学会·广场",
+    "nameen": "Quadrangle, Ashmere Society",
+    "levels": [
+      40801
+    ]
+  },
+  {
+    "id": 409,
+    "name": "静谧育幼院",
+    "nameen": "Creche",
+    "levels": [
+      40901
+    ]
   }
 ]

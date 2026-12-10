@@ -693,5 +693,25 @@
     "skinId": 316002,
     "animName": "interact",
     "shadow": 1
+  },
+  {
+    "skinId": 316101,
+    "animName": "interact",
+    "shadow": 1
+  },
+  {
+    "skinId": 316102,
+    "animName": "interact",
+    "shadow": 1
+  },
+  {
+    "skinId": 316201,
+    "animName": "interact",
+    "shadow": 1
+  },
+  {
+    "skinId": 316202,
+    "animName": "interact",
+    "shadow": 1
   }
 ]

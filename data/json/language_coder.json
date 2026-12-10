@@ -2869,7 +2869,7 @@
   },
   {
     "id": "herogroup_common_name",
-    "lang": "成员队列%s"
+    "lang": "队列%s"
   },
   {
     "id": "versionactivity1_3_buff_tip1",
@@ -10582,5 +10582,409 @@
   {
     "id": "handbookskin_thesevenvirtues_charity",
     "lang": "慈爱"
+  },
+  {
+    "id": "college_toast_order_reward",
+    "lang": "通过订单获取了资源"
+  },
+  {
+    "id": "college_toast_order_buff",
+    "lang": "通过订单获取了增益效果"
+  },
+  {
+    "id": "college_ordercharactercount",
+    "lang": "派遣角色数量。（▩1%s/▩2%s）"
+  },
+  {
+    "id": "college_ordercharacterlevel",
+    "lang": "派遣角色▩2%s最高等级▩3%s。（▩1%s/▩2%s）"
+  },
+  {
+    "id": "college_ordercharacterrarity",
+    "lang": "派遣角色▩2%s最高品质▩3%s。（▩1%s/▩2%s）"
+  },
+  {
+    "id": "college_orderentrytags",
+    "lang": "派遣角色词条包含tag▩2%s个。（▩1%s/▩2%s）"
+  },
+  {
+    "id": "college_order_expiredround",
+    "lang": "▩1%s回合过期"
+  },
+  {
+    "id": "college_order_costround",
+    "lang": "消耗▩1%s回合"
+  },
+  {
+    "id": "college_order_finishround",
+    "lang": "▩1%s回合完成"
+  },
+  {
+    "id": "college_color_1",
+    "lang": "基础激励"
+  },
+  {
+    "id": "college_color_2",
+    "lang": "强化激励"
+  },
+  {
+    "id": "college_color_3",
+    "lang": "专业激励"
+  },
+  {
+    "id": "college_color_4",
+    "lang": "璀璨激励"
+  },
+  {
+    "id": "tac_difficult_1",
+    "lang": "试用"
+  },
+  {
+    "id": "tac_difficult_2",
+    "lang": "简单"
+  },
+  {
+    "id": "tac_difficult_3",
+    "lang": "普通"
+  },
+  {
+    "id": "tac_difficult_4",
+    "lang": "困难"
+  },
+  {
+    "id": "tac_difficult_unlockTip",
+    "lang": "通关▩1%s后解锁"
+  },
+  {
+    "id": "tac_actor_lockName",
+    "lang": "？？？"
+  },
+  {
+    "id": "tac_actor_lockAttr",
+    "lang": "？"
+  },
+  {
+    "id": "tac_unlock_level",
+    "lang": "远征历程达到▩1%s级解锁"
+  },
+  {
+    "id": "tac_unlock_difficulty",
+    "lang": "▩1%s解锁"
+  },
+  {
+    "id": "tac_record_name",
+    "lang": "阵容▩1%s"
+  },
+  {
+    "id": "tac_rank",
+    "lang": "前▩1%s%"
+  },
+  {
+    "id": "tac_rank_notInRank",
+    "lang": "未上榜"
+  },
+  {
+    "id": "tac_pveresult_win",
+    "lang": "当前胜场记录为▩1%s！"
+  },
+  {
+    "id": "tac_pveresult_lose",
+    "lang": "挑战▩1%s胜场失败"
+  },
+  {
+    "id": "tac_pveresult_maxWinRecord",
+    "lang": "本阵容最高纪录：▩1%s"
+  },
+  {
+    "id": "tac_begin_page1",
+    "lang": "选择星域"
+  },
+  {
+    "id": "tac_begin_page2",
+    "lang": "选择远征经理"
+  },
+  {
+    "id": "tac_begin_page3",
+    "lang": "选择远征团员"
+  },
+  {
+    "id": "tac_levelitem_curlock",
+    "lang": "达到▩1%s/▩2%s解锁"
+  },
+  {
+    "id": "tac_levelitem_lock",
+    "lang": "尚未解锁"
+  },
+  {
+    "id": "TacPveBottomComp_2",
+    "lang": "免费<#F8A45F><size=60>▩1%s</color></size>次"
+  },
+  {
+    "id": "TacPveTechSelectView_3",
+    "lang": "剩余▩1%s次免费训练"
+  },
+  {
+    "id": "show_hero_plan_title",
+    "lang": "随机方案▩1%s"
+  },
+  {
+    "id": "vertin_classify_title",
+    "lang": "司辰仪表"
+  },
+  {
+    "id": "vertin_classify_1",
+    "lang": "司辰衣帽间"
+  },
+  {
+    "id": "tac_1",
+    "lang": "小小星辉不足"
+  },
+  {
+    "id": "tac_3",
+    "lang": "生命值不够"
+  },
+  {
+    "id": "TacPveBottomComp_1",
+    "lang": "MAX"
+  },
+  {
+    "id": "TacPveTechSelectView_1",
+    "lang": "LV.▩1%s"
+  },
+  {
+    "id": "TacPveTechSelectView_2",
+    "lang": "剩余刷新次数：▩1%s/▩2%s"
+  },
+  {
+    "id": "act191ballequipcount",
+    "lang": "已装配：（▩1%s/▩2%s）"
+  },
+  {
+    "id": "act191warehouse",
+    "lang": "我的仓库：▩1%s"
+  },
+  {
+    "id": "act191rewardlog_3",
+    "lang": "获得年轮切片 * ▩1%s"
+  },
+  {
+    "id": "act191rewardlog_1",
+    "lang": "获得偶人：▩1%s"
+  },
+  {
+    "id": "act191rewardlog_2",
+    "lang": "获得祝福"
+  },
+  {
+    "id": "act191rewardlog_4",
+    "lang": "获得偶人已满塑，转化为年轮切片 * ▩1%s"
+  },
+  {
+    "id": "act191rewardlog_5",
+    "lang": "获得祝福已拥有，转化为年轮切片 * ▩1%s"
+  },
+  {
+    "id": "act191wheelgetview_exchange1",
+    "lang": "获得重复偶人，已转化为年轮切片"
+  },
+  {
+    "id": "act191wheelgetview_exchange2",
+    "lang": "获得重复祝福，已转化为年轮切片"
+  },
+  {
+    "id": "v4a2_aisling_game_target_desc",
+    "lang": "收集梦的智识并离开迷宫<color=▩2%s>(▩3%s/▩4%s)</color>"
+  },
+  {
+    "id": "InterchapterTaskName_313",
+    "lang": "船喻"
+  },
+  {
+    "id": "InterchapterTaskName_314",
+    "lang": "橙与白"
+  },
+  {
+    "id": "act255_difficult_level_1",
+    "lang": "难度：简单"
+  },
+  {
+    "id": "act255_difficult_level_2",
+    "lang": "难度：中等"
+  },
+  {
+    "id": "act255_difficult_level_3",
+    "lang": "难度：困难"
+  },
+  {
+    "id": "act255_danger_tip_1",
+    "lang": "该向左侧掌舵了"
+  },
+  {
+    "id": "act255_danger_tip_2",
+    "lang": "该向右侧掌舵了"
+  },
+  {
+    "id": "act255_countdown",
+    "lang": "▩1%ss"
+  },
+  {
+    "id": "settings_dlc",
+    "lang": "下载中心"
+  },
+  {
+    "id": "dlc_floating_network_environment",
+    "lang": "<color=▩1%s>当前环境：▩2%s</color>"
+  },
+  {
+    "id": "v4a2_versionsummonfudaichoiceview_txt_title_1",
+    "lang": "确认选择后可进行征集"
+  },
+  {
+    "id": "v4a2_versionsummonfudaichoiceview_txt_title_2",
+    "lang": "确认选择后可进行征集"
+  },
+  {
+    "id": "handbookskin_thesevenvirtues_fortitude",
+    "lang": "坚毅"
+  },
+  {
+    "id": "v4a2_rolestoryitemtxt",
+    "lang": "阅览.exe"
+  },
+  {
+    "id": "v4a2_vertinskin_task_no_jump_desc",
+    "lang": "进行中"
+  },
+  {
+    "id": "v4a2_vertinskin_task_no_jump_desc_en",
+    "lang": "Doing"
+  },
+  {
+    "id": "v4a2_mailview_reservedchanged",
+    "lang": "更新预约"
+  },
+  {
+    "id": "dlc_status_waitingdownload",
+    "lang": "<color=#976A55>排队中·▩1%s/▩2%s</color>"
+  },
+  {
+    "id": "dlc_status_pause",
+    "lang": "<color=#84807A>暂停中·▩1%s/▩2%s</color>"
+  },
+  {
+    "id": "dlc_status_downloading",
+    "lang": "<color=#C25F30>▩1%s/▩2%s·▩3%s</color>"
+  },
+  {
+    "id": "dlc_status_notdownload",
+    "lang": "<color=#84807A>未下载·▩1%s/▩2%s</color>"
+  },
+  {
+    "id": "dlc_onehour",
+    "lang": "1小时"
+  },
+  {
+    "id": "dlc_cancel_and_delete",
+    "lang": "是否取消下载并删除已下载资源"
+  },
+  {
+    "id": "dlc_delete",
+    "lang": "是否删除资源？删除后进入该功能需要重新下载资源"
+  },
+  {
+    "id": "dlc_status_waitingdownload_2",
+    "lang": "<color=#976A55>排队中</color>"
+  },
+  {
+    "id": "dlc_status_pause_2",
+    "lang": "<color=#84807A>暂停中</color>"
+  },
+  {
+    "id": "checkdlctyperes_enter",
+    "lang": "资源未完全下载，可能会影响体验，是否下载完整资源\n资源大小:%.2f%s"
+  },
+  {
+    "id": "dlc_download_full",
+    "lang": "下载完整资源"
+  },
+  {
+    "id": "dlc_download_skip",
+    "lang": "继续进入"
+  },
+  {
+    "id": "dlc_checkRes",
+    "lang": "需要下载缺失资源\n资源大小:%.2f%s"
+  },
+  {
+    "id": "dlc_checkRes_2",
+    "lang": "是否下载缺失资源\n资源大小:%.2f%s"
+  },
+  {
+    "id": "dlc_addToDownloadQueue",
+    "lang": "是否将下载缺失资源任务加入队列\n资源大小:%.2f%s"
+  },
+  {
+    "id": "dlc_popupdownloadcheck",
+    "lang": "为了保证后面流程体验，需要下载后续资源，是否继续下载\n建议处于wifi状态进行，wifi状态下，下载会自动进行(当前▩1%s)"
+  },
+  {
+    "id": "dlc_popupdownloadcheck_later",
+    "lang": "稍后下载"
+  },
+  {
+    "id": "dlc_popupdownloadcheck_not_wifi",
+    "lang": "非wifi"
+  },
+  {
+    "id": "dlc_floating_network_environment_no",
+    "lang": "无网络"
+  },
+  {
+    "id": "dlc_settingview_delete_filesize_desc",
+    "lang": "预计删除大小·▩1%s"
+  },
+  {
+    "id": "dlc_settingview_download_allfile_desc",
+    "lang": "是否下载所有资源"
+  },
+  {
+    "id": "dlc_settingview_delete_allfile_desc",
+    "lang": "是否删除所选资源？"
+  },
+  {
+    "id": "dlc_settingview_spare_disk_space",
+    "lang": "剩余磁盘空间·▩1%s"
+  },
+  {
+    "id": "dlc_settingview_download_queue_desc",
+    "lang": "正在下载：▩1%s · ▩2%s · (▩3%s)项排队"
+  },
+  {
+    "id": "dlc_settingview_download_nothing_desc",
+    "lang": "无"
+  },
+  {
+    "id": "playercard_Act128Level2",
+    "lang": "鉴赏家等级：▩1%s"
+  },
+  {
+    "id": "v4a2_ngqz_resultview_tips",
+    "lang": "前往洞口"
+  },
+  {
+    "id": "tac_actor_skillname",
+    "lang": "▩1%s ▩2%s"
+  },
+  {
+    "id": "tac_actor_skilltype",
+    "lang": "[▩1%s]"
+  },
+  {
+    "id": "v4a2_request_frequence_limit",
+    "lang": "请求频率过高(▩1%s)"
+  },
+  {
+    "id": "v4a2_nationgal_gift_day_tip",
+    "lang": "第▩1%s天"
   }
 ]

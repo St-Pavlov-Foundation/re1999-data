@@ -61,7 +61,6 @@ function SP02_LinkGiftBaseView:_editableInitView()
 	self.animator = gohelper.findChildComponent(self.viewGO, "", gohelper.Type_Animator)
 end
 
-local maxRewardIndex = 4
 local itemType = {
 	Free = 1,
 	LinkGift = 3,
@@ -74,7 +73,7 @@ function SP02_LinkGiftBaseView:_initItemList()
 	self.totalRewardLineCompList = self:getUserDataTb_()
 	self.totalRewardAnimatorList = self:getUserDataTb_()
 
-	for i = 1, maxRewardIndex do
+	for i = 1, SP02_LinkGiftEnum.MaxRewardIndex do
 		local rootGo = gohelper.findChild(self.viewGO, "Root/node" .. tostring(i))
 		local lineUIMesh = gohelper.findChildComponent(rootGo, "path/path_light", typeof(UIMesh))
 		local animator = gohelper.findChildComponent(rootGo, "", gohelper.Type_Animator)
@@ -154,6 +153,14 @@ function SP02_LinkGiftBaseView:clickRewardItem(tabIndex, rewardIndex, isBuy)
 	if rewardMo.type == itemType.Free then
 		if ActivityType101Model.instance:isType101RewardCouldGet(self._actId, rewardMo.signInDay) then
 			Activity101Rpc.instance:sendGet101BonusRequest(self._actId, rewardMo.signInDay)
+
+			local chargeGoodsId = self._chargeGoodsIdList[tabIndex]
+
+			if StoreCharageConditionalHelper.isHasCanFinishGoodsTask(chargeGoodsId) then
+				local chargeConfig = StoreConfig.instance:getChargeGoodsConfig(chargeGoodsId)
+
+				TaskRpc.instance:sendFinishTaskRequest(chargeConfig.taskid)
+			end
 
 			return
 		end
@@ -771,6 +778,7 @@ function SP02_LinkGiftBaseView:onClose()
 end
 
 function SP02_LinkGiftBaseView:onDestroyView()
+	PopupController.instance:setPause(SP02_LinkGiftEnum.PopPauseKey, false)
 	TaskDispatcher.cancelTask(self.refreshTime, self)
 
 	for _, singleItemList in ipairs(self.linkGiftRewardItemList) do

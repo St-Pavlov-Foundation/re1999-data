@@ -4,37 +4,63 @@ module("modules.logic.activity.helper.ActivityFinishHelper", package.seeall)
 
 local ActivityFinishHelper = _M
 
-function ActivityFinishHelper.CheckActivity13746Finish(actId)
-	if ActivityType101Model.instance:isType101RewardGet(actId, 1) then
-		local config = ActivityConfig.instance:getActivityCo(actId)
-		local packageId = tonumber(config.patFaceParam)
+local function _getPackageIdList(activityConfig)
+	local packageIdList = string.splitToNumber(activityConfig.patFaceParam, "#")
+
+	if not packageIdList or next(packageIdList) == nil then
+		packageIdList = string.splitToNumber(activityConfig.param, "#")
+	end
+
+	return packageIdList or {}
+end
+
+local function _isAllPackageSoldOut(packageIdList, missingGoodsAsUnfinished, checkGoodsTask)
+	for _, packageId in ipairs(packageIdList) do
 		local storeGoodsMo = StoreModel.instance:getGoodsMO(packageId)
 
-		if storeGoodsMo and storeGoodsMo:isSoldOut() then
-			return true
+		if not storeGoodsMo then
+			if missingGoodsAsUnfinished then
+				return false
+			end
+		else
+			if not storeGoodsMo:isSoldOut() then
+				return false
+			end
+
+			if checkGoodsTask then
+				local goodsConfig = StoreConfig.instance:getChargeGoodsConfig(packageId)
+
+				if goodsConfig and goodsConfig.taskid and goodsConfig.taskid ~= 0 and StoreCharageConditionalHelper.isHasCanFinishGoodsTask(packageId) then
+					return false
+				end
+			end
 		end
 	end
 
-	return false
+	return true
 end
 
-function ActivityFinishHelper.CheckActivity14038Finish(actId)
-	if ActivityType101Model.instance:isType101RewardGet(actId, 1) then
-		local config = ActivityConfig.instance:getActivityCo(actId)
-		local packageId = tonumber(config.patFaceParam)
-		local storeGoodsMo = StoreModel.instance:getGoodsMO(packageId)
-
-		if not storeGoodsMo or not storeGoodsMo:isSoldOut() then
-			return false
-		end
-
-		return true
+function ActivityFinishHelper.CheckRandomSkinGiftFinish(actId)
+	if not ActivityType101Model.instance:isType101RewardGet(actId, 1) then
+		return false
 	end
 
-	return false
+	local activityConfig = ActivityConfig.instance:getActivityCo(actId)
+
+	if not activityConfig then
+		return false
+	end
+
+	local packageIdList = _getPackageIdList(activityConfig)
+
+	if next(packageIdList) == nil then
+		return false
+	end
+
+	return _isAllPackageSoldOut(packageIdList, true, false)
 end
 
-function ActivityFinishHelper.CheckActivity138517Finish(actId)
+function ActivityFinishHelper.CheckLinkGiftFinish(actId)
 	local activityConfig = ActivityConfig.instance:getActivityCo(actId)
 
 	if not activityConfig then
@@ -45,30 +71,36 @@ function ActivityFinishHelper.CheckActivity138517Finish(actId)
 		return false
 	end
 
-	local linkGiftList = string.splitToNumber(activityConfig.patFaceParam, "#")
+	local packageIdList = _getPackageIdList(activityConfig)
 
-	if not linkGiftList or next(linkGiftList) == nil then
+	if next(packageIdList) == nil then
 		return true
 	end
 
-	for _, linkGiftId in ipairs(linkGiftList) do
-		local chargeGoodsMO = StoreModel.instance:getGoodsMO(linkGiftId)
-
-		if not chargeGoodsMO or not chargeGoodsMO:isSoldOut() then
-			return false
-		end
-
-		local config = StoreConfig.instance:getChargeGoodsConfig(linkGiftId)
-
-		if config.taskid and config.taskid ~= 0 and StoreCharageConditionalHelper.isHasCanFinishGoodsTask(linkGiftId) then
-			return false
-		end
-	end
-
-	return true
+	return _isAllPackageSoldOut(packageIdList, true, true)
 end
 
-function ActivityFinishHelper.CheckActivity130531Finish(actId)
+function ActivityFinishHelper.CheckType101PackageFinish(actId)
+	local activityConfig = ActivityConfig.instance:getActivityCo(actId)
+
+	if not activityConfig then
+		return true
+	end
+
+	if not ActivityType101Model.instance:hasReceiveAllReward(actId) then
+		return false
+	end
+
+	local packageIdList = _getPackageIdList(activityConfig)
+
+	if next(packageIdList) == nil then
+		return true
+	end
+
+	return _isAllPackageSoldOut(packageIdList, false, false)
+end
+
+function ActivityFinishHelper.CheckAct208BonusFinish(actId)
 	local bonusConfigList = Act208Config.instance:getBonusListById(actId)
 
 	if not bonusConfigList or next(bonusConfigList) == nil then
@@ -81,7 +113,7 @@ function ActivityFinishHelper.CheckActivity130531Finish(actId)
 		return true
 	end
 
-	for _, bonusConfig in pairs(bonusConfigList) do
+	for _, bonusConfig in ipairs(bonusConfigList) do
 		local bonusMo = infoMo.bonusDic[bonusConfig.id]
 
 		if bonusMo and bonusMo.status ~= Act208Enum.BonusState.HaveGet then
@@ -92,31 +124,77 @@ function ActivityFinishHelper.CheckActivity130531Finish(actId)
 	return true
 end
 
-function ActivityFinishHelper.CheckActivity13930Finish(actId)
-	local activityConfig = ActivityConfig.instance:getActivityCo(actId)
+ActivityFinishHelper.CheckFuncById = {
+	[ActivityEnum.Activity.V3a7_SkinGift] = ActivityFinishHelper.CheckRandomSkinGiftFinish,
+	[ActivityEnum.Activity.V4a0_SkinGift] = ActivityFinishHelper.CheckRandomSkinGiftFinish,
+	[ActivityEnum.Activity.SP02_LinkGift] = ActivityFinishHelper.CheckLinkGiftFinish,
+	[ActivityEnum.Activity.V2a9_Act208] = ActivityFinishHelper.CheckAct208BonusFinish,
+	[ActivityEnum.Activity.V3a9_BDuckLinkage] = ActivityFinishHelper.CheckType101PackageFinish
+}
+ActivityFinishHelper.CheckFuncByConstId = {
+	[ActivityEnum.ConstId.RandomSkinGift] = ActivityFinishHelper.CheckRandomSkinGiftFinish,
+	[ActivityEnum.ConstId.LinkGift] = ActivityFinishHelper.CheckLinkGiftFinish
+}
+ActivityFinishHelper.CheckFuncByTypeId = {}
 
-	if not activityConfig then
-		return true
+function ActivityFinishHelper.getCheckFunc(actId)
+	local checkFunc = ActivityFinishHelper.CheckFuncById[actId]
+
+	if checkFunc then
+		return checkFunc
 	end
 
-	if not ActivityType101Model.instance:hasReceiveAllReward(actId) then
-		return false
+	local activityConfig = ActivityConfig.instance:getActivityCo(actId, true)
+
+	if activityConfig then
+		checkFunc = ActivityFinishHelper.CheckFuncByTypeId[activityConfig.typeId]
+
+		if checkFunc then
+			return checkFunc
+		end
 	end
 
-	if string.nilorempty(activityConfig.param) then
-		return true
+	for constId, constCheckFunc in pairs(ActivityFinishHelper.CheckFuncByConstId) do
+		if ActivityConfig.instance:getConstAsNum(constId) == actId then
+			return constCheckFunc
+		end
 	end
 
-	local packageId = tonumber(activityConfig.param)
-	local storeGoodsMo = StoreModel.instance:getGoodsMO(packageId)
-
-	if storeGoodsMo and not storeGoodsMo:isSoldOut() then
-		return false
-	end
-
-	return true
+	return nil
 end
 
-ActivityFinishHelper.CheckActivity14043Finish = ActivityFinishHelper.CheckActivity138517Finish
+local _isSelfChecked = false
+
+function ActivityFinishHelper.checkSelfOnce()
+	if _isSelfChecked then
+		return
+	end
+
+	_isSelfChecked = true
+
+	if not isDebugBuild then
+		return
+	end
+
+	for actId, checkFunc in pairs(ActivityFinishHelper.CheckFuncById) do
+		if type(checkFunc) ~= "function" then
+			logWarn(string.format("ActivityFinishHelper 检测函数登记无效 actId:%s", actId))
+		end
+
+		if not ActivityConfig.instance:getActivityCo(actId, true) then
+			logWarn(string.format("ActivityFinishHelper 登记的活动在配置表不存在 actId:%s", actId))
+		end
+	end
+
+	for constId, checkFunc in pairs(ActivityFinishHelper.CheckFuncByConstId) do
+		if type(checkFunc) ~= "function" then
+			logWarn(string.format("ActivityFinishHelper 检测函数登记无效 constId:%s", constId))
+		end
+
+		if not ActivityConfig.instance:getConstAsNum(constId) then
+			logWarn(string.format("ActivityFinishHelper 复刻活动常量未配置，检测不会生效 constId:%s", constId))
+		end
+	end
+end
 
 return ActivityFinishHelper

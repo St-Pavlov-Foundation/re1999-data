@@ -22,6 +22,7 @@ function GMSubViewCommon:initViewContent()
 
 	GMSubViewBase.initViewContent(self)
 	self:addTitleSplitLine("日志上传")
+	self:addButton("L-1", "删除dlc文件", self._onClickDeleteDLC, self)
 	self:addButton("L-1", "上传此次运行日志文件", self._onClickUploadCurLog, self)
 	self:addButton("L-1", "上传上次运行日志文件", self._onClickUploadLastLog, self)
 	self:addButton("L-1", "输出加载资源", self._onClickResourceCollector, self)
@@ -512,6 +513,41 @@ function GMSubViewCommon:_onClickClearServerUrl()
 	PlayerPrefsHelper.deleteKey(PlayerPrefsKey.GMServerUrlOverrideType)
 	PlayerPrefsHelper.deleteKey(PlayerPrefsKey.GMServerUrlOverridePlatform)
 	ToastController.instance:showToastWithString("清空成功，重启生效")
+end
+
+function GMSubViewCommon:_onClickDeleteDLC()
+	local dlcTypeDict = {}
+	local configDict = DLCConfig.instance:getAllDLCType()
+
+	for _, co in pairs(configDict) do
+		if co and co.packName then
+			dlcTypeDict[co.packName] = true
+		end
+	end
+
+	local packSetNameList = HotUpdateOptionPackageMgr.instance:getPackageNameList()
+
+	for _, packSetName in ipairs(packSetNameList) do
+		dlcTypeDict[packSetName] = true
+	end
+
+	dlcTypeDict.opveract = true
+
+	local deleteCount = 0
+
+	for dlcType, _ in pairs(dlcTypeDict) do
+		DLCController.instance:deleteDLCTypeRes(dlcType)
+
+		deleteCount = deleteCount + 1
+	end
+
+	local langPackNameList = HotUpdateOptionPackageMgr.instance:getLangPackageNameList()
+
+	for _, langPackName in ipairs(langPackNameList) do
+		HotUpdateOptionPackageMgr.instance:delLocalPackSetName(langPackName)
+	end
+
+	logNormal(string.format("GMSubViewCommon:_onClickDeleteDLC 已删除分包数=%d, 语言分包数=%d", deleteCount, #langPackNameList))
 end
 
 return GMSubViewCommon

@@ -124,6 +124,7 @@ function SettingsGraphicsView:_onVideoModeValueChanged(index)
 		SettingsModel.instance:setVideoCompatible(true)
 		SettingsModel.instance:setUseUnityVideo(false)
 	elseif index == 2 then
+		SettingsModel.instance:setVideoCompatible(false)
 		SettingsModel.instance:setUseUnityVideo(true)
 	end
 

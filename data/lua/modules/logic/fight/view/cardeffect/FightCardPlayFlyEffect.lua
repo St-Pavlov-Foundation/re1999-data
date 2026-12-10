@@ -256,7 +256,9 @@ function FightCardPlayFlyEffect:_getPlayTargetPos()
 	posY = posY + recthelper.getAnchorY(content)
 	posY = posY - 21
 
-	if FightCardDataHelper.getCardSkin() == 672804 then
+	local cardSkin = FightCardDataHelper.getCardSkin()
+
+	if cardSkin == 672804 or cardSkin == 672803 then
 		posY = posY + 20.5
 	end
 

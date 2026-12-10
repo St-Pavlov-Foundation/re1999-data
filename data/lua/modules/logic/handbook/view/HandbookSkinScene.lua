@@ -40,7 +40,8 @@ HandbookSkinScene.SkinSuitId2SuitView = {
 	[20027] = ViewName.HandbookSkinSuitDetailView3_9_1,
 	[20028] = ViewName.HandbookSkinSuitDetailView4_0,
 	[24002] = ViewName.HandbookSkinSuitDetailView4_1,
-	[22005] = ViewName.HandbookSkinSuitDetailView4_1_1
+	[22005] = ViewName.HandbookSkinSuitDetailView4_1_1,
+	[20029] = ViewName.HandbookSkinSuitDetailView4_2
 }
 
 function HandbookSkinScene:onInitView()
@@ -920,6 +921,7 @@ function HandbookSkinScene:_getMinMaxFov()
 end
 
 function HandbookSkinScene:enterFestivalSkinScene()
+	AudioMgr.instance:trigger(HandbookEnum.Audio.play_ui_xianjing_4_2_skin_atlas)
 	self.viewContainer:dispatchEvent(HandbookEvent.OnClickFestivalSkinSuit)
 	self._sceneAnimatorPlayer:Play(UIAnimationName.Click, nil, nil)
 	HandbookController.instance:statSkinSuitDetail(self._suitId)
@@ -947,7 +949,6 @@ function HandbookSkinScene:openFestivalSkinView()
 		ViewMgr.instance:openView(viewName, viewParam)
 	end
 
-	AudioMgr.instance:trigger(AudioEnum.Handbook.play_ui_tujianskin_group_open)
 	HandbookController.instance:statSkinSuitDetail(self._suitId)
 end
 

@@ -42,6 +42,7 @@ PlayerDef_pb.PLAYERINFOSHOWACHIEVEMENTFIELD = protobuf.FieldDescriptor()
 PlayerDef_pb.PLAYERINFOBGFIELD = protobuf.FieldDescriptor()
 PlayerDef_pb.PLAYERINFOTOTALLOGINDAYSFIELD = protobuf.FieldDescriptor()
 PlayerDef_pb.PLAYERINFOTOWERLAYERMETREFIELD = protobuf.FieldDescriptor()
+PlayerDef_pb.PLAYERINFOVERTINSKINIDFIELD = protobuf.FieldDescriptor()
 PlayerDef_pb.PLAYERCARDINFO_MSG = protobuf.Descriptor()
 PlayerDef_pb.PLAYERCARDINFOSHOWSETTINGSFIELD = protobuf.FieldDescriptor()
 PlayerDef_pb.PLAYERCARDINFOPROGRESSSETTINGFIELD = protobuf.FieldDescriptor()
@@ -69,6 +70,7 @@ PlayerDef_pb.PLAYERCARDINFOHEROCOUNTFIELD = protobuf.FieldDescriptor()
 PlayerDef_pb.PLAYERCARDINFOTOWERLAYERMETREFIELD = protobuf.FieldDescriptor()
 PlayerDef_pb.PLAYERCARDINFOACT128LEVELFIELD = protobuf.FieldDescriptor()
 PlayerDef_pb.PLAYERCARDINFOBADGEIDSFIELD = protobuf.FieldDescriptor()
+PlayerDef_pb.PLAYERCARDINFOACT128LEVELSEASON2FIELD = protobuf.FieldDescriptor()
 PlayerDef_pb.PLAYERCLOTH_MSG = protobuf.Descriptor()
 PlayerDef_pb.PLAYERCLOTHCLOTHIDFIELD = protobuf.FieldDescriptor()
 PlayerDef_pb.PLAYERCLOTHLEVELFIELD = protobuf.FieldDescriptor()
@@ -382,6 +384,15 @@ PlayerDef_pb.PLAYERINFOTOWERLAYERMETREFIELD.has_default_value = false
 PlayerDef_pb.PLAYERINFOTOWERLAYERMETREFIELD.default_value = 0
 PlayerDef_pb.PLAYERINFOTOWERLAYERMETREFIELD.type = 5
 PlayerDef_pb.PLAYERINFOTOWERLAYERMETREFIELD.cpp_type = 1
+PlayerDef_pb.PLAYERINFOVERTINSKINIDFIELD.name = "vertinSkinId"
+PlayerDef_pb.PLAYERINFOVERTINSKINIDFIELD.full_name = ".PlayerInfo.vertinSkinId"
+PlayerDef_pb.PLAYERINFOVERTINSKINIDFIELD.number = 23
+PlayerDef_pb.PLAYERINFOVERTINSKINIDFIELD.index = 22
+PlayerDef_pb.PLAYERINFOVERTINSKINIDFIELD.label = 1
+PlayerDef_pb.PLAYERINFOVERTINSKINIDFIELD.has_default_value = false
+PlayerDef_pb.PLAYERINFOVERTINSKINIDFIELD.default_value = 0
+PlayerDef_pb.PLAYERINFOVERTINSKINIDFIELD.type = 5
+PlayerDef_pb.PLAYERINFOVERTINSKINIDFIELD.cpp_type = 1
 PlayerDef_pb.PLAYERINFO_MSG.name = "PlayerInfo"
 PlayerDef_pb.PLAYERINFO_MSG.full_name = ".PlayerInfo"
 PlayerDef_pb.PLAYERINFO_MSG.nested_types = {}
@@ -408,7 +419,8 @@ PlayerDef_pb.PLAYERINFO_MSG.fields = {
 	PlayerDef_pb.PLAYERINFOSHOWACHIEVEMENTFIELD,
 	PlayerDef_pb.PLAYERINFOBGFIELD,
 	PlayerDef_pb.PLAYERINFOTOTALLOGINDAYSFIELD,
-	PlayerDef_pb.PLAYERINFOTOWERLAYERMETREFIELD
+	PlayerDef_pb.PLAYERINFOTOWERLAYERMETREFIELD,
+	PlayerDef_pb.PLAYERINFOVERTINSKINIDFIELD
 }
 PlayerDef_pb.PLAYERINFO_MSG.is_extendable = false
 PlayerDef_pb.PLAYERINFO_MSG.extensions = {}
@@ -646,6 +658,15 @@ PlayerDef_pb.PLAYERCARDINFOBADGEIDSFIELD.has_default_value = false
 PlayerDef_pb.PLAYERCARDINFOBADGEIDSFIELD.default_value = {}
 PlayerDef_pb.PLAYERCARDINFOBADGEIDSFIELD.type = 5
 PlayerDef_pb.PLAYERCARDINFOBADGEIDSFIELD.cpp_type = 1
+PlayerDef_pb.PLAYERCARDINFOACT128LEVELSEASON2FIELD.name = "act128LevelSeason2"
+PlayerDef_pb.PLAYERCARDINFOACT128LEVELSEASON2FIELD.full_name = ".PlayerCardInfo.act128LevelSeason2"
+PlayerDef_pb.PLAYERCARDINFOACT128LEVELSEASON2FIELD.number = 27
+PlayerDef_pb.PLAYERCARDINFOACT128LEVELSEASON2FIELD.index = 26
+PlayerDef_pb.PLAYERCARDINFOACT128LEVELSEASON2FIELD.label = 1
+PlayerDef_pb.PLAYERCARDINFOACT128LEVELSEASON2FIELD.has_default_value = false
+PlayerDef_pb.PLAYERCARDINFOACT128LEVELSEASON2FIELD.default_value = 0
+PlayerDef_pb.PLAYERCARDINFOACT128LEVELSEASON2FIELD.type = 5
+PlayerDef_pb.PLAYERCARDINFOACT128LEVELSEASON2FIELD.cpp_type = 1
 PlayerDef_pb.PLAYERCARDINFO_MSG.name = "PlayerCardInfo"
 PlayerDef_pb.PLAYERCARDINFO_MSG.full_name = ".PlayerCardInfo"
 PlayerDef_pb.PLAYERCARDINFO_MSG.nested_types = {}
@@ -676,7 +697,8 @@ PlayerDef_pb.PLAYERCARDINFO_MSG.fields = {
 	PlayerDef_pb.PLAYERCARDINFOHEROCOUNTFIELD,
 	PlayerDef_pb.PLAYERCARDINFOTOWERLAYERMETREFIELD,
 	PlayerDef_pb.PLAYERCARDINFOACT128LEVELFIELD,
-	PlayerDef_pb.PLAYERCARDINFOBADGEIDSFIELD
+	PlayerDef_pb.PLAYERCARDINFOBADGEIDSFIELD,
+	PlayerDef_pb.PLAYERCARDINFOACT128LEVELSEASON2FIELD
 }
 PlayerDef_pb.PLAYERCARDINFO_MSG.is_extendable = false
 PlayerDef_pb.PLAYERCARDINFO_MSG.extensions = {}

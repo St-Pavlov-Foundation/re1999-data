@@ -160,6 +160,10 @@ function CollegeMsgHelper:process_CharacterChainUpdate()
 	CollegeController.instance:dispatchEvent(CollegeEvent.UpdateLastChainId)
 end
 
+function CollegeMsgHelper:process_OrderComplete()
+	ViewMgr.instance:openView(ViewName.CollegeOrderFinishView, self.msg.order)
+end
+
 function CollegeMsgHelper:process_CheckAndCompareScene()
 	if isDebugBuild then
 		local sceneMo = GameUtil.rpcInfoToMo(self.msg.scene, CollegeSceneMo)

@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "cost": 5,
+    "capacity": 4
+  },
+  {
+    "id": 2,
+    "cost": 7,
+    "capacity": 5
+  },
+  {
+    "id": 3,
+    "cost": 9,
+    "capacity": 6
+  },
+  {
+    "id": 4,
+    "cost": 12,
+    "capacity": 7
+  },
+  {
+    "id": 5,
+    "cost": 15,
+    "capacity": 8
+  },
+  {
+    "id": 6,
+    "cost": 18,
+    "capacity": 9
+  },
+  {
+    "id": 7,
+    "cost": 21,
+    "capacity": 10
+  },
+  {
+    "id": 8,
+    "cost": 24,
+    "capacity": 11
+  },
+  {
+    "id": 9,
+    "cost": 28,
+    "capacity": 12
+  },
+  {
+    "id": 10,
+    "cost": 32,
+    "capacity": 13
+  },
+  {
+    "id": 11,
+    "cost": 36,
+    "capacity": 14
+  },
+  {
+    "id": 12,
+    "cost": 0,
+    "capacity": 15
+  }
+]

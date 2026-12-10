@@ -84,7 +84,7 @@ function StoryFrontView:_btnpauseOnClick()
 end
 
 function StoryFrontView:_realPause()
-	UIBlockMgr.instance:endBlock("waitPause")
+	UIBlockMgr.instance:endAll()
 	AudioMgr.instance:trigger(AudioEnum.Story.pause_cg_bus)
 	StoryController.instance:dispatchEvent(StoryEvent.PvPause)
 	GameTimeMgr.instance:setTimeScale(GameTimeMgr.TimeScaleType.StoryPv, 0)
@@ -561,8 +561,20 @@ function StoryFrontView:_onPlayFullBlurIn(level, time)
 		0.6,
 		1
 	}
+	local capture = PostProcessingMgr.instance._capture
 
-	PostProcessingMgr.instance:setUIBlurActive(3)
+	if capture and not self._captureState then
+		self._captureState = {
+			enabled = capture.enabled,
+			blurFactor = capture.blurFactor,
+			blurIterations = capture.blurIterations,
+			desamplingRate = capture.desamplingRate,
+			reduteRate = capture.reduteRate,
+			keepToScreen = capture.keepToScreen
+		}
+	end
+
+	PostProcessingMgr.instance:setUIBlur(true, true)
 	PostProcessingMgr.instance:setFreezeVisble(true)
 	PostProcessingMgr.instance:setDesamplingRate(1)
 	self:_killBlurId()
@@ -591,6 +603,8 @@ function StoryFrontView:_onPlayFullBlurOut(time)
 	local blurWeight = capture and capture.blurWeight or 0
 
 	if blurWeight <= 0 then
+		self:_fadeBlurOutFinished()
+
 		return
 	end
 
@@ -608,10 +622,23 @@ function StoryFrontView:_fadeUpdate(value)
 end
 
 function StoryFrontView:_fadeBlurOutFinished()
-	PostProcessingMgr.instance:setUIBlurActive(0)
 	PostProcessingMgr.instance:setFreezeVisble(false)
 	self:_killBlurId()
 	self:_fadeUpdate(0)
+
+	local capture = PostProcessingMgr.instance._capture
+	local captureState = self._captureState
+
+	if capture and captureState then
+		capture.blurWeight = 0
+		capture.blurFactor = captureState.blurFactor
+		capture.blurIterations = captureState.blurIterations
+		capture.desamplingRate = captureState.desamplingRate
+		capture.reduteRate = captureState.reduteRate
+		capture.keepToScreen = captureState.keepToScreen
+		capture.enabled = captureState.enabled
+		self._captureState = nil
+	end
 end
 
 function StoryFrontView:_onPlayLineShow(lineCount, co)
@@ -1033,6 +1060,40 @@ function StoryFrontView:getFrontItem()
 	return self._frontItem
 end
 
+function StoryFrontView:setCrtfilterVisible(isVisible, graphicRaycastType)
+	if self._crtFilterVisible == isVisible then
+		return
+	end
+
+	self._crtFilterVisible = isVisible
+
+	local layer = isVisible and UnityLayer.UISecond or UnityLayer.UIThird
+
+	gohelper.setLayer(self._gobtns, layer, true)
+	gohelper.setLayer(self._goexit, layer, true)
+
+	if isVisible then
+		local canvas = gohelper.onceAddComponent(self._gobtns, typeof(UnityEngine.Canvas))
+
+		canvas.overrideSorting = true
+		canvas.sortingOrder = 2200
+
+		gohelper.onceAddComponent(self._gobtns, graphicRaycastType)
+
+		local canvasExit = gohelper.onceAddComponent(self._goexit, typeof(UnityEngine.Canvas))
+
+		canvasExit.overrideSorting = true
+		canvasExit.sortingOrder = 2200
+
+		gohelper.onceAddComponent(self._goexit, graphicRaycastType)
+	else
+		gohelper.removeComponent(self._gobtns, graphicRaycastType)
+		gohelper.removeComponent(self._gobtns, typeof(UnityEngine.Canvas))
+		gohelper.removeComponent(self._goexit, graphicRaycastType)
+		gohelper.removeComponent(self._goexit, typeof(UnityEngine.Canvas))
+	end
+end
+
 function StoryFrontView:onDestroyView()
 	StoryModel.instance:setStoryPvPause(false)
 	TaskDispatcher.cancelTask(self._realPause, self)
@@ -1051,6 +1112,9 @@ function StoryFrontView:onDestroyView()
 	TaskDispatcher.cancelTask(self._startStory, self)
 	TaskDispatcher.cancelTask(self._viewFadeIn, self)
 	self:_killBlurId()
+
+	self._captureState = nil
+
 	self:closeHideSkipTask()
 
 	if self._frontItem then

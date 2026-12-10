@@ -53,7 +53,14 @@ function CollegeStory_PlayChessBubble_Work:loadAllChess()
 			local role = MonoHelper.addNoUpdateLuaComOnceToGo(go, CollegeRoleItem)
 
 			role:setScaleX(v.chessPosition)
-			role:setActorId(v.actorId)
+
+			if v.actorId > 0 then
+				role:setActorId(v.actorId)
+			else
+				local path = CollegeConfig.instance:getBubbleActorPath(v.actorId)
+
+				role:setPath(path)
+			end
 
 			local ui = gohelper.cloneInPlace(self._gobubble)
 

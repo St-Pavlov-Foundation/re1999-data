@@ -62,5 +62,13 @@
     "magnification": 2,
     "limit": 20,
     "dailyLimit": 4
+  },
+  {
+    "activityId": 14218,
+    "type": 1,
+    "showtype": 1,
+    "magnification": 2,
+    "limit": 20,
+    "dailyLimit": 4
   }
 ]

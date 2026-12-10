@@ -13,21 +13,30 @@ function StoryPictureItem:_isSpImg()
 end
 
 function StoryPictureItem:init(go, name, picCo)
-	self.viewGO = go
-	self._picParentGo = gohelper.create2d(self.viewGO, name)
 	self._picName = name
-	self._picCo = picCo
 	self._picGo = nil
 	self._picImg = nil
 	self._picLoaded = false
 
-	if picCo.delayTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()] > 0 then
-		TaskDispatcher.runDelay(self._build, self, picCo.delayTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()])
+	StoryController.instance:registerCallback(StoryEvent.OnHeroShowed, self._checkFollowHero, self)
+	self:setPicData(go, picCo)
+end
+
+function StoryPictureItem:setPicData(go, picCo)
+	self.viewGO = go
+	self._picCo = picCo
+
+	if not self._picParentGo then
+		self._picParentGo = gohelper.create2d(self.viewGO, self._picName)
 	else
-		self:_build()
+		gohelper.addChild(self.viewGO, self._picParentGo)
 	end
 
-	StoryController.instance:registerCallback(StoryEvent.OnHeroShowed, self._checkFollowHero, self)
+	if picCo.delayTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()] > 0 then
+		TaskDispatcher.runDelay(self.playPicture, self, picCo.delayTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()])
+	else
+		self:playPicture()
+	end
 end
 
 function StoryPictureItem:_checkFollowHero()
@@ -38,7 +47,7 @@ function StoryPictureItem:_checkFollowHero()
 	StoryController.instance:dispatchEvent(StoryEvent.OnFollowPicture, self._picGoRoot, tonumber(self._picCo.picture))
 end
 
-function StoryPictureItem:_build()
+function StoryPictureItem:playPicture()
 	if not self._picParentGo then
 		return
 	end
@@ -55,29 +64,44 @@ function StoryPictureItem:_build()
 	end
 
 	TaskDispatcher.cancelTask(self._realDestroy, self)
-
-	if self._pictureLoader then
-		self._pictureLoader:dispose()
-
-		self._pictureLoader = nil
-	end
+	TaskDispatcher.cancelTask(self._followBg, self)
+	TaskDispatcher.cancelTask(self._playScale, self)
+	TaskDispatcher.cancelTask(self._playShake, self)
+	self:_killTweenId()
 
 	if self:_isSpImg() then
 		return
 	end
 
+	if not self._picGo then
+		if self._pictureLoader then
+			return
+		end
+
+		if self._picCo.picType == StoryEnum.PictureType.FullScreen then
+			local path = "ui/viewres/story/view/storyfullfocusitem.prefab"
+
+			self._pictureLoader = PrefabInstantiate.Create(self._picParentGo)
+
+			self._pictureLoader:startLoad(path, self._onFullFocusPictureLoaded, self)
+		else
+			local path = "ui/viewres/story/view/storynormalpicitem.prefab"
+
+			self._pictureLoader = PrefabInstantiate.Create(self._picParentGo)
+
+			self._pictureLoader:startLoad(path, self._onPicPrefabLoaded, self)
+		end
+
+		return
+	end
+
 	if self._picCo.picType == StoryEnum.PictureType.FullScreen then
-		local path = "ui/viewres/story/view/storyfullfocusitem.prefab"
-
-		self._pictureLoader = PrefabInstantiate.Create(self._picParentGo)
-
-		self._pictureLoader:startLoad(path, self._onFullFocusPictureLoaded, self)
+		self:_setFullPicture()
 	else
-		local path = "ui/viewres/story/view/storynormalpicitem.prefab"
+		self._picAni.enabled = false
 
-		self._pictureLoader = PrefabInstantiate.Create(self._picParentGo)
-
-		self._pictureLoader:startLoad(path, self._onPicPrefabLoaded, self)
+		self:_setNormalPicture()
+		self:playEffect(self._picCo)
 	end
 end
 
@@ -298,11 +322,6 @@ function StoryPictureItem:playEffectShake(config)
 		return
 	end
 
-	if config.picType == StoryEnum.PictureType.PicTxt then
-		transformhelper.setLocalPosXY(self._gotmptxt.transform, config.pos[1], config.pos[2])
-		transformhelper.setLocalPosXY(self._gosptxt.transform, config.pos[1], config.pos[2])
-	end
-
 	if config.effDelayTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()] < 0.1 then
 		self:_playShake()
 	else
@@ -360,11 +379,6 @@ function StoryPictureItem:_followBg()
 end
 
 function StoryPictureItem:playEffectScale(config)
-	if config.picType == StoryEnum.PictureType.PicTxt then
-		transformhelper.setLocalPosXY(self._gotmptxt.transform, config.pos[1], config.pos[2])
-		transformhelper.setLocalPosXY(self._gosptxt.transform, config.pos[1], config.pos[2])
-	end
-
 	if config.effDelayTimes[GameLanguageMgr.instance:getVoiceTypeStoryIndex()] < 0.1 then
 		self:_playScale()
 	else
@@ -451,31 +465,7 @@ function StoryPictureItem:_killTweenId()
 end
 
 function StoryPictureItem:reset(go, picCo)
-	if not self._picGo then
-		return
-	end
-
-	self.viewGO = go
-	self._picCo = picCo
-
-	TaskDispatcher.cancelTask(self._realDestroy, self)
-	TaskDispatcher.cancelTask(self._followBg, self)
-	TaskDispatcher.cancelTask(self._playScale, self)
-	TaskDispatcher.cancelTask(self._playShake, self)
-	self:_killTweenId()
-
-	if self:_isSpImg() then
-		return
-	end
-
-	if self._picCo.picType == StoryEnum.PictureType.FullScreen then
-		self:_setFullPicture()
-	else
-		self._picAni.enabled = false
-
-		self:_setNormalPicture()
-		self:playEffect(self._picCo)
-	end
+	self:setPicData(go, picCo)
 end
 
 function StoryPictureItem:isFloatType()
@@ -563,7 +553,7 @@ function StoryPictureItem:destroyPicture(picCo, isSkip, keepTime)
 		return
 	end
 
-	TaskDispatcher.cancelTask(self._build, self)
+	TaskDispatcher.cancelTask(self.playPicture, self)
 	TaskDispatcher.cancelTask(self._playShake, self)
 	TaskDispatcher.cancelTask(self._realDestroy, self)
 	TaskDispatcher.cancelTask(self._startDestroy, self)
@@ -605,7 +595,7 @@ end
 function StoryPictureItem:onDestroy()
 	UIBlockMgr.instance:endBlock("waitHero")
 	StoryController.instance:unregisterCallback(StoryEvent.OnHeroShowed, self._checkFollowHero, self)
-	TaskDispatcher.cancelTask(self._build, self)
+	TaskDispatcher.cancelTask(self.playPicture, self)
 	TaskDispatcher.cancelTask(self._checkDestroyItem, self)
 
 	if self._picDestroyCo and self._picDestroyCo.picType == StoryEnum.PictureType.FullScreen then
@@ -663,7 +653,7 @@ function StoryPictureItem:_realDestroy()
 	TaskDispatcher.cancelTask(self._realDestroy, self)
 	TaskDispatcher.cancelTask(self._checkDestroyItem, self)
 	TaskDispatcher.cancelTask(self._startDestroy, self)
-	TaskDispatcher.cancelTask(self._build, self)
+	TaskDispatcher.cancelTask(self.playPicture, self)
 	ZProj.TweenHelper.KillByObj(self._picGoRoot)
 	TaskDispatcher.cancelTask(self._shakeStop, self)
 

@@ -31,6 +31,7 @@ function HundredSummonCustomView:onInitView()
 	self._gotip2 = gohelper.findChild(self.viewGO, "#go_ui/current/tip2")
 	self._txttips2 = gohelper.findChildText(self.viewGO, "#go_ui/current/tip2/txt_tips2")
 	self._imageFill2 = gohelper.findChildImage(self.viewGO, "#go_ui/current/tip2/line2")
+	self._goline_liz = gohelper.findChild(self.viewGO, "#go_ui/current/tip2/line_liz")
 	self._gotips3 = gohelper.findChild(self.viewGO, "#go_ui/current/tip3")
 	self._txttips3 = gohelper.findChildText(self.viewGO, "#go_ui/current/tip3/txt_tips3")
 	self._txtdeadline = gohelper.findChildText(self.viewGO, "#go_ui/current/#txt_deadline")
@@ -52,6 +53,8 @@ function HundredSummonCustomView:onInitView()
 	self._gorighttop = gohelper.findChild(self.viewGO, "#go_ui/#go_righttop")
 	self._govxtxtlight = gohelper.findChild(self.viewGO, "#go_ui/current/tip3/txt_bg/txt_bg_light")
 	self._animRoot = self.viewGO:GetComponent(typeof(UnityEngine.Animator))
+
+	gohelper.setActive(self._goline_liz, false)
 
 	if self._editableInitView then
 		self:_editableInitView()
@@ -205,6 +208,14 @@ function HundredSummonCustomView:onOpen()
 	self:addAllEvents()
 	self:playEnterAnim()
 	self:refreshView()
+
+	local successPoolId = SummonMainModel.instance:getSummonSuccessPoolId()
+	local pool = SummonMainModel.instance:getCurPool()
+
+	if pool and successPoolId == pool.id then
+		TaskDispatcher.cancelTask(self.playLineLizAnim, self)
+		TaskDispatcher.runDelay(self.playLineLizAnim, self, 0.1)
+	end
 end
 
 function HundredSummonCustomView:openSelectView()
@@ -385,6 +396,7 @@ function HundredSummonCustomView:refreshCost10(costs)
 	local havefree10Count = SummonMainModel.instance:checkHaveFree10Count(curPoolId)
 	local isOver = SummonMainModel.instance:checkFree10CountOver(curPoolId)
 
+	TaskDispatcher.cancelTask(self._refresh10FreeCountTime, self)
 	gohelper.setActive(self._gocount, false)
 
 	local currency101Str = ""
@@ -403,11 +415,9 @@ function HundredSummonCustomView:refreshCost10(costs)
 			local remainTime = ServerTime.getToadyEndTimeStamp(true) - ServerTime.nowInLocal()
 			local nextDayTime = ServerTime.now() + remainTime + 1
 
-			if nextDayTime >= poolMO.offlineTime then
-				TaskDispatcher.cancelTask(self._refresh10FreeCountTime, self)
+			if not poolMO or nextDayTime >= poolMO.offlineTime then
 				gohelper.setActive(self._gotips3, false)
 			else
-				TaskDispatcher.cancelTask(self._refresh10FreeCountTime, self)
 				self:_refresh10FreeCountTime()
 				TaskDispatcher.runRepeat(self._refresh10FreeCountTime, self, 1)
 			end
@@ -427,6 +437,10 @@ function HundredSummonCustomView:_refresh10FreeCountTime()
 	self._txttips3.text = string.format(luaLang("summon_free_after_time"), tostring(time) .. tostring(timeFormat))
 end
 
+function HundredSummonCustomView:_onDailyRefresh()
+	self:refreshView()
+end
+
 function HundredSummonCustomView:playEnterAnim()
 	if SummonMainModel.instance:getFirstTimeSwitch() then
 		SummonMainModel.instance:setFirstTimeSwitch(false)
@@ -438,6 +452,25 @@ end
 
 function HundredSummonCustomView:playerEnterAnimFromScene()
 	self:playAnim(SummonEnum.SummonCharAnimationEnter, 0, 0)
+	self:playLineLizAnim()
+end
+
+HundredSummonCustomView.LineLizAnimTime = 1.2
+
+function HundredSummonCustomView:playLineLizAnim()
+	if not self._goline_liz then
+		return
+	end
+
+	TaskDispatcher.cancelTask(self.hideLineLiz, self)
+	gohelper.setActive(self._goline_liz, false)
+	gohelper.setActive(self._goline_liz, true)
+	SummonMainModel.instance:clearSummonSuccessPoolId()
+	TaskDispatcher.runDelay(self.hideLineLiz, self, HundredSummonCustomView.LineLizAnimTime)
+end
+
+function HundredSummonCustomView:hideLineLiz()
+	gohelper.setActive(self._goline_liz, false)
 end
 
 function HundredSummonCustomView:playAnim(name, layer, normalizedTime)
@@ -472,6 +505,7 @@ function HundredSummonCustomView:addAllEvents()
 	self:addEventCb(CurrencyController.instance, CurrencyEvent.CurrencyChange, self.onItemChanged, self)
 	self:addEventCb(SummonController.instance, SummonEvent.onSummonInfoGot, self.refreshView, self)
 	self:addEventCb(SummonController.instance, SummonEvent.onRemainTimeCountdown, self._refreshOpenTime, self)
+	self:addEventCb(TimeDispatcher.instance, TimeDispatcher.OnDailyRefresh, self._onDailyRefresh, self)
 end
 
 function HundredSummonCustomView:removeAllEvents()
@@ -482,14 +516,20 @@ function HundredSummonCustomView:removeAllEvents()
 	self:removeEventCb(CurrencyController.instance, CurrencyEvent.CurrencyChange, self.onItemChanged, self)
 	self:removeEventCb(SummonController.instance, SummonEvent.onSummonInfoGot, self.refreshView, self)
 	self:removeEventCb(SummonController.instance, SummonEvent.onRemainTimeCountdown, self._refreshOpenTime, self)
+	self:removeEventCb(TimeDispatcher.instance, TimeDispatcher.OnDailyRefresh, self._onDailyRefresh, self)
 end
 
 function HundredSummonCustomView:onClose()
 	self:removeAllEvents()
+	TaskDispatcher.cancelTask(self.playLineLizAnim, self)
+	TaskDispatcher.cancelTask(self.hideLineLiz, self)
+	gohelper.setActive(self._goline_liz, false)
 end
 
 function HundredSummonCustomView:onDestroyView()
 	TaskDispatcher.cancelTask(self._refresh10FreeCountTime, self)
+	TaskDispatcher.cancelTask(self.playLineLizAnim, self)
+	TaskDispatcher.cancelTask(self.hideLineLiz, self)
 
 	if self._characteritem then
 		self._characteritem.btndetail:RemoveClickListener()

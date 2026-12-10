@@ -21,6 +21,8 @@ end
 
 function SummonConfig:onInit()
 	self._itemId2CountDict = nil
+	self._validPoolListCache = nil
+	self._freeTagStyleDic = nil
 end
 
 function SummonConfig:onConfigLoaded(configName, configTable)
@@ -69,6 +71,93 @@ function SummonConfig:getSummonPool(id)
 	return lua_summon_pool.configDict[id]
 end
 
+function SummonConfig:_getAllLuckyBagIds(poolId)
+	if not self._pool2allLuckyBagMap then
+		self._pool2allLuckyBagMap = {}
+	end
+
+	local result = self._pool2allLuckyBagMap[poolId]
+
+	if not result then
+		result = {}
+
+		local poolRareDict = self:getSummon(poolId)
+
+		if poolRareDict then
+			for _, summonCfg in pairs(poolRareDict) do
+				if not string.nilorempty(summonCfg.luckyBagId) then
+					tabletool.addValues(result, string.splitToNumber(summonCfg.luckyBagId, "#"))
+				end
+			end
+		end
+
+		self._pool2allLuckyBagMap[poolId] = result
+	end
+
+	return result
+end
+
+function SummonConfig:getLuckyBagGroupMap(poolId)
+	if not self._pool2luckyBagGroupMap then
+		self._pool2luckyBagGroupMap = {}
+	end
+
+	local result = self._pool2luckyBagGroupMap[poolId]
+
+	if not result then
+		result = {}
+
+		for _, luckyBagId in ipairs(self:_getAllLuckyBagIds(poolId)) do
+			local co = self:getLuckyBag(poolId, luckyBagId)
+			local groupId = co and tonumber(co.groupId) or 1
+
+			if not groupId or groupId <= 0 then
+				groupId = 1
+			end
+
+			if not result[groupId] then
+				result[groupId] = {}
+			end
+
+			table.insert(result[groupId], luckyBagId)
+		end
+
+		self._pool2luckyBagGroupMap[poolId] = result
+	end
+
+	return result
+end
+
+function SummonConfig:getLuckyBagGroupIds(poolId)
+	local groupMap = self:getLuckyBagGroupMap(poolId)
+	local groupIds = {}
+
+	for groupId in pairs(groupMap) do
+		table.insert(groupIds, groupId)
+	end
+
+	table.sort(groupIds)
+
+	if #groupIds == 0 then
+		table.insert(groupIds, 1)
+	end
+
+	return groupIds
+end
+
+function SummonConfig:getLuckyBagGroupIdByIndex(poolId, groupIndex)
+	local groupIds = self:getLuckyBagGroupIds(poolId)
+
+	return groupIds[groupIndex] or groupIds[1]
+end
+
+function SummonConfig:getLuckyBagIdsByGroupIndex(poolId, groupIndex)
+	local groupMap = self:getLuckyBagGroupMap(poolId)
+	local groupId = self:getLuckyBagGroupIdByIndex(poolId, groupIndex)
+
+	return groupMap[groupId] or {}
+end
+
 function SummonConfig:getSummonLuckyBag(poolId)
 	if not self._pool2luckyBagMap then
 		self._pool2luckyBagMap = {}
@@ -77,19 +166,38 @@ function SummonConfig:getSummonLuckyBag(poolId)
 	local result = self._pool2luckyBagMap[poolId]
 
 	if not result then
-		result = result or {}
+		result = self:getLuckyBagIdsByGroupIndex(poolId, 1)
+		self._pool2luckyBagMap[poolId] = result
+	end
 
-		local poolRareDict = SummonConfig.instance:getSummon(poolId)
+	return result
+end
 
-		if poolRareDict then
-			for rare, summonCfg in pairs(poolRareDict) do
-				if not string.nilorempty(summonCfg.luckyBagId) then
-					tabletool.addValues(result, string.splitToNumber(summonCfg.luckyBagId, "#"))
-				end
-			end
+function SummonConfig:sortLuckyBagIdsByOrder(poolId, luckyBagIds)
+	local sortItems = {}
+
+	for i, luckyBagId in ipairs(luckyBagIds) do
+		local co = self:getLuckyBag(poolId, luckyBagId)
+
+		sortItems[i] = {
+			id = luckyBagId,
+			order = co and tonumber(co.order) or 0,
+			index = i
+		}
+	end
+
+	table.sort(sortItems, function(a, b)
+		if a.order == b.order then
+			return a.index < b.index
 		end
 
-		self._pool2luckyBagMap[poolId] = result
+		return a.order < b.order
+	end)
+
+	local result = {}
+
+	for i, item in ipairs(sortItems) do
+		result[i] = item.id
 	end
 
 	return result
@@ -137,7 +245,69 @@ function SummonConfig:getLuckyBagHeroIds(poolId, luckyBagId)
 	return result
 end
 
+function SummonConfig:getLuckyBagChooseCount(poolId)
+	local co = self:getSummonPool(poolId)
+
+	if not co or string.nilorempty(co.param) then
+		return 0
+	end
+
+	local count = tonumber(co.param)
+
+	count = count or tonumber(string.split(co.param, "#")[1])
+
+	if not count or count <= 0 then
+		return 0
+	end
+
+	return count
+end
+
+function SummonConfig:getLuckyBagDisplayName(poolId, luckyBagId)
+	local co = self:getLuckyBag(poolId, luckyBagId)
+
+	if not co then
+		return ""
+	end
+
+	return co.name
+end
+
+function SummonConfig:getLuckyBagSampleName(poolId, luckyBagId)
+	local co = self:getLuckyBag(poolId, luckyBagId)
+
+	if not co then
+		return ""
+	end
+
+	if not string.nilorempty(co.sampleName) then
+		return co.sampleName
+	end
+
+	return co.name
+end
+
+function SummonConfig.poolNeedChooseLuckyBag(poolId)
+	if not SummonConfig.poolIsLuckyBag(poolId) then
+		return false
+	end
+
+	return SummonConfig.instance:getLuckyBagChooseCount(poolId) > 0
+end
+
+local function sortValidPool(a, b)
+	if a.priority == b.priority then
+		return a.id < b.id
+	end
+
+	return a.priority > b.priority
+end
+
 function SummonConfig:getValidPoolList()
+	if self._validPoolListCache then
+		return self._validPoolListCache
+	end
+
 	local list = self:getSummonPoolList()
 	local result = {}
 
@@ -147,15 +317,28 @@ function SummonConfig:getValidPoolList()
 		end
 	end
 
-	table.sort(result, function(a, b)
-		if a.priority == b.priority then
-			return a.id < b.id
-		end
+	table.sort(result, sortValidPool)
 
-		return a.priority > b.priority
-	end)
+	self._validPoolListCache = result
 
 	return result
+end
+
+function SummonConfig:getFreeTagStyleParams(poolId)
+	if not self._freeTagStyleDic then
+		self._freeTagStyleDic = {}
+	end
+
+	local params = self._freeTagStyleDic[poolId]
+
+	if not params then
+		local co = self:getSummonPool(poolId)
+
+		params = co and string.splitToNumber(co.freeTagStyle, "#") or {}
+		self._freeTagStyleDic[poolId] = params
+	end
+
+	return params
 end
 
 function SummonConfig.getSummonSSRTimes(co)

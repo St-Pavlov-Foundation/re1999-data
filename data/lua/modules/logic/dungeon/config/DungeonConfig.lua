@@ -44,6 +44,7 @@ function DungeonConfig:reqConfigNames()
 		"chapter_puzzle_changecolor",
 		"chapter_puzzle_changecolor_interact",
 		"chapter_puzzle_changecolor_color",
+		"chapter_jump_mapping",
 		"paper_trail"
 	}
 end
@@ -88,7 +89,22 @@ function DungeonConfig:onConfigLoaded(configName, configTable)
 		self._interactConfig = configTable
 	elseif configName == "chapter_puzzle_changecolor_color" then
 		self._colorConfig = configTable
+	elseif configName == "chapter_jump_mapping" then
+		self:_initChapterJumpMapping()
 	end
+end
+
+function DungeonConfig:_initChapterJumpMapping()
+	self._jumpMapping = {}
+
+	for i, v in ipairs(lua_chapter_jump_mapping.configList) do
+		self._jumpMapping[v.id] = v.jumpId
+		self._jumpMapping[v.jumpId] = v.id
+	end
+end
+
+function DungeonConfig:getJumpEpisode(episodeId)
+	return self._jumpMapping[episodeId]
 end
 
 function DungeonConfig:_initElement()

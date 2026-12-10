@@ -16,6 +16,8 @@ function LoaderComponent:ctor()
 end
 
 function LoaderComponent:getAssetItem(url)
+	url = getAssetCanonicalPath(url)
+
 	return self._assetDic[url]
 end
 
@@ -23,6 +25,8 @@ function LoaderComponent:loadAsset(url, call_back, handler, failedCallback, para
 	if self.component_dead then
 		return
 	end
+
+	url = getAssetCanonicalPath(url)
 
 	if self._failedDic[url] then
 		if failedCallback then
@@ -90,6 +94,8 @@ function LoaderComponent:_invokeUrlListCallback()
 		local failed = false
 
 		for index, url in ipairs(k) do
+			url = getAssetCanonicalPath(url)
+
 			if self._assetDic[url] then
 				count = count + 1
 			end

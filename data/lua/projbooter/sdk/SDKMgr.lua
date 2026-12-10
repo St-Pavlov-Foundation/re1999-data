@@ -47,6 +47,10 @@ function SDKMgr:ctor()
 		[self.csharpInst.updateAchievementCallBackType] = self._handleUpdateAchievementCalled
 	}
 
+	if VersionUtil.isVersionLargeEqual("4.2.0") then
+		self._callbackList[self.csharpInst.calendarCallBackType] = self._handleCalendarCalled
+	end
+
 	self.csharpInst:AddCallback(self._callback, self)
 
 	self._moduleSocialShareCallBack = nil
@@ -496,6 +500,44 @@ function SDKMgr:_handleUpdateAchievementCalled(code, msg)
 	return
 end
 
+function SDKMgr:addCalendarEvent(json)
+	if VersionUtil.isVersionLess("4.2.0") then
+		return
+	end
+
+	self.csharpInst:CallVoidFuncWithParams("addCalendarEvent", json)
+end
+
+function SDKMgr:queryCalendarEvent(json)
+	if VersionUtil.isVersionLess("4.2.0") then
+		return
+	end
+
+	self.csharpInst:CallVoidFuncWithParams("queryCalendarEvent", json)
+end
+
+function SDKMgr:updateCalendarEvent(json)
+	if VersionUtil.isVersionLess("4.2.0") then
+		return
+	end
+
+	self.csharpInst:CallVoidFuncWithParams("updateCalendarEvent", json)
+end
+
+function SDKMgr:cancelCalendarEvent(json)
+	if VersionUtil.isVersionLess("4.2.0") then
+		return
+	end
+
+	self.csharpInst:CallVoidFuncWithParams("cancelCalendarEvent", json)
+end
+
+function SDKMgr:_handleCalendarCalled(code, msg, data)
+	if ReserveScheduleController and ReserveScheduleController.instance then
+		ReserveScheduleController.instance:onCaulenderUpdateCalled(code, msg, data)
+	end
+end
+
 function SDKMgr:requestReadAndWritePermission()
 	self.csharpInst:RequestReadAndWritePermission()
 end
@@ -659,6 +701,10 @@ function SDKMgr:stopAllDownload()
 	print("stopAllDownload")
 
 	return self.csharpInst:StopAllDownload()
+end
+
+function SDKMgr:getAvailableInternalSize()
+	return self.csharpInst:GetAvailableInternalSize("c:\\")
 end
 
 SDKMgr.instance = SDKMgr.New()

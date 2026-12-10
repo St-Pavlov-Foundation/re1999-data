@@ -90,6 +90,7 @@ JumpEnum.JumpView = {
 	LaplaceChatRoom = 10013418,
 	AtomicDungeon = 232,
 	Turnback = 104,
+	VertinSwitchView = 4003,
 	Achievement = 30,
 	ActivityView = 100,
 	DungeonViewWithType = 5,

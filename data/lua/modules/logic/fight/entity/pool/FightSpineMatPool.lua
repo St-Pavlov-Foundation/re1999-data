@@ -18,10 +18,10 @@ function FightSpineMatPool.getMat(matName)
 		return table.remove(pool, #pool)
 	else
 		local path = ResUrl.getRoleSpineMat(matName)
-		local assetItem = FightHelper.getPreloadAssetItem(path)
+		local fightAssetItem = FightGameMgr.loaderMgr:getAsset(path)
 
-		if assetItem then
-			local mat = assetItem:GetResource()
+		if fightAssetItem then
+			local mat = fightAssetItem.assetItem:GetResource(path)
 
 			if mat then
 				return UnityEngine.Object.Instantiate(mat)

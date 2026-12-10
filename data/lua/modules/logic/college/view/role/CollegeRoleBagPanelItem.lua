@@ -27,6 +27,12 @@ function CollegeRoleBagPanelItem:_btnExitOnClick()
 end
 
 function CollegeRoleBagPanelItem:_onCharacterDismissConfirm()
+	if self._mo.inOrder then
+		GameFacade.showToast(ToastEnum.CollegeCharacterInOrder_Dismiss)
+
+		return
+	end
+
 	CollegeRpc.instance:sendCollegeCharacterDismiss(self._uid)
 end
 
@@ -54,6 +60,26 @@ function CollegeRoleBagPanelItem:refreshBtnVisible()
 	gohelper.setActive(self._goEnableUpgrade, self._isCanUpGrade)
 	gohelper.setActive(self._goDisableUpgrade, not self._isCanUpGrade)
 	self:refreshCostList()
+end
+
+function CollegeRoleBagPanelItem:refreshOtherUI()
+	CollegeRoleBagPanelItem.super.refreshOtherUI(self)
+
+	local isShowTips = self._locationMo or self._inOrder
+
+	if self._locationMo then
+		local locationName = self._locationMo.co.name
+
+		self._txtTips.text = GameUtil.getSubPlaceholderLuaLangOneParam(luaLang("college_roledispatch_tips"), locationName)
+	end
+
+	if self._inOrder then
+		local buildingMo = CollegeModel.instance:getBuildingMoByType(CollegeEnum.BuildingType.Market)
+
+		self._txtTips.text = GameUtil.getSubPlaceholderLuaLangOneParam(luaLang("college_roledispatch_tips"), buildingMo.co.name)
+	end
+
+	gohelper.setActive(self._goTips, isShowTips)
 end
 
 return CollegeRoleBagPanelItem

@@ -27,7 +27,7 @@ function Act191SwitchView:_onEscBtnClick()
 end
 
 function Act191SwitchView:_editableInitView()
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 	self.nodeItemList = {}
 
 	NavigateMgr.instance:addEscape(self.viewName, self._onEscBtnClick, self)

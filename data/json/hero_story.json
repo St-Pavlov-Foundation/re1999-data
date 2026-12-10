@@ -978,5 +978,33 @@
     "signature": "3113",
     "preStoryId": 0,
     "cgUnlockGameComplete": 0
+  },
+  {
+    "id": 36,
+    "chapterId": 0,
+    "unlock": "2#24#0",
+    "bonus": "",
+    "heroName": "命名日",
+    "photo": "311802",
+    "cgBg": "311801",
+    "order": 36,
+    "name": "无存之地",
+    "nameEn": "The Heavy Hollow",
+    "queryVersion": "4.2",
+    "episodeId": 0,
+    "main_pic": "rolestory_img_36",
+    "monster_pic": "",
+    "challengeBonus": "",
+    "activityId": 14226,
+    "activity_pic": "",
+    "cgUnlockEpisodeId": 0,
+    "cgUnlockStoryId": 311807,
+    "cgPos": "771.6#-18.4",
+    "cgScale": "1",
+    "mainviewName": "无存<size=28>之</size>地",
+    "permanentUnlock": "2#24#1",
+    "signature": "3118",
+    "preStoryId": 0,
+    "cgUnlockGameComplete": 0
   }
 ]

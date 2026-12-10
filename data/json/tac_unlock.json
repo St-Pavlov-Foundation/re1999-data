@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "type": 1,
+    "targetId": 20001,
+    "unlockLevel": 0,
+    "unlockDifficulty": 0,
+    "sort": 1
+  },
+  {
+    "id": 2,
+    "type": 1,
+    "targetId": 20002,
+    "unlockLevel": 0,
+    "unlockDifficulty": 0,
+    "sort": 2
+  },
+  {
+    "id": 3,
+    "type": 1,
+    "targetId": 20003,
+    "unlockLevel": 0,
+    "unlockDifficulty": 1001,
+    "sort": 3
+  },
+  {
+    "id": 4,
+    "type": 1,
+    "targetId": 20004,
+    "unlockLevel": 0,
+    "unlockDifficulty": 1001,
+    "sort": 4
+  },
+  {
+    "id": 5,
+    "type": 1,
+    "targetId": 20005,
+    "unlockLevel": 0,
+    "unlockDifficulty": 1003,
+    "sort": 5
+  },
+  {
+    "id": 6,
+    "type": 1,
+    "targetId": 20006,
+    "unlockLevel": 0,
+    "unlockDifficulty": 1003,
+    "sort": 6
+  },
+  {
+    "id": 7,
+    "type": 2,
+    "targetId": 10000,
+    "unlockLevel": 0,
+    "unlockDifficulty": 0,
+    "sort": 1
+  },
+  {
+    "id": 8,
+    "type": 2,
+    "targetId": 10001,
+    "unlockLevel": 0,
+    "unlockDifficulty": 0,
+    "sort": 2
+  },
+  {
+    "id": 9,
+    "type": 2,
+    "targetId": 10002,
+    "unlockLevel": 2,
+    "unlockDifficulty": 0,
+    "sort": 5
+  },
+  {
+    "id": 10,
+    "type": 2,
+    "targetId": 10003,
+    "unlockLevel": 0,
+    "unlockDifficulty": 0,
+    "sort": 3
+  },
+  {
+    "id": 11,
+    "type": 2,
+    "targetId": 10004,
+    "unlockLevel": 3,
+    "unlockDifficulty": 0,
+    "sort": 7
+  },
+  {
+    "id": 12,
+    "type": 2,
+    "targetId": 10005,
+    "unlockLevel": 0,
+    "unlockDifficulty": 0,
+    "sort": 4
+  },
+  {
+    "id": 13,
+    "type": 2,
+    "targetId": 10006,
+    "unlockLevel": 2,
+    "unlockDifficulty": 0,
+    "sort": 6
+  },
+  {
+    "id": 14,
+    "type": 2,
+    "targetId": 10007,
+    "unlockLevel": 3,
+    "unlockDifficulty": 0,
+    "sort": 8
+  }
+]

@@ -4,7 +4,47 @@ module("modules.logic.reddot.rpc.RedDotRpc", package.seeall)
 
 local RedDotRpc = class("RedDotRpc", BaseRpc)
 
+function RedDotRpc:onInit()
+	self._sendRedDotInfosIdDict = nil
+end
+
+function RedDotRpc:reInit()
+	self._sendRedDotInfosIdDict = nil
+
+	TaskDispatcher.cancelTask(self._onDelaySendGetRedDotInfos, self)
+end
+
+function RedDotRpc:_onDelaySendGetRedDotInfos()
+	if self._sendRedDotInfosIdDict then
+		local sendRedInfosIdDict = self._sendRedDotInfosIdDict
+
+		self._sendRedDotInfosIdDict = nil
+
+		local req = RedDotModule_pb.GetRedDotInfosRequest()
+
+		for id, v in pairs(sendRedInfosIdDict) do
+			table.insert(req.ids, id)
+		end
+
+		self:sendMsg(req)
+	end
+end
+
 function RedDotRpc:sendGetRedDotInfosRequest(ids, callback, callbackObj)
+	if not callback and ids and #ids > 0 then
+		if not self._sendRedDotInfosIdDict then
+			self._sendRedDotInfosIdDict = {}
+
+			TaskDispatcher.runDelay(self._onDelaySendGetRedDotInfos, self, 0.5)
+		end
+
+		for _, id in ipairs(ids) do
+			self._sendRedDotInfosIdDict[id] = true
+		end
+
+		return
+	end
+
 	local req = RedDotModule_pb.GetRedDotInfosRequest()
 
 	if ids then

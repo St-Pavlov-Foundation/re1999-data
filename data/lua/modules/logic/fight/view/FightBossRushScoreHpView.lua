@@ -6,6 +6,7 @@ local FightBossRushScoreHpView = class("FightBossRushScoreHpView", FightBaseView
 
 FightBossRushScoreHpView.OneBarScore = 100000
 FightBossRushScoreHpView.ScoreDuration = 0.5
+FightBossRushScoreHpView.HitDelayDuration = 0.25
 FightBossRushScoreHpView.BossHitEffPath = "Alpha/bossHp/uieff_bosshit"
 
 local Color = {
@@ -33,8 +34,6 @@ local Color = {
 local HpCountColorNormal = "#FFFFFF"
 
 function FightBossRushScoreHpView:onInitView()
-	self.vector3 = Vector3()
-
 	self:_initNodes()
 	self:_hideUnusedNodes()
 
@@ -372,8 +371,14 @@ function FightBossRushScoreHpView:_refreshScoreBar()
 		return
 	end
 
-	self:_playBossHitEffect()
-	self:_tweenScore(score)
+	local lastFillAmount = self.hp.fillAmount
+	local targetFill = self:_getFillAmountByScore(score)
+
+	if targetFill == lastFillAmount then
+		return
+	end
+
+	self:_playBossHitDamage(lastFillAmount, targetFill)
 end
 
 function FightBossRushScoreHpView:_updateScoreImmediately()
@@ -413,6 +418,8 @@ function FightBossRushScoreHpView:onHpTweenDone()
 end
 
 function FightBossRushScoreHpView:clearHpTween()
+	TaskDispatcher.cancelTask(self._delayTweenScore, self)
+
 	if self.hpTweenId then
 		ZProj.TweenHelper.KillById(self.hpTweenId)
 
@@ -421,25 +428,24 @@ function FightBossRushScoreHpView:clearHpTween()
 end
 
 function FightBossRushScoreHpView:_refreshBarVisual()
-	local fillAmount = self:_getFillAmount()
+	local fillAmount = self:_getFillAmountByScore(self.tweenHp)
 
 	self.hp.fillAmount = fillAmount
 
-	self:_updateBossHitEffect(fillAmount)
 	self:refreshHpCount()
 	self:refreshHpColor()
 end
 
-function FightBossRushScoreHpView:_getFillAmount()
+function FightBossRushScoreHpView:_getFillAmountByScore(score)
 	local oneMaxScore = self.oneMaxHp
 
 	if not oneMaxScore or oneMaxScore <= 0 then
 		return 0
 	end
 
-	local curScore = self.tweenHp % oneMaxScore
+	local curScore = score % oneMaxScore
 
-	if curScore == 0 and self.tweenHp > 0 then
+	if curScore == 0 and score > 0 then
 		curScore = oneMaxScore
 	end
 
@@ -497,65 +503,39 @@ function FightBossRushScoreHpView:_initBossHitEffect()
 		return
 	end
 
-	self._bossHitEffTran = self._bossHitEffGO.transform
-
-	if self.hp then
-		self._barFullWidth = recthelper.getWidth(self.hp.transform)
-	end
+	self._bossHitEffImg = gohelper.findChildImage(self.viewGO, FightBossRushScoreHpView.BossHitEffPath)
 
 	local highlightGO = gohelper.findChild(self._bossHitEffGO, "hightlight")
 
 	if highlightGO then
-		self._bossHitHighlightTran = highlightGO.transform
-		self._highlightFullWidth = recthelper.getWidth(self._bossHitHighlightTran)
-	end
-
-	local particleGO = gohelper.findChild(self._bossHitEffGO, "particle_dot")
-
-	if particleGO then
-		local ps = particleGO:GetComponent(typeof(UnityEngine.ParticleSystem))
-
-		if ps then
-			self._bossHitParticle = ps
-			self._particleFullScaleX = ps.shape.scale.x
-		end
+		self._bossHitHighlightImg = gohelper.findChildImage(self._bossHitEffGO, "hightlight")
 	end
 
 	gohelper.setActive(self._bossHitEffGO, false)
 end
 
-function FightBossRushScoreHpView:_playBossHitEffect()
-	if not self._bossHitEffGO then
-		return
-	end
-
-	gohelper.setActive(self._bossHitEffGO, false)
-	gohelper.setActive(self._bossHitEffGO, true)
-end
-
-function FightBossRushScoreHpView:_updateBossHitEffect(fillAmount)
-	local reduced = 1 - fillAmount
-
-	if self._bossHitHighlightTran and self._highlightFullWidth then
-		recthelper.setWidth(self._bossHitHighlightTran, self._highlightFullWidth * reduced)
-	end
-
-	if self._bossHitParticle and self._particleFullScaleX then
-		local shape = self._bossHitParticle.shape
-		local s = shape.scale
-
-		self.vector3:Set(self._particleFullScaleX * reduced, s.y, s.z)
-
-		shape.scale = self.vector3
-	end
-
-	if self._bossHitEffTran and self.hp then
-		if not self._barFullWidth or self._barFullWidth <= 0 then
-			self._barFullWidth = recthelper.getWidth(self.hp.transform)
+function FightBossRushScoreHpView:_playBossHitDamage(lastFillAmount, targetFill)
+	if self._bossHitEffGO then
+		if self._bossHitEffImg then
+			self._bossHitEffImg.fillAmount = lastFillAmount
 		end
 
-		recthelper.setAnchorX(self._bossHitEffTran, fillAmount * self._barFullWidth * 0.5)
+		if self._bossHitHighlightImg then
+			self._bossHitHighlightImg.fillAmount = 1 - targetFill
+		end
+
+		gohelper.setActive(self._bossHitEffGO, false)
+		gohelper.setActive(self._bossHitEffGO, true)
 	end
+
+	self._pendingScore = self:_getScore()
+
+	self:clearHpTween()
+	TaskDispatcher.runDelay(self._delayTweenScore, self, FightBossRushScoreHpView.HitDelayDuration)
+end
+
+function FightBossRushScoreHpView:_delayTweenScore()
+	self:_tweenScore(self._pendingScore or self:_getScore())
 end
 
 function FightBossRushScoreHpView:_cachePhaseScoreList()

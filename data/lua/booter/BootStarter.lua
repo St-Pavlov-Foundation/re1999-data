@@ -17,14 +17,7 @@ function __G__TRACKBACK__(msg)
 end
 
 function callWithCatch(func, ...)
-	local args = ...
-	local len = args ~= nil and select("#", ...) or 0
-
-	if len > 0 then
-		return _xpcall(func, __G__TRACKBACK__, select(1, ...))
-	else
-		return _xpcall(func, __G__TRACKBACK__)
-	end
+	return _xpcall(func, __G__TRACKBACK__, ...)
 end
 
 function setGlobal(key, value)

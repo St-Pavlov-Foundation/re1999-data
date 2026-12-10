@@ -27,5 +27,6 @@ PlayerCardEvent.ChangeSkin = 1020
 PlayerCardEvent.ModifyEquipBadge = 1021
 PlayerCardEvent.CutEquipType = 1022
 PlayerCardEvent.OnCancelShowEnterAnimSettingNewReddot = 1031
+PlayerCardEvent.OnPlaySwitchAni = 1032
 
 return PlayerCardEvent

@@ -54,7 +54,7 @@ function Act191HeroTipView:_buyReply(_, resultCode)
 end
 
 function Act191HeroTipView:_editableInitView()
-	self.actId = Activity191Model.instance:getCurActId()
+	self.actId = Activity191Model.instance:getActId()
 	self.characterInfo = MonoHelper.addNoUpdateLuaComOnceToGo(self._goRoot, Act191CharacterInfo)
 	self.fetterIconItemList = {}
 end

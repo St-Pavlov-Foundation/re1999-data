@@ -32,6 +32,7 @@ function V3a7_SkinGiftCheckView:_btntipOnClick()
 end
 
 function V3a7_SkinGiftCheckView:_editableInitView()
+	self._goscrollContent = gohelper.findChild(self.viewGO, "#scroll_hero/Viewport/Content")
 	self.skinItemGo = gohelper.findChild(self.viewGO, "storeskingoodsitem")
 
 	gohelper.setActive(self.skinItemGo, false)
@@ -46,6 +47,27 @@ end
 function V3a7_SkinGiftCheckView:onOpen()
 	self:checkParam()
 	self:refreshUI()
+
+	local moveToSkinRare = self.viewParam and self.viewParam.moveToSkinRare
+
+	if moveToSkinRare and moveToSkinRare == CharacterEnum.SkinRare.Advanced then
+		TaskDispatcher.runDelay(self._toAdvancedSkin, self, 0.0001)
+	end
+end
+
+function V3a7_SkinGiftCheckView:_toAdvancedSkin()
+	if self._isHaveUnique then
+		local scrollHeight = recthelper.getHeight(self._scrollhero.transform)
+		local contentHeight = recthelper.getHeight(self._goscrollContent.transform)
+
+		if scrollHeight < contentHeight then
+			local spacing = 30
+			local rareHeight = recthelper.getHeight(self._gorare.transform) + spacing
+			local normalizedPos = 1 - rareHeight / (contentHeight - scrollHeight)
+
+			self._scrollhero.verticalNormalizedPosition = math.max(normalizedPos, 0)
+		end
+	end
 end
 
 function V3a7_SkinGiftCheckView:checkParam()
@@ -107,6 +129,8 @@ function V3a7_SkinGiftCheckView:refreshSkinList()
 	local haveAdvancedSkin = next(advancedSkinList)
 	local haveUnique = next(uniqueSkinList)
 
+	self._isHaveUnique = haveUnique
+
 	gohelper.setActive(self._gorare, haveUnique)
 	gohelper.setActive(self._gonasa, haveAdvancedSkin)
 
@@ -143,7 +167,7 @@ function V3a7_SkinGiftCheckView:onGetSkinItem(item, data, index)
 end
 
 function V3a7_SkinGiftCheckView:onClose()
-	return
+	TaskDispatcher.cancelTask(self._toAdvancedSkin, self)
 end
 
 function V3a7_SkinGiftCheckView:onDestroyView()

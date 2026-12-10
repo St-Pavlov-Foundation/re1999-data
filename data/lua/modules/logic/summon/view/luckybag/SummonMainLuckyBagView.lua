@@ -24,6 +24,8 @@ function SummonMainLuckyBagView:onInitView()
 	self._goluckybagbtns = gohelper.findChild(self.viewGO, "#go_ui/#go_luckybagopen")
 	self._goalreadyinvited = gohelper.findChild(self.viewGO, "#go_ui/#go_luckybagopen/#go_alreadyinvited")
 	self._goinvite = gohelper.findChild(self.viewGO, "#go_ui/#go_luckybagopen/#go_invite")
+	self._gounselect = gohelper.findChild(self.viewGO, "#go_ui/unselect")
+	self._goselected = gohelper.findChild(self.viewGO, "#go_ui/selected")
 	self._txtdeadline = gohelper.findChildText(self.viewGO, "#go_ui/current/#txt_deadline")
 	self._simageline = gohelper.findChildSingleImage(self.viewGO, "#go_ui/current/#txt_deadline/#simage_line")
 	self._txttimes = gohelper.findChildText(self.viewGO, "#go_ui/#go_remaintimes/bg/#txt_times")
@@ -54,13 +56,131 @@ function SummonMainLuckyBagView:_editableInitView()
 	self._pageitems = {}
 	self._animRoot = self.viewGO:GetComponent(typeof(UnityEngine.Animator))
 
-	self._simageline:LoadImage(ResUrl.getSummonHeroIcon("title_img_deco"))
+	self:_fixLayoutNodes()
+
+	if self._simageline then
+		self._simageline:LoadImage(ResUrl.getSummonHeroIcon("title_img_deco"))
+	end
 
 	self._rectremaintimes = self._goremaintimes.transform
 
 	self:initData()
-	self:initSingleBg()
-	self:initLuckyBagComp()
+
+	if self._gounselect then
+		self:initNewLayoutComp()
+	else
+		self:initSingleBg()
+		self:initLuckyBagComp()
+	end
+end
+
+function SummonMainLuckyBagView:_fixLayoutNodes()
+	if not self._txtdeadline then
+		self._txtdeadline = gohelper.findChildText(self.viewGO, "#go_ui/#txt_deadline")
+	end
+
+	if not self._simageline then
+		self._simageline = gohelper.findChildSingleImage(self.viewGO, "#go_ui/#txt_deadline/#simage_line")
+	end
+end
+
+function SummonMainLuckyBagView:initNewLayoutComp()
+	self._newdetailbtns = self:getUserDataTb_()
+	self._newdetailicons = self:getUserDataTb_()
+	self._newdetailiconpaths = {}
+	self._newdetailtxtdesc = self:getUserDataTb_()
+	self._newdetailcaticons = self:getUserDataTb_()
+	self._newdetailcaticonnames = {}
+	self._newgotdetailbtns = self:getUserDataTb_()
+	self._newgotroleicons = self:getUserDataTb_()
+	self._newgoticonpaths = {}
+	self._newgottxtdesc = self:getUserDataTb_()
+	self._newgotcaticons = self:getUserDataTb_()
+	self._newgotcaticonnames = {}
+	self._newgotreddots = self:getUserDataTb_()
+	self._newgotvfx = self:getUserDataTb_()
+	self._newgotalreadygets = self:getUserDataTb_()
+	self._newgothasgets = self:getUserDataTb_()
+	self._newgotopenbgs = self:getUserDataTb_()
+	self._newgotnoopenbgs = self:getUserDataTb_()
+	self._newgoticonstars = self:getUserDataTb_()
+	self._newgothasgetanims = self:getUserDataTb_()
+
+	for i = 1, 6 do
+		local btn = gohelper.findChildButtonWithAudio(self.viewGO, string.format("#go_ui/unselect/#btn_detail%s", i))
+
+		if not btn then
+			break
+		end
+
+		self._newdetailbtns[i] = btn
+		self._newdetailicons[i] = gohelper.findChildSingleImage(btn.gameObject, "icon")
+		self._newdetailtxtdesc[i] = gohelper.findChildText(btn.gameObject, "#txt_desc")
+		self._newdetailcaticons[i] = gohelper.findChildImage(btn.gameObject, "#txt_desc/icon")
+
+		btn:AddClickListener(SummonMainLuckyBagView.onClickNewLayoutLuckyBagDetail, self, i)
+	end
+
+	for i = 1, 2 do
+		local path = string.format("#go_ui/selected/#simage_role%s", i)
+		local icon = gohelper.findChildSingleImage(self.viewGO, path)
+
+		if not icon then
+			break
+		end
+
+		self._newgotroleicons[i] = icon
+
+		local roleGo = icon.gameObject
+
+		self._newgotvfx[i] = gohelper.findChild(roleGo, "bg/vx_light")
+		self._newgotalreadygets[i] = gohelper.findChild(roleGo, "bg/#simage_alreadyget")
+		self._newgothasgets[i] = gohelper.findChild(roleGo, "bg/#simage_alreadyget/go_hasget")
+		self._newgotopenbgs[i] = gohelper.findChild(roleGo, "bg/bg_opened")
+		self._newgotnoopenbgs[i] = gohelper.findChild(roleGo, "bg/bg_unopen")
+		self._newgoticonstars[i] = gohelper.findChildImage(roleGo, "bg/icon_star")
+		self._newgothasgetanims[i] = gohelper.findChildAnim(roleGo, "bg/#simage_alreadyget/go_hasget")
+
+		local btn = gohelper.findChildButtonWithAudio(self.viewGO, string.format("#go_ui/selected/#simage_role%s/#btn_detail", i))
+
+		if btn then
+			self._newgotdetailbtns[i] = btn
+			self._newgottxtdesc[i] = gohelper.findChildText(btn.gameObject, "#txt_desc")
+			self._newgotcaticons[i] = gohelper.findChildImage(btn.gameObject, "#txt_desc/icon")
+
+			btn:AddClickListener(SummonMainLuckyBagView.onClickNewLayoutGotLuckyBag, self, i)
+
+			self._newgotreddots[i] = self:_createNewLayoutRedDot(roleGo, i)
+		end
+	end
+
+	self._btnselfselect = gohelper.findChildButtonWithAudio(self.viewGO, "#go_ui/unselect/#go_selfselect/#btn_selfselect")
+
+	if self._btnselfselect then
+		self._btnselfselect:AddClickListener(SummonMainLuckyBagView._btnselfselectOnClick, self)
+	end
+end
+
+SummonMainLuckyBagView.NewLayoutRedDotPos = {
+	x = 20,
+	y = 135
+}
+
+function SummonMainLuckyBagView:_createNewLayoutRedDot(parentGo, index)
+	local redDotGo = gohelper.findChild(parentGo, "bg/#go_reddot")
+
+	if not redDotGo then
+		redDotGo = gohelper.create2d(parentGo, "go_reddot")
+
+		local redDotTr = redDotGo.transform
+
+		redDotTr.anchorMin = Vector2(0.5, 0.5)
+		redDotTr.anchorMax = Vector2(0.5, 0.5)
+
+		recthelper.setAnchor(redDotTr, SummonMainLuckyBagView.NewLayoutRedDotPos.x, SummonMainLuckyBagView.NewLayoutRedDotPos.y)
+	end
+
+	return RedDotController.instance:addRedDot(redDotGo, RedDotEnum.DotNode.V3a3SkinDiscountCompensate, index)
 end
 
 function SummonMainLuckyBagView:onDestroyView()
@@ -77,13 +197,47 @@ function SummonMainLuckyBagView:onDestroyView()
 			useBtn:RemoveClickListener()
 		end
 
-		self["_simagerole" .. tostring(i)]:UnLoadImage()
-		self["_simageshowicon" .. tostring(i)]:UnLoadImage()
+		local simageRole = self["_simagerole" .. tostring(i)]
+
+		if simageRole then
+			simageRole:UnLoadImage()
+		end
+
+		local simageShowIcon = self["_simageshowicon" .. tostring(i)]
+
+		if simageShowIcon then
+			simageShowIcon:UnLoadImage()
+		end
+	end
+
+	for i, icon in ipairs(self._newgotroleicons or {}) do
+		icon:UnLoadImage()
+	end
+
+	for i, icon in ipairs(self._newdetailicons or {}) do
+		icon:UnLoadImage()
+	end
+
+	for i, btn in ipairs(self._newdetailbtns or {}) do
+		btn:RemoveClickListener()
+	end
+
+	for i, btn in ipairs(self._newgotdetailbtns or {}) do
+		btn:RemoveClickListener()
+	end
+
+	if self._btnselfselect then
+		self._btnselfselect:RemoveClickListener()
+
+		self._btnselfselect = nil
 	end
 
 	self._simagecurrency1:UnLoadImage()
 	self._simagecurrency10:UnLoadImage()
-	self._simageline:UnLoadImage()
+
+	if self._simageline then
+		self._simageline:UnLoadImage()
+	end
 
 	if self._compFreeButton then
 		self._compFreeButton:dispose()
@@ -93,7 +247,7 @@ function SummonMainLuckyBagView:onDestroyView()
 end
 
 function SummonMainLuckyBagView:onUpdateParam()
-	return
+	self:checkAutoOpenLuckyBag()
 end
 
 function SummonMainLuckyBagView:onOpen()
@@ -103,8 +257,9 @@ function SummonMainLuckyBagView:onOpen()
 	self:addEventCb(SummonController.instance, SummonEvent.onViewCanPlayEnterAnim, self.playerEnterAnimFromScene, self)
 	self:addEventCb(BackpackController.instance, BackpackEvent.UpdateItemList, self.onItemChanged, self)
 	self:addEventCb(CurrencyController.instance, CurrencyEvent.CurrencyChange, self.onItemChanged, self)
-	self:addEventCb(SummonController.instance, SummonEvent.onSummonInfoGot, self.refreshView, self)
+	self:addEventCb(SummonController.instance, SummonEvent.onSummonInfoGot, self.onSummonInfoGot, self)
 	self:addEventCb(SummonController.instance, SummonEvent.onRemainTimeCountdown, self._refreshOpenTime, self)
+	self:addEventCb(SummonController.instance, SummonEvent.onLuckyBagChosen, self.onLuckyBagChosen, self)
 	self:playEnterAnim()
 	self:refreshView()
 	self:checkAutoOpenLuckyBag()
@@ -124,31 +279,84 @@ function SummonMainLuckyBagView:playerEnterAnimFromScene()
 	self._animRoot:Play(SummonEnum.SummonCharAnimationEnter, 0, 0)
 end
 
-function SummonMainLuckyBagView:checkAutoOpenLuckyBag()
+function SummonMainLuckyBagView:onLuckyBagChosen(poolId)
+	local curPool = SummonMainModel.instance:getCurPool()
+
+	if not curPool or curPool.id ~= poolId then
+		return
+	end
+
+	self._pendingSwitchAnim = true
+end
+
+function SummonMainLuckyBagView:_btnselfselectOnClick()
 	local curPool = SummonMainModel.instance:getCurPool()
 
 	if not curPool then
 		return
 	end
 
+	SummonLuckyBagSelectController.instance:openView(curPool.id)
+end
+
+function SummonMainLuckyBagView:checkNeedChooseLuckyBag()
+	local curPool = SummonMainModel.instance:getCurPool()
+
+	if not curPool then
+		return false
+	end
+
+	return SummonMainController.instance:checkNeedChooseLuckyBag(curPool.id)
+end
+
+function SummonMainLuckyBagView:onSummonInfoGot()
+	self:refreshView()
+end
+
+function SummonMainLuckyBagView:checkAutoOpenLuckyBag()
+	local curPool = SummonMainModel.instance:getCurPool()
+
+	if not curPool then
+		return false
+	end
+
 	local poolId = curPool.id
-	local luckyBagIdList = SummonConfig.instance:getSummonLuckyBag(poolId)
+	local queued = false
+	local luckyBagIdList = SummonLuckyBagModel.instance:getActiveLuckyBagIds(poolId)
 
-	if luckyBagIdList and next(luckyBagIdList) then
-		for _, luckyBagId in ipairs(luckyBagIdList) do
-			local isGot = SummonLuckyBagModel.instance:isLuckyBagGot(poolId, luckyBagId)
+	for _, luckyBagId in ipairs(luckyBagIdList or {}) do
+		local isGot = SummonLuckyBagModel.instance:isLuckyBagGot(poolId, luckyBagId)
+		local isOpened = SummonLuckyBagModel.instance:isLuckyBagOpened(poolId, luckyBagId)
 
-			if isGot and not SummonLuckyBagModel.instance:isLuckyBagOpened(poolId, luckyBagId) and SummonLuckyBagModel.instance:needAutoPopup(poolId, luckyBagId) then
-				ViewMgr.instance:openView(ViewName.SummonLuckyBagChoice, {
-					poolId = poolId,
-					luckyBagId = luckyBagId
-				})
-				SummonLuckyBagModel.instance:recordAutoPopup(poolId, luckyBagId)
+		if isGot and not isOpened and SummonLuckyBagModel.instance:needAutoPopup(poolId, luckyBagId) then
+			SummonLuckyBagModel.instance:recordAutoPopup(poolId, luckyBagId)
+			PopupController.instance:addPopupView(PopupEnum.PriorityType.SummonLuckyBagChoice, ViewName.SummonLuckyBagChoice, {
+				poolId = poolId,
+				luckyBagId = luckyBagId
+			})
 
-				break
-			end
+			queued = true
 		end
 	end
+
+	if self:queueLuckyBagConvert(poolId) then
+		queued = true
+	end
+
+	return queued
+end
+
+function SummonMainLuckyBagView:queueLuckyBagConvert(poolId)
+	local convertParam = SummonMainModel.instance:getItemConvertTag()
+
+	if not convertParam or not convertParam.needShowConvert or convertParam.poolId ~= poolId then
+		return false
+	end
+
+	SummonMainModel.instance:setItemConvertTag(nil, true)
+	MaterialRpc.instance:showItemConvertView(convertParam)
+
+	return true
 end
 
 function SummonMainLuckyBagView:onClose()
@@ -159,18 +367,35 @@ function SummonMainLuckyBagView:onClose()
 	self:removeEventCb(SummonController.instance, SummonEvent.onViewCanPlayEnterAnim, self.playerEnterAnimFromScene, self)
 	self:removeEventCb(BackpackController.instance, BackpackEvent.UpdateItemList, self.onItemChanged, self)
 	self:removeEventCb(CurrencyController.instance, CurrencyEvent.CurrencyChange, self.onItemChanged, self)
-	self:removeEventCb(SummonController.instance, SummonEvent.onSummonInfoGot, self.refreshView, self)
+	self:removeEventCb(SummonController.instance, SummonEvent.onSummonInfoGot, self.onSummonInfoGot, self)
 	self:removeEventCb(SummonController.instance, SummonEvent.onRemainTimeCountdown, self._refreshOpenTime, self)
+	self:removeEventCb(SummonController.instance, SummonEvent.onLuckyBagChosen, self.onLuckyBagChosen, self)
 end
 
 function SummonMainLuckyBagView:initData()
 	local curPool = SummonMainModel.instance:getCurPool()
 	local poolId = curPool.id
-	local luckyBagList = SummonConfig.instance:getSummonLuckyBag(poolId)
 
-	self._luckyBagList = luckyBagList
-	self._luckyBagCount = 2
+	self._allLuckyBagIds = SummonConfig.instance:getSummonLuckyBag(poolId) or {}
+	self._luckyBagList = SummonLuckyBagModel.instance:getActiveLuckyBagIds(poolId) or {}
+	self._luckyBagCount = math.min(#self._luckyBagList, 2)
+	self._chooseCount = SummonConfig.instance:getLuckyBagChooseCount(poolId)
 	self._luckyBagUseDic = {}
+end
+
+function SummonMainLuckyBagView:refreshLuckyBagList()
+	local curPool = SummonMainModel.instance:getCurPool()
+
+	if not curPool then
+		return
+	end
+
+	local poolId = curPool.id
+
+	self._allLuckyBagIds = SummonConfig.instance:getSummonLuckyBag(poolId) or {}
+	self._luckyBagList = SummonLuckyBagModel.instance:getActiveLuckyBagIds(poolId) or {}
+	self._luckyBagCount = math.min(#self._luckyBagList, 2)
+	self._chooseCount = SummonConfig.instance:getLuckyBagChooseCount(poolId)
 end
 
 function SummonMainLuckyBagView:initSingleBg()
@@ -280,10 +505,18 @@ function SummonMainLuckyBagView:_btnsummon1OnClick()
 		return
 	end
 
+	if self:checkNeedChooseLuckyBag() then
+		return
+	end
+
 	SummonMainController.instance:summon1Action()
 end
 
 function SummonMainLuckyBagView:_btnsummon10OnClick()
+	if self:checkNeedChooseLuckyBag() then
+		return
+	end
+
 	if not self:checkRemainTimesEnough10() then
 		return
 	end
@@ -345,6 +578,37 @@ function SummonMainLuckyBagView:onClickLuckyBagDetail(index)
 	end
 end
 
+function SummonMainLuckyBagView:onClickNewLayoutLuckyBagDetail(index)
+	local pool = SummonMainModel.instance:getCurPool()
+
+	if not pool or not self._allLuckyBagIds then
+		return
+	end
+
+	local luckyBagId = self._allLuckyBagIds[index]
+
+	if luckyBagId then
+		SummonMainController.instance:openSummonDetail(pool, luckyBagId)
+	end
+end
+
+function SummonMainLuckyBagView:onClickNewLayoutGotLuckyBag(index)
+	local pool = SummonMainModel.instance:getCurPool()
+	local luckyBagId = self._luckyBagList and self._luckyBagList[index]
+
+	if not pool or not luckyBagId then
+		return
+	end
+
+	if SummonLuckyBagModel.instance:isLuckyBagGot(pool.id, luckyBagId) and not SummonLuckyBagModel.instance:isLuckyBagOpened(pool.id, luckyBagId) then
+		self:_btnopenluckbagOnClick(index)
+
+		return
+	end
+
+	SummonMainController.instance:openSummonDetail(pool, luckyBagId)
+end
+
 function SummonMainLuckyBagView:refreshView()
 	self.summonSuccess = false
 
@@ -357,6 +621,12 @@ function SummonMainLuckyBagView:refreshView()
 	end
 
 	self:refreshPoolUI()
+
+	if self._pendingSwitchAnim then
+		self._pendingSwitchAnim = false
+
+		self._animRoot:Play(SummonEnum.SummonCharAnimationSwitch, 0, 0)
+	end
 end
 
 function SummonMainLuckyBagView:refreshPoolUI()
@@ -366,12 +636,24 @@ function SummonMainLuckyBagView:refreshPoolUI()
 		return
 	end
 
+	self:refreshLuckyBagList()
 	self:refreshLuckyBagStatus(pool)
 	self:refreshLuckyBagDetails(pool)
+	self:refreshNewLayoutLuckyBagRedDot(pool)
 	self:_refreshOpenTime()
 end
 
 function SummonMainLuckyBagView:refreshLuckyBagDetails(poolCo)
+	if self._newdetailbtns then
+		if self:isShowSelectedLuckyBag(poolCo) then
+			self:refreshGotLuckyBagIcons()
+		else
+			self:refreshNewLayoutDetails(poolCo)
+		end
+
+		return
+	end
+
 	local luckyBagList = self._luckyBagList
 
 	if luckyBagList and next(luckyBagList) then
@@ -411,30 +693,247 @@ SummonMainLuckyBagView.RemainTimesPosition = {
 		y = 113.9
 	}
 }
+SummonMainLuckyBagView.State = {
+	NeedChoose = 1,
+	Gacha = 2,
+	AllOpened = 4,
+	Got = 3
+}
 
-function SummonMainLuckyBagView:refreshLuckyBagStatus(poolCo)
-	local isGot = true
+function SummonMainLuckyBagView:getLuckyBagState(poolCo)
+	local poolId = poolCo.id
+
+	if SummonLuckyBagModel.instance:needChooseLuckyBag(poolId) then
+		return SummonMainLuckyBagView.State.NeedChoose
+	end
+
+	local isAllGot = true
 
 	for _, luckyBagId in ipairs(self._luckyBagList) do
-		if not SummonLuckyBagModel.instance:isLuckyBagGot(poolCo.id, luckyBagId) then
-			isGot = false
+		if not SummonLuckyBagModel.instance:isLuckyBagGot(poolId, luckyBagId) then
+			isAllGot = false
 
 			break
 		end
 	end
 
-	gohelper.setActive(self._goluckybagbtns, isGot)
-	gohelper.setActive(self._gosummonbtns, not isGot)
-	self:setLuckyBagIconVfx()
+	if not isAllGot then
+		return SummonMainLuckyBagView.State.Gacha
+	end
 
-	if isGot then
+	for _, luckyBagId in ipairs(self._luckyBagList) do
+		if not SummonLuckyBagModel.instance:isLuckyBagOpened(poolId, luckyBagId) then
+			return SummonMainLuckyBagView.State.Got
+		end
+	end
+
+	return SummonMainLuckyBagView.State.AllOpened
+end
+
+function SummonMainLuckyBagView:isShowSelectedLuckyBag(poolCo)
+	return self:getLuckyBagState(poolCo) ~= SummonMainLuckyBagView.State.NeedChoose
+end
+
+function SummonMainLuckyBagView:refreshLuckyBagStatus(poolCo)
+	local state = self:getLuckyBagState(poolCo)
+	local isAllGot = state == SummonMainLuckyBagView.State.Got or state == SummonMainLuckyBagView.State.AllOpened
+
+	gohelper.setActive(self._goluckybagbtns, isAllGot)
+
+	local isNeedChoose = state == SummonMainLuckyBagView.State.NeedChoose
+
+	gohelper.setActive(self._gosummonbtns, not isAllGot and not isNeedChoose)
+	gohelper.setActive(self._goremaintimes, not isNeedChoose)
+
+	if self._gounselect then
+		local isShowSelected = self:isShowSelectedLuckyBag(poolCo)
+
+		gohelper.setActive(self._gounselect, not isShowSelected)
+		gohelper.setActive(self._goselected, isShowSelected)
+	else
+		self:setLuckyBagIconVfx()
+	end
+
+	if isAllGot then
 		self:refreshGotStatus(poolCo)
 	else
 		self:refreshGachaStatus(poolCo)
 	end
 end
 
+function SummonMainLuckyBagView:refreshNewLayoutDetails(poolCo)
+	local bagIds = self._allLuckyBagIds or {}
+
+	for i, btn in ipairs(self._newdetailbtns) do
+		local luckyBagId = bagIds[i]
+
+		gohelper.setActive(btn, luckyBagId ~= nil)
+
+		if luckyBagId then
+			self:_refreshBagIcon(self._newdetailicons[i], luckyBagId, i, self._newdetailiconpaths)
+
+			local txtDesc = self._newdetailtxtdesc[i]
+			local luckyBagCo = SummonConfig.instance:getLuckyBag(poolCo.id, luckyBagId)
+
+			if txtDesc and luckyBagCo then
+				txtDesc.text = SummonConfig.instance:getLuckyBagSampleName(poolCo.id, luckyBagId)
+			end
+
+			self:_refreshSurvivalIcon(i, luckyBagCo)
+		end
+	end
+end
+
+function SummonMainLuckyBagView:_refreshSurvivalIcon(index, luckyBagCo)
+	local image = self._newdetailcaticons and self._newdetailcaticons[index]
+
+	self:_setSurvivalIcon(image, luckyBagCo, self._newdetailcaticonnames, index)
+end
+
+function SummonMainLuckyBagView:_refreshGotSurvivalIcon(index, luckyBagCo)
+	local image = self._newgotcaticons and self._newgotcaticons[index]
+
+	self:_setSurvivalIcon(image, luckyBagCo, self._newgotcaticonnames, index)
+end
+
+function SummonMainLuckyBagView:_setSurvivalIcon(image, luckyBagCo, nameCaches, index)
+	if not image then
+		return
+	end
+
+	local survivalIcon = luckyBagCo and luckyBagCo.survivalIcon
+
+	if string.nilorempty(survivalIcon) then
+		gohelper.setActive(image.gameObject, false)
+
+		return
+	end
+
+	gohelper.setActive(image.gameObject, true)
+
+	if nameCaches[index] == survivalIcon then
+		return
+	end
+
+	nameCaches[index] = survivalIcon
+
+	SLFramework.UGUI.SingleImage.Get(image.gameObject):LoadImage(ResUrl.getSummonSurvivalIcon(survivalIcon))
+end
+
+function SummonMainLuckyBagView:_refreshBagIcon(simage, luckyBagId, index, pathCache)
+	if not simage then
+		return
+	end
+
+	local curPool = SummonMainModel.instance:getCurPool()
+	local luckyBagCo = curPool and SummonConfig.instance:getLuckyBag(curPool.id, luckyBagId)
+
+	if not luckyBagCo then
+		return
+	end
+
+	local iconPath = ResUrl.getSummonCoverBg(luckyBagCo.icon)
+
+	if pathCache[index] == iconPath then
+		return
+	end
+
+	pathCache[index] = iconPath
+
+	simage:LoadImage(iconPath)
+end
+
+function SummonMainLuckyBagView:refreshGotLuckyBagIcons()
+	if not self._newgotroleicons then
+		return
+	end
+
+	local poolId = SummonMainModel.instance:getCurId()
+
+	for i, roleIcon in ipairs(self._newgotroleicons) do
+		local luckyBagId = self._luckyBagList and self._luckyBagList[i]
+		local luckyBagCo = luckyBagId and SummonConfig.instance:getLuckyBag(poolId, luckyBagId)
+		local isShow = luckyBagCo ~= nil and not string.nilorempty(luckyBagCo.selectIcon)
+
+		gohelper.setActive(roleIcon.gameObject, isShow)
+
+		if isShow then
+			self:_refreshSelectedGroupIcon(roleIcon, i, luckyBagCo, self._newgoticonpaths)
+
+			local txtDesc = self._newgottxtdesc[i]
+
+			if txtDesc then
+				txtDesc.text = SummonConfig.instance:getLuckyBagSampleName(poolId, luckyBagId)
+			end
+
+			self:_refreshGotSurvivalIcon(i, luckyBagCo)
+			self:_refreshNewLayoutGotStatus(poolId, i, luckyBagId)
+		end
+	end
+end
+
+function SummonMainLuckyBagView:_refreshNewLayoutGotStatus(poolId, index, luckyBagId)
+	if not self._newgothasgets then
+		return
+	end
+
+	self._luckyBagUseDic = self._luckyBagUseDic or {}
+
+	local isGet = SummonLuckyBagModel.instance:isLuckyBagGot(poolId, luckyBagId)
+	local isOpen = isGet and SummonLuckyBagModel.instance:isLuckyBagOpened(poolId, luckyBagId)
+
+	gohelper.setActive(self._newgotvfx[index], isGet and not isOpen)
+	gohelper.setActive(self._newgotalreadygets[index], isOpen)
+	gohelper.setActive(self._newgothasgets[index], isOpen)
+	gohelper.setActive(self._newgotopenbgs[index], isOpen)
+	gohelper.setActive(self._newgotnoopenbgs[index], not isOpen)
+
+	local iconStar = self._newgoticonstars[index]
+
+	if iconStar then
+		local color = iconStar.color
+
+		color.a = isOpen and 0.5 or 1
+		iconStar.color = color
+	end
+
+	if not isOpen then
+		self._luckyBagUseDic[index] = 0
+	end
+
+	local animator = self._newgothasgetanims and self._newgothasgetanims[index]
+
+	if not animator then
+		return
+	end
+
+	if self._luckyBagUseDic[index] ~= nil and self._luckyBagUseDic[index] == 0 then
+		self:removeEventCb(ViewMgr.instance, ViewEvent.OnCloseViewFinish, self.onViewCloseFinish, self)
+		self:addEventCb(ViewMgr.instance, ViewEvent.OnCloseViewFinish, self.onViewCloseFinish, self)
+	elseif isOpen then
+		animator:Play("go_hasget_idle", 0, 0)
+	end
+end
+
+function SummonMainLuckyBagView:_refreshSelectedGroupIcon(roleIcon, index, luckyBagCo, pathCache)
+	if not roleIcon or not luckyBagCo then
+		return
+	end
+
+	local iconPath = ResUrl.getSummonLuckyBagSelectedGroup(luckyBagCo.selectIcon)
+
+	if pathCache[index] == iconPath then
+		return
+	end
+
+	pathCache[index] = iconPath
+
+	roleIcon:LoadImage(iconPath)
+end
+
 function SummonMainLuckyBagView:refreshGotStatus(poolCo)
+	self:refreshGotLuckyBagIcons()
+
 	local isOpenCount = 0
 
 	for _, luckyBagId in ipairs(self._luckyBagList) do
@@ -453,20 +952,63 @@ function SummonMainLuckyBagView:refreshGotStatus(poolCo)
 	gohelper.setActive(self._goremaintimes, not isAllGet)
 
 	if not isAllGet then
-		local anchorPos = SummonMainLuckyBagView.RemainTimesPosition.ExistLuckyBag
-
-		recthelper.setAnchor(self._rectremaintimes, anchorPos.x, anchorPos.y)
+		self:_setRemainTimesAnchor(SummonMainLuckyBagView.RemainTimesPosition.ExistLuckyBag)
 		self:refreshRemainTimes(poolCo)
 	end
+end
+
+function SummonMainLuckyBagView:refreshNewLayoutLuckyBagRedDot(poolCo)
+	if not self._newgotreddots then
+		return
+	end
+
+	local poolId = poolCo.id
+	local redDotList = {}
+
+	for i = 1, #self._newgotreddots do
+		local luckyBagId = self._luckyBagList and self._luckyBagList[i]
+		local isGet = luckyBagId ~= nil and SummonLuckyBagModel.instance:isLuckyBagGot(poolId, luckyBagId)
+		local isOpen = isGet and SummonLuckyBagModel.instance:isLuckyBagOpened(poolId, luckyBagId)
+
+		table.insert(redDotList, {
+			time = 0,
+			id = i,
+			value = isGet and not isOpen and 1 or 0
+		})
+	end
+
+	local reddotItemInfo = {
+		replaceAll = true,
+		defineId = RedDotEnum.DotNode.V3a3SkinDiscountCompensate,
+		infos = redDotList
+	}
+
+	RedDotModel.instance:setRedDotInfo({
+		reddotItemInfo
+	})
+
+	local refreshlist = {}
+	local ids = RedDotModel.instance:_getAssociateRedDots(RedDotEnum.DotNode.V3a3SkinDiscountCompensate)
+
+	for _, id in pairs(ids) do
+		refreshlist[id] = true
+	end
+
+	RedDotController.instance:dispatchEvent(RedDotEvent.UpdateRelateDotInfo, refreshlist)
+end
+
+function SummonMainLuckyBagView:_setRemainTimesAnchor(pos)
+	if self._gounselect or not self._rectremaintimes then
+		return
+	end
+
+	recthelper.setAnchor(self._rectremaintimes, pos.x, pos.y)
 end
 
 function SummonMainLuckyBagView:refreshGachaStatus(poolCo)
 	self:refreshCost()
 	self:refreshFreeSummonButton(poolCo)
-
-	local anchorPos = SummonMainLuckyBagView.RemainTimesPosition.NoLuckyBag
-
-	recthelper.setAnchor(self._rectremaintimes, anchorPos.x, anchorPos.y)
+	self:_setRemainTimesAnchor(SummonMainLuckyBagView.RemainTimesPosition.NoLuckyBag)
 	self:refreshRemainTimes(poolCo)
 end
 
@@ -556,32 +1098,50 @@ function SummonMainLuckyBagView:setLuckyBagIconVfx()
 end
 
 function SummonMainLuckyBagView:onViewCloseFinish(viewName)
-	if viewName == ViewName.CharacterGetView then
-		local curPool = SummonMainModel.instance:getCurPool()
-		local poolId = curPool.id
+	if viewName ~= ViewName.CharacterGetView then
+		return
+	end
 
-		self:removeEventCb(ViewMgr.instance, ViewEvent.OnOpenViewFinish, self.onViewCloseFinish, self)
+	local curPool = SummonMainModel.instance:getCurPool()
 
-		for i, luckyBagId in ipairs(self._luckyBagList) do
-			local isOpen = SummonLuckyBagModel.instance:isLuckyBagOpened(poolId, luckyBagId)
-			local isGet = SummonLuckyBagModel.instance:isLuckyBagGot(poolId, luckyBagId)
+	if not curPool then
+		return
+	end
 
-			if isOpen and isGet then
-				local goUseAnimName = "_animatorGet" .. tostring(i)
-				local animator = self[goUseAnimName]
+	local poolId = curPool.id
 
-				if animator then
-					if self._luckyBagUseDic[i] ~= nil and self._luckyBagUseDic[i] == 0 then
-						self._luckyBagUseDic[i] = 1
+	self._luckyBagUseDic = self._luckyBagUseDic or {}
 
-						animator:Play("go_hasget_in", 0, 0)
-					else
-						animator:Play("go_hasget_idle", 0, 0)
-					end
+	self:removeEventCb(ViewMgr.instance, ViewEvent.OnCloseViewFinish, self.onViewCloseFinish, self)
+
+	for i, luckyBagId in ipairs(self._luckyBagList or {}) do
+		local isOpen = SummonLuckyBagModel.instance:isLuckyBagOpened(poolId, luckyBagId)
+		local isGet = SummonLuckyBagModel.instance:isLuckyBagGot(poolId, luckyBagId)
+
+		if isOpen and isGet then
+			local animator = self:_getLuckyBagHasGetAnimator(i)
+
+			if animator then
+				if self._luckyBagUseDic[i] ~= nil and self._luckyBagUseDic[i] == 0 then
+					self._luckyBagUseDic[i] = 1
+
+					animator:Play("go_hasget_in", 0, 0)
+				else
+					animator:Play("go_hasget_idle", 0, 0)
 				end
 			end
 		end
 	end
+end
+
+function SummonMainLuckyBagView:_getLuckyBagHasGetAnimator(index)
+	local animator = self._newgothasgetanims and self._newgothasgetanims[index]
+
+	if animator then
+		return animator
+	end
+
+	return self["_animatorGet" .. tostring(index)]
 end
 
 function SummonMainLuckyBagView:refreshFreeSummonButton(poolCo)
@@ -595,10 +1155,7 @@ function SummonMainLuckyBagView:refreshRemainTimes(poolCo)
 	local summonServerMO = SummonMainModel.instance:getPoolServerMO(poolCo.id)
 
 	if summonServerMO and summonServerMO.luckyBagMO then
-		local title = luaLang("summonluckybag_remain_count")
-		local remainCount = math.max(0, times - summonServerMO.luckyBagMO.notSSRCount)
-
-		self._txttimes.text = GameUtil.getSubPlaceholderLuaLangOneParam(title, remainCount)
+		self._txttimes.text = string.format("<size=36>%d</size>/%d", summonServerMO.luckyBagMO.notSSRCount, times)
 	else
 		self._txttimes.text = "-"
 	end

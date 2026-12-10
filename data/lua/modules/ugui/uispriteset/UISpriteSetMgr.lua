@@ -232,6 +232,11 @@ function UISpriteSetMgr:ctor()
 	self._v4a1_peishita = self:newSpriteSetUnit("ui/spriteassets/v4a1_peishita_spriteset.asset")
 	self._v4a1_investigation = self:newSpriteSetUnit("ui/spriteassets/v4a1_investigation.asset")
 	self._v4a1_bossrush = self:newSpriteSetUnit("ui/spriteassets/v4a1_bossrush_spriteset.asset")
+	self._v4a2_main_activity = self:newSpriteSetUnit("ui/spriteassets/v4a2_mainactivity_spriteset.asset")
+	self._v4a2_ngqz = self:newSpriteSetUnit("ui/spriteassets/v4a2_ngqz_spriteset.asset")
+	self._tacIcon = self:newSpriteSetUnit("modules/tac/ui/spriteassets/tac.asset")
+	self._v4a2_aisling = self:newSpriteSetUnit("ui/spriteassets/v4a2_aisilin_spriteset.asset")
+	self._act174_2 = self:newSpriteSetUnit("ui/spriteassets/act174_2.asset")
 end
 
 function UISpriteSetMgr:newSpriteSetUnit(path)
@@ -1156,6 +1161,10 @@ function UISpriteSetMgr:setV4a1MainActivitySprite(image, name, setNativeSize)
 	self._v4a1_main_activity:setSprite(image, name, setNativeSize)
 end
 
+function UISpriteSetMgr:setV4a2MainActivitySprite(image, name, setNativeSize)
+	self._v4a2_main_activity:setSprite(image, name, setNativeSize)
+end
+
 function UISpriteSetMgr:setV4a1YifulinSprite(image, name, setNativeSize)
 	self._v4a1_yifulin:setSprite(image, name, setNativeSize)
 end
@@ -1166,6 +1175,22 @@ end
 
 function UISpriteSetMgr:setV4a1PeiShiTaSprite(image, name, setNativeSize)
 	self._v4a1_peishita:setSprite(image, name, setNativeSize)
+end
+
+function UISpriteSetMgr:setTacIconSprite(image, name, setNativeSize)
+	self._tacIcon:setSprite(image, name, setNativeSize)
+end
+
+function UISpriteSetMgr:setV4a2AislingSprite(image, name, setNativeSize)
+	self._v4a2_aisling:setSprite(image, name, setNativeSize)
+end
+
+function UISpriteSetMgr:setAct1742Sprite(image, name, setNativeSize)
+	self._act174_2:setSprite(image, name, setNativeSize)
+end
+
+function UISpriteSetMgr:setV4a2NgqzSprite(image, name, setNativeSize)
+	self._v4a2_ngqz:setSprite(image, name, setNativeSize)
 end
 
 function UISpriteSetMgr:tryDispose()

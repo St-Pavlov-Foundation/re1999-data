@@ -37,10 +37,10 @@ function CollegeBuildingBubbleView:onFocusEnd()
 
 	if curFocusData and curFocusData.type == CollegeEnum.SceneType.City then
 		if not self._bubbleEggs[curFocusData.id] then
-			local cls = _G["CollegeBuildingBubbleEgg_" .. curFocusData.id]
+			local coList = CollegeConfig.instance:getBubbleCoByType(curFocusData.id)
 
-			if cls then
-				self._bubbleEggs[curFocusData.id] = cls.New()
+			if coList and coList[1] then
+				self._bubbleEggs[curFocusData.id] = CollegeBuildingBubbleEgg.New(curFocusData.id)
 
 				self._bubbleEggs[curFocusData.id]:setRoot(self._gobubble, self._roleRoot)
 			end

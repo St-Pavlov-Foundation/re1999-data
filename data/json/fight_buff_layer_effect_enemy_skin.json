@@ -19,7 +19,9 @@
     "destroyEffect": "",
     "destroyEffectRoot": "",
     "destroyEffectAudio": 0,
-    "releaseDestroyEffectTime": 0
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31160100,
@@ -41,7 +43,9 @@
     "destroyEffect": "",
     "destroyEffectRoot": "",
     "destroyEffectAudio": 0,
-    "releaseDestroyEffectTime": 0
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31160100,
@@ -63,7 +67,9 @@
     "destroyEffect": "",
     "destroyEffectRoot": "",
     "destroyEffectAudio": 0,
-    "releaseDestroyEffectTime": 0
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31160100,
@@ -85,7 +91,9 @@
     "destroyEffect": "",
     "destroyEffectRoot": "",
     "destroyEffectAudio": 0,
-    "releaseDestroyEffectTime": 0
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31160100,
@@ -107,7 +115,9 @@
     "destroyEffect": "",
     "destroyEffectRoot": "",
     "destroyEffectAudio": 0,
-    "releaseDestroyEffectTime": 0
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31160100,
@@ -129,7 +139,9 @@
     "destroyEffect": "",
     "destroyEffectRoot": "",
     "destroyEffectAudio": 0,
-    "releaseDestroyEffectTime": 0
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31160100,
@@ -151,7 +163,9 @@
     "destroyEffect": "",
     "destroyEffectRoot": "",
     "destroyEffectAudio": 0,
-    "releaseDestroyEffectTime": 0
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31160100,
@@ -173,7 +187,9 @@
     "destroyEffect": "",
     "destroyEffectRoot": "",
     "destroyEffectAudio": 0,
-    "releaseDestroyEffectTime": 0
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31160100,
@@ -195,7 +211,9 @@
     "destroyEffect": "",
     "destroyEffectRoot": "",
     "destroyEffectAudio": 0,
-    "releaseDestroyEffectTime": 0
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090111,
@@ -217,7 +235,9 @@
     "destroyEffect": "v2a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090112,
@@ -239,7 +259,9 @@
     "destroyEffect": "v2a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090113,
@@ -261,7 +283,9 @@
     "destroyEffect": "v2a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090114,
@@ -283,7 +307,9 @@
     "destroyEffect": "v2a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090115,
@@ -305,7 +331,9 @@
     "destroyEffect": "v2a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090116,
@@ -327,7 +355,9 @@
     "destroyEffect": "v2a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090117,
@@ -349,7 +379,9 @@
     "destroyEffect": "v2a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090118,
@@ -371,7 +403,9 @@
     "destroyEffect": "v2a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090111,
@@ -393,7 +427,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090112,
@@ -415,7 +451,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090113,
@@ -437,7 +475,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090114,
@@ -459,7 +499,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090115,
@@ -481,7 +523,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090116,
@@ -503,7 +547,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090117,
@@ -525,7 +571,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090118,
@@ -547,7 +595,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090111,
@@ -569,7 +619,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090112,
@@ -591,7 +643,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090113,
@@ -613,7 +667,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090114,
@@ -635,7 +691,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090115,
@@ -657,7 +715,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090116,
@@ -679,7 +739,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090117,
@@ -701,7 +763,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090118,
@@ -723,7 +787,9 @@
     "destroyEffect": "v2a4_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090111,
@@ -745,7 +811,9 @@
     "destroyEffect": "v3a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090112,
@@ -767,7 +835,9 @@
     "destroyEffect": "v3a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090113,
@@ -789,7 +859,9 @@
     "destroyEffect": "v3a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090114,
@@ -811,7 +883,9 @@
     "destroyEffect": "v3a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090115,
@@ -833,7 +907,9 @@
     "destroyEffect": "v3a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090116,
@@ -855,7 +931,9 @@
     "destroyEffect": "v3a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090117,
@@ -877,7 +955,9 @@
     "destroyEffect": "v3a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31090118,
@@ -899,7 +979,9 @@
     "destroyEffect": "v3a7_ttsz/ttsz_innate_2",
     "destroyEffectRoot": "mountmiddle",
     "destroyEffectAudio": 431090142,
-    "releaseDestroyEffectTime": 1500
+    "releaseDestroyEffectTime": 1500,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31160100,
@@ -921,7 +1003,9 @@
     "destroyEffect": "",
     "destroyEffectRoot": "",
     "destroyEffectAudio": 0,
-    "releaseDestroyEffectTime": 0
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31160100,
@@ -943,7 +1027,9 @@
     "destroyEffect": "",
     "destroyEffectRoot": "",
     "destroyEffectAudio": 0,
-    "releaseDestroyEffectTime": 0
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
   },
   {
     "id": 31160100,
@@ -965,6 +1051,224 @@
     "destroyEffect": "",
     "destroyEffectRoot": "",
     "destroyEffectAudio": 0,
-    "releaseDestroyEffectTime": 0
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 0,
+    "hideEffectWhenBigSkill": 0
+  },
+  {
+    "id": 31560121,
+    "skin": 315601,
+    "layer": 0,
+    "loopEffect": "v3a9_hdn/hdn_innate1_01",
+    "loopEffectRoot": "mountmiddle",
+    "hideWhenPlayTimeline": 0,
+    "loopEffectAudio": 0,
+    "addLayerAudio": 0,
+    "addLayerEffect": "",
+    "addLayerEffectRoot": "",
+    "releaseAddLayerEffectTime": 0,
+    "createEffect": "",
+    "createEffectRoot": "",
+    "createAudio": 431560141,
+    "releaseCreateEffectTime": 0,
+    "delayTimeBeforeLoop": 0,
+    "destroyEffect": "",
+    "destroyEffectRoot": "",
+    "destroyEffectAudio": 0,
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 1,
+    "hideEffectWhenBigSkill": 1
+  },
+  {
+    "id": 31560122,
+    "skin": 315601,
+    "layer": 0,
+    "loopEffect": "v3a9_hdn/hdn_innate1_01",
+    "loopEffectRoot": "mountmiddle",
+    "hideWhenPlayTimeline": 0,
+    "loopEffectAudio": 0,
+    "addLayerAudio": 0,
+    "addLayerEffect": "",
+    "addLayerEffectRoot": "",
+    "releaseAddLayerEffectTime": 0,
+    "createEffect": "",
+    "createEffectRoot": "",
+    "createAudio": 431560141,
+    "releaseCreateEffectTime": 0,
+    "delayTimeBeforeLoop": 0,
+    "destroyEffect": "",
+    "destroyEffectRoot": "",
+    "destroyEffectAudio": 0,
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 1,
+    "hideEffectWhenBigSkill": 1
+  },
+  {
+    "id": 31560123,
+    "skin": 315601,
+    "layer": 0,
+    "loopEffect": "v3a9_hdn/hdn_innate1_01",
+    "loopEffectRoot": "mountmiddle",
+    "hideWhenPlayTimeline": 0,
+    "loopEffectAudio": 0,
+    "addLayerAudio": 0,
+    "addLayerEffect": "",
+    "addLayerEffectRoot": "",
+    "releaseAddLayerEffectTime": 0,
+    "createEffect": "",
+    "createEffectRoot": "",
+    "createAudio": 431560141,
+    "releaseCreateEffectTime": 0,
+    "delayTimeBeforeLoop": 0,
+    "destroyEffect": "",
+    "destroyEffectRoot": "",
+    "destroyEffectAudio": 0,
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 1,
+    "hideEffectWhenBigSkill": 1
+  },
+  {
+    "id": 31560121,
+    "skin": 315602,
+    "layer": 0,
+    "loopEffect": "v3a9_hdn/hdn_innate1_01",
+    "loopEffectRoot": "mountmiddle",
+    "hideWhenPlayTimeline": 0,
+    "loopEffectAudio": 0,
+    "addLayerAudio": 0,
+    "addLayerEffect": "",
+    "addLayerEffectRoot": "",
+    "releaseAddLayerEffectTime": 0,
+    "createEffect": "",
+    "createEffectRoot": "",
+    "createAudio": 431560141,
+    "releaseCreateEffectTime": 0,
+    "delayTimeBeforeLoop": 0,
+    "destroyEffect": "",
+    "destroyEffectRoot": "",
+    "destroyEffectAudio": 0,
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 1,
+    "hideEffectWhenBigSkill": 1
+  },
+  {
+    "id": 31560122,
+    "skin": 315602,
+    "layer": 0,
+    "loopEffect": "v3a9_hdn/hdn_innate1_01",
+    "loopEffectRoot": "mountmiddle",
+    "hideWhenPlayTimeline": 0,
+    "loopEffectAudio": 0,
+    "addLayerAudio": 0,
+    "addLayerEffect": "",
+    "addLayerEffectRoot": "",
+    "releaseAddLayerEffectTime": 0,
+    "createEffect": "",
+    "createEffectRoot": "",
+    "createAudio": 431560141,
+    "releaseCreateEffectTime": 0,
+    "delayTimeBeforeLoop": 0,
+    "destroyEffect": "",
+    "destroyEffectRoot": "",
+    "destroyEffectAudio": 0,
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 1,
+    "hideEffectWhenBigSkill": 1
+  },
+  {
+    "id": 31560123,
+    "skin": 315602,
+    "layer": 0,
+    "loopEffect": "v3a9_hdn/hdn_innate1_01",
+    "loopEffectRoot": "mountmiddle",
+    "hideWhenPlayTimeline": 0,
+    "loopEffectAudio": 0,
+    "addLayerAudio": 0,
+    "addLayerEffect": "",
+    "addLayerEffectRoot": "",
+    "releaseAddLayerEffectTime": 0,
+    "createEffect": "",
+    "createEffectRoot": "",
+    "createAudio": 431560141,
+    "releaseCreateEffectTime": 0,
+    "delayTimeBeforeLoop": 0,
+    "destroyEffect": "",
+    "destroyEffectRoot": "",
+    "destroyEffectAudio": 0,
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 1,
+    "hideEffectWhenBigSkill": 1
+  },
+  {
+    "id": 31560121,
+    "skin": 315603,
+    "layer": 0,
+    "loopEffect": "v4a2_hdn/hdn_innate1_01",
+    "loopEffectRoot": "mountmiddle",
+    "hideWhenPlayTimeline": 0,
+    "loopEffectAudio": 0,
+    "addLayerAudio": 0,
+    "addLayerEffect": "",
+    "addLayerEffectRoot": "",
+    "releaseAddLayerEffectTime": 0,
+    "createEffect": "",
+    "createEffectRoot": "",
+    "createAudio": 431560341,
+    "releaseCreateEffectTime": 0,
+    "delayTimeBeforeLoop": 0,
+    "destroyEffect": "",
+    "destroyEffectRoot": "",
+    "destroyEffectAudio": 0,
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 1,
+    "hideEffectWhenBigSkill": 1
+  },
+  {
+    "id": 31560122,
+    "skin": 315603,
+    "layer": 0,
+    "loopEffect": "v4a2_hdn/hdn_innate1_01",
+    "loopEffectRoot": "mountmiddle",
+    "hideWhenPlayTimeline": 0,
+    "loopEffectAudio": 0,
+    "addLayerAudio": 0,
+    "addLayerEffect": "",
+    "addLayerEffectRoot": "",
+    "releaseAddLayerEffectTime": 0,
+    "createEffect": "",
+    "createEffectRoot": "",
+    "createAudio": 431560341,
+    "releaseCreateEffectTime": 0,
+    "delayTimeBeforeLoop": 0,
+    "destroyEffect": "",
+    "destroyEffectRoot": "",
+    "destroyEffectAudio": 0,
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 1,
+    "hideEffectWhenBigSkill": 1
+  },
+  {
+    "id": 31560123,
+    "skin": 315603,
+    "layer": 0,
+    "loopEffect": "v4a2_hdn/hdn_innate1_01",
+    "loopEffectRoot": "mountmiddle",
+    "hideWhenPlayTimeline": 0,
+    "loopEffectAudio": 0,
+    "addLayerAudio": 0,
+    "addLayerEffect": "",
+    "addLayerEffectRoot": "",
+    "releaseAddLayerEffectTime": 0,
+    "createEffect": "",
+    "createEffectRoot": "",
+    "createAudio": 431560341,
+    "releaseCreateEffectTime": 0,
+    "delayTimeBeforeLoop": 0,
+    "destroyEffect": "",
+    "destroyEffectRoot": "",
+    "destroyEffectAudio": 0,
+    "releaseDestroyEffectTime": 0,
+    "hideEffectWhenPlaying": 1,
+    "hideEffectWhenBigSkill": 1
   }
 ]

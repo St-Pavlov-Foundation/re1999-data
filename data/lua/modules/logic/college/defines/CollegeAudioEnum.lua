@@ -34,5 +34,8 @@ CollegeAudioEnum.EnterMilestoneDetail = 400059
 CollegeAudioEnum.UnlockStory = 400060
 CollegeAudioEnum.TaskComplete = 400061
 CollegeAudioEnum.BGM = 400068
+CollegeAudioEnum.OpenMarketOrder = 423001
+CollegeAudioEnum.RefreshMarketOrder = 423002
+CollegeAudioEnum.CompleteMarketOrder = 423004
 
 return CollegeAudioEnum

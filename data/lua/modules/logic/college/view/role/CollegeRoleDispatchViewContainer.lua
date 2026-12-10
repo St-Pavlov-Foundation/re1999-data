@@ -13,7 +13,7 @@ end
 
 function CollegeRoleDispatchViewContainer:onContainerInit()
 	CollegeRoleDispatchViewContainer.super.onContainerInit(self)
-	CollegeRoleDispatchListModel.instance:clear()
+	self._model:clear()
 end
 
 function CollegeRoleDispatchViewContainer:getRoleCellClass()

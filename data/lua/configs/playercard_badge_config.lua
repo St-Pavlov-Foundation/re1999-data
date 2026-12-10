@@ -7,7 +7,7 @@ return {
 		"playercard_socialbadge_1",
 		1,
 		1,
-		760061
+		760071
 	},
 	{
 		2,
@@ -15,7 +15,7 @@ return {
 		"playercard_socialbadge_2",
 		1,
 		2,
-		760060
+		760070
 	},
 	{
 		3,
@@ -23,6 +23,6 @@ return {
 		"playercard_socialbadge_3",
 		1,
 		3,
-		760059
+		760069
 	}
 }
