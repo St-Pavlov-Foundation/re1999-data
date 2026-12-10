@@ -124,5 +124,68 @@
     "energyType": 1,
     "count": 0,
     "isSpecialCard": 1
+  },
+  {
+    "id": 307020001,
+    "name": "启明的一瞬",
+    "energyType": 1,
+    "count": 2,
+    "isSpecialCard": 1
+  },
+  {
+    "id": 307020035,
+    "name": "启明的一瞬",
+    "energyType": 1,
+    "count": 2,
+    "isSpecialCard": 1
+  },
+  {
+    "id": 307020055,
+    "name": "启明的一瞬",
+    "energyType": 1,
+    "count": 3,
+    "isSpecialCard": 1
+  },
+  {
+    "id": 317002091,
+    "name": "岩交感能量Ⅰ",
+    "energyType": 1,
+    "count": 1,
+    "isSpecialCard": 0
+  },
+  {
+    "id": 317002092,
+    "name": "岩交感能量Ⅱ",
+    "energyType": 1,
+    "count": 2,
+    "isSpecialCard": 0
+  },
+  {
+    "id": 317002093,
+    "name": "岩交感能量Ⅲ",
+    "energyType": 1,
+    "count": 3,
+    "isSpecialCard": 0
+  },
+  {
+    "id": 317002094,
+    "name": "启明的一瞬",
+    "energyType": 1,
+    "count": 2,
+    "isSpecialCard": 1
+  },
+  {
+    "id": 317002095,
+    "name": "启明的一瞬",
+    "energyType": 1,
+    "count": 2,
+    "isSpecialCard": 1
+  },
+  {
+    "id": 317002096,
+    "name": "启明的一瞬",
+    "energyType": 1,
+    "count": 3,
+    "isSpecialCard": 1
   }
 ]
