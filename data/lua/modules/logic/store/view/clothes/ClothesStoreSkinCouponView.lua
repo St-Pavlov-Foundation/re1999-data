@@ -67,7 +67,7 @@ function ClothesStoreSkinCouponView:_onClickBtnItemIcon()
 end
 
 function ClothesStoreSkinCouponView:onUpdateParam()
-	self:onOpen()
+	return
 end
 
 function ClothesStoreSkinCouponView:onOpen()

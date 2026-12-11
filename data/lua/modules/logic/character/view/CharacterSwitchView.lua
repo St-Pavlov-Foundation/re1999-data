@@ -339,6 +339,10 @@ function CharacterSwitchView:_delayInitLightSpine()
 		self._txttime.text = timeStr
 	end
 
+	if self._lightSpine.updateIdle then
+		self._lightSpine:updateIdle()
+	end
+
 	gohelper.setActive(self._gotime.gameObject, self._hero ~= nil)
 end
 

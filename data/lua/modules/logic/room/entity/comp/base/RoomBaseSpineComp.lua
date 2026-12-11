@@ -127,6 +127,8 @@ function RoomBaseSpineComp:_onLoadFinish(loader)
 
 	if not prefabAssetItem then
 		logError("can not find :" .. self._spinePrefabRes)
+
+		return
 	end
 
 	local prefab = prefabAssetItem:GetResource(self._spinePrefabRes)

@@ -48,7 +48,7 @@
     "isOnline": 1,
     "minType": "4.2自走棋活动任务",
     "name": "4.2自走棋活动任务",
-    "desc": "挑战<color=#2D4378>5次</color>任意难度",
+    "desc": "挑战任意星域难度<color=#2D4378>5次</color>（不包括近邻星系I）",
     "icon": "",
     "listenerType": "Act249PlayCount",
     "listenerParam": "1",

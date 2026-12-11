@@ -26,7 +26,7 @@ function PlayerBgComp:showBg(bgCo)
 	local nowPath = string.format("ui/viewres/player/bg/%s.prefab", bgCo.bgEffect)
 
 	if bgCo.item == 0 then
-		local skinId = self._previewSkinId or PlayerModel.instance:getVertinSkinId()
+		local skinId = self:_getVertinSkinId()
 		local skinCo = lua_playerinfo.configDict[skinId]
 
 		if skinCo and not string.nilorempty(skinCo.splashRes) then
@@ -76,12 +76,32 @@ function PlayerBgComp:_notifyBgLoaded()
 	self._bgLoadedCb(self._bgLoadedTarget, instGO, self)
 end
 
+function PlayerBgComp:_getVertinSkinId()
+	local otherInfo = self._otherPlayerInfo
+
+	if otherInfo then
+		local itemId = otherInfo.vertinSkinId
+
+		if itemId and itemId ~= 0 then
+			local styleCo = PlayerModel.instance:getVertinSkinStyleCoByItemId(itemId)
+
+			if styleCo then
+				return styleCo.id
+			end
+		end
+
+		return PlayerModel.instance:getDefaultVertinSkinId()
+	end
+
+	return self._previewSkinId or PlayerModel.instance:getVertinSkinId()
+end
+
 function PlayerBgComp:_loadSpine()
 	gohelper.setActive(self._gospine, self._bgCo.item == 0)
 	gohelper.setActive(self._gospine2, self._bgCo.item ~= 0)
 
 	if self._bgCo.item == 0 then
-		local skinId = self._previewSkinId or PlayerModel.instance:getVertinSkinId()
+		local skinId = self:_getVertinSkinId()
 		local skinCo = lua_playerinfo.configDict[skinId]
 		local resPath
 
@@ -157,7 +177,7 @@ function PlayerBgComp:_onSpineLoaded()
 end
 
 function PlayerBgComp:_applyVertinSkinOffset()
-	local skinId = self._previewSkinId or PlayerModel.instance:getVertinSkinId()
+	local skinId = self:_getVertinSkinId()
 	local skinCo = lua_playerinfo.configDict[skinId]
 
 	if not skinCo then

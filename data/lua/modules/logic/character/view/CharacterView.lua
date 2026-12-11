@@ -514,6 +514,7 @@ end
 
 function CharacterView:onOpenFinish()
 	self:_addDrag()
+	self:addEventCb(GameStateMgr.instance, GameStateEvent.OnTouchScreenUp, self._onTouch, self)
 
 	self._isOpenFinish = true
 
@@ -922,12 +923,22 @@ function CharacterView:_unmarkNew()
 	end
 end
 
-function CharacterView:_onDragBegin(param, pointerEventData)
-	self._startPos = pointerEventData.position.x
+function CharacterView:_isValidDragPos(pos)
+	return pos.x >= 0 and pos.x <= UnityEngine.Screen.width and pos.y >= 0 and pos.y <= UnityEngine.Screen.height
+end
 
-	self:playAnim(UIAnimationName.SwitchClose)
+function CharacterView:_onDragBegin(param, pointerEventData)
+	if not self:_isValidDragPos(pointerEventData.position) then
+		self._isDragingSpine = false
+
+		return
+	end
 
 	self._isDragingSpine = true
+	self._startPos = pointerEventData.position.x
+	self._lastDragPosX = self._startPos
+
+	self:playAnim(UIAnimationName.SwitchClose)
 
 	if self._uiSpine then
 		self._uiSpine:showDragEffect(false)
@@ -939,20 +950,28 @@ function CharacterView:_onDrag(param, pointerEventData)
 		return
 	end
 
-	local curPos = pointerEventData.position.x
+	local pointerPos = pointerEventData.position
+
+	if not self:_isValidDragPos(pointerPos) then
+		return
+	end
+
+	local curPos = pointerPos.x
 	local moveSmooth = 1
 	local curSpineRootPosX = recthelper.getAnchorX(self._goherocontainer.transform)
 
-	curSpineRootPosX = curSpineRootPosX + pointerEventData.delta.x * moveSmooth
+	curSpineRootPosX = curSpineRootPosX + (curPos - self._lastDragPosX) * moveSmooth
+	self._lastDragPosX = curPos
 
 	recthelper.setAnchorX(self._goherocontainer.transform, curSpineRootPosX)
 
 	local alphaSmooth = 0.001
+	local alpha = 1 - Mathf.Abs(self._startPos - curPos) * alphaSmooth
 
-	self._herocontainerCanvasGroup.alpha = 1 - Mathf.Abs(self._startPos - curPos) * alphaSmooth
+	self._herocontainerCanvasGroup.alpha = alpha
 end
 
-function CharacterView:_onDragEnd(param, pointerEventData)
+function CharacterView:_finishDrag(pos)
 	if not self._isDragingSpine then
 		return
 	end
@@ -961,11 +980,16 @@ function CharacterView:_onDragEnd(param, pointerEventData)
 		self._uiSpine:showDragEffect(true)
 	end
 
-	local endPos = pointerEventData.position.x
+	local endPos = self._lastDragPosX
+
+	if pos ~= nil and self:_isValidDragPos(pos) then
+		endPos = pos.x
+	end
+
 	local isDrag2Left = false
 	local isSwitchSpineSucc = false
 
-	if endPos > self._startPos and endPos - self._startPos >= 300 then
+	if endPos ~= nil and endPos > self._startPos and endPos - self._startPos >= 300 then
 		local nextmo = CharacterBackpackCardListModel.instance:getLastCharacterCard(self._heroMO.heroId)
 
 		if nextmo then
@@ -983,7 +1007,7 @@ function CharacterView:_onDragEnd(param, pointerEventData)
 			CharacterController.instance:dispatchEvent(CharacterEvent.RefreshDefaultEquip, self._heroMO)
 			CharacterController.instance:dispatchEvent(CharacterEvent.OnSwitchSpine, self._heroMO)
 		end
-	elseif endPos < self._startPos and self._startPos - endPos >= 300 then
+	elseif endPos ~= nil and endPos < self._startPos and self._startPos - endPos >= 300 then
 		local lastmo = CharacterBackpackCardListModel.instance:getNextCharacterCard(self._heroMO.heroId)
 
 		if lastmo then
@@ -1008,6 +1032,15 @@ function CharacterView:_onDragEnd(param, pointerEventData)
 	self:_resetSpinePos(isSwitchSpineSucc, isDrag2Left)
 
 	self._isDragingSpine = false
+	self._lastDragPosX = nil
+end
+
+function CharacterView:_onDragEnd(param, pointerEventData)
+	self:_finishDrag(pointerEventData and pointerEventData.position)
+end
+
+function CharacterView:_onTouch()
+	self:_finishDrag(nil)
 end
 
 function CharacterView:_cutCharacter(heroId)

@@ -747,6 +747,15 @@
     "audio": 431570341
   },
   {
+    "effectPath": "v3a9_nxss/nxss_innate1",
+    "target": 2,
+    "skinId": 315703,
+    "changedPath": "v4a2_nxss/nxss_innate2",
+    "duration": 0,
+    "effectHangPoint": "mountroot",
+    "audio": 431570341
+  },
+  {
     "effectPath": "v3a9_nxss/nxss_innate3",
     "target": 1,
     "skinId": 315703,

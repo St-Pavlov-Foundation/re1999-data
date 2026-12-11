@@ -197143,6 +197143,14 @@
     "directDependencies": []
   },
   {
+    "abName": "singlebg/propitem_66_basics",
+    "assets": [
+      "singlebg/propitem/prop/140149.png",
+      "singlebg/propitem/prop_small/140149.png"
+    ],
+    "directDependencies": []
+  },
+  {
     "abName": "singlebg/propitem_basics",
     "assets": [
       "singlebg/propitem/block/10027.png",

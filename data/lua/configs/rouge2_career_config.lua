@@ -105,7 +105,7 @@ return {
 		100,
 		20,
 		"rouge2_careerattribute_plate_03",
-		"2026-12-11 00:00:00",
+		"2038-1-1 00:00:00",
 		20320660,
 		"rouge2_careerattribute_arm_03"
 	}

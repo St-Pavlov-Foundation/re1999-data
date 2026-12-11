@@ -137,10 +137,10 @@ function CollegeMainView:_checkPlayStory()
 		local storyId
 
 		for i, v in ipairs(self._sceneMo.milestoneBox.themes) do
-			if v.activeId[1] then
-				storyId = v.activeId[1]
-
-				break
+			for _, vv in ipairs(v.activeId) do
+				if not storyId or storyId < vv then
+					storyId = vv
+				end
 			end
 		end
 

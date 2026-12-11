@@ -28,7 +28,7 @@
     "loopType": 3,
     "minType": "活动任务",
     "name": "",
-    "desc": "登陆游戏",
+    "desc": "登录游戏",
     "listenerType": "LoginDays",
     "listenerParam": "",
     "maxProgress": 1,

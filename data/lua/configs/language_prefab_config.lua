@@ -31976,5 +31976,9 @@ return {
 	{
 		"p_v4a2_activitynationalgifttipsview_txt_Title",
 		"精纺收藏箱"
+	},
+	{
+		"p_tac_rankview_txt_newTips",
+		"排行榜每小时05分更新"
 	}
 }

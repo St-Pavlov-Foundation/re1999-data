@@ -319,6 +319,8 @@ function PlayerView:updateBg()
 		info = self.viewParam.playerInfo
 
 		self._bgComp:setPlayerInfo(self.viewParam.playerInfo, self.viewParam.heroCover)
+	else
+		self._bgComp:setPlayerInfo(nil, nil)
 	end
 
 	local bgCo = PlayerConfig.instance:getBgCo(info.bg)
